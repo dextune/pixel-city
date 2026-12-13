@@ -1,6 +1,6 @@
 /* ==========================================================================
    PixelCity Engine — renderer.js (City-Agnostic)
-   MapBackdrop (Singleton Cache), Renderer, Game Loop, Dev Mode & Lazy Loader
+   MapBackdrop (Singleton Cache), Renderer, Game Loop, Dev Mode & World Activation
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -313,32 +313,6 @@
     }
   };
 
-  function _findManifestEntry(worldId) {
-    const manifest = PixelCity.Manifest || [];
-    for (let i = 0; i < manifest.length; i++) {
-      if (manifest[i] && manifest[i].id === worldId) return manifest[i];
-    }
-    return null;
-  }
-
-  function _collectCatalogIds() {
-    const ids = [];
-    const manifest = PixelCity.Manifest || [];
-    for (let i = 0; i < manifest.length; i++) {
-      const entry = manifest[i];
-      if (entry && entry.id && ids.indexOf(entry.id) === -1) {
-        ids.push(entry.id);
-      }
-    }
-    const worldKeys = Object.keys(PixelCity.Worlds || {});
-    for (let i = 0; i < worldKeys.length; i++) {
-      if (ids.indexOf(worldKeys[i]) === -1) {
-        ids.push(worldKeys[i]);
-      }
-    }
-    return ids;
-  }
-
   const Game = {
     rafId: 0,
     lastTime: 0,
@@ -362,6 +336,20 @@
     elViewport: null,
     guideVisible: false,
     uiHidden: false,
+
+    activate(pack) {
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
+      this.nearbyLandmark = null;
+      this.elapsed = 0;
+      this._preparedEffects = null;
+      PixelCity.activeWorld = pack;
+      applyWorldTheme(pack.theme);
+      document.title = 'Pixel City — ' + (pack.name || pack.title || pack.id);
+      // SpriteAtlas.init and EntityPool.init each dispose their previous contents.
+      this.init();
+      return pack;
+    },
 
     _initDevParams() {
       if (!this._devMode || this._devInitialized) return;
@@ -497,11 +485,12 @@
       if (this.elCitySelect) {
         this.elCitySelect.addEventListener('change', (e) => {
           const nextId = e.target.value;
-          const isKnown = !!(nextId && (PixelCity.Worlds[nextId] || _findManifestEntry(nextId)));
-          if (isKnown && (!PixelCity.activeWorld || PixelCity.activeWorld.id !== nextId)) {
+          const isKnown = !!(nextId && (PixelCity.Worlds[nextId] || PixelCity.getManifestEntry(nextId)));
+          if (isKnown) {
             SoundEngine.unlock();
             SoundEngine.click();
             PixelCity.switchWorld(nextId).catch((err) => {
+              if (this.elCitySelect.value !== nextId) return;
               console.error('[PixelCity] Failed to switch city:', err);
               if (PixelCity.activeWorld && this.elCitySelect) {
                 this.elCitySelect.value = PixelCity.activeWorld.id;
@@ -514,12 +503,12 @@
 
     _syncCitySelector() {
       if (!this.elCitySelect) return;
-      const catalogIds = _collectCatalogIds();
+      const catalogIds = PixelCity.getWorldIds();
       this.elCitySelect.innerHTML = '';
       for (let i = 0; i < catalogIds.length; i++) {
         const id = catalogIds[i];
         const pack = PixelCity.Worlds[id];
-        const manifestEntry = _findManifestEntry(id);
+        const manifestEntry = PixelCity.getManifestEntry(id);
         const name = (pack && pack.name) || (manifestEntry && manifestEntry.name) || id;
         const country = (pack && pack.country) || (manifestEntry && manifestEntry.country) || '';
         const label = country ? (name + ', ' + country) : name;
@@ -572,6 +561,11 @@
     loop(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
       this.lastTime = now;
+      this.step(dt);
+      this.rafId = requestAnimationFrame(this._boundLoop);
+    },
+
+    step(dt) {
       this.elapsed += dt;
 
       EntityPool.updateAll(dt, this.elapsed);
@@ -583,8 +577,6 @@
       this._syncHUD();
 
       Renderer.render(this.elapsed, this.nearbyLandmark);
-
-      this.rafId = requestAnimationFrame(this._boundLoop);
     }
   };
 
@@ -604,124 +596,7 @@
     }
   }
 
-  const _loadedScripts = Object.create(null);
-  const _loadingWorlds = Object.create(null);
-  let _switchToken = 0;
-
-  function _loadScript(src) {
-    if (_loadedScripts[src]) {
-      return _loadedScripts[src];
-    }
-    const promise = new Promise(function (resolve, reject) {
-      const script = document.createElement('script');
-      script.src = src;
-      script.async = false;
-      script.onload = function () { resolve(src); };
-      script.onerror = function () {
-        delete _loadedScripts[src];
-        reject(new Error('Failed to load world script: ' + src));
-      };
-      (document.body || document.head).appendChild(script);
-    });
-    _loadedScripts[src] = promise;
-    return promise;
-  }
-
-  function _activateLoadedWorld(pack) {
-    if (Game.rafId) {
-      cancelAnimationFrame(Game.rafId);
-      Game.rafId = 0;
-    }
-    SpriteAtlas.disposeWorld();
-    EntityPool.dispose();
-    Game._preparedEffects = null;
-
-    PixelCity.activeWorld = pack;
-    applyWorldTheme(pack.theme);
-    const cityLabel = pack.name || pack.title || pack.id;
-    document.title = cityLabel ? ('Pixel City — ' + cityLabel) : 'Pixel City';
-    Game.init();
-    return pack;
-  }
-
   PixelCity.MapBackdrop = MapBackdrop;
   PixelCity.Renderer = Renderer;
   PixelCity.Game = Game;
-
-  // Lazy-load a world pack from PixelCity.Manifest on demand (deduped)
-  PixelCity.loadWorld = function (worldId) {
-    if (PixelCity.Worlds[worldId]) {
-      return Promise.resolve(PixelCity.Worlds[worldId]);
-    }
-    if (_loadingWorlds[worldId]) {
-      return _loadingWorlds[worldId];
-    }
-    const entry = _findManifestEntry(worldId);
-    if (!entry || !Array.isArray(entry.scripts) || entry.scripts.length === 0) {
-      return Promise.reject(new Error('Unknown PixelCity world pack: ' + worldId));
-    }
-
-    let chain = Promise.resolve();
-    for (let i = 0; i < entry.scripts.length; i++) {
-      const src = entry.scripts[i];
-      chain = chain.then(function () {
-        return _loadScript(src);
-      });
-    }
-
-    const loadPromise = chain.then(function () {
-      delete _loadingWorlds[worldId];
-      const pack = PixelCity.Worlds[worldId];
-      if (!pack) {
-        throw new Error('World scripts loaded but pack not registered: ' + worldId);
-      }
-      return pack;
-    }, function (err) {
-      delete _loadingWorlds[worldId];
-      throw err;
-    });
-
-    _loadingWorlds[worldId] = loadPromise;
-    return loadPromise;
-  };
-
-  // Boot synchronously if loaded, otherwise lazy-load via switchWorld
-  PixelCity.boot = function (worldId) {
-    const pack = PixelCity.Worlds[worldId];
-    if (!pack) {
-      return PixelCity.switchWorld(worldId);
-    }
-    return _activateLoadedWorld(pack);
-  };
-
-  // Dispose active world cleanly, lazy-load target world if needed, and boot it
-  PixelCity.switchWorld = function (worldId) {
-    const token = ++_switchToken;
-    return PixelCity.loadWorld(worldId).then(function (pack) {
-      if (token !== _switchToken) return pack;
-      return _activateLoadedWorld(pack);
-    });
-  };
-
-  // Centralized bootstrap: boots ?city=<id> or the first manifest/registered world pack
-  window.addEventListener('load', function () {
-    const catalogIds = _collectCatalogIds();
-    if (catalogIds.length === 0) return;
-
-    const match = window.location.search.match(/(?:^|[?&])city=([a-z0-9_-]+)/i);
-    let requested = catalogIds[0];
-    if (match) {
-      const candidate = match[1].toLowerCase();
-      for (let i = 0; i < catalogIds.length; i++) {
-        if (catalogIds[i].toLowerCase() === candidate) {
-          requested = catalogIds[i];
-          break;
-        }
-      }
-    }
-
-    PixelCity.switchWorld(requested).catch(function (err) {
-      console.error('[PixelCity] Failed to boot initial world "' + requested + '":', err);
-    });
-  });
 })(window);

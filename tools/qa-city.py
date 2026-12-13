@@ -6,7 +6,7 @@ Usage:
     python tools/qa-city.py <city_slug> --ref <image_path> [--prep-only] [--out <dir>]
 
 Performs:
-  1. JS syntax checks (`node --check`) on manifest and world pack scripts.
+  1. JS syntax checks (`node --check`) on engine, manifest and world pack scripts.
   2. Static Zero-GC & lifecycle hygiene audit on `effects.js` and `sprites.js`.
   3. Live engine contract, spawn/landmark walkability, and NPC collider checks.
   4. Native 1280x720 full render + 4x 2x-zoomed quadrant crops (NW/NE/SW/SE)
@@ -47,7 +47,8 @@ from _city_runner import (
 def run_syntax_checks(city_slug: str) -> list[str]:
     issues: list[str] = []
     world_dir = REPO_ROOT / "worlds" / city_slug
-    targets = [REPO_ROOT / "worlds" / "manifest.js"] + sorted(world_dir.glob("*.js"))
+    targets = sorted((REPO_ROOT / "engine").rglob("*.js"))
+    targets += [REPO_ROOT / "worlds" / "manifest.js", *sorted(world_dir.glob("*.js"))]
     for js_file in targets:
         res = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
         if res.returncode != 0:
@@ -316,7 +317,7 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                 if geo["unreachableLandmarks"]:
                     errors.append(f"Unreachable landmarks ({len(geo['unreachableLandmarks'])}): {', '.join(geo['unreachableLandmarks'][:5])}")
                 if geo["npcsInColliders"]:
-                    warnings.append(f"NPC spawns overlapping colliders ({len(geo['npcsInColliders'])}): {', '.join(geo['npcsInColliders'][:5])}")
+                    errors.append(f"NPC spawns overlapping colliders ({len(geo['npcsInColliders'])}): {', '.join(geo['npcsInColliders'][:5])}")
 
                 # Deterministic warmup + multi-frame visual capture
                 install_deterministic_stepper(page, fps=30, warmup_frames=60)
@@ -359,7 +360,12 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                     for target in [other_ids[0], city_slug, other_ids[0], city_slug]:
                         sw_page.select_option("#hud-city-select", target)
                         time.sleep(0.08)
-                    time.sleep(1.0)
+                    sw_page.wait_for_function(
+                        """id => PixelCity.activeWorld.id === id &&
+                          document.getElementById('hud-city-select').value === id""",
+                        arg=city_slug,
+                        timeout=15000,
+                    )
                     errors.extend(sw_errors)
                     errors.extend(sw_failed)
                     report["switch_regression"] = f"Tested {len(sequence) + 4} switches with {other_ids[0]}"

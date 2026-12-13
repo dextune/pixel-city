@@ -38,6 +38,8 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 
 ## 3. Active Plans (`docs/plan/`)
 
+- **2026-12-13**: [World loading, Mexico City and Ibiza](./docs/plan/20261213-215858-world-loading-and-two-cities/00-index.md)
+
 - **2026-12-06**: [Universal City Generation Framework Enhancement Plan (Reference-Image Driven)](./docs/plan/20261206-120400-universal-city-generation-framework/00-index.md)
   - Comprehensive audit of current framework memory efficiency, Zero-GC compliance, modularity, and generality
   - Design of single sprite-sheet packing, manifest lazy loading, `SceneComposer` & `RegionMask`, and universal pixel generation kits

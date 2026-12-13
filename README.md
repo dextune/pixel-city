@@ -5,14 +5,14 @@
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Interactive 16-bit procedural pixel-art world cities running directly in the browser.</strong>
+  <strong>Explore eight living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Runtime-60%20FPS%20Zero--GC-3f6a70?style=flat-square&labelColor=211914" alt="60 FPS Zero-GC">
-  <img src="https://img.shields.io/badge/Worlds-Multi--City%20Lazy%20Load-b95343?style=flat-square&labelColor=211914" alt="Multi-City Ready">
+  <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
+  <img src="https://img.shields.io/badge/Worlds-8%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="8 panoramas">
 </p>
 
 <p align="center">
@@ -26,15 +26,31 @@
 
 ## Overview
 
-**Pixel City** recreates iconic world cities as living, explorable 16-bit pixel-art panoramas generated **100% procedurally on HTML5 Canvas** — with zero external image sprites, zero frameworks, and zero build tools.
+**Pixel City** draws its 1280 × 720 scenes on HTML5 Canvas. Walk through a market, follow a ferry from the pier or stop at a landmark to read its story. The illustrations combine real places into a single view, so distances and sightlines are artistic choices.
 
-Every building facade, tiled roof, neon signboard, water reflection, moving vehicle, festival stage, and strolling citizen is synthesized at runtime through a city-agnostic engine and modular world packs loaded lazily on demand.
-
----
+The browser generates the scenery, signs, people and vehicles from code. The images and videos below are captures of the running project. No image assets, framework or build step are needed to render a city.
 
 ## Featured Cities
 
+**Mexico City** brings the Zócalo, Palacio de Bellas Artes and the volcanoes together at sunset. **Ibiza** looks across the harbor toward Dalt Vila, with a walkable jetty, passing ferries and a beach music booth. Each new world has 12 two-page stories.
+
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/mexico-city/pixel-city-mexico-city.gif">
+        <img src="assets/mexico-city/pixel-city-mexico-city.png" alt="Pixel City — Mexico City, Mexico" width="100%">
+      </a><br>
+      <strong>Mexico City, Mexico</strong><br>
+      <a href="assets/mexico-city/pixel-city-mexico-city.gif">Animated GIF</a> · <a href="assets/mexico-city/pixel-city-mexico-city-25s.mp4">25s 720p Video</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/ibiza/pixel-city-ibiza.gif">
+        <img src="assets/ibiza/pixel-city-ibiza.png" alt="Pixel City — Ibiza, Spain" width="100%">
+      </a><br>
+      <strong>Ibiza, Spain</strong><br>
+      <a href="assets/ibiza/pixel-city-ibiza.gif">Animated GIF</a> · <a href="assets/ibiza/pixel-city-ibiza-25s.mp4">25s 720p Video</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/busan/pixel-city-busan.gif">
@@ -89,93 +105,50 @@ Every building facade, tiled roof, neon signboard, water reflection, moving vehi
 
 ## Quick Start
 
-Pixel City runs natively in any modern browser using Vanilla JavaScript, HTML5 Canvas, and CSS — no npm install, bundler, or build pipeline required.
+Serve the repository root with Python 3.
 
 ```bash
-# Serve locally with Python 3
-python -m http.server 8080
-
-# Or with Node.js
-npx serve .
+python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080` to explore. To deploy, upload the repository root directly to **GitHub Pages**, **Netlify**, **Vercel**, or **Cloudflare Pages**.
+Open [Pixel City](http://localhost:8080/) for Busan, [Mexico City](http://localhost:8080/?city=mexico-city) for the square or [Ibiza](http://localhost:8080/?city=ibiza) for the harbor. To host the project, publish this directory as a static site.
 
----
+| Action | Controls |
+| --- | --- |
+| Change scenery | Choose a city in the top left or open `?city=<id>` |
+| Walk or run | WASD or arrow keys, hold Shift to run |
+| Read a story | Press E or Space when `!` appears, then press again to advance |
+| Hide or restore the interface | H or HIDE / SHOW |
+| Move on a touchscreen | Use the direction pad, RUN and ACT |
 
 ## Architecture
 
-Pixel City strictly separates the **city-agnostic core engine** (`engine/`) from **lazy-loaded city world packs** (`worlds/<city>/`).
-
 ```mermaid
-flowchart LR
-  M["worlds/manifest.js<br/>O(1) World Catalog"] -->|Lazy Load| W["worlds/&lt;city&gt;/<br/>config · sprites · backdrop · effects"]
-  K["engine/kits/<br/>Sky · Terrain · Arch · Foliage · Font"] --> C["SceneComposer + RegionMask<br/>3-Pass Cached Offscreen Backdrop"]
-  W --> C
-  W --> A["SpriteAtlas<br/>Packed Character & Prop Sheets"]
-  W --> E["EffectsKit (Zero-GC)<br/>Vehicles · Boats · Flights · Fireworks"]
-  C --> R["Renderer (60 FPS)<br/>Y-Sorted Entities + Camera"]
-  A --> R
+flowchart TD
+  M["World manifest"] --> L["World loader"]
+  L --> K["Optional shared kits"]
+  L --> W["Selected world scripts"]
+  K --> W
+  W --> A["Activate complete pack"]
+  A --> B["Cached backdrop"]
+  A --> S["Sprites and entities"]
+  A --> E["Prepared effects"]
+  B --> R["Canvas renderer"]
+  S --> R
   E --> R
 ```
 
-<details>
-<summary><strong>Project Directory Layout</strong></summary>
+| Component | Responsibility |
+| --- | --- |
+| [Manifest](worlds/manifest.js) and [registry](engine/core.js) | Keep selector order and an index by city ID. The catalog contains titles, countries and versioned script paths. |
+| [World loader](engine/world-loader.js) | Load scripts in order, share in-flight requests and activate only the latest selection. A failed download can be retried without re-executing scripts that already succeeded. |
+| [World layout](engine/world-layout.js) | Expand foot positions into sprites, collision boxes and depth order. Build walking circuits and story triggers once. |
+| [StreetKit](engine/kits/street-kit.js) | Draw reusable masonry, arches, awnings, foliage, paving and street furniture. Only packs that request these helpers load them. |
+| [Scene composer](engine/composer.js) | Build the cached backdrop in three passes. Region masks identify areas to exclude from procedural placement. |
+| [Atlas](engine/world.js) and [entities](engine/entities.js) | Reuse character sheets, rebuild city sprites on entry and sort people and props by their feet. |
+| [Renderer](engine/renderer.js) and [effects](engine/effects-kit.js) | Advance movement, camera, dialogue and animation through `Game.step(dt)`. The capture tools use the same step with a fixed timestep. |
 
-```text
-pixel-city/
-├── index.html                  # Shell viewport, minimal HUD & versioned script bootstrap
-├── assets/
-│   ├── favicon.svg             # 16×16 pixel-art SVG favicon
-│   ├── social-preview.png      # 1280×640 GitHub repository social preview
-│   ├── busan/                  # Busan overview media (GIF, PNG, 25s MP4)
-│   ├── seoul/                  # Seoul overview media (GIF, PNG, 25s MP4)
-│   ├── napoli/                 # Napoli overview media (GIF, PNG, 25s MP4)
-│   ├── bang-bao/               # Bang Bao overview media (GIF, PNG, 25s MP4)
-│   ├── preikestolen/           # Preikestolen overview media (GIF, PNG, 25s MP4)
-│   └── niagara/                # Niagara Falls overview media (GIF, PNG, 25s MP4)
-├── engine/
-│   ├── style.css               # Strict 16-bit retro UI theme tokens (0px radius)
-│   ├── core.js                 # Namespace, MathUtils, PolylineSampler, InputManager, SoundEngine
-│   ├── draw-utils.js           # Pixel-snapped geometry & Bayer dithering primitives
-│   ├── composer.js             # SceneComposer (3-Pass pipeline) & RegionMask spatial exclusion
-│   ├── effects-kit.js          # Declarative Zero-GC live effects (transit, boats, planes, fireworks)
-│   ├── world.js                # Packed SpriteAtlas, MapBackdrop cache & CollisionSystem
-│   ├── entities.js             # EntityFactory, Trait registry & Y-sorted EntityPool
-│   ├── renderer.js             # Camera, DialogueSystem, Renderer & lazy-loading Game lifecycle
-│   └── kits/                   # Universal procedural pixel-art kits
-│       ├── pixel-font.js       # Crisp bitmap pixel typography
-│       ├── sky-water-kit.js    # Sky bands, clouds, water ripples & reflections
-│       ├── terrain-kit.js      # Mountains, cliffs, roads, plazas, stairs & railings
-│       ├── arch-kit.js         # Multi-tone skylines, facades, bridges, stalls & micro signage
-│       └── foliage-kit.js      # Conifers, cypress, maple, ginkgo, broadleaf, pine & palm trees
-├── worlds/
-│   ├── manifest.js             # Lightweight world catalog for O(1) lazy loading
-│   ├── busan/                  # Busan world pack (reference-image coastal panorama)
-│   ├── seoul/                  # Seoul world pack (config, sprites, 3-pass backdrop, live effects)
-│   ├── napoli/                 # Napoli world pack (config, sprites, backdrop, live racing effects)
-│   ├── bang-bao/               # Bang Bao, Koh Chang world pack (tropical stilt pier & lagoon panorama)
-│   ├── preikestolen/           # Preikestolen, Norway world pack (Pulpit Rock & Lysefjord panorama)
-│   └── niagara/                # Niagara Falls world pack (Horseshoe & American Falls gorge panorama)
-├── tools/
-│   ├── _city_runner.py         # Shared localhost server, Playwright & deterministic stepping helpers
-│   ├── qa-city.py              # Automated syntax, geometry, 2× zoom, motion, switch & --ref QA
-│   └── capture-media.py        # Official 1280×720 PNG, 20s 12fps GIF & 25s 30fps MP4 generator
-└── docs/
-    ├── agent/                  # Architecture, coding standards, UI/UX & city generation playbook
-    ├── <city_slug>/            # Optional per-city documentation folders
-    └── plan/                   # Engineering audits and architecture roadmaps
-```
-
-</details>
-
-### Key Engineering Principles
-
-- **Strict Zero-GC Render Loop**: Pre-compiled polylines, pooled vector scratch objects, and zero per-frame string/array/closure allocations sustain crisp 60 fps animation.
-- **3-Pass Procedural Composition**: `SceneComposer` builds cached offscreen panoramas in ordered layers (*Layout & Masks → Structures & Foliage → Micro-Details & Fixtures*) while `RegionMask` keeps foliage off water, roads, and plazas.
-- **Single-Sheet Packed Sprite Atlas**: Character animations and foreground props bake into compact offscreen canvases at world load and dispose cleanly when switching cities.
-
----
+See the [architecture guide](docs/agent/architecture.md) and [loader audit](docs/plan/20261213-215858-world-loading-and-two-cities/01-loader.md) for the lifecycle and the failure cases covered by tests.
 
 ## Developer Inspection Mode
 
@@ -192,7 +165,20 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 
 ## Adding a New City
 
-Pixel City is built to expand across world cities without modifying `engine/`.
+1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers. [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/) use this option.
+3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
+
+```bash
+node --test tests/*.test.js
+python3 -m pip install pillow playwright
+python3 -m playwright install chromium
+python3 tools/qa-city.py mexico-city
+python3 tools/qa-city.py ibiza
+python3 tools/capture-media.py ibiza
+```
+
+Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits in both new worlds. Each media run writes a PNG, a 20-second GIF and a 25-second MP4 under `assets/<id>/`.
 
 ### Recommended AI Workflow
 

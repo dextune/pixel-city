@@ -154,15 +154,12 @@ def main() -> int:
                             if (i + 1) % 150 == 0:
                                 print(f"  Captured {i + 1}/{MP4_FRAMES} frames...", flush=True)
                     finally:
-                        if ffmpeg_proc.stdin:
-                            ffmpeg_proc.stdin.close()
+                        # communicate() closes stdin before waiting for the encoder.
                         _, stderr_bytes = ffmpeg_proc.communicate()
                         if ffmpeg_proc.returncode != 0:
                             print(stderr_bytes.decode("utf-8", errors="replace"), file=sys.stderr)
                             return 1
                     print(f"Saved MP4: {out_mp4} ({out_mp4.stat().st_size:,} bytes)")
-                    if args.only == "mp4" and out_png.exists():
-                        pass
 
                 if errors or failed_reqs:
                     print("RUNTIME ERRORS DETECTED:", file=sys.stderr)

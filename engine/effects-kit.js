@@ -368,6 +368,31 @@
     const headCol = route.headlightColor || '#ffe599';
 
     ctx.fillStyle = outCol;
+    if (route.style === 'taxi') {
+      const front = route.reverse ? -1 : 1;
+      ctx.fillRect(cx - 13, cy - 6, 27, 9);
+      ctx.fillRect(cx - 8, cy - 11, 16, 7);
+      ctx.fillStyle = bodyCol;
+      ctx.fillRect(cx - 12, cy - 5, 25, 6);
+      ctx.fillRect(cx - 7, cy - 10, 14, 5);
+      ctx.fillStyle = '#fff2bd';
+      ctx.fillRect(cx - 3, cy - 13, 6, 2);
+      ctx.fillRect(cx - 12, cy - 4, 25, 2);
+      ctx.fillStyle = '#47455e';
+      ctx.fillRect(cx - 6, cy - 9, 5, 4);
+      ctx.fillRect(cx + 1, cy - 9, 5, 4);
+      ctx.fillStyle = headCol;
+      ctx.fillRect(cx + front * 12, cy - 4, 2, 2);
+      ctx.fillStyle = '#e04c3a';
+      ctx.fillRect(cx - front * 12, cy - 4, 2, 2);
+      for (let x = cx - 10; x < cx + 9; x += 16) {
+        ctx.fillStyle = outCol;
+        ctx.fillRect(x, cy - 1, 5, 5);
+        ctx.fillStyle = '#b49c88';
+        ctx.fillRect(x + 1, cy, 3, 2);
+      }
+      return;
+    }
     ctx.fillRect(cx - 4, cy - 3, 8, 5);
     ctx.fillStyle = bodyCol;
     ctx.fillRect(cx - 3, cy - 2, 6, 3);

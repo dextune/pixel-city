@@ -61,6 +61,9 @@ class LocalStaticServer:
 
 def launch_browser(playwright):
     """Launch headless Chromium using installed Chrome, Edge, or Playwright Chromium."""
+    executable = os.environ.get("PIXEL_CITY_CHROMIUM")
+    if executable:
+        return playwright.chromium.launch(headless=True, executable_path=executable)
     last_err = None
     for channel in ("chrome", "msedge", None):
         try:
@@ -112,23 +115,17 @@ def install_deterministic_stepper(page, fps: int = 30, warmup_frames: int = 90) 
         """({ fps, warmupFrames }) => {
             const PC = window.PixelCity;
             const Game = PC.Game;
+            // Ignore any live frames painted while Playwright was connecting.
+            // Seed randomized traits (camera flashes) only in the capture page.
+            let seed = 1729;
+            Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+            Game.activate(PC.activeWorld);
             if (Game.rafId) {
                 cancelAnimationFrame(Game.rafId);
                 Game.rafId = null;
             }
             const dt = 1 / fps;
-            window.__stepFrame = (stepDt) => {
-                const d = typeof stepDt === 'number' ? stepDt : dt;
-                Game.elapsed += d;
-                PC.EntityPool.updateAll(d, Game.elapsed);
-                if (PC.EntityPool.player) {
-                    PC.Camera.follow(PC.EntityPool.player.x, PC.EntityPool.player.y, d);
-                }
-                PC.DialogueSystem.update(d);
-                Game.nearbyLandmark = Game._findNearbyLandmark();
-                Game._syncHUD();
-                PC.Renderer.render(Game.elapsed, Game.nearbyLandmark);
-            };
+            window.__stepFrame = (stepDt = dt) => Game.step(stepDt);
             for (let i = 0; i < warmupFrames; i++) {
                 window.__stepFrame(dt);
             }

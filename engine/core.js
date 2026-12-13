@@ -10,27 +10,32 @@
   if (!Array.isArray(PixelCity.Manifest)) PixelCity.Manifest = [];
   if (typeof PixelCity.activeWorld === 'undefined') PixelCity.activeWorld = null;
 
-  PixelCity.registerWorld = function (id, worldPack) {
-    this.Worlds[id] = worldPack;
+  const manifestIndex = new Map(PixelCity.Manifest.map((entry, i) => [entry.id, i]));
+
+  PixelCity.getManifestEntry = function (id) {
+    return this.Manifest[manifestIndex.get(id)];
+  };
+
+  PixelCity.getWorldIds = function () {
+    return Array.from(new Set([...manifestIndex.keys(), ...Object.keys(this.Worlds)]));
+  };
+
+  PixelCity.registerWorld = function (id, pack) {
+    const entry = this.getManifestEntry(id);
+    if (entry) {
+      pack.id = id;
+      pack.name = pack.name || entry.name;
+      pack.country = pack.country || entry.country;
+      pack.title = pack.title || entry.title;
+    }
+    this.Worlds[id] = pack;
   };
 
   PixelCity.registerManifest = function (entries) {
-    const list = Array.isArray(entries) ? entries : (entries ? [entries] : []);
-    for (let i = 0; i < list.length; i++) {
-      const entry = list[i];
+    for (const entry of Array.isArray(entries) ? entries : [entries]) {
       if (!entry || !entry.id) continue;
-      let existingIdx = -1;
-      for (let j = 0; j < this.Manifest.length; j++) {
-        if (this.Manifest[j].id === entry.id) {
-          existingIdx = j;
-          break;
-        }
-      }
-      if (existingIdx >= 0) {
-        this.Manifest[existingIdx] = entry;
-      } else {
-        this.Manifest.push(entry);
-      }
+      if (!manifestIndex.has(entry.id)) manifestIndex.set(entry.id, this.Manifest.length);
+      this.Manifest[manifestIndex.get(entry.id)] = entry;
     }
   };
 

@@ -236,13 +236,17 @@ Access via the `kits` argument in `SceneComposer.defineBackdrop` (`{ MathUtils, 
 - `drawRoadsideTree(ctx, cx, cy, r, opts)` — sidewalk tree with optional tree pit
 - `scatterCluster(ctx, rx, ry, rw, rh, count, opts, regionMask)` — Y-sorted species mix filtered against `RegionMask`
 
+### Optional street scenes
+
+The `street` dependency group in the manifest exposes `PixelCity.StreetKit` and `PixelCity.WorldLayout`. Use `StreetKit.painter(ctx, cfg.palette)` during composition to draw pixel lines, scanline polygons, masonry, arches, awnings, paving, medallions and trees. The painter creates closures and temporary geometry, so use it only for cached backdrops and sprites. Use `StreetKit.furniture()` and `WorldLayout.defineProps` for benches, lamps, planters and custom sprites. See the [placement guide](world-pack-guide.md#31-foot-positions-collision-boxes-and-npc-paths).
+
 ### 6.7 `EffectsKit` (`engine/effects-kit.js` — Strict Zero-GC)
 Declared under `cfg.effects`, compiled once via `EffectsKit.prepare(cfg.effects)`, and invoked automatically every frame (`renderBehind` / `renderAbove`):
 
 | `cfg.effects` Key / Method | Options & Capabilities |
 | :--- | :--- |
 | `trafficLanes` / `renderTrafficLanes` | Linear distant headlight/taillight streams (`ax, ay, bx, by, count, speed, col, w, h`) |
-| `pathVehicles` / `renderPathVehicles` | Curved polyline vehicles (`style: 'bus'|'shuttle'|'car'|'tram'`, `compact: true` for crisp 32×18px buses, `badgeLetter`, `badgeBg`, `roofPodColor`, `plateColor`, `stopWindow`, `stopAt`, `reverse`, `useSegmentSampling`) |
+| `pathVehicles` / `renderPathVehicles` | Curved polyline vehicles (`style: 'bus'|'shuttle'|'car'|'taxi'|'tram'`, `compact: true` for crisp 32×18px buses, `badgeLetter`, `badgeBg`, `roofPodColor`, `plateColor`, `stopWindow`, `stopAt`, `reverse`, `useSegmentSampling`) |
 | `crowdStreams` / `renderCrowdStreams` | Animated miniature/medium pedestrian streams along X/Y corridors (`axis`, `count`, `scale`, `layer`, `coats`, `staticPoints`) |
 | `watercraft` / `renderWatercraft` | Animated water & riverside vessels (`type: 'yacht'|'sailboat'|'gondola'|'ferry'|'duckBoat'|'kayak'|'paddleboard'|'windsurf'|'jetSki'|'cyclist'`) |
 | `flickerLights` / `renderFlickerLights` | Softly pulsing streetlamps, shop glows & lanterns |

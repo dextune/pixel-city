@@ -116,29 +116,32 @@ Because all cities share a single browser page and `SpriteAtlas.disposeWorld()` 
 
 ---
 
-## 3. Manifest Registration (`worlds/manifest.js`) — O(1) Lazy Loading
+## 3. Manifest registration and optional street helpers
 
-Never add city `<script>` tags to `index.html`. Register metadata and versioned script URLs (for static-host cache busting) exclusively in `worlds/manifest.js`:
+Add a `city(...)` call to the array in [worlds/manifest.js](../../worlds/manifest.js). Never add a city script tag to the shell.
 
 ```js
-PixelCity.registerManifest([
-  // Existing cities...
-  {
-    id: '<city_slug>',
-    name: '<City Display Name>',
-    country: '<Country>',
-    title: '<City Panorama Title>',
-    scripts: [
-      'worlds/<city_slug>/map-config.js?v=1.0.0',
-      'worlds/<city_slug>/sprites.js?v=1.0.0',
-      'worlds/<city_slug>/backdrop.js?v=1.0.0',
-      'worlds/<city_slug>/effects.js?v=1.0.0'
-    ]
-  }
-]);
+city('example', 'Example', 'Country', 'Market and waterfront', standard, street, '1.0.0')
 ```
 
-Once registered, the city automatically appears in `#hud-city-select` formatted as **`NAME, COUNTRY`** in uppercase (e.g., `SEOUL, KOREA`, `NAPOLI, ITALY`) and loads on demand when selected or opened via `?city=<city_slug>`. Keep `name` (concise city name) and `country` identical between `worlds/manifest.js` and `worlds/<city_slug>/map-config.js` so the selector label stays consistent before and after lazy loading.
+`standard` loads map configuration, sprites, one backdrop file and effects in that order. Use `split` for three backdrop files. The dependency list defaults to empty. The `street` list loads `WorldLayout` and `StreetKit` once across participating packs. Explicit script arrays passed to `PixelCity.registerManifest` still work. Bump the pack version when publishing changed scripts and the manifest URL in `index.html` when updating the catalog.
+
+For a manifest entry, `PixelCity.registerWorld(id, { config, theme })` inherits the ID, name, country and title from the catalog. The HUD lists `NAME, COUNTRY` before downloading the pack. Wait for `PixelCity.loadWorld(id)` before using its completed hooks. Select via `PixelCity.switchWorld(id)` or `?city=<id>`.
+
+### 3.1 Foot positions, collision boxes and NPC paths
+
+Packs using `street` can specify one center point at ground level per prop. Start with `foregroundProps: []` and `colliders: []` or retain any manually defined obstacles. Add `placements: [['bench', 304, 562]]` to the configuration. In `sprites.js`, call the following once at script evaluation time.
+
+```js
+const pc = window.PixelCity;
+pc.WorldLayout.defineProps(pc.Worlds.example, pc.StreetKit.furniture());
+```
+
+The bench's bottom edge and `yBase` are both 562. A type's `[width, depth]` footprint is centered at the same anchor. `defineProps` expands the layout once and installs a sprite builder that repaints each used type once per entry. Keep canvases in the atlas. Add custom types with `StreetKit.prop(width, height, footprint, paint)`.
+
+`WorldLayout.guests(groups, skins)` accepts named groups of `[x, y, trait, route, direction]` entries. The last three fields are optional. A route is an array of destination pairs and automatically returns to the spawn point. `WorldLayout.zone` and `WorldLayout.story` construct rectangular walkable polygons and two-page triggers. Existing packs can continue using raw objects.
+
+Run `node --test tests/*.test.js` from the root for loader and path regression tests. Include the new slug in the layout tests when adopting this format and set the expected story count. See [the two example packs](../../README.md#featured-cities).
 
 ---
 
@@ -207,7 +210,7 @@ Using `SceneComposer.defineBackdrop` enables cumulative pass inspection via `?ci
 
 ## 5. Pre-Ship World Pack Verification Checklist
 
-Every new city must pass all 7 verification gates before completion:
+Every new city must pass all 8 verification gates before completion:
 
 1. **Zero Engine Coupling**: Confirm `?city=<city_slug>` and runtime city switching work with **zero city-specific edits** in `engine/`.
 2. **Seoul Density Benchmark Met**: Verify `8–12` distinct districts across `1280×720`, `10–15` bespoke hand-drawn hero landmarks, `15–25` crisp signs, `4+` everyday-life cultural hubs, `45–75+` NPCs, and `8–12` concurrent live animation layers (see [city-generation-playbook.md](./city-generation-playbook.md)).

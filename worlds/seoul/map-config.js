@@ -457,8 +457,8 @@
         waypoints: [{ x: 642, y: 416 }, { x: 754, y: 412 }, { x: 804, y: 446 }, { x: 714, y: 504 }, { x: 636, y: 486 }], pauseTime: 1.9
       },
       {
-        id: 'npc_plaza_2', skin: 7, x: 616, y: 524, dir: 'up', speed: 34,
-        waypoints: [{ x: 616, y: 524 }, { x: 668, y: 546 }, { x: 716, y: 528 }, { x: 652, y: 504 }], pauseTime: 2.4
+        id: 'npc_plaza_2', skin: 7, x: 616, y: 527, dir: 'up', speed: 34,
+        waypoints: [{ x: 616, y: 527 }, { x: 668, y: 542 }, { x: 675, y: 531 }, { x: 716, y: 528 }, { x: 652, y: 504 }, { x: 642, y: 529 }], pauseTime: 2.4
       },
       {
         id: 'npc_plaza_3', skin: 3, x: 774, y: 442, dir: 'left', speed: 34,
@@ -513,8 +513,8 @@
         waypoints: [{ x: 274, y: 562 }, { x: 304, y: 468 }, { x: 368, y: 416 }, { x: 282, y: 626 }], pauseTime: 1.5
       },
       {
-        id: 'npc_east_walker', skin: 5, x: 918, y: 428, dir: 'right', speed: 28,
-        waypoints: [{ x: 918, y: 428 }, { x: 948, y: 396 }, { x: 896, y: 438 }], pauseTime: 2.2
+        id: 'npc_east_walker', skin: 5, x: 918, y: 431, dir: 'right', speed: 28,
+        waypoints: [{ x: 918, y: 431 }, { x: 953, y: 431 }, { x: 954, y: 396 }, { x: 953, y: 431 }, { x: 896, y: 438 }], pauseTime: 2.2
       },
       // Additional Plaza Crowd, Acoustic Busker & Mineral Spring Hikers
       {
@@ -576,7 +576,7 @@
       { id: 'npc_nt_4',  skin: 5, x: 874, y: 432, dir: 'down',  speed: 26, waypoints: [{ x: 874, y: 432 }, { x: 912, y: 434 }, { x: 852, y: 432 }], pauseTime: 2.8 },
       { id: 'npc_nt_5',  skin: 7, x: 904, y: 436, dir: 'left',  speed: 26, waypoints: [{ x: 904, y: 436 }, { x: 938, y: 408 }, { x: 882, y: 444 }], pauseTime: 2.1 },
       { id: 'npc_nt_6',  skin: 8, x: 952, y: 412, dir: 'up',    speed: 0,  cameraFlash: true, waypoints: [{ x: 952, y: 412 }], pauseTime: 4.5 },
-      { id: 'npc_nt_7',  skin: 6, x: 822, y: 432, dir: 'right', speed: 30, waypoints: [{ x: 822, y: 432 }, { x: 856, y: 432 }, { x: 816, y: 468 }, { x: 788, y: 446 }], pauseTime: 1.9 },
+      { id: 'npc_nt_7',  skin: 6, x: 822, y: 435, dir: 'right', speed: 30, waypoints: [{ x: 822, y: 435 }, { x: 856, y: 435 }, { x: 836, y: 439 }, { x: 788, y: 438 }], pauseTime: 1.9 },
       { id: 'npc_nt_8',  skin: 4, x: 744, y: 488, dir: 'left',  speed: 28, waypoints: [{ x: 744, y: 488 }, { x: 722, y: 496 }, { x: 782, y: 484 }], pauseTime: 2.4 },
       { id: 'npc_nt_9',  skin: 1, x: 712, y: 526, dir: 'up',    speed: 28, waypoints: [{ x: 712, y: 526 }, { x: 708, y: 548 }, { x: 750, y: 530 }], pauseTime: 2.3 },
       { id: 'npc_nt_10', skin: 2, x: 694, y: 492, dir: 'up',    speed: 0,  waypoints: [{ x: 694, y: 492 }], pauseTime: 4.0 },
