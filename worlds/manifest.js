@@ -19,6 +19,10 @@
     city('preikestolen', 'Preikestolen', 'Norway', 'Pulpit Rock & Lysefjord (604m)', split),
     city('niagara', 'Niagara Falls', 'Canada / USA', 'Horseshoe Falls, Goat Island & Table Rock Promenade', split),
     city('mexico-city', 'Mexico City', 'Mexico', 'Bellas Artes, the Zocalo & the Valley of Mexico', standard, street),
-    city('ibiza', 'Ibiza', 'Spain', 'Dalt Vila & the Port of Ibiza', standard, street)
+    city('ibiza', 'Ibiza', 'Spain', 'Dalt Vila & the Port of Ibiza', standard, street),
+    city('berlin', 'Berlin', 'Germany', 'Brandenburg Gate, Fernsehturm & the Spree', standard, street),
+    city('ho-chi-minh', 'Ho Chi Minh City', 'Vietnam', 'Saigon River, Landmark 81 & Ben Thanh Market', standard, street),
+    city('shanghai', 'Shanghai', 'China', 'The Bund, Oriental Pearl & Lujiazui Twilight', standard, street),
+    city('new-york', 'New York', 'USA', 'Manhattan Skyline, Brooklyn Bridge & Central Park', standard, street)
   ]);
 })(window);

@@ -5,14 +5,14 @@
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore eight living pixel-art panoramas in your browser.</strong>
+  <strong>Explore twelve living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-8%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="8 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-12%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="12 panoramas">
 </p>
 
 <p align="center">
@@ -32,9 +32,41 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
 
 ## Featured Cities
 
-**Mexico City** brings the Zócalo, Palacio de Bellas Artes and the volcanoes together at sunset. **Ibiza** looks across the harbor toward Dalt Vila, with a walkable jetty, passing ferries and a beach music booth. Each new world has 12 two-page stories.
+**Berlin** looks across the Spree toward Brandenburg Gate, Berliner Dom and the Fernsehturm at twilight. **Ho Chi Minh City** spans Ben Thanh Market, Nguyen Hue Walking Street, the Saigon River and Landmark 81 at sunset. **Shanghai** follows the Bund boardwalk opposite Oriental Pearl Tower and the glowing Lujiazui skyline. **New York** pairs Brooklyn Heights Promenade and Central Park with Manhattan's spires, Brooklyn Bridge and the Staten Island Ferry. Each new world has 12 two-page stories.
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/berlin/pixel-city-berlin.gif">
+        <img src="assets/berlin/pixel-city-berlin.png" alt="Pixel City — Berlin, Germany" width="100%">
+      </a><br>
+      <strong>Berlin, Germany</strong><br>
+      <a href="assets/berlin/pixel-city-berlin.gif">Animated GIF</a> · <a href="assets/berlin/pixel-city-berlin-25s.mp4">25s 720p Video</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">
+        <img src="assets/ho-chi-minh/pixel-city-ho-chi-minh.png" alt="Pixel City — Ho Chi Minh City, Vietnam" width="100%">
+      </a><br>
+      <strong>Ho Chi Minh City, Vietnam</strong><br>
+      <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">Animated GIF</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-25s.mp4">25s 720p Video</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/shanghai/pixel-city-shanghai.gif">
+        <img src="assets/shanghai/pixel-city-shanghai.png" alt="Pixel City — Shanghai, China" width="100%">
+      </a><br>
+      <strong>Shanghai, China</strong><br>
+      <a href="assets/shanghai/pixel-city-shanghai.gif">Animated GIF</a> · <a href="assets/shanghai/pixel-city-shanghai-25s.mp4">25s 720p Video</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/new-york/pixel-city-new-york.gif">
+        <img src="assets/new-york/pixel-city-new-york.png" alt="Pixel City — New York, USA" width="100%">
+      </a><br>
+      <strong>New York, USA</strong><br>
+      <a href="assets/new-york/pixel-city-new-york.gif">Animated GIF</a> · <a href="assets/new-york/pixel-city-new-york-25s.mp4">25s 720p Video</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/mexico-city/pixel-city-mexico-city.gif">
@@ -111,7 +143,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Busan, [Mexico City](http://localhost:8080/?city=mexico-city) for the square or [Ibiza](http://localhost:8080/?city=ibiza) for the harbor. To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Busan, or jump directly to [Berlin](http://localhost:8080/?city=berlin), [Ho Chi Minh City](http://localhost:8080/?city=ho-chi-minh), [Shanghai](http://localhost:8080/?city=shanghai), or [New York](http://localhost:8080/?city=new-york). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |
@@ -166,7 +198,7 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 ## Adding a New City
 
 1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
-2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers. [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/) use this option.
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers. [Mexico City](worlds/mexico-city/), [Ibiza](worlds/ibiza/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), and [New York](worlds/new-york/) use this option.
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash
@@ -178,7 +210,7 @@ python3 tools/qa-city.py ibiza
 python3 tools/capture-media.py ibiza
 ```
 
-Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits in both new worlds. Each media run writes a PNG, a 20-second GIF and a 25-second MP4 under `assets/<id>/`.
+Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits across all street-kit worlds. Each media run writes a PNG, a 20-second GIF and a 25-second MP4 under `assets/<id>/`.
 
 ### Recommended AI Workflow
 
