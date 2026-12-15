@@ -23,6 +23,10 @@
     city('berlin', 'Berlin', 'Germany', 'Brandenburg Gate, Fernsehturm & the Spree', standard, street),
     city('ho-chi-minh', 'Ho Chi Minh City', 'Vietnam', 'Saigon River, Landmark 81 & Ben Thanh Market', standard, street),
     city('shanghai', 'Shanghai', 'China', 'The Bund, Oriental Pearl & Lujiazui Twilight', standard, street),
-    city('new-york', 'New York', 'USA', 'Manhattan Skyline, Brooklyn Bridge & Central Park', standard, street)
+    city('new-york', 'New York', 'USA', 'Manhattan Skyline, Brooklyn Bridge & Central Park', standard, street),
+    city('kyoto', 'Kyoto', 'Japan', 'Kiyomizu-dera, Yasaka Pagoda, Fushimi Inari & Kamo River', standard, street),
+    city('sydney', 'Sydney', 'Australia', 'Sydney Opera House, Harbour Bridge & Circular Quay', standard, street),
+    city('istanbul', 'Istanbul', 'Turkey', 'Hagia Sophia, Blue Mosque, Galata Tower & the Bosphorus', standard, street),
+    city('rio', 'Rio de Janeiro', 'Brazil', 'Christ the Redeemer, Sugarloaf Mountain & Copacabana', standard, street)
   ]);
 })(window);

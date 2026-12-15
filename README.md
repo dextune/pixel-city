@@ -5,14 +5,14 @@
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore twelve living pixel-art panoramas in your browser.</strong>
+  <strong>Explore sixteen living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-12%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="12 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-16%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="16 panoramas">
 </p>
 
 <p align="center">
@@ -32,9 +32,41 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
 
 ## Featured Cities
 
-**Berlin** looks across the Spree toward Brandenburg Gate, Berliner Dom and the Fernsehturm at twilight. **Ho Chi Minh City** spans Ben Thanh Market, Nguyen Hue Walking Street, the Saigon River and Landmark 81 at sunset. **Shanghai** follows the Bund boardwalk opposite Oriental Pearl Tower and the glowing Lujiazui skyline. **New York** pairs Brooklyn Heights Promenade and Central Park with Manhattan's spires, Brooklyn Bridge and the Staten Island Ferry. Each new world has 12 two-page stories.
+**Kyoto** drifts into cherry-blossom twilight across Kamo River toward Yasaka Pagoda, Kiyomizu-dera and Fushimi Inari. **Sydney** opens on a sunlit Circular Quay facing the Opera House, Harbour Bridge and green-and-gold ferries. **Istanbul** pairs Eminonu's spice bazaar and Bosphorus vapurs with Hagia Sophia, the Blue Mosque and Galata Tower at sunset. **Rio de Janeiro** follows Copacabana's black-and-white wave promenade beneath Christ the Redeemer, Arcos da Lapa and Sugarloaf Mountain. Each new world has 12 two-page stories.
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/kyoto/pixel-city-kyoto.gif">
+        <img src="assets/kyoto/pixel-city-kyoto.png" alt="Pixel City — Kyoto, Japan" width="100%">
+      </a><br>
+      <strong>Kyoto, Japan</strong><br>
+      <a href="assets/kyoto/pixel-city-kyoto.gif">Animated GIF</a> · <a href="assets/kyoto/pixel-city-kyoto-25s.mp4">25s 720p Video</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/sydney/pixel-city-sydney.gif">
+        <img src="assets/sydney/pixel-city-sydney.png" alt="Pixel City — Sydney, Australia" width="100%">
+      </a><br>
+      <strong>Sydney, Australia</strong><br>
+      <a href="assets/sydney/pixel-city-sydney.gif">Animated GIF</a> · <a href="assets/sydney/pixel-city-sydney-25s.mp4">25s 720p Video</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/istanbul/pixel-city-istanbul.gif">
+        <img src="assets/istanbul/pixel-city-istanbul.png" alt="Pixel City — Istanbul, Turkey" width="100%">
+      </a><br>
+      <strong>Istanbul, Turkey</strong><br>
+      <a href="assets/istanbul/pixel-city-istanbul.gif">Animated GIF</a> · <a href="assets/istanbul/pixel-city-istanbul-25s.mp4">25s 720p Video</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/rio/pixel-city-rio.gif">
+        <img src="assets/rio/pixel-city-rio.png" alt="Pixel City — Rio de Janeiro, Brazil" width="100%">
+      </a><br>
+      <strong>Rio de Janeiro, Brazil</strong><br>
+      <a href="assets/rio/pixel-city-rio.gif">Animated GIF</a> · <a href="assets/rio/pixel-city-rio-25s.mp4">25s 720p Video</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/berlin/pixel-city-berlin.gif">
@@ -143,7 +175,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Busan, or jump directly to [Berlin](http://localhost:8080/?city=berlin), [Ho Chi Minh City](http://localhost:8080/?city=ho-chi-minh), [Shanghai](http://localhost:8080/?city=shanghai), or [New York](http://localhost:8080/?city=new-york). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Busan, or jump directly to [Kyoto](http://localhost:8080/?city=kyoto), [Sydney](http://localhost:8080/?city=sydney), [Istanbul](http://localhost:8080/?city=istanbul), or [Rio de Janeiro](http://localhost:8080/?city=rio). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |
