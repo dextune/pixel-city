@@ -178,7 +178,8 @@
         SkyWaterKit: PixelCity.SkyWaterKit || null,
         TerrainKit: PixelCity.TerrainKit || null,
         ArchKit: PixelCity.ArchKit || null,
-        FoliageKit: PixelCity.FoliageKit || null
+        FoliageKit: PixelCity.FoliageKit || null,
+        ShaderKit: PixelCity.ShaderKit || null
       };
 
       const steps = [];

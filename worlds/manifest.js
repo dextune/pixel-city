@@ -5,6 +5,10 @@
   const standard = ['map-config', 'sprites', 'backdrop', 'effects'];
   const split = ['map-config', 'sprites', 'backdrop-pass1', 'backdrop-pass2', 'backdrop-pass3', 'effects'];
   const street = ['engine/world-layout.js?v=1.0.0', 'engine/kits/street-kit.js?v=1.0.0'];
+  const shader = ['engine/kits/shader-kit.js?v=1.0.0'];
+  const actor = ['engine/kits/actor-kit.js?v=1.0.0'];
+  const director = ['engine/kits/director-kit.js?v=1.0.0'];
+  const particle = ['engine/kits/particle-kit.js?v=1.0.0'];
 
   function city(id, name, country, title, files = standard, dependencies = [], version = '1.0.0') {
     const scripts = dependencies.concat(files.map(file => 'worlds/' + id + '/' + file + '.js?v=' + version));
@@ -16,7 +20,7 @@
     city('seoul', 'Seoul', 'Korea', 'Namsan & Seoul Panorama', standard, [], '1.0.1'),
     city('napoli', 'Napoli', 'Italy', 'Mediterranean Racing Championship'),
     city('bang-bao', 'Bang Bao', 'Thailand', 'Bang Bao Pier & Koh Chang Lagoon', split),
-    city('preikestolen', 'Preikestolen', 'Norway', 'Pulpit Rock & Lysefjord (604m)', split),
+    city('preikestolen', 'Preikestolen', 'Norway', 'Pulpit Rock & Lysefjord (604m)', split, shader),
     city('niagara', 'Niagara Falls', 'Canada / USA', 'Horseshoe Falls, Goat Island & Table Rock Promenade', split),
     city('mexico-city', 'Mexico City', 'Mexico', 'Bellas Artes, the Zocalo & the Valley of Mexico', standard, street),
     city('ibiza', 'Ibiza', 'Spain', 'Dalt Vila & the Port of Ibiza', standard, street),

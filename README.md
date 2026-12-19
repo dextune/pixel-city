@@ -240,6 +240,7 @@ flowchart TD
 | [World loader](engine/world-loader.js) | Load scripts in order, share in-flight requests and activate only the latest selection. A failed download can be retried without re-executing scripts that already succeeded. |
 | [World layout](engine/world-layout.js) | Expand foot positions into sprites, collision boxes and depth order. Build walking circuits and story triggers once. |
 | [StreetKit](engine/kits/street-kit.js) | Draw reusable masonry, arches, awnings, foliage, paving and street furniture. Only packs that request these helpers load them. |
+| Optional dynamic & shader kits | [shader-kit](engine/kits/shader-kit.js), [actor-kit](engine/kits/actor-kit.js), [director-kit](engine/kits/director-kit.js) and [particle-kit](engine/kits/particle-kit.js) — opt-in via [manifest](worlds/manifest.js) dependencies for pixel-shader terrain, articulated actors, timelines/camera tracks and burst particles. |
 | [Scene composer](engine/composer.js) | Build the cached backdrop in three passes. Region masks identify areas to exclude from procedural placement. |
 | [Atlas](engine/world.js) and [entities](engine/entities.js) | Reuse character sheets, rebuild city sprites on entry and sort people and props by their feet. |
 | [Renderer](engine/renderer.js) and [effects](engine/effects-kit.js) | Advance movement, camera, dialogue and animation through `Game.step(dt)`. The capture tools use the same step with a fixed timestep. |
@@ -262,7 +263,7 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 ## Adding a New City
 
 1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
-2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)).
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)). For specialized scenes only, opt into `shader`, `actor`, `director` or `particle` presets via `dependencies` (see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash
@@ -297,6 +298,7 @@ Follow the comprehensive guides in [`docs/agent/`](docs/agent/) to match the pro
 - [City Generation Playbook (Quality Benchmark, 3-Round Iteration SOP & AI Prompt Template)](docs/agent/city-generation-playbook.md)
 - [Reference-Image City Pipeline (Grid/Heatmap QA, Occlusion SOP & Optional Multi-Agent Roles)](docs/agent/reference-image-pipeline.md)
 - [World Pack Authoring Guide (`MAP_CONFIG` Schema, Lifecycle Rules & Pre-Ship Checklist)](docs/agent/world-pack-guide.md)
+- [Dynamic & Shader Kits Guide (Opt-In Decision Matrix, ShaderKit, ActorKit, DirectorKit & ParticleKit)](docs/agent/dynamic-kits-guide.md)
 - [Architecture Guide](docs/agent/architecture.md)
 - [Coding Standards](docs/agent/coding-standards.md)
 - [UI / UX Guidelines](docs/agent/ui-ux-guidelines.md)

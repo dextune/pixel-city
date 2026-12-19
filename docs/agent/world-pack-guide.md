@@ -143,6 +143,10 @@ The bench's bottom edge and `yBase` are both 562. A type's `[width, depth]` foot
 
 Run `node --test tests/*.test.js` from the root for loader and path regression tests. Include the new slug in the layout tests when adopting this format and set the expected story count. See [the two example packs](../../README.md#featured-cities).
 
+### 3.2 Opt-In Dynamic & Shader Kits (Special Cases Only)
+
+When a world genuinely requires procedural pixel-shader terrain (`shader-kit.js`), non-human articulated actors with 1px outlines (`actor-kit.js`), timeline-driven cinematic camera/cutscene control (`director-kit.js`), or gravity-driven burst particles (`particle-kit.js`), consult [dynamic-kits-guide.md](./dynamic-kits-guide.md) and opt in strictly via the `dependencies` array in [worlds/manifest.js](../../worlds/manifest.js). Never add these optional kits as global `<script>` tags in `index.html`.
+
 ---
 
 ## 4. `SceneComposer.defineBackdrop` 3-Pass Example (`backdrop.js`)

@@ -1,0 +1,133 @@
+# Dynamic & Shader Kits Guide (Opt-In Extension Kits)
+
+`Pixel City` keeps its core runtime lean by isolating specialized rendering and animation tools into **4 opt-in extension kits** under `engine/kits/`. These scripts are **never loaded globally in `index.html`**—a world pack loads only the kits it explicitly declares in `worlds/manifest.js`.
+
+---
+
+## 1. Opt-In Decision Matrix (Read This First)
+
+Default to the standard city pipeline (`standard` or `street`). Enable an optional kit **only** when your world genuinely requires its capability:
+
+| Kit / Preset | Script Path (`worlds/manifest.js`) | When to Enable | When NOT to Enable |
+| :--- | :--- | :--- | :--- |
+| **Default (`standard` / `street`)** | Existing kits only | Standard urban panoramas, plazas, harbors, boulevards, markets, and historic districts | Always your starting point |
+| **`shader`** (`ShaderKit`) | `engine/kits/shader-kit.js?v=1.0.0` | Nature- or terrain-dominant scenes (cliffs, fjords, glaciers, canyons, deserts, painterly clouds) needing large-area `fbm3` / `ridge3` noise and 4×4 Bayer palette quantization | Flat architectural skylines or crisp geometric facades where `StreetKit` / `ArchKit` / `DrawUtils` suffice |
+| **`actor`** (`ActorKit`) | `engine/kits/actor-kit.js?v=1.0.0` | Hero dynamic actors that cannot fit the 16×24 human sprite sheet (quadruped animals, large birds, climbers, surfers, mechanical arms/cranes) needing 1px uniform outlines | Ordinary pedestrians, queues, photographers, or buskers (use `SpriteAtlas` + `EntityFactory` traits) |
+| **`director`** (`DirectorKit`) | `engine/kits/director-kit.js?v=1.0.0` | Special showcase worlds requiring deterministic timelines, one-shot event cues, landmark cutscenes, or dynamic camera panning/zooming (including 9:16 vertical tracking) | Standard interactive exploration worlds where default `Camera.follow(player)` is enough |
+| **`particle`** (`ParticleKit`) | `engine/kits/particle-kit.js?v=1.0.0` | Gravity- and drag-driven burst particles (landing dust/gravel, waterfall spray splashes, sparks, volcanic embers, mist puffs) | Ambient looping weather (rain, snow, petals, fireflies) — use declarative `EffectsKit` `cfg.effects.weather` instead |
+
+---
+
+## 2. Enabling Kits in `worlds/manifest.js`
+
+Combine only the constants your world needs inside the `dependencies` argument of `city(...)`:
+
+```js
+// Defined in worlds/manifest.js
+const shader = ['engine/kits/shader-kit.js?v=1.0.0'];
+const actor = ['engine/kits/actor-kit.js?v=1.0.0'];
+const director = ['engine/kits/director-kit.js?v=1.0.0'];
+const particle = ['engine/kits/particle-kit.js?v=1.0.0'];
+
+// Terrain-heavy backdrop only (Preikestolen)
+city('preikestolen', 'Preikestolen', 'Norway', 'Pulpit Rock & Lysefjord (604m)', split, shader),
+
+// Special showcase combining terrain shaders, articulated wildlife, and burst spray
+city('example-alpine', 'Example Alpine', 'Switzerland', 'Glacier Ridge', standard, [...shader, ...actor, ...particle]),
+
+// Cutscene / video-reconstruction showcase with timeline & dynamic camera
+city('example-showcase', 'Example Showcase', 'Country', 'Dynamic Pan', standard, [...director, ...actor, ...particle]),
+```
+
+When switching worlds, `world-loader.js` downloads each declared kit once in dependency order before evaluating the world pack scripts, and `index.html` stays free of optional kit tags.
+
+---
+
+## 3. Integration Patterns
+
+### 3.1 `ShaderKit` (`SceneComposer` Backdrop Passes)
+`SceneComposer.execute` injects `ShaderKit: PixelCity.ShaderKit || null` into `kits` (also accessible via `PixelCity.ShaderKit`):
+
+- **Exports**: `BAYER4`, `bayerAt(x, y)`, `clamp`, `lerp`, `smoothstep`, `hash2`, `vnoise`, `fbm2`, `fbm3`, `ridge2`, `ridge3`, `evalProfile`, `quantize`.
+- Pass custom octave scale/offset arguments directly when a world needs distinct noise frequencies (`fbm2(x, y, sx1, ox1, sy1, oy1)`, `fbm3(x, y, sx1, ox1, sy1, oy1, sx2, ox2, sy2, oy2)`, `ridge2(x, y, sx1, ox1, sy1, oy1, w0, w1)`).
+- Always run shader generation into a **cached offscreen backdrop** inside `SceneComposer.defineBackdrop`, never per-frame in `effects.js`.
+
+### 3.2 `ActorKit` (`world.createEntities` + Y-Sorting)
+Build articulated actors inside `world.createEntities(EntityFactory, cfg)` so they automatically join `EntityPool.ySortList`:
+
+```js
+const { createArticulatedEntity } = PixelCity.ActorKit;
+
+world.createEntities = function () {
+  return [
+    createArticulatedEntity({
+      id: 'hero_fox',
+      x: 420,
+      y: 560,
+      z: 0,
+      surfaceWidth: 48,
+      surfaceHeight: 40,
+      offsetX: -24,
+      offsetY: -36,
+      outlineRgb: [22, 17, 14],
+      update(ent, dt, elapsed) {
+        ent.z = Math.max(0, Math.sin(elapsed * 3) * 8);
+      },
+      renderShadow(ctx, ent, R) {
+        ctx.globalAlpha = 0.35;
+        R.fillEllipse(ctx, ent.x, ent.y, 10, 3, '#16110e');
+        ctx.globalAlpha = 1;
+      },
+      renderOnSurface(sctx, ent, R) {
+        R.drawTaperedCapsule(sctx, 16, 22, 30, 22, 5, 4, '#c96f3b');
+        R.fillDisc(sctx, 32, 18, 4, '#e08b54');
+      }
+    })
+  ];
+};
+```
+
+- `EntityPool.dispose()` automatically calls `entity.dispose()` on every custom entity when switching worlds, releasing owned `createOutlineSurface` buffers (`canvas.width = 0; canvas.height = 0;`).
+- If multiple actors share one reusable `createOutlineSurface(w, h)`, pass it via `surface` and dispose it explicitly in your world's cleanup hook.
+
+### 3.3 `DirectorKit` (`world.updateDirector` / `world.disposeDirector`)
+`Game.step(dt)` invokes `world.updateDirector(dt, elapsed, Camera)` **only** when defined on the active world; otherwise default `Camera.follow` runs unchanged:
+
+```js
+const DK = PixelCity.DirectorKit;
+const timeline = DK.createTimeline(12, [
+  { id: 'intro', start: 0, end: 5, cues: [{ at: 0.5, id: 'splash', fn: () => triggerSplash() }] },
+  { id: 'pan', start: 5, end: 12 }
+], { loop: true });
+
+const cameraTrack = DK.createCameraTrack([
+  { t: 0, x: 0, y: 0, viewW: 1280, viewH: 720, ease: 'smoothstep' },
+  { t: 6, x: 240, y: 60, viewW: 960, viewH: 540, ease: 'smoothstep' },
+  { t: 12, x: 0, y: 0, viewW: 1280, viewH: 720 }
+]);
+
+world.updateDirector = function (dt, _elapsed, camera) {
+  timeline.step(dt);
+  cameraTrack.apply(timeline.getTime(), camera);
+};
+
+world.disposeDirector = function () {
+  timeline.reset();
+};
+```
+
+### 3.4 `ParticleKit` & Optional Character Altitude (`ent.z`)
+- Any player or NPC entity with a numeric `ent.z` renders its ground shadow at `(rx, ry)` while shifting its body and traits up to `(rx, Math.round(ry - z))`. `yBase` stays anchored to ground `y`. When `z` is absent or `0`, rendering is 100% unchanged.
+- Allocate burst pools **once** at module/world setup with `PixelCity.ParticleKit.createPool(maxCount)`.
+- Call `pool.spawnBurst(opts)` on events (jumps, landings, splashes, cues), `pool.step(dt)` during updates, and `pool.render(ctx, camX, camY)` during rendering.
+- `Game.activate` calls `PixelCity.ParticleKit.clearAll()` automatically whenever `ParticleKit` is loaded so leftover particles never bleed across city switches.
+
+---
+
+## 4. Zero-GC Checklist & Anti-Patterns
+
+- **Never add global `<script>` tags to `index.html`** for these 4 kits. Always opt in via `worlds/manifest.js` `dependencies`.
+- **Never skip `dispose()`** on custom offscreen surfaces. Use `createArticulatedEntity`'s owned `surfaceWidth` / `surfaceHeight` or dispose shared surfaces during world teardown.
+- **Avoid excessive outline surfaces**: `createOutlineSurface` calls `getImageData` / `putImageData` per `commit()`. Keep surfaces tightly sized around each hero actor (e.g., `32×32`–`96×80`) and limit usage to a handful of hero entities—never 50+ background NPCs.
+- **Avoid per-frame allocations** inside `update`, `renderOnSurface`, cue callbacks, or `spawnBurst` calls: hoist constant hex color arrays (e.g., `const DUST_COLS = ['#d9be98', '#c49e6c'];`) and scratch state objects to module scope.
+- **Do not replace `EffectsKit.weather` with `ParticleKit`** for steady looping rain, snow, petals, or fireflies.

@@ -17,34 +17,15 @@
   const PixelCity = global.PixelCity;
   if (!PixelCity || !PixelCity.SceneComposer) return;
 
-  function hash2(ix, iy) {
-    let n = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263)) | 0;
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) * 2.3283064365386963e-10;
-  }
-
-  function vnoise(x, y) {
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const fx = x - ix;
-    const fy = y - iy;
-    const ux = fx * fx * (3 - 2 * fx);
-    const uy = fy * fy * (3 - 2 * fy);
-    const a = hash2(ix, iy);
-    const b = hash2(ix + 1, iy);
-    const c = hash2(ix, iy + 1);
-    const d = hash2(ix + 1, iy + 1);
-    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-  }
+  const SK = PixelCity.ShaderKit;
+  const { hash2, vnoise } = SK;
 
   function fbm2(x, y) {
-    return 0.6667 * vnoise(x, y) + 0.3333 * vnoise(x * 2.05 + 13.7, y * 2.03 + 7.9);
+    return SK.fbm2(x, y, 2.05, 13.7, 2.03, 7.9);
   }
 
   function ridge2(x, y) {
-    const a = 1.0 - Math.abs(vnoise(x, y) * 2.0 - 1.0);
-    const b = 1.0 - Math.abs(vnoise(x * 2.07 + 19.3, y * 2.05 + 11.1) * 2.0 - 1.0);
-    return a * 0.65 + b * 0.35;
+    return SK.ridge2(x, y, 2.07, 19.3, 2.05, 11.1, 0.65, 0.35);
   }
 
   function snap2(v) {

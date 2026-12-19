@@ -338,6 +338,12 @@
     uiHidden: false,
 
     activate(pack) {
+      if (PixelCity.activeWorld && typeof PixelCity.activeWorld.disposeDirector === 'function') {
+        PixelCity.activeWorld.disposeDirector();
+      }
+      if (PixelCity.ParticleKit && typeof PixelCity.ParticleKit.clearAll === 'function') {
+        PixelCity.ParticleKit.clearAll();
+      }
       if (this.rafId) cancelAnimationFrame(this.rafId);
       this.rafId = 0;
       this.nearbyLandmark = null;
@@ -569,7 +575,9 @@
       this.elapsed += dt;
 
       EntityPool.updateAll(dt, this.elapsed);
-      if (EntityPool.player) {
+      if (PixelCity.activeWorld && typeof PixelCity.activeWorld.updateDirector === 'function') {
+        PixelCity.activeWorld.updateDirector(dt, this.elapsed, Camera);
+      } else if (EntityPool.player) {
         Camera.follow(EntityPool.player.x, EntityPool.player.y, dt);
       }
       DialogueSystem.update(dt);

@@ -74,15 +74,17 @@
     renderCharacter(ctx, ent) {
       const rx = Math.round(ent.x);
       const ry = Math.round(ent.y);
+      const z = ent.z || 0;
+      const drawY = z ? Math.round(ry - z) : ry;
       const scale = this.getPerspectiveScale(ent.y);
       SpriteAtlas.drawShadow(ctx, rx, ry, scale);
-      SpriteAtlas.drawCharacter(ctx, ent.skin, ent.dir, ent.animFrame, rx, ry, scale);
+      SpriteAtlas.drawCharacter(ctx, ent.skin, ent.dir, ent.animFrame, rx, drawY, scale);
 
       const traits = ent._traits;
       if (traits) {
         for (let i = 0; i < traits.length; i++) {
           if (traits[i].render) {
-            traits[i].render(ctx, ent, rx, ry, scale);
+            traits[i].render(ctx, ent, rx, drawY, scale);
           }
         }
       }
@@ -441,6 +443,11 @@
       this.ferries.length = 0;
       this.birds.length = 0;
       this.props.length = 0;
+      for (let i = 0; i < this.customEntities.length; i++) {
+        if (this.customEntities[i] && typeof this.customEntities[i].dispose === 'function') {
+          this.customEntities[i].dispose();
+        }
+      }
       this.customEntities.length = 0;
       this.ySortList.length = 0;
     },

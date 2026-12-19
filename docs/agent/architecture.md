@@ -22,7 +22,11 @@ pixel-city/
 │   │   ├── terrain-kit.js     # TerrainKit (mountains, cliffs, retaining walls, plaza tiles, stairs, roads, railings, fortress walls, ground details)
 │   │   ├── arch-kit.js        # ArchKit (distant skyline, commercial/residential/apartments, 4 bridge styles, stalls, benches, streetlamps)
 │   │   ├── street-kit.js      # Optional pixel masonry, awnings, plants, furniture and pavement
-│   │   └── foliage-kit.js     # FoliageKit (conifers, broadleaf/cherry/autumn, pines, palms, roadside trees + RegionMask scatter)
+│   │   ├── foliage-kit.js     # FoliageKit (conifers, broadleaf/cherry/autumn, pines, palms, roadside trees + RegionMask scatter)
+│   │   ├── shader-kit.js      # Optional (opt-in via manifest.js) ShaderKit (BAYER4, noise/fbm/ridge, evalProfile, quantize)
+│   │   ├── actor-kit.js       # Optional (opt-in via manifest.js) ActorKit (PixelRaster, 4-neighbor outline surface, articulated entity)
+│   │   ├── director-kit.js    # Optional (opt-in via manifest.js) DirectorKit (deterministic timeline, cues, camera keyframe track)
+│   │   └── particle-kit.js    # Optional (opt-in via manifest.js) ParticleKit (TypedArray Zero-GC burst particle pool)
 │   ├── effects-kit.js         # EffectsKit (Strict Zero-GC declarative live effects runner)
 │   ├── world.js               # CollisionSystem, Camera, DialogueSystem, Packed SpriteAtlas (baseSheet + extraSheet + disposeWorld)
 │   ├── entities.js            # EntityFactory (perspective depth scaling + pluggable NPC traits), EntityPool
@@ -52,7 +56,7 @@ pixel-city/
 | --- | --- | --- |
 | `engine/core.js`, `draw-utils.js` | Namespace, manifest registry, Zero-GC math/color LUT/path interpolation, timeline audio, input handling, pixel geometry primitives | Hardcoding city-specific coordinates, colors, or names |
 | `engine/composer.js` | `RegionMask` (spatial masking for water/roads/plazas/buildings), `SceneComposer` (ordered execution across `L0_SKY`~`L7_MICRO_DETAIL` × `Pass 1..N` with `maxPass` support) | City-specific layer logic |
-| `engine/kits/*`, `engine/effects-kit.js` | Parameterized 16-bit pixel generation kits and declarative Zero-GC live effects (traffic, path vehicles, crowds, watercraft, lighting, weather, fireworks) | Hardcoding city-specific names/coordinates; GC-inducing allocations inside the render loop |
+| `engine/kits/*`, `engine/effects-kit.js` | Parameterized 16-bit pixel generation kits, declarative Zero-GC live effects (traffic, path vehicles, crowds, watercraft, lighting, weather, fireworks), and opt-in extension kits (`shader-kit`, `actor-kit`, `director-kit`, `particle-kit` loaded strictly via `manifest.js`) | Hardcoding city-specific names/coordinates; GC-inducing allocations inside the render loop; globally loading optional kits in `index.html` |
 | `engine/world-loader.js` | Script and pack promises, selection order, URL bootstrap | Drawing a scene or treating early registration as readiness |
 | `engine/world-layout.js` | Expand prop anchors and footprints, stories, zones and NPC circuits at pack registration | Storing live sprite canvases in a persistent layout |
 | `engine/world.js`, `entities.js`, `renderer.js` | Collision checks, camera, dialogue box, single-sheet packed `SpriteAtlas` (`baseSheet` `256×240` + optional `extraSheet`), `perspective` depth scaling, pluggable NPC traits (`EntityFactory.registerTrait`), singleton buffer reuse, `disposeWorld()`, activation and fixed-step capture, `?dev=1` isolated inspection | Exposing developer UI in the regular user HUD; leaking inactive city canvas memory |
