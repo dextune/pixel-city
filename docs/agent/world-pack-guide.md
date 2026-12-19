@@ -216,17 +216,14 @@ Using `SceneComposer.defineBackdrop` enables cumulative pass inspection via `?ci
 
 Every new city must pass all 9 verification gates before completion:
 
-0. **Anti-Template Compositional Uniqueness**: Verify `full.png` side-by-side against existing `assets/<city>/pixel-city-<city>.png` renders. Confirm the city uses a genuinely original spatial layout (horizon band, water shape or landlocked layout, walkable-stage geometry, prop/building placement) and does **NOT** reuse the banned horizontal-river + central-pier + twin-center-stalls + center-medallion + left-corner-shop cookie-cutter template (see [city-generation-playbook.md](./city-generation-playbook.md)).
+0. **Anti-Template & Zero-Cloning Uniqueness**: Visually compare `full.png` against existing `assets/<city>/pixel-city-<city>.png` renders and confirm an original spatial archetype with **zero** banned horizontal-waterfront template reuse and **zero** transplanted Seoul/other-city motifs (see [city-generation-playbook.md](./city-generation-playbook.md)).
 1. **Zero Engine Coupling**: Confirm `?city=<city_slug>` and runtime city switching work with **zero city-specific edits** in `engine/`.
-2. **Seoul Density Benchmark Met**: Verify `8–12` distinct districts across `1280×720`, `10–15` bespoke hand-drawn hero landmarks, `15–25` crisp signs, `4+` everyday-life cultural hubs, `45–75+` NPCs, and `8–12` concurrent live animation layers (see [city-generation-playbook.md](./city-generation-playbook.md)).
-3. **Automated QA & Multi-City Switch Regression (`tools/qa-city.py`)**: Run `python tools/qa-city.py <city_slug>` and verify exit code `0`:
-   - `0` JS syntax errors across `manifest.js` and `worlds/<city_slug>/*.js`.
+2. **Authentic Flagship Craft & Richness**: Verify `10–15` bespoke 3/4-depth hero landmarks, varied non-repetitive street facades, foreshortened ground features, organic district transitions, `50–75+` NPCs, and `8–12` path-accurate live animation layers.
+3. **Automated Runtime & Switch Regression (`tools/qa-city.py`)**: Run `python tools/qa-city.py <city_slug>` and verify exit code `0`:
+   - `0` JS syntax errors across `manifest.js` and `worlds/<city_slug>/*.js`, and full static hygiene audit across all `backdrop*.js`.
    - `spawn` inside `walkableZones` and outside all `colliders`; **0** unreachable `landmarks`; **0** plaza `npcSpawns` overlapping `colliders`.
    - `0` dynamic `rgba(...)`/`hsla(...)` allocations in `effects.js` and `0` console/page/HTTP errors across repeated & rapid multi-city switching (`disposeWorld()` re-entry check).
-4. **Minimum 3-Round Zoomed Visual & Motion QA**: Visually inspect the artifacts emitted by `tools/qa-city.py <city_slug>` across at least 3 autonomous refinement rounds:
-   - `full.png` (silhouette, depth bands, grid coverage)
-   - `quad_nw.png`, `quad_ne.png`, `quad_sw.png`, `quad_se.png` (2× nearest-neighbor zoom: zero stray lamps, zero foliage encroachments, harmonious saturation, crisp district boundaries, zero Dead Zones)
-   - `motion_t0.png`, `motion_t3.png`, `motion_t6.png` (live vehicles, watercraft, NPCs, and effects visibly moving smoothly with clean Y-sorting).
+4. **Mandatory Agent Adversarial Visual Review Loop**: Because scripts cannot judge visual physics or pixel craft, directly inspect **all 8 generated PNGs** (`full.png`, `quad_nw/ne/sw/se.png` at 2× zoom, `motion_t0/t3/t6.png`)—and ideally run an independent fresh-eyes Adversarial Critic subagent—against the **8-Point Adversarial Rejection Rubric** in [city-generation-playbook.md](./city-generation-playbook.md#42-ultra-strict-8-point-adversarial-rejection-rubric-any-1-violation--hard-fail). Rewrite and re-render in a loop until there are **0** floating/submerged buildings or trees, **0** mid-air water-walking crowds, **0** vertical-wall floor grids, **0** harsh vertical floor cuts, **0** flat MS-Paint triangle mountains or Lego-box landmarks, and **0** copy-paste row houses.
 5. **Strict Zero-GC & Lifecycle Compliance**:
    - **0** dynamic `rgba(...)` / `hsla(...)` string concatenations and **0** per-frame array/object/closure allocations in `effects.js`.
    - No standalone `window.addEventListener('load', ...)` boot handlers; any global event listener guards `if (PixelCity.activeWorld !== world) return;`.

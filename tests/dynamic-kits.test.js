@@ -427,7 +427,7 @@ test('ParticleKit ring-buffer wrap, clearAll on activate, and optional character
   assert.deepEqual(calls, [['shadow', 100, 200], ['body', 100, 186], ['trait', 100, 186]]);
 });
 
-test('index.html excludes optional kits and manifest.js lazy-loads shader-kit only for preikestolen', () => {
+test('index.html excludes optional kits and manifest.js lazy-loads kits only for opt-in worlds', () => {
   const html = readRepo('index.html');
   for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
     assert.ok(!html.includes(kit), 'index.html must not globally load ' + kit);
@@ -436,8 +436,19 @@ test('index.html excludes optional kits and manifest.js lazy-loads shader-kit on
   const { pc } = createSandbox(['engine/core.js', 'worlds/manifest.js']);
   for (const id of pc.getWorldIds()) {
     const scripts = pc.getManifestEntry(id).scripts;
-    if (id === 'preikestolen') {
-      assert.equal(scripts[0], 'engine/kits/shader-kit.js?v=1.0.0');
+    if (id === 'preikestolen' || id === 'salzburg') {
+      const worldIdx = scripts.findIndex(s => s.startsWith('worlds/' + id + '/'));
+      const shIdx = scripts.findIndex(s => s.includes('shader-kit.js'));
+      assert.ok(shIdx >= 0 && shIdx < worldIdx, id + ' must load shader-kit.js before world scripts');
+      for (const kit of ['actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
+        assert.ok(scripts.every(s => !s.includes(kit)), id + ' should not load ' + kit);
+      }
+    } else if (id === 'zermatt') {
+      const worldIdx = scripts.findIndex(s => s.startsWith('worlds/zermatt/'));
+      for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
+        const idx = scripts.findIndex(s => s.includes(kit));
+        assert.ok(idx >= 0 && idx < worldIdx, 'zermatt must load ' + kit + ' before world scripts');
+      }
     } else {
       for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
         assert.ok(scripts.every(s => !s.includes(kit)), id + ' should not load ' + kit);

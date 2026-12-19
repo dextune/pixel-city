@@ -13,7 +13,9 @@ This playbook is the mandatory standard operating protocol for all agents creati
 
 ## 1. The Seoul Quality Benchmark (Mandatory Density & Content Floor)
 
-Before considering any new city "complete", verify it meets or exceeds these concrete minimums derived from `worlds/seoul/`:
+Before considering any new city "complete", verify it meets or exceeds these concrete **abstract density minimums** derived from `worlds/seoul/`:
+
+> **Benchmark Density Only — Never Clone Content**: Seoul is strictly a **quantitative bar** for cell fullness, architectural craft, signage legibility, and live motion. **NEVER** copy Seoul's content motifs (central lookout tower, straight Han-style river, `"WELCOME TO <CITY>"` sky banner, hot-air balloon, airport runway, tennis/badminton court, festival flag stage, or generic blue/green buses) unless they genuinely belong to the target city. Fill every cell exclusively with **locally authentic** geography, buildings, transit, shops, flora, and everyday life.
 
 | Dimension | Minimum Quality Floor | Flagship Seoul Reference (`worlds/seoul/`) |
 | :--- | :--- | :--- |
@@ -47,9 +49,9 @@ Before writing any code, complete the 8-point blueprint below and lock it into `
 2. **Vertical Y-Band Depth Partitioning (`1280×720`)**:
    - Assign exact Y ranges for Sky (`y0..y1`), Distant Mountains/Skyline (`y1..y2`), Waterway/Midground Districts (`y2..y3`), and Foreground Walkable Stage (`y3..720`).
    - Configure optional `cfg.perspective = { minY, maxY, minScale, maxScale }` for deep-perspective layouts.
-3. **Full-Canvas 2D District Grid (Mandatory Anti-Dead-Zone Map)**:
-   - Partition the entire `1280×720` canvas into a **3×3 or 4×3 grid** (West / Center-West / Center-East / East × Horizon / Midground / Foreground).
-   - **Every single cell must have an assigned named district, landmark, park, waterway, or street activity.** No cell may be left as plain grass, flat asphalt, or copy-pasted filler.
+3. **Full-Canvas Authentic District Composition (No Unauthored Voids, No Metric Hacking)**:
+   - Plan cohesive, interconnected local districts across Horizon, Midground, and Foreground so the entire `1280×720` canvas reads as one believable 3D living world.
+   - Even when a user prompt only names 3–4 headline motifs, autonomously design locally authentic neighborhoods, transit, riverbanks/embankments, shops, gardens, and street life—**never** leave bare geometric voids, and **never** sprinkle random colored blocks/dots to fake visual complexity.
 4. **10–15 Signature Landmark Bounding Boxes**:
    - Define exact `(cx, cy, w, h)` footprints, custom silhouette features (spires, domes, glass roofs, Gothic arches, Ferris wheels, truss bridges, terminals), and exact signage strings.
 5. **Key Light Direction & Mood-Harmonized 32–64 Color Palette**:
@@ -127,30 +129,41 @@ Structure every city backdrop with `SceneComposer.defineBackdrop('<city_slug>', 
 - Configure **8–12 concurrent live animation layers** in `cfg.effects` (`EffectsKit`) + bespoke kinetic city landmarks in `worlds/<city>/effects.js` (Strict Zero-GC — zero `rgba()` string concatenation, zero per-frame object/array/closure allocations)
 - Populate **45–75+ NPCs** with queues, strolling loops, photographers, buskers, and local `extraSkins`
 - Register the city in `worlds/manifest.js` with versioned script URLs (`?v=1.0.0`)
-- **Mandatory Automated QA & Multi-Round Visual Refinement (`tools/qa-city.py`)**:
-  Run `python tools/qa-city.py <city_slug>` at every refinement round. It automatically executes `node --check`, Zero-GC & lifecycle hygiene checks, live `CollisionSystem` walkability/landmark checks, multi-city switch regression testing, and generates **8 inspection PNGs** (`full.png`, `quad_nw.png`, `quad_ne.png`, `quad_sw.png`, `quad_se.png` at 2× nearest-neighbor zoom, plus `motion_t0.png`, `motion_t3.png`, `motion_t6.png`).
+- **Runtime & Snapshot Generator (`tools/qa-city.py`)**:
+  Run `python tools/qa-city.py <city_slug>` at every iteration. Note that `qa-city.py` verifies **only** deterministic runtime mechanics (`node --check`, Zero-GC & lifecycle hygiene across `effects.js` and `backdrop*.js`, `CollisionSystem` walkability/landmarks, multi-city switch regression) and generates **8 inspection PNGs** (`full.png`, `quad_nw/ne/sw/se.png` at 2× nearest-neighbor zoom, and `motion_t0/t3/t6.png`). **Programmatic scripts cannot judge art, spatial physics, perspective, or craft—passing `qa-city.py` NEVER means the city is visually approved.**
 
-### 4.1 Mandatory Autonomous Visual Iteration Protocol (Minimum 3 Rounds)
+### 4.1 Mandatory Agent Adversarial Visual Review Loop (Iterate Until Zero Defects)
 
-> **Never treat the first working render as finished.** An agent MUST execute **at least 3 complete render → visual inspection → code refinement rounds** before finalizing the city:
+> **Never ship based on automated script output, and never patch weak art by sprinkling noise/dots.** After every render, the agent (and strongly recommended: an independent read-only **Adversarial Critic subagent** viewing the PNGs with fresh eyes and zero author bias) MUST open **all 8 screenshots** (`full.png`, `quad_nw/ne/sw/se.png`, `motion_t0/t3/t6.png`) and attack the image ruthlessly.
+>
+> **Loop Contract**: `Render (qa-city.py) → Read All 8 PNGs → Write Explicit Adversarial Defect List → Rewrite Underlying Routines/Geometry → Re-Render & Re-Inspect`. Repeat as many rounds as necessary until **every single criterion in Section 4.2 passes with zero excuses**.
 
-| Round | Inspection Targets (Generated by `tools/qa-city.py <city_slug>`) | Required Refinements Before Advancing |
-| :--- | :--- | :--- |
-| **Round 1 — Silhouette & Composition** | Open `full.png` | Verify vertical depth bands, horizon/waterway/road proportions, landmark silhouettes, and 100% 2D district grid coverage. Fix any awkward geometry, flat empty zones, or unbalanced framing immediately. |
-| **Round 2 — 2× Quadrant Detail & Seam Audit** | Open all 4 zoomed crops (`quad_nw.png`, `quad_ne.png`, `quad_sw.png`, `quad_se.png`) | Inspect every district at 2× zoom for Dead Zones, flush/colliding rooftops, stray streetlamps on roofs, trees intruding on roads/water, over-saturated neon clashing with ambient lighting, illegible micro-fonts, and repetitive tree shapes. Backport fixes into Pass 2/3 and re-run `tools/qa-city.py`. |
-| **Round 3 — Multi-Frame Motion & Lifecycle Polish** | Open `motion_t0.png`, `motion_t3.png`, `motion_t6.png` + check switch regression output | Confirm vehicles, watercraft, trains, NPCs, lighting, and bespoke animations visibly progress smoothly across `t = 0s → 3s → 6s` with proper Y-sorting and zero clipping. Confirm 0 console/page errors across repeated city switching. |
+### 4.2 Ultra-Strict 8-Point Adversarial Rejection Rubric (ANY 1 Violation = HARD FAIL)
 
-### 4.2 Self-Critique Gate Scorecard (7/7 Must Pass)
+If an honest adversarial review finds **even one** of the following flaws in `full.png`, `quad_*.png`, or `motion_t*.png`, the render **FAILS immediately** and the responsible code must be redesigned and re-rendered:
 
-After Round 3, score the rendered city strictly across all 7 axes. If **any axis fails**, run another targeted refinement round until all 7 pass:
-
-1. **Compositional Uniqueness (Anti-Template Gate)**: Compare `full.png` side-by-side against existing cities in `assets/`. Confirm the city does NOT duplicate the horizontal river-strip + central pier + twin center stalls + circular medallion + left corner shop template, and introduces a genuinely distinct spatial geometry, horizon height, and walkable-stage silhouette.
-2. **Zero Dead Zones**: Every cell of the 3×3 or 4×3 district grid contains intentional architecture, landmarks, parks, transit, or street-life activity.
-3. **Hero Silhouette Recognition**: All 10–15 signature landmarks are immediately recognizable by silhouette without reading labels.
-4. **Color & Lighting Cohesion**: One directional key light and one unified ambient temperature govern sky, water, roofs, signs, and vehicles.
-5. **Depth & Grounding**: Clear visual separation between horizon, midground, and walkable foreground; crisp curbs/retaining walls and contact shadows under buildings, props, and NPCs.
-6. **Living World Motion**: 8–12 concurrent moving systems confirmed alive across `motion_t0/t3/t6.png` (`mean diff > 0`).
-7. **Zero-Defect Runtime & Lifecycle**: `python tools/qa-city.py <city_slug>` exits with code `0` (0 syntax errors, 0 unreachable landmarks, 0 console errors, 0 city-switch `InvalidStateError` issues).
+1. **Physical Grounding & Geography Breaks (Immediate Fail)**:
+   - Any building, palace, tower, or tree sitting on water instead of a solid landmass / stone quay embankment.
+   - Any road, track, or bridge deck floating without supporting embankments, retaining walls, or properly aligned piers.
+   - Any staircase, ramp, or gate leading directly into open water, a sheer drop, or a dead wall/road barrier.
+2. **Dynamic Lane & Motion Misalignment (Immediate Fail)**:
+   - Any `crowdStreams` or pedestrians walking horizontally off an angled bridge onto open water or mid-air across `motion_t0/t3/t6.png`.
+   - Any boat clipping onto land/buildings, or any train/bus/carriage/skier straying outside its track, road lane, or slope.
+3. **Broken Perspective & Flat "Wall-Mounted" Ground Objects (Immediate Fail)**:
+   - Ground-plane features (outdoor chessboards, plaza inlays, formal garden parterres, fountains, pools) drawn as 1:1 front-facing vertical rectangles/grids (looking like upright walls, QR codes, or PCB boards) instead of **foreshortened 3/4 ground perspective** (~2:1 width-to-depth compression).
+   - Hero buildings lacking 3/4 architectural depth (lit front facade + shaded side return wall + roof overhang + contact shadow).
+4. **Harsh Sticker-Collage District Cuts (Immediate Fail)**:
+   - Foreground or midground districts separated by raw vertical straight-line texture cuts (like 4 floor textures pasted side-by-side). Every district boundary MUST transition through stone curbs, colonnades, steps, gates, balustrades, or natural diagonal embankments.
+5. **"MS-Paint Primitive Stacking" Instead of True 16-Bit Craft (Immediate Fail)**:
+   - Plain 2-color triangle polygons for mountains, vertical gray stripe bars for cliffs, or random colored square "candy blocks" pretending to be trees. Use `ShaderKit` (`ridge3` + `fbm3` + `BAYER4` palette quantization) for major alpine/cliff terrain, and multi-tier sculpted canopies for foliage.
+   - Flat white "Lego boxes" with stamped yellow squares and plain triangle roofs for castles, cathedrals, or palaces. Sculpt curved bell/onion domes with shading bands, pilasters, cornices, recessed archways, tiled roofs, and masonry joints.
+   - Harsh unblended concentric alpha circles in the sky or conspicuous 1px dotted horizontal grid seams across sky bands.
+6. **Copy-Paste Row-House Templates (Immediate Fail)**:
+   - Repeating the same `box + 2 window rows + striped awning + yellow rectangle + sign` template 4+ times in a row with only recolored walls. Every streetfront block must vary heights, widths, roof silhouettes (stepped gables, mansards, hipped roofs, turrets), recessed `Durchhaus` arches, bay windows (`Erker`), balconies, and shopfronts.
+7. **Unreadable Micro-Props, Statues & Signage (Immediate Fail)**:
+   - Abstract pixel sticks that cannot be recognized without a label (e.g., a green stick labeled `MOZART`, mystery border icons, or clipped sign text). Every statue, pergola, fountain, table, and guild sign must read unmistakably at 1× and 2× zoom.
+8. **Sparsity, Cookie-Cutter Templates, or Content Cloning (Immediate Fail)**:
+   - Large empty slabs/voids, reuse of the banned horizontal-river waterfront template, or transplanting Seoul/other-city motifs into unrelated cities. Richness must come 100% from locally authentic geography, architecture, transit, and street life.
 
 ### 4.3 Official Showcase Media Generation (`tools/capture-media.py`)
 
@@ -279,11 +292,11 @@ Requirements:
 1. Read `docs/agent/city-generation-playbook.md`, `docs/agent/world-pack-guide.md`, `docs/agent/coding-standards.md`, and `docs/agent/ui-ux-guidelines.md` first.
 2. Do NOT modify `engine/` or `index.html` unless promoting a genuinely city-agnostic kit primitive.
 3. Build `worlds/<city_slug>/{map-config.js,sprites.js,backdrop.js,effects.js}` and register the city in `worlds/manifest.js` (`name: '<CITY_NAME>'`, `country: '<COUNTRY>'`).
-4. Meet the full Quality Benchmark (8–12 named districts tiling 100% of 1280×720, 10–15 bespoke hand-drawn hero landmarks, 15–25 crisp signs, 4+ cultural hubs, 45–75+ NPCs, 8–12 concurrent Zero-GC live animation systems).
-5. Run at least 3 autonomous visual refinement rounds with `python tools/qa-city.py <city_slug>`:
-   - Round 1: Inspect `full.png` for layout, depth bands, and landmark silhouettes; refine.
-   - Round 2: Inspect all 4 zoomed quadrant crops (`quad_nw/ne/sw/se.png`) for Dead Zones, seams, stray props, and color harmony; refine.
-   - Round 3: Inspect `motion_t0/t3/t6.png` and verify 0 errors on repeated multi-city switching; polish until all 6 Scorecard axes pass.
+4. Build a richly inhabited, 100% locally authentic world (ZERO horizontal-waterfront template reuse and ZERO cloning of Seoul's or any other city's motifs): 10–15 bespoke 3/4-depth hero landmarks, varied non-repetitive street architecture, foreshortened ground perspective, organic district transitions, 50–75+ NPCs, and 8–12 path-accurate Zero-GC live animation systems. Opt into `shader-kit` when sculpting major mountains, cliffs, or atmospheric skies.
+5. Execute the **Mandatory Agent Adversarial Visual Review Loop**:
+   - Run `python tools/qa-city.py <city_slug>` to verify runtime mechanics and emit `full.png`, `quad_nw/ne/sw/se.png` (2× zoom), and `motion_t0/t3/t6.png`.
+   - Directly inspect all 8 PNGs (and ideally spawn an independent read-only Adversarial Critic subagent) against all **8 Adversarial Rejection Criteria** in Section 4.2 (physical grounding, water/land embankments, lane-locked motion, 3/4 ground foreshortening, organic district seams, sculpted 16-bit craft vs. flat primitives, varied street facades, prop readability).
+   - Rewrite any failing routine/geometry (never sprinkle noise dots to fake detail), re-render, and re-audit until **0 adversarial defects remain**.
 6. Generate official showcase media into `assets/<city_slug>/` via `python tools/capture-media.py <city_slug>` (PNG, 20s GIF, 25s 30fps MP4).
 7. Add the city's overview GIF and 25s video link to `README.md` (overview visual only, no district close-up grids).
 ```

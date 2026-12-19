@@ -16,6 +16,8 @@
   }
 
   global.PixelCity.registerManifest([
+    city('zermatt', 'Zermatt', 'Switzerland', 'Matterhorn Alpenglow, Alpine Chalets, Gornergrat Train & Leaping Ibex', split, [...street, ...shader, ...actor, ...director, ...particle]),
+    city('salzburg', 'Salzburg', 'Austria', 'Hohensalzburg Fortress, Baroque Domes, Salzach River & Mirabell Gardens', split, [...street, ...shader], '1.1.0'),
     city('busan', 'Busan', 'Korea', 'Gwangan Bridge, Haeundae & Jagalchi Harbor'),
     city('seoul', 'Seoul', 'Korea', 'Namsan & Seoul Panorama', standard, [], '1.0.1'),
     city('napoli', 'Napoli', 'Italy', 'Mediterranean Racing Championship'),

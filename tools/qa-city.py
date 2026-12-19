@@ -7,10 +7,11 @@ Usage:
 
 Performs:
   1. JS syntax checks (`node --check`) on engine, manifest and world pack scripts.
-  2. Static Zero-GC & lifecycle hygiene audit on `effects.js` and `sprites.js`.
+  2. Static Zero-GC & lifecycle hygiene audit on `effects.js`, `sprites.js`, and all `backdrop*.js`.
   3. Live engine contract, spawn/landmark walkability, and NPC collider checks.
   4. Native 1280x720 full render + 4x 2x-zoomed quadrant crops (NW/NE/SW/SE)
-     + 3 multi-frame motion snapshots (t=0s, t=3s, t=6s) with live-motion delta check.
+     + 3 multi-frame motion snapshots (t=0s, t=3s, t=6s) with live-motion delta check
+     for mandatory Agent Adversarial Visual Review.
   5. Multi-city repeated & rapid switch regression test (0 console/page errors).
   6. Optional reference-image preprocessing (`--ref`, `--prep-only`) and quantitative
      comparison (`ref_1280x720.png`, `ref_grid.png`, `compare_ref_vs_render.png`,
@@ -75,13 +76,13 @@ def run_static_hygiene_audit(city_slug: str) -> tuple[list[str], list[str]]:
                 "Lifecycle warning in effects.js: keyboard listener detected without `PixelCity.activeWorld` guard."
             )
 
-    backdrop_path = world_dir / "backdrop.js"
-    if backdrop_path.exists():
+    for backdrop_path in sorted(world_dir.glob("backdrop*.js")):
         btext = backdrop_path.read_text(encoding="utf-8", errors="replace")
+        rel_name = backdrop_path.name
         if "createLinearGradient" in btext or "createRadialGradient" in btext:
-            warnings.append("Art direction warning in backdrop.js: canvas gradient detected (prefer stepped bands + Bayer dithering).")
+            warnings.append(f"Art direction warning in {rel_name}: canvas gradient detected (prefer stepped bands + Bayer dithering).")
         if "shadowBlur" in btext:
-            warnings.append("Art direction warning in backdrop.js: shadowBlur detected (prefer crisp 16-bit pixel shadows).")
+            warnings.append(f"Art direction warning in {rel_name}: shadowBlur detected (prefer crisp 16-bit pixel shadows).")
 
     return errors, warnings
 
@@ -255,6 +256,18 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                         const col = PC.CollisionSystem;
                         const mu = PC.MathUtils;
                         const manifestIds = (PC.Manifest || []).map(m => m.id);
+                        const eff = (cfg && cfg.effects) || {};
+                        const effKeys = [
+                            'trafficLanes', 'pathVehicles', 'crowdStreams', 'watercraft',
+                            'flickerLights', 'beacons', 'mediaFacades', 'fireworks',
+                            'wordFireworks', 'plane', 'driftingSprites'
+                        ];
+                        let activeEffectGroups = 0;
+                        for (let k = 0; k < effKeys.length; k++) {
+                            const val = eff[effKeys[k]];
+                            if (Array.isArray(val) ? val.length > 0 : Boolean(val)) activeEffectGroups++;
+                        }
+                        if (eff.weather && eff.weather.type && eff.weather.type !== 'none') activeEffectGroups++;
                         const res = {
                             registeredInManifest: manifestIds.includes(slug),
                             manifestIds,
@@ -262,8 +275,11 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                             height: cfg ? cfg.height : 0,
                             walkableZoneCount: (cfg && cfg.walkableZones ? cfg.walkableZones.length : 0),
                             colliderCount: (cfg && cfg.colliders ? cfg.colliders.length : 0),
+                            foregroundPropCount: (cfg && cfg.foregroundProps ? cfg.foregroundProps.length : 0),
                             landmarkCount: (cfg && cfg.landmarks ? cfg.landmarks.length : 0),
                             npcCount: (cfg && cfg.npcSpawns ? cfg.npcSpawns.length : 0),
+                            activeEffectGroups,
+                            hasCustomEntities: Boolean(world && typeof world.createEntities === 'function'),
                             spawnWalkable: false,
                             unreachableLandmarks: [],
                             npcsInColliders: []
@@ -439,8 +455,8 @@ def main() -> int:
         g = report["geometry"]
         print(
             f"Geometry: {g['width']}x{g['height']} | walkableZones={g['walkableZoneCount']} | "
-            f"colliders={g['colliderCount']} | landmarks={g['landmarkCount']} | npcs={g['npcCount']} | "
-            f"spawnOK={g['spawnWalkable']}"
+            f"colliders={g['colliderCount']} | fgProps={g.get('foregroundPropCount', 0)} | "
+            f"landmarks={g['landmarkCount']} | npcs={g['npcCount']} | spawnOK={g['spawnWalkable']}"
         )
     if "motion_delta" in report:
         md = report["motion_delta"]
@@ -472,7 +488,12 @@ def main() -> int:
             print(f"  [FAIL] {e}")
         return 1
 
-    print("\nPASSED: All automated syntax, geometry, visual-motion, and switch-lifecycle checks passed.")
+    print(
+        "\nRUNTIME & GEOMETRY CHECKS PASSED — ART NOT YET APPROVED:\n"
+        "  Agent MUST now visually inspect full.png, quad_nw/ne/sw/se.png, and motion_t0/t3/t6.png\n"
+        "  and run the Ultra-Strict Adversarial Visual Review Loop until 0 physical, perspective,\n"
+        "  seam, or 16-bit craft defects remain."
+    )
     return 0
 
 

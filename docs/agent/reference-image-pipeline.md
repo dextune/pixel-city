@@ -102,7 +102,7 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
 3. **Pixel-Scale Abstraction (Noise Removal)**: Omit high-frequency source details that break down at `16-bit` pixel scale (e.g., bright `+` cross-mullions inside `7×8px` windows). Prefer clean dark glass, a subtle highlight reflection, and a crisp sill.
 4. **Final Verification & Media Export**:
    - Confirm `python tools/qa-city.py <city> --ref <reference_image_path>` passes with **0 errors**, **0 console/page errors**, and a passing **multi-city switch regression**.
-   - Confirm the **6-Axis Visual Scorecard** in [city-generation-playbook.md](./city-generation-playbook.md) achieves **average `>= 4.5 / 5.0`** (equivalent to `>= 90%`, with no axis below `4.0`).
+   - Confirm the **Ultra-Strict 8-Point Adversarial Rejection Rubric** and **6-Axis Visual Scorecard** in [city-generation-playbook.md](./city-generation-playbook.md) pass with **0 adversarial defects** and **average `>= 4.5 / 5.0`** (no axis below `4.0`).
    - Generate ship-ready overview media (`assets/<city>/pixel-city-<city>.{png,gif,mp4}`) via `python tools/capture-media.py <city>` and update `README.md`.
 
 ---

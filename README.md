@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="assets/busan/pixel-city-busan.gif" alt="Pixel City — Busan Live 16-Bit Pixel Panorama" width="100%">
+  <img src="assets/zermatt/pixel-city-zermatt.gif" alt="Pixel City — Zermatt &amp; Matterhorn Live 16-Bit Pixel Panorama" width="100%">
 </p>
 
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore twenty living pixel-art panoramas in your browser.</strong>
+  <strong>Explore twenty-two living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-20%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="20 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-22%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="22 panoramas">
 </p>
 
 <p align="center">
@@ -32,9 +32,25 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
 
 ## Featured Cities
 
-**Paris** looks straight down the Champs-Elysees and Champ de Mars parterre gardens to a towering Eiffel Tower flanked by the Louvre Pyramid and Notre-Dame. **London** brings red double-decker buses through Trafalgar Square and Westminster past Big Ben toward a diagonal Thames bend with the London Eye and Tower Bridge. **Cairo** climbs from a stepped Khan el-Khalili sandstone souk across Sahara dunes to the Great Pyramids, Sphinx, Cairo Tower and Saladin Citadel. **Singapore** steps inside Gardens by the Bay beneath glowing Supertrees and lotus ponds facing Marina Bay Sands, the spouting Merlion cove and Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
+**Salzburg** pairs the upper-left cliffside **Hohensalzburg Fortress** and **Festungsbahn** funicular (over `shader-kit` Dolomite cliffs, snow-veined **Untersberg** peaks, and the **Untersbergbahn** cableway) with **Salzburg Cathedral's** twin verdigris domes, the **Glockenspiel** tower, staggered 3/4 **Getreidegasse** guild shopfronts (**Mozart's Birthplace**, **Cafe Tomaselli**, **Furst**, **Hotel Sacher**), a full-height emerald **Salzach River** crossed by walkable **Mozartsteg**, love-lock **Makartsteg**, and distant **Staatsbrucke** **Obus** trolleybuses, **Mirabell Palace** and foreshortened broderie gardens, **Sphaera** golden orb, giant chessboard, **Residenzbrunnen**, and **Pegasus Fountain**. **Zermatt** showcases all four opt-in extension kits (`shader-kit`, `actor-kit`, `director-kit`, and `particle-kit`) in a dense vertical alpine panorama — **Grand Hotel Mont Cervin**, **St. Mauritius Church**, boutique chalets (`CHOCOLAT`, `WATCHES`, `SKI RENT`), **Gornergrat Bahnhof** with its SBB Mondaine clock, twinkling Christmas market plaza, timber overlook boardwalk, and a car-free **`e-BUS` & horse-drawn carriage** street sit below a diagonal five-arch stone viaduct framing a live **ski piste**, lantern-lit **ice rink**, and **Vispa glacial waterfall**. Above, **Hornli Hut**, **Kulmhotel Observatory**, the **Rothorn chairlift**, aerial **glacier cable car**, **Air Zermatt** rescue helicopter, and paragliders animate alongside a timed 20-second **Matterhorn Alpenglow** loop and an articulated **Alpine ibex** leaping across a granite chasm with snow-burst particles. **Paris** looks straight down the Champs-Elysees and Champ de Mars parterre gardens to a towering Eiffel Tower flanked by the Louvre Pyramid and Notre-Dame. **London** brings red double-decker buses through Trafalgar Square and Westminster past Big Ben toward a diagonal Thames bend with the London Eye and Tower Bridge. **Cairo** climbs from a stepped Khan el-Khalili sandstone souk across Sahara dunes to the Great Pyramids, Sphinx, Cairo Tower and Saladin Citadel. **Singapore** steps inside Gardens by the Bay beneath glowing Supertrees and lotus ponds facing Marina Bay Sands, the spouting Merlion cove and Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and the Paris–London–Cairo–Singapore set includes a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/zermatt/pixel-city-zermatt.gif">
+        <img src="assets/zermatt/pixel-city-zermatt.png" alt="Pixel City — Zermatt, Switzerland (Matterhorn)" width="100%">
+      </a><br>
+      <strong>Zermatt, Switzerland</strong><br>
+      <a href="assets/zermatt/pixel-city-zermatt.gif">Animated GIF</a> · <a href="assets/zermatt/pixel-city-zermatt-25s.mp4">25s 720p Video</a> · <a href="assets/zermatt/pixel-city-zermatt-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/salzburg/pixel-city-salzburg.gif">
+        <img src="assets/salzburg/pixel-city-salzburg.png" alt="Pixel City — Salzburg, Austria" width="100%">
+      </a><br>
+      <strong>Salzburg, Austria</strong><br>
+      <a href="assets/salzburg/pixel-city-salzburg.gif">Animated GIF</a> · <a href="assets/salzburg/pixel-city-salzburg-25s.mp4">25s 720p Video</a> · <a href="assets/salzburg/pixel-city-salzburg-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/paris/pixel-city-paris.gif">
@@ -207,7 +223,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Busan, or jump directly to [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Zermatt, or jump directly to [Salzburg](http://localhost:8080/?city=salzburg), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |
@@ -263,7 +279,7 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 ## Adding a New City
 
 1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
-2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)). For specialized scenes only, opt into `shader`, `actor`, `director` or `particle` presets via `dependencies` (see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Salzburg](worlds/salzburg/), [Zermatt](worlds/zermatt/), [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)). For specialized scenes only, opt into `shader`, `actor`, `director` or `particle` presets via `dependencies` (as showcased in [Zermatt](worlds/zermatt/) and `shader` in [Preikestolen](worlds/preikestolen/) and [Salzburg](worlds/salzburg/); see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash
@@ -295,7 +311,7 @@ python tools/qa-city.py <city> --ref <reference_image_path>
 
 Follow the comprehensive guides in [`docs/agent/`](docs/agent/) to match the project's visual density and living-world standard:
 
-- [City Generation Playbook (Quality Benchmark, 3-Round Iteration SOP & AI Prompt Template)](docs/agent/city-generation-playbook.md)
+- [City Generation Playbook (Quality Benchmark, Agent Adversarial Visual Review Loop & AI Prompt Template)](docs/agent/city-generation-playbook.md)
 - [Reference-Image City Pipeline (Grid/Heatmap QA, Occlusion SOP & Optional Multi-Agent Roles)](docs/agent/reference-image-pipeline.md)
 - [World Pack Authoring Guide (`MAP_CONFIG` Schema, Lifecycle Rules & Pre-Ship Checklist)](docs/agent/world-pack-guide.md)
 - [Dynamic & Shader Kits Guide (Opt-In Decision Matrix, ShaderKit, ActorKit, DirectorKit & ParticleKit)](docs/agent/dynamic-kits-guide.md)
