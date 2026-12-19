@@ -6,7 +6,7 @@
   const { prop, furniture } = PC.StreetKit;
 
   // 1. Khan el-Khalili Spice & Brass Lantern Bazaar stall
-  const spiceStall = prop(114, 88, [92, 20], g => {
+  const spiceStall = prop(114, 88, [88, 18], g => {
     const { rect, frame, block, poly, awning, sign, shadow, ink } = g;
     shadow(57, 83, 53, 4);
     // Warm cedar & limestone bazaar kiosk body
@@ -50,8 +50,8 @@
   });
 
   // 2. Cairo Street Food & Mint Tea Kiosk (Koshari)
-  const koshariStall = prop(112, 86, [90, 20], g => {
-    const { rect, frame, block, awning, oval, sign, shadow, ink } = g;
+  const koshariStall = prop(112, 86, [82, 18], g => {
+    const { rect, frame, block, awning, oval, sign, shadow } = g;
     shadow(56, 81, 51, 4);
     block(8, 28, 86, 52, '#dfc08e', '#8c6b47', '#f5deb3', 10);
     // Warm sunlit kitchen opening
@@ -92,7 +92,7 @@
 
   // 3. Handwoven Egyptian Carpet Display Rack
   const carpetRack = prop(74, 68, [56, 14], g => {
-    const { rect, frame, poly, shadow, ink } = g;
+    const { rect, frame, poly, shadow } = g;
     shadow(37, 63, 32, 4);
     // Carved dark-cedar wooden display frame
     frame(6, 10, 6, 54, '#5c3824');
@@ -101,7 +101,6 @@
     rect(63, 12, 2, 50, '#8c5a38');
     frame(2, 8, 70, 6, '#784b30');
     rect(4, 9, 66, 2, '#b87d52');
-    // Three richly patterned handwoven carpets draped side-by-side
     // Left: Crimson & gold diamond rug
     frame(12, 14, 16, 40, '#b82e28');
     rect(14, 16, 12, 36, '#d9483b');
@@ -166,7 +165,6 @@
       rect(tx, ty, w, 3, (i & 1) ? '#7d5336' : '#966644');
       rect(tx + 1, ty, 2, 2, '#c79367');
     }
-    // Crown center
     const cx = 44, cy = 40;
     // Hanging golden date clusters beneath fronds
     for (const dx of [-8, 6]) {
@@ -181,11 +179,8 @@
     ];
     for (let i = 0; i < fronds.length; i++) {
       const [ex, ey, mx, my] = fronds[i];
-      // Dark frond rib & underside
       poly([[cx, cy], [cx + mx, cy + my - 5], [cx + ex, cy + ey], [cx + mx, cy + my + 4]], '#1c3b28', ink);
-      // Mid emerald leaf blades
       poly([[cx, cy - 1], [cx + mx, cy + my - 3], [cx + ex, cy + ey - 1], [cx + mx, cy + my + 2]], '#447d4a');
-      // Sunlit golden-green top highlight
       line(cx, cy - 1, cx + mx, cy + my - 2, '#82bd68', 2);
       line(cx + mx, cy + my - 2, cx + ex, cy + ey - 1, '#6aa35d', 1);
     }
@@ -196,7 +191,6 @@
   const teaTable = prop(64, 44, [46, 14], g => {
     const { rect, frame, oval, shadow, ink } = g;
     shadow(32, 39, 26, 4);
-    // Left & right cushioned wooden ahwa stools
     for (const sx of [6, 44]) {
       rect(sx + 2, 31, 3, 9, ink);
       rect(sx + 9, 31, 3, 9, ink);
@@ -204,15 +198,12 @@
       frame(sx + 1, 22, 12, 5, sx < 20 ? '#c93832' : '#246b75');
       rect(sx + 3, 23, 8, 2, sx < 20 ? '#eb6759' : '#4ba8b0');
     }
-    // Carved folding wooden table base
     rect(26, 26, 3, 14, ink);
     rect(35, 26, 3, 14, ink);
     rect(28, 30, 8, 3, '#5c3824');
-    // Hammered round brass tray tabletop
     oval(32, 23, 16, 6, ink);
     oval(32, 22, 14, 5, '#c7882c');
     oval(32, 21, 11, 3, '#f5c768');
-    // Brass teapot, glowing mini lantern & two mint tea glasses
     frame(24, 15, 7, 7, '#d99e32');
     rect(26, 16, 3, 4, '#fff0cf');
     frame(32, 16, 4, 6, '#a8e0d8');
@@ -225,22 +216,18 @@
   const obelisk = prop(42, 92, [26, 14], g => {
     const { rect, frame, poly, shadow, ink } = g;
     shadow(21, 88, 18, 4);
-    // Two-stepped sandstone pedestal plinth
     frame(5, 80, 32, 9, '#c7a273');
     rect(7, 81, 28, 2, '#f2dbb1');
     frame(9, 72, 24, 9, '#b88f60');
     rect(11, 73, 20, 2, '#e3c496');
-    // Tapered Aswan rose-granite obelisk shaft (sunlit left, shaded right)
     poly([[12, 72], [15, 20], [27, 20], [30, 72]], '#b57b65', ink);
     poly([[13, 71], [16, 21], [21, 21], [21, 71]], '#d69c81');
     poly([[21, 71], [21, 21], [26, 21], [29, 71]], '#875444');
-    // Subtle gold hieroglyph cartouche band down center
     rect(19, 28, 4, 36, '#6e3f32');
     for (let hy = 30; hy <= 60; hy += 6) {
       rect(20, hy, 2, 2, '#f5c768');
       rect(19, hy + 3, 4, 1, '#d99e32');
     }
-    // Gleaming gilded pyramidion cap at apex
     poly([[15, 20], [21, 6], [27, 20]], '#e8a838', ink);
     poly([[16, 19], [21, 8], [21, 19]], '#ffe38f');
   });
@@ -249,12 +236,10 @@
   const papyrusStand = prop(62, 58, [44, 14], g => {
     const { rect, frame, oval, shadow, ink } = g;
     shadow(31, 54, 25, 4);
-    // Wooden easel display board for painted papyrus scrolls
     rect(10, 40, 3, 14, ink);
     rect(39, 40, 3, 14, ink);
     frame(8, 10, 36, 32, '#5c3824');
     rect(10, 12, 32, 28, '#7d4f32');
-    // Two unrolled painted papyrus scrolls with golden lotus & eye motifs
     frame(12, 14, 13, 24, '#f0d8a3');
     rect(14, 16, 9, 20, '#faecc8');
     rect(16, 19, 5, 3, '#245675');
@@ -265,16 +250,103 @@
     oval(33, 22, 3, 2, '#246b75');
     rect(31, 26, 5, 5, '#e8a838');
     rect(30, 32, 7, 2, '#8c3b28');
-    // Terracotta Egyptian pottery amphorae beside the stand
     oval(49, 44, 6, 9, ink);
     oval(49, 44, 5, 8, '#b85535');
     oval(47, 43, 2, 5, '#e07a52');
     rect(46, 33, 6, 4, '#b85535');
     rect(45, 32, 8, 2, '#e07a52');
-    // Smaller painted jar in front
     oval(41, 48, 4, 5, ink);
     oval(41, 48, 3, 4, '#246b75');
     rect(39, 47, 4, 2, '#f5c768');
+  });
+
+  // 9. Open Octagonal Sandstone Courtyard Fountain (with Turquoise Zellige Tile & Brass Lotus Spout)
+  const courtyardFountain = prop(84, 64, [76, 34], g => {
+    const { rect, frame, poly, oval, shadow, ink } = g;
+    shadow(42, 57, 41, 9);
+    // Octagonal lower sandstone plinth & side walls
+    poly([
+      [18, 60], [66, 60], [80, 49], [80, 39],
+      [66, 28], [18, 28], [4, 39], [4, 49]
+    ], '#9c754d', ink);
+    // Front octagonal carved sandstone faces with turquoise Zellige tile inlays
+    poly([[18, 59], [66, 59], [66, 46], [18, 46]], '#cfa97a', ink);
+    poly([[4, 48], [18, 59], [18, 46], [4, 38]], '#b88d5e', ink);
+    poly([[66, 59], [80, 48], [80, 38], [66, 46]], '#85603d', ink);
+    for (let tx = 22; tx <= 58; tx += 12) {
+      frame(tx, 49, 9, 7, '#246b75');
+      rect(tx + 2, 51, 5, 3, '#4ba8b0');
+      rect(tx + 4, 52, 1, 1, '#ffd275');
+    }
+    // Sunlit carved sandstone octagonal coping rim
+    poly([
+      [18, 47], [66, 47], [80, 38], [66, 27],
+      [18, 27], [4, 38]
+    ], '#f2dbb1', ink);
+    // Inner octagonal turquoise-tiled water basin
+    poly([
+      [21, 43], [63, 43], [73, 37], [63, 30],
+      [21, 30], [11, 37]
+    ], '#1c5c6e', ink);
+    poly([
+      [22, 42], [62, 42], [70, 37], [62, 31],
+      [22, 31], [14, 37]
+    ], '#2f8a99');
+    // Shimmering water highlights on basin surface
+    oval(42, 37, 22, 4, '#4eb0bd');
+    oval(42, 36, 14, 2, '#9ce0e6');
+    // Central carved sandstone & hammered-brass tiered lotus fountain spout
+    frame(36, 26, 12, 12, '#dfc08e');
+    rect(38, 28, 4, 8, '#fff0cf');
+    oval(42, 26, 11, 4, ink);
+    oval(42, 25, 9, 3, '#d99e32');
+    oval(42, 24, 6, 2, '#ffd275');
+    // Upper brass lotus chalice & finial spire
+    frame(39, 15, 6, 10, '#c7882c');
+    rect(40, 16, 2, 8, '#ffe38f');
+    oval(42, 15, 6, 2, '#f5c768');
+    rect(41, 10, 2, 5, '#ffd275');
+    // Crisp white-azure water arcs cascading into the basin
+    rect(36, 15, 2, 9, '#b8f2f5');
+    rect(46, 15, 2, 9, '#b8f2f5');
+    rect(33, 23, 2, 11, '#8be0e8');
+    rect(49, 23, 2, 11, '#8be0e8');
+  });
+
+  // 10. Khan el-Khalili Hanging Brass Fanous Lantern Merchant Rack
+  const lanternRack = prop(60, 68, [42, 12], g => {
+    const { rect, frame, poly, shadow, ink } = g;
+    shadow(30, 63, 25, 4);
+    // Carved dark-cedar archway display rack
+    frame(6, 12, 6, 52, '#5c3824');
+    frame(48, 12, 6, 52, '#5c3824');
+    rect(7, 14, 2, 48, '#966240');
+    rect(49, 14, 2, 48, '#966240');
+    frame(2, 8, 56, 7, '#784b30');
+    rect(4, 9, 52, 2, '#c78c58');
+    // Crossbar for lower row of hammered brassware
+    frame(10, 44, 40, 5, '#6e452e');
+    // Hanging pierced-brass fanous lanterns in jewel tones (gold, ruby, turquoise, amber)
+    const lanterns = [
+      [15, 19, 12, '#ffd275', '#fff5cc'],
+      [25, 16, 15, '#e84848', '#ff9e85'],
+      [35, 20, 11, '#3da8b0', '#9ef0f2'],
+      [43, 17, 13, '#f5a54a', '#ffe394']
+    ];
+    for (let i = 0; i < lanterns.length; i++) {
+      const [lx, ly, lh, col, core] = lanterns[i];
+      rect(lx + 2, 14, 1, ly - 14, ink);
+      poly([[lx - 1, ly + 4], [lx + 2, ly], [lx + 6, ly + 4]], '#c7882c', ink);
+      frame(lx, ly + 4, 6, lh, '#8f5a1e');
+      rect(lx + 1, ly + 5, 4, lh - 2, col);
+      rect(lx + 2, ly + 6, 2, lh - 4, core);
+      rect(lx + 2, ly + 4 + lh, 2, 2, '#d99e32');
+    }
+    // Hammered copper & brass trays resting on the lower shelf
+    for (const bx of [15, 27, 39]) {
+      frame(bx, 37, 8, 8, '#c7882c');
+      rect(bx + 2, 39, 4, 4, '#ffe082');
+    }
   });
 
   PC.WorldLayout.defineProps(PC.Worlds.cairo, {
@@ -286,6 +358,8 @@
     datePalm,
     teaTable,
     obelisk,
-    papyrusStand
+    papyrusStand,
+    courtyardFountain,
+    lanternRack
   });
 })(window);

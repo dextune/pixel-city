@@ -1,10 +1,12 @@
-/* Kyoto at sakura twilight, looking across the Kamo River toward
-   Arashiyama Bamboo Grove, Kinkaku-ji, Kiyomizu-dera, Yasaka Pagoda,
-   Gion machiya roofs, Noryo-Yuka decks and Fushimi Inari Shrine.
-   0-185    Sakura-dusk sky bands | Higashiyama mountains | Kinkaku-ji | Yasaka Pagoda spire
-   185-355  Arashiyama Bamboo | Kiyomizu-dera stage | Yasaka Pagoda & Ninenzaka | Fushimi Inari
-   355-505  Keihan riverside line | Kamo River | Sanjo Bridge | Turtle stepping stones | Noryo-Yuka
-   505-719  Gion Hanamikoji & Kamo Riverbank Promenade | Matcha & Ramen stalls | Viewing Pier */
+/* Kyoto at sakura twilight — iconic stepped Higashiyama Ninenzaka pagoda street
+   climbing straight toward the 5-story Yasaka Pagoda, framed by dark-cedar Gion
+   machiya townhouses, Arashiyama Bamboo Grove, Kinkaku-ji, Kiyomizu-dera stage,
+   a lower-left Zen koi garden with arched drum bridge, and Mount Inari's winding
+   Fushimi Inari Senbon Torii tunnel on the eastern hillside.
+   0-195    Sakura-dusk sky bands | Higashiyama ridges | Kinkaku-ji | Yasaka Pagoda spire
+   135-565  Arashiyama Bamboo | Kiyomizu-dera | Yasaka Pagoda & Ninenzaka steps | Fushimi Inari
+   435-575  Stepped Gion & Higashiyama machiya facades | Zen Koi Stream & Drum Bridge
+   458-719  Winding Ninenzaka granite steps, lantern terrace & Gion/Inari flagstone street */
 (function (global) {
   'use strict';
 
@@ -20,19 +22,18 @@
     stucco: '#ece2d4',
     roof: '#485469',
     copper: '#c94432',
-    paving: '#9e938a',
-    tile: '#bfb5ab',
-    grout: '#665d58',
+    paving: '#968d86',
+    tile: '#b8afa6',
+    grout: '#59514e',
     glass: '#282336',
     leaves: ['#5c2c42', '#9c4e6b', '#d9849f', '#f2b8c6', '#ffe3ec'],
     flowers: ['#3c5438', '#567847', '#c94432', '#f2b8c6', '#ffd87d']
   };
 
   const walkableZones = [
-    zone('arashiyama', 'Gion West & Bamboo Walk', 14, 534, 426, 172),
-    zone('kamo', 'Kamo Riverbank Promenade', 432, 524, 434, 182),
-    zone('pier', 'Kamo River Viewing Pier', 584, 456, 92, 76),
-    zone('hanamikoji', 'Hanamikoji & Inari Approach', 858, 534, 408, 172)
+    zone('pagoda_steps', 'Ninenzaka Pagoda Steps', 526, 458, 212, 72),
+    zone('ninenzaka', 'Ninenzaka Lantern Terrace', 290, 524, 670, 96),
+    zone('gion_street', 'Gion Machiya & Inari Lane', 18, 576, 1244, 132)
   ];
 
   const config = {
@@ -40,10 +41,10 @@
     height: 720,
     zoomLevels: [1],
     defaultZoomIndex: 0,
-    defaultZoneName: 'Kamo Riverbank Promenade, Kyoto',
+    defaultZoneName: 'Ninenzaka & Higashiyama, Kyoto',
     palette,
-    spawn: { x: 630, y: 612, dir: 'down' },
-    perspective: { minY: 454, maxY: 704, minScale: 0.76, maxScale: 1.12 },
+    spawn: { x: 632, y: 632, dir: 'down' },
+    perspective: { minY: 458, maxY: 706, minScale: 0.74, maxScale: 1.12 },
     extraSkins: [
       // Vermilion & sakura kimono
       {
@@ -62,177 +63,191 @@
         hair: '#1c1824', hairHi: '#3d344a', skin: '#f0cbb3',
         shirt: '#4f7d46', shirtHi: '#73a668', shirtShade: '#31522b',
         accent: '#f2b8c6', pack: '#ffd87d', pants: '#3b6134', boots: '#ece2d4', hat: null
+      },
+      // Plum & wisteria evening kimono
+      {
+        hair: '#1a1524', hairHi: '#3c3252', skin: '#f2d2be',
+        shirt: '#693c78', shirtHi: '#945ca6', shirtShade: '#43244f',
+        accent: '#ffd87d', pack: '#ffe3ec', pants: '#4f2c5c', boots: '#ece2d4', hat: null
       }
     ],
     walkableZones,
     colliders: [],
     foregroundProps: [],
     regions: [
-      { tag: 'building', rect: [0, 120, 1280, 236] },
-      { tag: 'water', rect: [0, 356, 1280, 152] },
+      { tag: 'building', rect: [0, 155, 520, 415] },
+      { tag: 'building', rect: [555, 52, 155, 305] },
+      { tag: 'building', rect: [740, 175, 540, 395] },
+      { tag: 'water', rect: [142, 514, 146, 54] },
       ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
     ],
     placements: [
-      ['sakura', 58, 562],
-      ['toro', 142, 558],
-      ['wagasa', 214, 588],
-      ['maikoPost', 290, 558],
-      ['sakura', 384, 562],
-      ['toro', 548, 548],
-      ['toro', 712, 548],
-      ['matcha', 504, 608],
-      ['ramen', 770, 608],
-      ['maikoPost', 846, 556],
-      ['sakura', 910, 562],
-      ['torii', 1004, 578],
-      ['wagasa', 1104, 594],
-      ['rickshaw', 1196, 596],
-      ['toro', 1248, 560],
-      ['toro', 46, 692],
-      ['rickshaw', 124, 686],
-      ['maikoPost', 242, 690],
-      ['wagasa', 348, 688],
-      ['toro', 446, 692],
-      ['bench', 540, 690],
-      ['bench', 630, 692],
-      ['maikoPost', 734, 690],
-      ['toro', 852, 692],
-      ['bench', 958, 690],
-      ['wagasa', 1094, 690],
-      ['sakura', 1236, 702]
+      // Left machiya lane, Zen garden edge & bamboo entrance
+      ['sakura', 68, 608],
+      ['maikoPost', 116, 594],
+      ['matcha', 180, 622],
+      ['wagasa', 286, 616],
+      ['toro', 358, 544],
+      ['sakura', 452, 548],
+      // Stepped Ninenzaka pagoda stairs & terrace lanterns
+      ['maikoPost', 538, 494],
+      ['maikoPost', 726, 494],
+      ['toro', 516, 542],
+      ['toro', 748, 542],
+      // Right Fushimi Inari torii approach & Higashiyama tea terrace
+      ['wagasa', 794, 586],
+      ['kitsune', 834, 548],
+      ['torii', 884, 542],
+      ['kitsune', 934, 548],
+      ['ramen', 1040, 616],
+      ['maikoPost', 1132, 598],
+      ['sakura', 1212, 608],
+      // Lower foreground street organic framing
+      ['toro', 52, 688],
+      ['wagasa', 132, 692],
+      ['rickshaw', 344, 682],
+      ['maikoPost', 454, 694],
+      ['bench', 544, 696],
+      ['toro', 728, 694],
+      ['bench', 864, 694],
+      ['wagasa', 1116, 688],
+      ['sakura', 1234, 698]
     ],
     landmarks: [
-      story('arashiyama', 'Arashiyama Bamboo Grove', 64, 626,
-        'Towering jade bamboo stalks sway in the twilight breeze along Kyoto\'s western foothills, whispering like rushing water.',
-        'At dusk, paper lanterns guide evening strollers from the quiet Sagano groves down toward the riverbank.'),
-      story('kinkakuji', 'Kinkaku-ji (Golden Pavilion)', 158, 636,
-        'Across the northwest hills, the three-story Zen pavilion gleams in pure gold leaf beneath a bronze phoenix.',
-        'Built as Shogun Ashikaga Yoshimitsu\'s retirement villa in 1397, its reflection shimmers across Mirror Pond.'),
-      story('kiyomizu', 'Kiyomizu-dera Wooden Stage', 272, 624,
-        'Supported by 139 interlocking zelkova pillars without a single nail, Kiyomizu-dera\'s grand wooden stage overhangs the hillside.',
-        'Surrounded by cherry blossoms in spring and crimson maples in autumn, its terrace gazes across all of Kyoto.'),
-      story('ninenzaka', 'Ninenzaka & Sannenzaka Slope', 382, 632,
-        'Stone-flagged steps wind past cedar machiya townhouses, incense shops, and glowing paper lanterns on the Higashiyama slope.',
-        'Preserved wooden eaves and slate tiles echo the timeless rhythm of old imperial Kyoto.'),
-      story('matcha_teahouse', 'Gion Matcha & Dango Teahouse', 504, 640,
-        'Stone-ground Uji matcha is whisked into velvety emerald foam alongside skewers of warm pink, white, and mugwort hanami dango.',
-        'Benches draped in scarlet cloth invite travelers to pause beneath blooming weeping cherry branches.'),
-      story('yasaka_pagoda', 'Yasaka Pagoda (Hokan-ji)', 574, 566,
-        'Rising 46 meters into the rose-gold dusk, the five-story Yasaka Pagoda crowns the Higashiyama skyline with sweeping tiled eaves.',
-        'Rebuilt in 1440, its graceful silhouette remains the most unmistakable landmark of old Kyoto.'),
-      story('kamo_pier', 'Kamo River Viewing Pier', 630, 482,
-        'Step out onto the cedar pier above the Kamo River as warm paper lanterns and twilight clouds ripple across the current.',
-        'From here, wooden Sanjo Bridge, Yasaka Pagoda, and the distant Higashiyama ridges align in a single panorama.'),
-      story('kamo_stepping_stones', 'Kamo River Turtle Stepping Stones', 690, 566,
-        'Carved granite turtles and plovers form beloved tobi-ishi stepping stones across the shallow waters of the Kamo River.',
-        'Locals, students, and visitors hop from stone to stone while herons wade quietly along the gravel bars.'),
-      story('ramen_yatai', 'Gion Lantern Ramen & Izakaya', 770, 642,
-        'Beneath glowing crimson chochin lanterns, rich Kyoto soy-broth ramen and charcoal-grilled yakitori steam into the cool dusk air.',
-        'The clink of ceramic cups and warm laughter drift from behind indigo noren curtains late into the evening.'),
-      story('noryo_yuka', 'Noryo-Yuka Riverside Dining Decks', 886, 616,
-        'Elevated timber platforms known as kawayuka extend over the eastern bank of the Kamo River along Pontocho and Kiyamachi.',
-        'Since the Edo period, diners have gathered on these lantern-lit decks to savor Kyoto cuisine above the cool river breeze.'),
-      story('hanamikoji', 'Hanamikoji Machiya Lane', 1004, 626,
-        'Slender latticework facades, curved bamboo inuyarai fences, and red lanterns line Gion\'s most storied ochaya teahouse street.',
-        'At twilight, wooden geta sandals tap softly across the flagstones as evening lanterns flicker to life.'),
-      story('fushimi_inari', 'Fushimi Inari & Senbon Torii', 1162, 636,
-        'Thousands of vermilion torii gates form luminous tunnels winding up the forested slopes of Mount Inari.',
-        'Dedicated to the Shinto deity of rice and prosperity, stone kitsune foxes stand guard beside every sanctuary shrine.')
+      story('arashiyama', 'Arashiyama Bamboo Grove', 62, 646,
+        'Towering emerald bamboo stalks sway along Kyoto\'s western edge, rustling softly in the cool evening breeze.',
+        'At dusk, warm lantern light filters through the jade grove toward the historic machiya lanes below.'),
+      story('kinkakuji', 'Kinkaku-ji (Golden Pavilion)', 118, 648,
+        'High on the misty northwest slope, the three-story Zen pavilion gleams in pure gold leaf beneath a bronze phoenix.',
+        'Built in 1397 as Shogun Ashikaga Yoshimitsu\'s villa, its golden silhouette shines above Mirror Pond at twilight.'),
+      story('matcha_teahouse', 'Gion Matcha & Dango Teahouse', 180, 644,
+        'Stone-ground Uji matcha is whisked into velvety emerald foam beside skewers of pink, white, and mugwort hanami dango.',
+        'Tucked against dark-cedar Gion machiya lattices, the teahouse welcomes travelers pausing along the flagstones.'),
+      story('zen_koi_bridge', 'Zen Koi Stream & Drum Bridge', 242, 594,
+        'An arched vermilion taiko-bashi drum bridge curves across a mossy garden cove where orange and calico koi glide quietly.',
+        'Fed by a stone mountain rill beneath the bamboo grove, the miniature Zen pond reflects the twilight lantern glow.'),
+      story('kiyomizu', 'Kiyomizu-dera Wooden Stage', 362, 578,
+        'Supported by 139 interlocking zelkova timber pillars built without a single nail, Kiyomizu-dera\'s grand stage overhangs the cliff.',
+        'Framed by crimson autumn maples and pink cherry blossoms, the wooden veranda looks out over all of Higashiyama.'),
+      story('ninenzaka_slope', 'Ninenzaka Stone-Flagged Steps', 492, 578,
+        'Weathered granite steps and stone drainage gutters wind uphill between dark-cedar machiya townhouses and hanging paper lanterns.',
+        'Preserved wooden eaves and slate kawara tiles echo the timeless cadence of old imperial Kyoto.'),
+      story('yasaka_pagoda', 'Yasaka Pagoda (Hokan-ji)', 632, 488,
+        'Rising 46 meters into the sakura-rose twilight, the five-story Yasaka Pagoda crowns the crest of the Ninenzaka stone steps.',
+        'Rebuilt in 1440, its upturned tiled eaves and golden bronze sorin spire form Kyoto\'s most iconic axial view.'),
+      story('gion_machiya', 'Gion Cedar Machiya & Rickshaw Lane', 416, 650,
+        'Slender wooden koshi lattices, curved bamboo inuyarai fences, and lacquered rickshaws line the storied ochaya quarter.',
+        'At twilight, wooden geta sandals tap softly along the flagstones as golden light spills from shoji screens.'),
+      story('higashiyama_tea', 'Higashiyama Wagasa Tea Terrace', 768, 616,
+        'Beneath vermilion oiled-paper wagasa parasols and scarlet-draped benches, visitors sip roasted hojicha tea in the dusk air.',
+        'From this quiet terrace, the lantern-lit pagoda steps and Mount Inari\'s red shrine gates meet in a single view.'),
+      story('senbon_torii', 'Fushimi Inari & Senbon Torii', 884, 566,
+        'Guarded by carved stone kitsune foxes in crimson bibs, a vermilion torii gate opens onto Mount Inari\'s winding Senbon Torii tunnel.',
+        'Thousands of lacquered gates zig-zag up the cedar hillside toward sacred sanctuaries dedicated to prosperity and harvest.'),
+      story('ramen_yatai', 'Gion Lantern Ramen Yatai', 1040, 642,
+        'Beneath swaying crimson chochin lanterns, aromatic Kyoto soy-broth ramen and charcoal yakitori steam into the cool night air.',
+        'Warm laughter and the clink of ceramic cups drift out from behind bright vermilion noren curtains.'),
+      story('inari_machiya', 'Eastern Higashiyama Teahouse Row', 1174, 644,
+        'Stepped slate roofs, warm shoji balconies, and weeping shidarezakura branches frame the eastern entrance to the shrine lane.',
+        'Evening pilgrims linger under glowing eaves before ascending the lantern-lit trails of Mount Inari.')
     ],
     npcSpawns: guests({
-      arashiyama: [
-        [36, 612],
-        [90, 646, 'photographer'],
-        [124, 606],
-        [168, 636, null, [[256, 636]]],
-        [192, 664],
-        [236, 614],
-        [278, 608, null, [[334, 608]]],
-        [312, 650, 'busker'],
-        [346, 622],
-        [394, 594, null, [[444, 594]]],
-        [414, 656],
-        [152, 588],
-        [254, 582]
+      pagoda_steps: [
+        [572, 474, 'photographer'],
+        [612, 472, null, [[664, 472]]],
+        [692, 476],
+        [564, 502, null, [[564, 548]]],
+        [632, 504],
+        [698, 502, null, [[698, 550]]],
+        [600, 518, null, [[668, 518]]],
+        [654, 488, 'photographer']
       ],
-      kamo: [
-        [476, 638, null, [[556, 654]]],
-        [488, 574, 'photographer'],
-        [534, 566],
-        [566, 564, null, [[692, 564]]],
-        [604, 496, 'photographer'],
-        [654, 488, null, [[654, 548]]],
-        [610, 528, null, [[610, 586]]],
-        [636, 588],
-        [666, 624, 'busker'],
-        [684, 596],
-        [702, 648, null, [[786, 648]]],
-        [734, 566],
-        [798, 574, 'photographer'],
-        [828, 622],
-        [854, 648, null, [[762, 662]]],
-        [508, 666]
+      ninenzaka: [
+        [314, 542, 'photographer'],
+        [334, 566, null, [[428, 566]]],
+        [394, 544],
+        [420, 588, 'busker'],
+        [480, 558, null, [[568, 558]]],
+        [542, 586],
+        [588, 546, null, [[680, 546]]],
+        [626, 574, 'photographer'],
+        [676, 586, null, [[744, 586]]],
+        [714, 554],
+        [784, 550, null, [[808, 550]]],
+        [858, 568, 'photographer'],
+        [912, 566],
+        [946, 586, null, [[862, 586]]]
       ],
-      hanamikoji: [
-        [894, 624, null, [[978, 624]]],
-        [914, 656],
-        [944, 596, 'photographer'],
-        [976, 652],
-        [1024, 632],
-        [1048, 640, null, [[1134, 640]]],
-        [1076, 608],
-        [1116, 622, 'busker'],
-        [1144, 660, null, [[1036, 660]]],
-        [1184, 630],
-        [1218, 618, 'photographer'],
-        [1238, 650],
-        [1202, 670],
-        [936, 638, null, [[874, 638]]],
-        [1010, 672]
+      gion_west: [
+        [34, 632],
+        [46, 662, null, [[96, 662]]],
+        [88, 628, 'photographer'],
+        [106, 658],
+        [146, 646, null, [[242, 646]]],
+        [176, 672, null, [[264, 672]]],
+        [204, 696],
+        [246, 626, 'photographer'],
+        [264, 658, null, [[264, 692]]],
+        [308, 642],
+        [338, 630, null, [[424, 630]]],
+        [386, 672, 'busker'],
+        [414, 688, null, [[382, 688]]],
+        [466, 616, null, [[466, 668]]]
       ],
-      strollers: [
-        [164, 620, null, [[288, 620]]],
-        [330, 662, null, [[422, 662]]],
-        [466, 620, null, [[466, 664]]],
-        [670, 662, null, [[586, 662]]],
-        [746, 670, null, [[834, 670]]],
-        [882, 586, null, [[954, 586]]],
-        [1048, 616, null, [[1132, 616]]],
-        [1138, 680, null, [[1206, 680]]],
-        [56, 654, null, [[118, 654]]],
-        [278, 668, null, [[196, 668]]]
+      gion_center: [
+        [504, 640, null, [[586, 640]]],
+        [520, 612],
+        [566, 664, null, [[648, 664]]],
+        [604, 608, 'photographer'],
+        [662, 616],
+        [684, 644, null, [[764, 644]]],
+        [642, 688, null, [[594, 688]]],
+        [706, 672],
+        [756, 626, null, [[838, 626]]],
+        [784, 676, null, [[754, 676]]],
+        [818, 654, 'busker'],
+        [540, 656]
+      ],
+      inari_east: [
+        [854, 610, null, [[946, 610]]],
+        [898, 646],
+        [926, 674, null, [[1024, 674]]],
+        [964, 626, 'photographer'],
+        [980, 654, null, [[1076, 654]]],
+        [1028, 688],
+        [1078, 638, null, [[1154, 638]]],
+        [1112, 616],
+        [1164, 622, 'photographer'],
+        [1176, 662, null, [[1236, 662]]],
+        [1184, 692, null, [[1156, 692]]],
+        [1236, 636]
       ]
-    }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+    }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
     birds: [0, 1, 2, 3, 4].map(i => ({
-      x: 160 + i * 44,
-      y: 72 + (i % 3) * 15,
-      speed: 12 + (i % 3) * 2,
+      x: 130 + i * 48,
+      y: 66 + (i % 3) * 14,
+      speed: 11 + (i % 3) * 2,
       amp: 4,
       phase: i * 1.25
     })),
     effects: {
       outline: palette.outline,
-      weather: { type: 'petals', count: 44, speedY: 16, speedX: -12 },
-      crowdStreams: [
-        { minX: 196, maxX: 604, baseY: 382, spreadY: 3, count: 22, scale: 'small', layer: 'behind' },
-        { minX: 856, maxX: 1244, baseY: 370, spreadY: 4, count: 20, scale: 'small', layer: 'behind' }
-      ],
-      watercraft: [
-        { type: 'kayak', x: 240, minX: 40, maxX: 550, y: 432, speed: 6, dir: 1 }
-      ],
+      weather: { type: 'petals', count: 36, speedY: 16, speedX: -12 },
+      crowdStreams: [],
       beacons: [
-        { x: 168, y: 170, speed: 1.4, phase: 0.2, coreSize: 2, glowSize: 7 },
-        { x: 536, y: 58, speed: 1.9, phase: 0.9, coreSize: 2, glowSize: 8 }
+        { x: 204, y: 142, speed: 1.5, phase: 0.2, coreSize: 2, glowSize: 7 },
+        { x: 632, y: 52, speed: 1.9, phase: 0.9, coreSize: 2, glowSize: 8 }
       ],
       flickerLights: [
-        { x: 142, y: 526, color: '#ffd87d', size: 4, speed: 2.2, phase: 0.3 },
-        { x: 290, y: 514, color: '#ffcf70', size: 4, speed: 2.7, phase: 1.0 },
-        { x: 504, y: 562, color: '#ffd87d', size: 5, speed: 2.4, phase: 1.6 },
-        { x: 548, y: 516, color: '#ffd87d', size: 4, speed: 2.1, phase: 0.7 },
-        { x: 712, y: 516, color: '#ffd87d', size: 4, speed: 2.5, phase: 2.1 },
-        { x: 770, y: 562, color: '#ff8a6b', size: 5, speed: 3.0, phase: 1.3 },
-        { x: 846, y: 512, color: '#ffcf70', size: 4, speed: 2.3, phase: 2.8 },
-        { x: 1248, y: 528, color: '#ffd87d', size: 4, speed: 2.0, phase: 0.5 }
+        { x: 116, y: 556, color: '#ffcf70', size: 4, speed: 2.3, phase: 0.4 },
+        { x: 180, y: 576, color: '#ffd87d', size: 5, speed: 2.5, phase: 1.1 },
+        { x: 358, y: 512, color: '#ffd87d', size: 4, speed: 2.1, phase: 0.8 },
+        { x: 516, y: 510, color: '#ffd87d', size: 4, speed: 2.4, phase: 1.7 },
+        { x: 538, y: 456, color: '#ffcf70', size: 4, speed: 2.6, phase: 0.3 },
+        { x: 726, y: 456, color: '#ffcf70', size: 4, speed: 2.5, phase: 2.2 },
+        { x: 748, y: 510, color: '#ffd87d', size: 4, speed: 2.2, phase: 1.4 },
+        { x: 1040, y: 570, color: '#ff8a6b', size: 5, speed: 2.9, phase: 0.6 },
+        { x: 1132, y: 560, color: '#ffcf70', size: 4, speed: 2.4, phase: 2.7 }
       ]
     }
   };

@@ -1,10 +1,12 @@
-/* Paris at golden-hour sunset, looking across the River Seine toward
-   Montmartre & Sacre-Coeur, Arc de Triomphe, Eiffel Tower, Palais du Louvre
-   & Glass Pyramid, Haussmann facades, Notre-Dame Cathedral and Pont Alexandre III.
-   0-185    Golden-hour sky bands | Montmartre & Sacre-Coeur | Eiffel Tower spire
-   185-356  Arc de Triomphe | Eiffel Tower & Champ de Mars | Louvre | Haussmann | Notre-Dame
-   356-494  River Seine | Pont Alexandre III | Pont Neuf | Limestone quay wall
-   504-719  Left Bank cobblestone promenade | Cafe de Flore | Bistro & Patisserie | Quai Pier */
+/* Paris Grand Axial Vista at golden-hour sunset: looking straight down the
+   manicured Champ de Mars parterre gardens and cobbled Champs-Elysees boulevard
+   toward a colossal centered Eiffel Tower, flanked by Montmartre & Sacre-Coeur,
+   Arc de Triomphe, stepped Haussmann facades, Palais du Louvre & Glass Pyramid,
+   and Notre-Dame Cathedral.
+   0-220    Golden-hour rose-amber sunset sky | Montmartre & Sacre-Coeur | Invalides dome
+   150-424  Arc de Triomphe | Stepped Haussmann facades | Colossal Eiffel Tower | Louvre | Notre-Dame
+   424-496  Cobbled Champs-Elysees boulevard | Crosswalks | Live sightseeing buses & classic cars
+   496-720  Champ de Mars Parterre Gardens | Reflecting Fountain | Cafe Terraces | Trocadero Esplanade */
 (function (global) {
   'use strict';
 
@@ -20,19 +22,26 @@
     stucco: '#f5ebd6',
     roof: '#4a586e',
     copper: '#3f8578',
-    paving: '#9d958c',
-    tile: '#c4bab0',
-    grout: '#645d59',
+    paving: '#bfb4a2',
+    tile: '#dcd2c0',
+    grout: '#7d7369',
     glass: '#252638',
     leaves: ['#253d2c', '#3c613f', '#608c4f', '#9cb55c', '#e6c56c'],
-    flowers: ['#2d4a35', '#4c754d', '#d95b66', '#f2b89b', '#ffd670']
+    flowers: ['#2d4a35', '#4c754d', '#d94c5b', '#f2a2a8', '#ffd670']
   };
 
+  // Connected walkways wrapping cleanly around the two parterre lawns
+  // (x=175..445 & 835..1105, y=542..614) and the reflecting fountain (x=548..732, y=518..568).
   const walkableZones = [
-    zone('champs_left', "Quai d'Orsay & Cafe Terrace", 14, 536, 426, 170),
-    zone('seine_quay', 'Quai de la Seine Promenade', 432, 524, 434, 182),
-    zone('seine_pier', 'Seine Viewing Quai Pier', 584, 456, 92, 76),
-    zone('latin_quarter', 'Saint-Michel & Notre-Dame Quai', 858, 534, 408, 172)
+    zone('champs_north', 'Champs-Elysees Promenade', 16, 498, 1248, 18),
+    zone('upper_left_walk', 'Avenue des Champs-Elysees', 16, 498, 528, 42),
+    zone('upper_right_walk', 'Tuileries Boulevard Walk', 736, 498, 528, 42),
+    zone('left_terrace', 'Cafe de Flore Terrace', 16, 500, 154, 210),
+    zone('right_terrace', 'Galerie & Patisserie Terrace', 1110, 500, 154, 210),
+    zone('west_garden_lane', 'Champ de Mars West Allee', 450, 500, 94, 210),
+    zone('east_garden_lane', 'Champ de Mars East Allee', 736, 500, 94, 210),
+    zone('center_axis', 'Champ de Mars Grand Axis', 450, 572, 380, 138),
+    zone('trocadero_esplanade', 'Trocadero Sandstone Esplanade', 16, 618, 1248, 92)
   ];
 
   const config = {
@@ -40,10 +49,10 @@
     height: 720,
     zoomLevels: [1],
     defaultZoomIndex: 0,
-    defaultZoneName: 'Quai de la Seine, Paris',
+    defaultZoneName: 'Champ de Mars, Paris',
     palette,
-    spawn: { x: 630, y: 612, dir: 'down' },
-    perspective: { minY: 454, maxY: 704, minScale: 0.76, maxScale: 1.12 },
+    spawn: { x: 640, y: 650, dir: 'down' },
+    perspective: { minY: 496, maxY: 708, minScale: 0.78, maxScale: 1.12 },
     extraSkins: [
       // Montmartre beret artist (crimson beret, charcoal smock, golden scarf)
       {
@@ -57,7 +66,7 @@
         shirt: '#c9a679', shirtHi: '#e3c498', shirtShade: '#94744e',
         accent: '#8f2938', pack: '#593b2a', pants: '#363b4a', boots: '#2b1e19', hat: null
       },
-      // Left Bank mariniere stroller (cream & navy Breton top, navy beret)
+      // Breton mariniere stroller (cream & navy striped top, navy beret)
       {
         hair: '#1f1b24', hairHi: '#3d3547', skin: '#f0c7a8',
         shirt: '#ece4d4', shirtHi: '#fff8eb', shirtShade: '#b8b0a2',
@@ -68,174 +77,192 @@
     colliders: [],
     foregroundProps: [],
     regions: [
-      { tag: 'building', rect: [0, 110, 1280, 246] },
-      { tag: 'water', rect: [0, 356, 1280, 148] },
+      { tag: 'building', rect: [0, 145, 1280, 280] },
+      { tag: 'road', rect: [0, 424, 1280, 72] },
+      { tag: 'water', rect: [548, 518, 184, 50] },
+      { tag: 'garden', rect: [175, 542, 270, 72] },
+      { tag: 'garden', rect: [835, 542, 270, 72] },
       ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
     ],
     placements: [
-      ['chestnutTree', 56, 562],
-      ['parisLamp', 132, 556],
-      ['cafeTable', 206, 586],
-      ['bouquiniste', 294, 556],
-      ['chestnutTree', 388, 562],
-      ['parisLamp', 548, 548],
-      ['parisLamp', 712, 548],
-      ['bistro', 498, 608],
-      ['patisserie', 772, 608],
-      ['bouquiniste', 852, 556],
-      ['chestnutTree', 922, 562],
-      ['metro', 1016, 576],
-      ['bouquiniste', 1118, 556],
-      ['morrisColumn', 1196, 580],
-      ['parisLamp', 1248, 558],
-      ['parisLamp', 46, 692],
-      ['cafeTable', 132, 688],
-      ['morrisColumn', 246, 692],
-      ['cafeTable', 348, 688],
-      ['parisLamp', 446, 692],
-      ['bench', 536, 692],
-      ['bench', 630, 694],
-      ['bench', 734, 692],
-      ['parisLamp', 848, 692],
-      ['bench', 954, 692],
-      ['cafeTable', 1086, 688],
-      ['chestnutTree', 1236, 700]
+      // Outer boulevard framing plane trees & lamps
+      ['chestnutTree', 34, 528],
+      ['parisLamp', 154, 526],
+      ['bouquiniste', 278, 536],
+      ['parisLamp', 462, 524],
+      ['parisLamp', 818, 524],
+      ['bouquiniste', 1002, 536],
+      ['parisLamp', 1126, 526],
+      ['morrisColumn', 1132, 536],
+      ['chestnutTree', 1246, 528],
+      // Left & right cafe terraces + central garden allees
+      ['metro', 84, 568],
+      ['wallaceFountain', 476, 560],
+      ['wallaceFountain', 804, 560],
+      ['cafeTable', 1182, 576],
+      ['parisLamp', 516, 600],
+      ['bench', 578, 598],
+      ['bench', 702, 598],
+      ['parisLamp', 764, 600],
+      ['cafeTable', 64, 626],
+      ['morrisColumn', 150, 620],
+      ['bouquiniste', 1216, 628],
+      // South parterre & Trocadero sandstone esplanade
+      ['bench', 272, 636],
+      ['bench', 1008, 636],
+      ['bistro', 78, 698],
+      ['chestnutTree', 356, 700],
+      ['parisLamp', 462, 696],
+      ['bench', 560, 700],
+      ['bench', 720, 700],
+      ['parisLamp', 818, 696],
+      ['chestnutTree', 924, 700],
+      ['cafeTable', 1062, 694],
+      ['patisserie', 1202, 698]
     ],
     landmarks: [
-      story('left_bank_cafe', 'Cafe de Flore & Left Bank Brasserie', 74, 622,
-        'Beneath crimson striped awnings and warm brass sconces, poets, philosophers, and travelers linger over espresso on the Left Bank.',
-        'At golden hour, marble cafe tables spill onto the cobblestones as clinking glasses mingle with accordion melodies.'),
-      story('arc_de_triomphe', 'Arc de Triomphe & Champs-Elysees', 154, 634,
-        'Commissioned in 1806 at the western crown of the Champs-Elysees, the monumental limestone arch honors France\'s historic victories.',
-        'Twelve grand avenues radiate from Place Charles de Gaulle while the Eternal Flame burns steadily beneath its vaulted ceiling.'),
-      story('sacre_coeur', 'Montmartre & Sacre-Coeur Basilica', 232, 616,
-        'High atop the northern hill of Montmartre, the travertine domes of Sacre-Coeur glow pearly white against the amber sunset sky.',
-        'Just below its winding stairs, the crimson sails of the Moulin Rouge still mark the historic bohemian quarter of Parisian painters.'),
-      story('eiffel_tower', 'La Tour Eiffel (Eiffel Tower)', 308, 626,
-        'Rising 330 meters in intricate wrought-iron latticework, Gustave Eiffel\'s 1889 centerpiece transforms the golden-hour skyline.',
-        'As twilight deepens, thousands of golden sparkles ripple up its four sweeping legs while its summit beacon sweeps across Paris.'),
-      story('pont_alexandre', 'Pont Alexandre III', 392, 624,
-        'Spanning the Seine in a single graceful Belle Epoque arch, Pont Alexandre III is crowned by four tall pylons bearing gilded Pegasus statues.',
-        'Its bronze Art Nouveau candelabra lamps cast honey-gold reflections across passing river cruise boats every evening.'),
-      story('bistro_stall', 'Left Bank Bistro & Creperie', 498, 636,
-        'Warm buckwheat galettes, buttered sugar crepes, and steaming cafe au lait drift from beneath this crimson-striped riverbank bistro.',
-        'Locals stop by between strolls along Quai Voltaire to watch the sunset paint the Right Bank limestone in honey and rose.'),
-      story('louvre_pyramid', 'Palais du Louvre & Glass Pyramid', 568, 566,
-        'Framed by the Renaissance limestone wings of the royal Louvre Palace, I. M. Pei\'s glass-and-steel pyramid shimmers in Cour Napoleon.',
-        'Home to centuries of world masterpieces, its geometric facets mirror the apricot clouds and glowing palace colonnades at dusk.'),
-      story('seine_pier', 'Quai de la Seine Viewing Pier', 630, 484,
-        'Step out onto the cut-limestone quai landing above the deep indigo current as Bateaux-Mouches glide smoothly beneath the stone arches.',
-        'From this central vantage point, the Eiffel Tower, Louvre Pyramid, and twin towers of Notre-Dame align in one sweeping panorama.'),
-      story('patisserie_stall', 'Artisan Boulangerie & Patisserie', 772, 636,
-        'Rows of flaky golden croissants, crusty country baguettes, and pastel pistachio and rose macarons gleam behind the Belle Epoque counter.',
-        'The scent of caramelized butter and vanilla bean drifts across the cobblestones as evening lanterns flicker to life.'),
-      story('bouquinistes', 'Les Bouquinistes de la Seine', 882, 612,
-        'Iconic dark-green metal bookstalls line more than three kilometers of the Seine\'s stone parapets, forming the world\'s largest open-air library.',
-        'Inside their propped lids wait rare first editions, vintage cinema posters, and hand-tinted engravings of old Paris.'),
-      story('metro_guimard', 'Guimard Art Nouveau Metro', 1016, 618,
-        'Designed by Hector Guimard for the 1900 Exposition Universelle, twisting verdigris cast-iron stems hold glowing amber lily-bud globes.',
-        'Each sinuous botanical arch invites pedestrians down beneath the Haussmann boulevards into the historic Paris Metro.'),
-      story('notre_dame', 'Cathedrale Notre-Dame de Paris', 1166, 628,
-        'Rising from Ile de la Cite since 1163, Notre-Dame\'s twin Gothic towers, soaring fleche spire, and flying buttresses anchor the eastern horizon.',
-        'Behind its lacy stone facade, the great stained-glass Rose Window glows like a jewel box above the historic arches of Pont Neuf.')
+      story('cafe_de_flore', 'Cafe de Flore & Haussmann Facades', 92, 514,
+        'Stepped cream-limestone Haussmann facades with slate Mansard roofs and crimson striped awnings frame the western Champs-Elysees.',
+        'At golden hour, warm brass sconces glow beneath wrought-iron balconies as espresso and laughter drift across the terrace.'),
+      story('arc_de_triomphe', 'Arc de Triomphe & Etoile Avenue', 198, 512,
+        'Rising at the crown of the converging western avenue, the monumental Arc de Triomphe honors France\'s historic victories since 1836.',
+        'Twelve grand boulevards radiate from Place Charles de Gaulle while the Eternal Flame burns steadily beneath its coffered vault.'),
+      story('sacre_coeur', 'Montmartre & Sacre-Coeur Basilica', 358, 514,
+        'High atop the northern hill of Montmartre, the pearly travertine domes of Sacre-Coeur glow against the rose-amber Parisian sunset.',
+        'Just below its winding stairs, the crimson sails of the Moulin Rouge still watch over the storied hillside quarter of painters.'),
+      story('metro_guimard', 'Guimard Art Nouveau Metro', 88, 592,
+        'Designed by Hector Guimard for the 1900 Exposition Universelle, sinuous verdigris cast-iron stems hold glowing amber lily-bud globes.',
+        'Each botanical arch marks a stairway down beneath the Haussmann boulevards into the historic Paris Metro network.'),
+      story('bistro_kiosk', 'Parisian Bistro & Creperie', 146, 678,
+        'Savory buckwheat galettes, buttered sugar crepes, and steaming cafe au lait drift from beneath this crimson-striped terrace bistro.',
+        'Parisians pause here between evening strolls along the Trocadero esplanade as streetlamps flicker to life.'),
+      story('parterre_gardens', 'Champ de Mars Parterre Gardens', 310, 654,
+        'Clipped emerald boxwood hedges, manicured lawns, and ribbons of crimson tulips and blush roses trace formal French garden geometry.',
+        'Pale gravel walkways frame the parterres, drawing every gaze straight toward the monumental iron silhouette of the Eiffel Tower.'),
+      story('eiffel_tower', 'La Tour Eiffel & Reflecting Basin', 640, 588,
+        'Soaring 330 meters directly along the grand axial vista, Gustave Eiffel\'s 1889 wrought-iron masterpiece anchors all of Paris.',
+        'Below its four sweeping bronze legs, sparkling fountain jets ripple over the reflecting basin while its summit searchlight sweeps the dusk.'),
+      story('champs_boulevard', 'Avenue des Champs-Elysees', 504, 512,
+        'Granite paves cobblestones and crisp white crosswalks carry vintage red sightseeing buses, classic taxis, and Citroens across the grand axis.',
+        'Clipped Parisian plane trees and ornate cast-iron reverbre streetlamps line the lively multi-lane avenue in golden twilight.'),
+      story('wallace_fountain', 'Fontaine Wallace & East Allee', 774, 566,
+        'Cast in dark bottle-green iron since 1872, four sculpted caryatids support a domed canopy offering cool fresh drinking water to passersby.',
+        'Standing beside the east Champ de Mars allee, it remains one of Paris\'s most beloved pieces of Belle Epoque street architecture.'),
+      story('louvre_pyramid', 'Palais du Louvre & Glass Pyramid', 912, 514,
+        'Framed by the Renaissance limestone pavilions of the royal Louvre Palace, I. M. Pei\'s glass-and-steel pyramid shimmers in Cour Napoleon.',
+        'As sunset deepens, warm amber gallery light glows from within its diamond facets beside the turquoise courtyard pools.'),
+      story('notre_dame', 'Cathedrale Notre-Dame de Paris', 1166, 516,
+        'Twin flat-topped Gothic bell towers, flying buttresses, and a soaring central fleche spire rise majestically along the eastern avenue.',
+        'Between its carved limestone portals and Gallery of Kings, the stained-glass Rose Window glows like a jewel box at dusk.'),
+      story('patisserie_kiosk', 'Artisan Patisserie & Bouquinistes', 1128, 668,
+        'Golden croissants, crisp country baguettes, and pastel macarons gleam inside the verdigris patisserie beside dark-green bouquiniste bookstalls.',
+        'Vintage posters, antique prints, and Colonne Morris theatre bills bring timeless Parisian street culture to the eastern terrace.')
     ],
     npcSpawns: guests({
-      champs_left: [
-        [36, 612],
-        [92, 646, 'photographer'],
-        [124, 608],
-        [168, 634, null, [[256, 634]]],
-        [192, 662],
-        [236, 614],
-        [278, 608, null, [[334, 608]]],
-        [312, 648, 'busker'],
-        [346, 622],
-        [394, 598, null, [[436, 598]]],
-        [412, 654],
-        [152, 588],
-        [254, 586],
-        [68, 652, null, [[102, 652]]]
+      champs_walk: [
+        [68, 508, null, [[132, 508]]],
+        [176, 508, 'photographer'],
+        [226, 508, null, [[340, 508]]],
+        [386, 508],
+        [428, 508, null, [[518, 508]]],
+        [566, 507, 'photographer'],
+        [612, 507, null, [[676, 507]]],
+        [710, 507],
+        [764, 508, null, [[862, 508]]],
+        [892, 508, 'photographer'],
+        [944, 508, null, [[1046, 508]]],
+        [1086, 508],
+        [1160, 508, null, [[1222, 508]]],
+        [324, 526, null, [[432, 526]]],
+        [850, 526, null, [[952, 526]]]
       ],
-      seine_quay: [
-        [474, 638, null, [[556, 652]]],
-        [488, 572, 'photographer'],
-        [534, 566],
-        [568, 564, null, [[692, 564]]],
-        [604, 496, 'photographer'],
-        [654, 488, null, [[654, 548]]],
-        [610, 528, null, [[610, 586]]],
-        [636, 588],
-        [666, 624, 'busker'],
-        [684, 596],
-        [702, 648, null, [[786, 648]]],
-        [734, 566],
-        [798, 572, 'photographer'],
-        [828, 622],
-        [854, 648, null, [[762, 662]]],
-        [508, 664]
+      left_terrace: [
+        [28, 558, null, [[28, 636]]],
+        [134, 552, null, [[134, 594]]],
+        [46, 594],
+        [114, 592, 'busker'],
+        [28, 654],
+        [106, 636, null, [[106, 666]]],
+        [152, 650, null, [[210, 650]]]
       ],
-      latin_quarter: [
-        [894, 622, null, [[978, 622]]],
-        [914, 656],
-        [944, 598, 'photographer'],
-        [976, 652],
-        [1024, 632],
-        [1048, 640, null, [[1134, 640]]],
-        [1076, 608],
-        [1116, 622, 'busker'],
-        [1144, 658, null, [[1036, 658]]],
-        [1184, 628],
-        [1218, 616, 'photographer'],
-        [1238, 648],
-        [1202, 668],
-        [936, 638, null, [[874, 638]]],
-        [1010, 670]
+      garden_lanes: [
+        [516, 528, null, [[516, 578]]],
+        [496, 556],
+        [530, 566, 'photographer'],
+        [478, 586, null, [[478, 644]]],
+        [514, 622],
+        [752, 528, null, [[752, 578]]],
+        [780, 544],
+        [754, 564, 'photographer'],
+        [802, 592, null, [[802, 646]]],
+        [768, 624]
       ],
-      strollers: [
-        [164, 620, null, [[288, 620]]],
-        [330, 660, null, [[422, 660]]],
-        [466, 624, null, [[466, 664]]],
-        [670, 660, null, [[586, 660]]],
-        [746, 668, null, [[828, 668]]],
-        [882, 586, null, [[954, 586]]],
-        [1052, 616, null, [[1142, 616]]],
-        [1138, 678, null, [[1204, 678]]],
-        [56, 654, null, [[102, 654]]],
-        [278, 666, null, [[196, 666]]],
-        [580, 634, null, [[680, 634]]],
-        [980, 604, null, [[1064, 604]]]
+      center_axis: [
+        [618, 584],
+        [662, 584, 'photographer'],
+        [550, 616, null, [[616, 616]]],
+        [666, 616, null, [[732, 616]]],
+        [588, 638],
+        [688, 638, 'busker'],
+        [526, 656, null, [[610, 656]]],
+        [670, 656, null, [[756, 656]]],
+        [604, 676],
+        [640, 682, 'photographer'],
+        [676, 676]
+      ],
+      right_terrace: [
+        [1138, 562, null, [[1138, 636]]],
+        [1234, 568],
+        [1174, 604, 'busker'],
+        [1132, 654],
+        [1234, 656],
+        [1156, 642, null, [[1156, 668]]]
+      ],
+      trocadero_esplanade: [
+        [192, 634, null, [[238, 634]]],
+        [232, 664, null, [[326, 664]]],
+        [314, 636],
+        [384, 644, null, [[446, 644]]],
+        [406, 678],
+        [264, 688, null, [[330, 688]]],
+        [496, 684],
+        [784, 684],
+        [846, 644, null, [[924, 644]]],
+        [882, 676],
+        [952, 664, null, [[1036, 664]]],
+        [960, 636],
+        [1054, 646, null, [[1118, 646]]],
+        [198, 678, 'photographer']
       ]
     }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
     birds: [0, 1, 2, 3, 4].map(i => ({
-      x: 190 + i * 52,
-      y: 66 + (i % 3) * 16,
+      x: 220 + i * 74,
+      y: 62 + (i % 3) * 16,
       speed: 11 + (i % 3) * 2,
       amp: 4,
-      phase: i * 1.2
+      phase: i * 1.3
     })),
     effects: {
       outline: palette.outline,
       crowdStreams: [
-        { minX: 184, maxX: 624, baseY: 382, spreadY: 3, count: 22, scale: 'small', layer: 'behind' },
-        { minX: 882, maxX: 1256, baseY: 374, spreadY: 3, count: 18, scale: 'small', layer: 'behind' }
-      ],
-      watercraft: [
-        { type: 'kayak', x: 180, minX: 30, maxX: 540, y: 430, speed: 6, dir: 1 },
-        { type: 'kayak', x: 960, minX: 710, maxX: 1240, y: 422, speed: 5, dir: -1 }
+        { minX: 20, maxX: 432, baseY: 428, spreadY: 2, count: 16, scale: 'small', layer: 'behind' },
+        { minX: 848, maxX: 1260, baseY: 428, spreadY: 2, count: 16, scale: 'small', layer: 'behind' }
       ],
       beacons: [
-        { x: 294, y: 24, speed: 1.8, phase: 0.4, coreSize: 2, glowSize: 9 },
-        { x: 1112, y: 102, speed: 1.3, phase: 1.1, coreSize: 2, glowSize: 6 }
+        { x: 640, y: 18, speed: 1.9, phase: 0.3, coreSize: 2, glowSize: 9 },
+        { x: 1162, y: 124, speed: 1.3, phase: 1.2, coreSize: 2, glowSize: 6 }
       ],
       flickerLights: [
-        { x: 132, y: 504, color: '#ffd670', size: 4, speed: 2.2, phase: 0.2 },
-        { x: 498, y: 562, color: '#ffbe66', size: 5, speed: 2.6, phase: 1.4 },
-        { x: 548, y: 496, color: '#ffd670', size: 4, speed: 2.1, phase: 0.8 },
-        { x: 712, y: 496, color: '#ffd670', size: 4, speed: 2.4, phase: 2.0 },
-        { x: 772, y: 562, color: '#ffe08a', size: 5, speed: 2.5, phase: 1.1 },
-        { x: 1002, y: 514, color: '#ffae52', size: 4, speed: 2.8, phase: 0.5 },
-        { x: 1030, y: 514, color: '#ffae52', size: 4, speed: 2.8, phase: 1.9 },
-        { x: 1248, y: 506, color: '#ffd670', size: 4, speed: 2.0, phase: 2.6 }
+        { x: 154, y: 474, color: '#ffd670', size: 4, speed: 2.2, phase: 0.2 },
+        { x: 462, y: 472, color: '#ffd670', size: 4, speed: 2.1, phase: 0.8 },
+        { x: 818, y: 472, color: '#ffd670', size: 4, speed: 2.4, phase: 1.9 },
+        { x: 1126, y: 474, color: '#ffd670', size: 4, speed: 2.0, phase: 2.6 },
+        { x: 516, y: 548, color: '#ffd670', size: 4, speed: 2.3, phase: 1.1 },
+        { x: 764, y: 548, color: '#ffd670', size: 4, speed: 2.5, phase: 0.5 },
+        { x: 70, y: 506, color: '#ffae52', size: 4, speed: 2.8, phase: 0.4 },
+        { x: 98, y: 506, color: '#ffae52', size: 4, speed: 2.8, phase: 1.8 },
+        { x: 78, y: 652, color: '#ffbe66', size: 5, speed: 2.5, phase: 1.3 },
+        { x: 1202, y: 652, color: '#ffe08a', size: 5, speed: 2.4, phase: 2.1 }
       ]
     }
   };

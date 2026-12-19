@@ -5,7 +5,7 @@
   const PC = global.PixelCity;
   const { prop, furniture } = PC.StreetKit;
 
-  // Traditional South Bank Fish & Chips stall with royal-blue striped awning & warm fryer glow.
+  // Traditional Westminster Fish & Chips stall with royal-blue striped awning & warm fryer glow.
   const fishChips = prop(116, 84, [96, 20], g => {
     const { rect, frame, block, awning, sign, shadow, p } = g;
     shadow(58, 79, 55, 4);
@@ -108,7 +108,7 @@
     rect(23, 39, 1, 5, '#d9e3f0');
   });
 
-  // Classic London Underground Roundel station sign post.
+  // Classic London Underground Roundel station entrance post.
   const roundel = prop(38, 72, [14, 8], g => {
     const { rect, frame, oval, sign, shadow, ink } = g;
     shadow(19, 68, 13, 3);
@@ -201,11 +201,11 @@
     }
   });
 
-  // Ornate Victorian cast-iron Thames embankment globe lamp with warm amber glow.
+  // Ornate Victorian cast-iron Westminster globe lamp with warm amber glow.
   const londonLamp = prop(28, 64, [10, 6], g => {
     const { rect, frame, oval, shadow, ink } = g;
     shadow(14, 61, 10, 2);
-    // Carved Portland granite base & cast-iron dolphin pedestal
+    // Carved Portland granite base & cast-iron pedestal
     frame(8, 52, 13, 9, '#b8ae9c');
     rect(9, 53, 11, 2, '#ece4d3');
     frame(10, 44, 9, 9, '#1e283b');
@@ -224,7 +224,46 @@
     rect(14, 0, 1, 3, '#ffd885');
   });
 
-  // London South Bank plane tree with mottled bark & deep-green/amber dusk foliage.
+  // Soho Victorian pub sidewalk umbrella table with warm lantern & ale pints.
+  const cafeTable = prop(52, 58, [34, 12], g => {
+    const { rect, frame, oval, poly, shadow, ink } = g;
+    shadow(26, 54, 21, 4);
+    // Twin wrought-iron bistro chairs flanking table
+    for (const cx of [7, 37]) {
+      rect(cx, 38, 2, 16, ink);
+      rect(cx + 6, 44, 2, 10, ink);
+      rect(cx, 44, 8, 2, '#2a3447');
+      rect(cx + 1, 39, 1, 5, '#5b6c87');
+    }
+    // Cast-iron table pedestal & brass umbrella shaft
+    rect(25, 20, 2, 33, ink);
+    rect(26, 21, 1, 20, '#d9a43b');
+    rect(20, 52, 12, 3, ink);
+    // Round dark-mahogany tabletop with brass rim
+    oval(26, 42, 13, 5, ink);
+    oval(26, 42, 12, 4, '#6b3a24');
+    oval(26, 41, 10, 3, '#8f5032');
+    // Glowing table candle & two golden ale pint glasses
+    rect(25, 36, 2, 4, '#fff4d6');
+    rect(25, 34, 2, 2, '#ffd885');
+    rect(18, 37, 3, 4, '#e09a38');
+    rect(18, 36, 3, 1, '#fff4d6');
+    rect(31, 37, 3, 4, '#e09a38');
+    rect(31, 36, 3, 1, '#fff4d6');
+    // Striped racing-green & cream Soho café umbrella canopy
+    poly([[3, 21], [26, 7], [49, 21]], '#193b2e', ink);
+    poly([[12, 21], [26, 7], [38, 21]], '#f0e6d2', ink);
+    poly([[20, 21], [26, 7], [32, 21]], '#7d2230', ink);
+    rect(3, 21, 46, 3, ink);
+    for (let sx = 4; sx < 46; sx += 8) {
+      rect(sx, 21, 4, 2, '#193b2e');
+      rect(sx + 4, 21, 4, 2, '#f0e6d2');
+    }
+    // Gold umbrella finial
+    rect(25, 4, 2, 4, '#ffd885');
+  });
+
+  // London plane tree with mottled bark & deep-green/amber dusk foliage.
   const planeTree = prop(88, 116, [18, 10], g => {
     const { rect, line, cluster, shadow, p, ink } = g;
     shadow(45, 111, 32, 5);
@@ -252,6 +291,7 @@
     postBox,
     blackCab,
     londonLamp,
+    cafeTable,
     planeTree
   });
 })(window);

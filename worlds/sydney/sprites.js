@@ -1,4 +1,4 @@
-/* Bespoke Sydney foreground props built with StreetKit. */
+/* Bespoke Sydney coastal headland & harbourside props built with StreetKit. */
 (function (global) {
   'use strict';
 
@@ -72,16 +72,14 @@
     sign(48, 62, 'GELATO', '#c4583c', '#fff7e0', 1);
   });
 
-  // Circular Quay Ferry Wharf Sign & amber departure timetable board (NSW green & gold).
+  // Circular Quay Ferry info board & amber departure timetable (NSW green & gold).
   const ferrySign = prop(36, 70, [14, 8], g => {
     const { rect, frame, oval, sign, shadow, ink } = g;
     shadow(18, 66, 14, 3);
-    // Sandstone plinth & twin steel posts
     frame(8, 58, 20, 8, '#d9be98');
     rect(9, 59, 18, 2, '#fff7e0');
     rect(11, 20, 3, 39, '#233b56');
     rect(22, 20, 3, 39, '#233b56');
-    // Glowing amber ferry departure screen
     frame(4, 22, 28, 28, '#162333');
     rect(6, 24, 24, 4, '#247a4b');
     rect(8, 25, 16, 2, '#ffe594');
@@ -92,7 +90,6 @@
     rect(23, 37, 5, 2, '#7be3d2');
     rect(8, 42, 10, 2, '#ffe594');
     rect(23, 42, 5, 2, '#7be3d2');
-    // Iconic circular green-and-gold Sydney Ferry "F" badge on top
     oval(18, 11, 10, 10, ink);
     oval(18, 11, 9, 9, '#247a4b');
     oval(18, 11, 7, 7, '#f5c75d');
@@ -103,29 +100,24 @@
     sign(18, 49, 'FERRY', '#247a4b', '#ffe594', 1);
   });
 
-  // Harbour Cafe Table with sunlit turquoise-and-cream striped umbrella & flat white cups.
+  // Beachside striped umbrella & harbour bistro table with flat white cups.
   const cafeUmbrella = prop(74, 62, [44, 14], g => {
     const { rect, frame, poly, oval, shadow, ink } = g;
     shadow(37, 57, 30, 5);
-    // Left & right harbour bistro chairs
     frame(10, 42, 12, 14, '#2a7b8c');
     rect(11, 43, 10, 2, '#7be3d2');
     frame(52, 42, 12, 14, '#2a7b8c');
     rect(53, 43, 10, 2, '#7be3d2');
-    // Table pedestal & round sunlit tabletop
     rect(35, 36, 4, 20, '#233b56');
     rect(30, 54, 14, 3, ink);
     oval(37, 42, 18, 6, ink);
     oval(37, 41, 16, 5, '#f4ecdc');
-    // Flat white coffee cups & croissant plate
     rect(28, 37, 4, 4, '#fff7e0');
     rect(29, 38, 2, 1, '#6b472c');
     rect(43, 37, 4, 4, '#fff7e0');
     rect(44, 38, 2, 1, '#6b472c');
     rect(35, 39, 5, 2, '#e8a63c');
-    // Umbrella pole
     rect(36, 16, 2, 26, '#4a607a');
-    // Wide striped parasol canopy
     poly([[5, 22], [37, 6], [69, 22]], '#2a7b8c', ink);
     poly([[16, 22], [37, 6], [48, 22]], '#f4ecdc');
     poly([[28, 22], [37, 6], [37, 22]], '#2a7b8c');
@@ -142,15 +134,12 @@
   const sandstoneLamp = prop(28, 62, [10, 6], g => {
     const { rect, frame, poly, shadow, p, ink } = g;
     shadow(14, 59, 10, 2);
-    // Warm Sydney sandstone plinth
     frame(8, 49, 13, 10, p.stone);
     rect(9, 50, 11, 2, p.light);
     rect(17, 50, 3, 8, '#9e8564');
-    // Dark wrought-iron fluted post
     frame(12, 18, 5, 32, '#233b56');
     rect(13, 20, 1, 28, '#5a738f');
     rect(9, 20, 11, 2, ink);
-    // Warm glowing colonial harbour lantern
     frame(8, 7, 13, 12, '#ffe594');
     rect(10, 9, 4, 8, '#fff7e0');
     rect(14, 7, 1, 12, '#233b56');
@@ -158,44 +147,79 @@
     rect(13, 0, 3, 2, '#f5c75d');
   });
 
-  // Broad Australian Moreton Bay Fig / Eucalyptus tree with lush sunlit crown.
-  const figTree = prop(88, 116, [18, 10], g => {
+  // Broad Australian Moreton Bay Fig / Eucalyptus tree with buttressed trunk & sunlit crown.
+  const figTree = prop(92, 116, [18, 10], g => {
     const { rect, line, cluster, shadow, p, ink } = g;
-    shadow(45, 111, 32, 5);
-    // Gnarled buttressed fig trunk & spreading boughs
-    rect(39, 54, 10, 57, ink);
-    rect(40, 55, 8, 55, '#6e5c4c');
-    rect(41, 56, 3, 53, '#a8957e');
-    line(43, 66, 22, 46, ink, 3);
-    line(45, 66, 65, 44, ink, 3);
-    // Layered eucalyptus & Moreton Bay fig canopy
+    shadow(46, 111, 34, 5);
+    // Buttressed Moreton Bay fig root flare & trunk
+    rect(37, 98, 18, 13, ink);
+    rect(38, 99, 16, 11, '#6e5c4c');
+    rect(41, 54, 10, 56, ink);
+    rect(42, 55, 8, 54, '#6e5c4c');
+    rect(43, 56, 3, 52, '#a8957e');
+    line(45, 66, 22, 46, ink, 3);
+    line(47, 66, 68, 44, ink, 3);
     cluster(24, 44, 22, p.leaves, 13);
-    cluster(63, 43, 22, p.leaves, 29);
-    cluster(44, 32, 26, p.leaves, 41);
-    cluster(44, 50, 20, p.leaves, 53);
+    cluster(66, 43, 22, p.leaves, 29);
+    cluster(46, 31, 27, p.leaves, 41);
+    cluster(46, 50, 20, p.leaves, 53);
   });
 
   // Weathered timber harbour bollard with red-white lifebuoy & leaning Aussie surfboard.
   const pierPost = prop(38, 60, [20, 10], g => {
     const { rect, frame, oval, poly, shadow, ink } = g;
     shadow(19, 56, 16, 4);
-    // Leaning yellow-and-teal surfboard behind bollard
     poly([[24, 54], [32, 10], [36, 16], [30, 54]], '#f5c75d', ink);
     poly([[28, 48], [32, 16], [34, 18], [30, 48]], '#2a7b8c');
-    // Heavy weathered timber pier post with coiled mooring rope
     frame(10, 18, 12, 38, '#7a5940');
     rect(11, 19, 3, 36, '#b08660');
     rect(10, 16, 12, 3, '#c9a67d');
-    // Rope coils
     rect(9, 44, 14, 3, '#d9be98');
     rect(9, 48, 14, 3, '#bfa27a');
-    // Classic red-and-white harbour lifebuoy mounted on post
     oval(16, 31, 9, 9, ink);
     oval(16, 31, 8, 8, '#fff7e0');
     rect(14, 23, 4, 16, '#d43f35');
     rect(8, 29, 16, 4, '#d43f35');
     oval(16, 31, 4, 4, '#162333');
     oval(16, 31, 3, 3, '#7a5940');
+  });
+
+  // Coastal timber surfboard rack holding three colorful Sydney surfboards.
+  const surfRack = prop(50, 62, [36, 10], g => {
+    const { rect, frame, poly, shadow, ink } = g;
+    shadow(25, 58, 22, 4);
+    // Timber A-frame rack legs
+    frame(6, 32, 5, 26, '#876548');
+    frame(39, 32, 5, 26, '#876548');
+    rect(8, 36, 34, 3, ink);
+    rect(8, 37, 34, 1, '#c9a67d');
+    rect(8, 52, 34, 3, ink);
+    // Board 1: Sunlit gold with ocean stripe
+    poly([[12, 54], [15, 8], [19, 13], [18, 54]], '#f5c75d', ink);
+    rect(15, 18, 2, 32, '#1f64a8');
+    // Board 2: Coral-crimson with cream stripe
+    poly([[22, 54], [25, 5], [29, 10], [28, 54]], '#d95b43', ink);
+    rect(25, 16, 2, 34, '#fff7e0');
+    // Board 3: Pacific turquoise with gold fin stripe
+    poly([[32, 54], [35, 11], [39, 16], [38, 54]], '#369ea6', ink);
+    rect(35, 20, 2, 30, '#ffe594');
+    // Front crossbar
+    frame(7, 40, 36, 4, '#b88e65');
+  });
+
+  // Hawkesbury sandstone planter overflowing with crimson Australian waratahs.
+  const waratahBed = prop(52, 38, [40, 12], g => {
+    const { rect, block, cluster, shadow, p } = g;
+    shadow(26, 34, 24, 4);
+    block(4, 22, 38, 12, p.stone, '#8c7559', p.light, 6);
+    rect(8, 26, 30, 5, '#c4aa84');
+    for (let i = 0; i < 4; i++) {
+      cluster(11 + i * 9, 18, 8, p.leaves, i + 11);
+    }
+    // Bright crimson waratah & golden banksia blooms
+    cluster(13, 12, 5, ['#8c1d2c', '#c93241', '#e85654', '#ff8c7a', '#ffe594'], 3);
+    cluster(25, 10, 6, ['#8c1d2c', '#c93241', '#e85654', '#ff8c7a', '#ffe594'], 7);
+    cluster(37, 13, 5, ['#8c1d2c', '#c93241', '#e85654', '#ff8c7a', '#ffe594'], 13);
   });
 
   PC.WorldLayout.defineProps(PC.Worlds.sydney, {
@@ -206,6 +230,8 @@
     cafeUmbrella,
     sandstoneLamp,
     figTree,
-    pierPost
+    pierPost,
+    surfRack,
+    waratahBed
   });
 })(window);

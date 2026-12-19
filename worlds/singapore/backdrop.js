@@ -1,7 +1,10 @@
-/* Singapore Marina Bay tropical neon twilight panorama: Raffles Place CBD,
-   Esplanade ("Durian") Theaters, Marina Bay Sands & SkyPark, ArtScience Museum,
-   Gardens by the Bay Supertree Grove, Helix Bridge, Singapore Flyer base,
-   Marina Bay reflections, Peranakan shophouse terrace and Merlion Viewing Pier. */
+/* Singapore Gardens by the Bay Glowing Supertree Park & Elevated Skywalk Amphitheater:
+   Electric tropical twilight sky, Raffles Place CBD skyline, Cloud Forest & Flower Dome
+   glass conservatories, Marina Bay Sands & cantilevered SkyPark, ArtScience Museum lotus,
+   Singapore Flyer A-frame & terminal, right-midground diagonal Marina Bay crescent cove
+   with spouting Merlion promontory, 3 colossal glowing Supertrees rising straight from
+   the botanical park floor linked by the curving OCBC Skyway, and organic warm-teak
+   boardwalks winding around two glowing tropical Lotus & Koi ponds. */
 (function (global) {
   'use strict';
 
@@ -9,271 +12,90 @@
   const hash = PC.MathUtils.hash2D;
   const round = Math.round;
 
+  // Shared OCBC Skyway catenary height between the 3 colossal Supertrees (cx=190, 415, 680)
+  function skywayY(x) {
+    if (x <= 415) {
+      const u = Math.max(0, Math.min(1, (x - 190) / 225));
+      return 298 + (286 - 298) * u + Math.sin(u * Math.PI) * 20;
+    }
+    const u = Math.max(0, Math.min(1, (x - 415) / 265));
+    return 286 + (294 - 286) * u + Math.sin(u * Math.PI) * 20;
+  }
+
   function sky(g) {
     const { ctx, rect, cloud, oval, poly } = g;
-    // 10-band electric tropical twilight sky (midnight-teal zenith -> plum-violet -> coral-magenta horizon)
+    // 10-band electric tropical twilight sky (deep sapphire-violet zenith -> coral-magenta horizon)
     const bands = [
-      '#0a1026', '#111838', '#1c224d', '#2c2766', '#472e7a',
-      '#6b3785', '#944287', '#bf5280', '#e06c7a', '#f59278'
+      '#080d24', '#101738', '#1c2150', '#2f2669', '#4b2d7d',
+      '#703688', '#9a4188', '#c45180', '#e46c78', '#f59076'
     ];
     for (let i = 0; i < bands.length; i++) {
-      const h = (i === bands.length - 1) ? 185 : 20;
+      const h = (i === bands.length - 1) ? 210 : 20;
       rect(0, i * 19, 1280, h, bands[i]);
       if (i > 0) PC.DrawUtils.drawDitherSeam(ctx, 0, i * 19 - 4, 1280, 4, bands[i], 0.52);
     }
-    // Crisp twilight stars across the upper midnight-indigo sky
-    for (let i = 0; i < 95; i++) {
+    // Crisp twilight stars across upper indigo-sapphire sky
+    for (let i = 0; i < 98; i++) {
       const sx = round(hash(i, 11) * 1274) + 3;
       const sy = round(hash(i, 29) * 116) + 5;
       const bright = hash(i, 53);
       rect(sx, sy, 1, 1, bright > 0.72 ? '#ffffff' : (bright > 0.35 ? '#c7e8ff' : '#f5b8e0'));
       if (bright > 0.88) {
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha = 0.48;
         rect(sx - 1, sy, 3, 1, '#9ce8ff');
         rect(sx, sy - 1, 1, 3, '#9ce8ff');
         ctx.globalAlpha = 1;
       }
     }
     // Luminous tropical crescent moon & twilight halo
-    PC.SkyWaterKit.drawCelestialGlow(ctx, 186, 52, [
+    PC.SkyWaterKit.drawCelestialGlow(ctx, 158, 48, [
       { rx: 64, ry: 44, col: '#f59278', alpha: 0.14 },
       { rx: 36, ry: 28, col: '#ffd1eb', alpha: 0.18 },
-      { rx: 20, ry: 18, col: '#fff5e0', alpha: 0.24 }
+      { rx: 20, ry: 18, col: '#fff5e0', alpha: 0.26 }
     ]);
-    oval(186, 52, 11, 11, '#fff5d6');
-    oval(191, 49, 9, 9, '#1c224d');
+    oval(158, 48, 11, 11, '#fff5d6');
+    oval(163, 45, 9, 9, '#1c2150');
 
-    // Glowing coral-violet twilight clouds drifting above Marina Bay
+    // Drifting coral-violet twilight clouds above the Supertrees & bayfront
     const twilightCloud = ['#4d3169', '#a64d80', '#f59c87'];
     const placements = [
-      [88, 64, 68], [276, 52, 74], [492, 46, 82], [728, 62, 86],
-      [942, 48, 72], [1160, 56, 70]
+      [78, 62, 62], [292, 48, 72], [516, 44, 78],
+      [784, 58, 82], [984, 46, 70], [1202, 56, 62]
     ];
     for (let i = 0; i < placements.length; i++) {
       cloud(placements[i][0], placements[i][1], placements[i][2], twilightCloud, placements[i][0]);
     }
 
-    // Distant twilight urban horizon ridge & glowing city haze behind Marina Bay
+    // Distant twilight urban horizon ridge & tropical canopy haze behind the park
     poly([
-      [0, 252], [160, 240], [320, 250], [580, 256], [840, 248],
-      [1080, 252], [1280, 244], [1280, 358], [0, 358]
-    ], '#202647');
-    for (let x = 0; x < 1280; x += 22) {
-      const h = 14 + Math.floor(hash(x, 37) * 34);
-      rect(x, 266 - h, 18, h + 92, x % 44 === 0 ? '#181e3b' : '#252a4f');
-      if (hash(x, 61) > 0.55) {
-        rect(x + 4, 270 - h, 2, 3, '#ffd285');
-        rect(x + 10, 276 - h, 2, 3, '#3de0c8');
+      [0, 272], [180, 258], [380, 266], [620, 268], [880, 264],
+      [1120, 262], [1280, 256], [1280, 396], [0, 396]
+    ], '#1c2345');
+    for (let x = 0; x < 1280; x += 24) {
+      const h = 14 + Math.floor(hash(x, 37) * 32);
+      rect(x, 286 - h, 20, h + 110, x % 48 === 0 ? '#161d3a' : '#23294d');
+      if (hash(x, 61) > 0.56) {
+        rect(x + 4, 290 - h, 2, 3, '#ffd285');
+        rect(x + 11, 298 - h, 2, 3, '#3de0c8');
       }
     }
   }
 
-  function marinaBay(g) {
-    const { rect, ctx, line } = g;
-    // Deep cyan-emerald-sapphire Marina Bay twilight water (y=356..490)
-    const bands = [
-      '#0d253d', '#10314c', '#143d59', '#174966',
-      '#15425e', '#11354f', '#0e2940', '#0a1e30'
-    ];
-    for (let y = 356; y <= 490; y++) {
-      const idx = Math.min(bands.length - 1, Math.floor((y - 356) / 17));
-      rect(0, y, 1280, 1, bands[idx]);
-      if (idx > 0 && (y - 356) % 17 < 5) {
-        for (let x = 0; x < 1280; x += 22) {
-          if (hash(x, y) < 0.46) rect(x, y, 13, 1, bands[idx - 1]);
-        }
-      }
-    }
-    // Fine twilight water ripple texture
-    for (let i = 0; i < 1600; i++) {
-      const x = round(hash(i, 71) * 1280);
-      const y = 360 + round(hash(i, 23) * 124);
-      ctx.globalAlpha = i % 3 ? 0.22 : 0.14;
-      rect(x, y, 4 + (i % 16), 1, i % 2 ? '#29728f' : '#081524');
-    }
-    // Vibrant neon skyscraper & landmark reflections in Marina Bay
-    for (let i = 0; i < 130; i++) {
-      const y = 362 + round(hash(i, 31) * 116);
-      // Raffles Place CBD gold & cyan shimmer
-      ctx.globalAlpha = 0.34;
-      rect(110 + round((hash(i, 5) - 0.5) * 190), y, 6 + (i % 12), 2, i % 3 ? '#ffcf73' : '#3de0c8');
-      // Marina Bay Sands warm gold & cyan triple-tower reflections
-      ctx.globalAlpha = 0.38;
-      rect(390 + round((hash(i, 7) - 0.5) * 44), y, 8 + (i % 14), 2, i % 2 ? '#ffe08a' : '#45e6d0');
-      rect(482 + round((hash(i, 13) - 0.5) * 44), y, 8 + (i % 14), 2, i % 2 ? '#ffe08a' : '#ff7ec4');
-      rect(574 + round((hash(i, 17) - 0.5) * 44), y, 8 + (i % 14), 2, i % 2 ? '#ffe08a' : '#45e6d0');
-      // ArtScience Museum crisp white lotus reflection
-      ctx.globalAlpha = 0.32;
-      rect(754 + round((hash(i, 19) - 0.5) * 120), y, 7 + (i % 12), 2, '#d9eef7');
-      // Supertree Grove & Helix Bridge electric orchid-magenta & teal reflections
-      ctx.globalAlpha = 0.42;
-      rect(968 + round((hash(i, 29) - 0.5) * 186), y, 6 + (i % 14), 2, i % 2 ? '#e856a8' : '#3de0c8');
-      // Singapore Flyer violet & gold wheel reflection
-      ctx.globalAlpha = 0.30;
-      rect(1150 + round((hash(i, 41) - 0.5) * 110), y, 5 + (i % 10), 2, i % 2 ? '#c47dff' : '#ffe08a');
-    }
-    // Deep seawall shadow & luminous cyan waterline sheen
-    ctx.globalAlpha = 0.52;
-    rect(0, 478, 1280, 10, '#07121f');
-    ctx.globalAlpha = 0.36;
-    for (let x = 0; x < 1280; x += 14) {
-      rect(x, 476 + (x % 3), 8, 1, '#3de0c8');
-    }
-    ctx.globalAlpha = 1;
-    line(0, 356, 1280, 356, '#f28c74');
+  function rafflesAndConservatories(g) {
+    const { ctx, rect, frame, block, poly, line, cluster, sign, p, ink } = g;
 
-    // Sleek waterfront granite boardwalk wall (y=486..514) with cyan LED strip
-    rect(0, 486, 1280, 28, '#36465e');
-    rect(0, 486, 1280, 2, '#101624');
-    rect(0, 488, 1280, 2, '#3de0c8');
-    for (let row = 0; row < 3; row++) {
-      const ry = 491 + row * 7;
-      const off = (row & 1) ? 16 : 0;
-      for (let x = -off; x < 1280; x += 32) {
-        rect(x, ry, 30, 6, (x + row * 7) % 64 === 0 ? '#5c708a' : '#4a5c75');
-        rect(x, ry, 30, 1, '#8ea2ba');
-        rect(x + 30, ry, 2, 6, '#232f42');
-      }
-    }
-  }
-
-  function orchidMosaic(g, cx, cy) {
-    const { rect, oval, poly, line, ink } = g;
-    // Modern Vanda Miss Joaquim orchid geometric mosaic medallion (cx=630, cy=648)
-    oval(cx, cy, 94, 38, '#101624');
-    oval(cx, cy, 90, 36, '#eef2f5');
-    oval(cx, cy, 82, 32, '#2b3c57');
-    oval(cx, cy, 78, 30, '#3d5270');
-    // 10 geometric bioluminescent teal & white spokes
-    for (let i = 0; i < 10; i++) {
-      const a = (Math.PI * 2 * i) / 10;
-      const x1 = cx + round(Math.cos(a) * 28);
-      const y1 = cy + round(Math.sin(a) * 11);
-      const x2 = cx + round(Math.cos(a) * 78);
-      const y2 = cy + round(Math.sin(a) * 30);
-      line(x1, y1, x2, y2, i % 2 ? '#3de0c8' : '#c9d3de', 2);
-      rect(x2 - 2, y2 - 1, 4, 2, '#eef2f5');
-    }
-    // 5-petal stylized Vanda Miss Joaquim orchid star in neon orchid-magenta & lilac
-    for (let i = 0; i < 5; i++) {
-      const a = -Math.PI * 0.5 + (Math.PI * 2 * i) / 5;
-      const aL = a - 0.36;
-      const aR = a + 0.36;
-      const tx = cx + round(Math.cos(a) * 56);
-      const ty = cy + round(Math.sin(a) * 22);
-      const lx = cx + round(Math.cos(aL) * 28);
-      const ly = cy + round(Math.sin(aL) * 11);
-      const rx = cx + round(Math.cos(aR) * 28);
-      const ry = cy + round(Math.sin(aR) * 11);
-      poly([[cx, cy], [lx, ly], [tx, ty], [rx, ry]], i % 2 ? '#e856a8' : '#c93888', ink);
-      const hx = cx + round(Math.cos(a) * 34);
-      const hy = cy + round(Math.sin(a) * 13);
-      rect(hx - 2, hy - 1, 4, 2, '#ffd1eb');
-    }
-    // Golden-amber orchid heart
-    oval(cx, cy, 16, 7, ink);
-    oval(cx, cy, 14, 6, '#f5c75d');
-    oval(cx, cy, 8, 3, '#ffeaa6');
-  }
-
-  function boardwalkAndPier(g) {
-    const { rect, frame, paving, shadow } = g;
-    paving(512);
-    // Sleek light-granite coping curb along Marina Bay seawall
-    rect(0, 504, 1280, 10, '#4a5c75');
-    rect(0, 504, 1280, 3, '#eef2f5');
-    for (let x = 0; x < 1280; x += 28) rect(x, 508, 26, 5, '#8a9db3');
-
-    // Warm teak timber Marina Bay waterfront deck band (y=514..544)
-    for (let y = 515; y < 543; y += 7) {
-      const off = ((y / 7) | 0) % 2 ? 12 : 0;
-      for (let x = -off; x < 1280; x += 24) {
-        const k = hash(x, y);
-        rect(x, y, 23, 6, k > 0.55 ? '#9c7450' : (k > 0.25 ? '#8a6443' : '#785538'));
-        rect(x, y, 22, 1, '#bf956b');
-      }
-    }
-    rect(0, 543, 1280, 3, '#2b3c57');
-    rect(0, 546, 1280, 2, '#3de0c8');
-
-    // Sleek architectural slate-and-teal promenade runner (y=578..598)
-    rect(0, 576, 1280, 2, '#1e2c42');
-    rect(0, 578, 1280, 20, '#5a6d85');
-    for (let row = 0; row < 4; row++) {
-      const ry = 578 + row * 5;
-      const off = (row & 1) ? 8 : 0;
-      for (let x = -off; x < 1280; x += 16) {
-        const k = hash(x, ry);
-        rect(x, ry, 15, 4, k > 0.5 ? '#6d829c' : '#4f627a');
-        rect(x, ry, 14, 1, '#98adc4');
-      }
-    }
-    // Glowing cyan architectural strip accents along the promenade
-    for (let x = 18; x < 1265; x += 48) {
-      if (x > 322 && x < 376) continue;
-      if (x > 515 && x < 745) continue;
-      rect(x, 587, 18, 2, '#3de0c8');
-    }
-    rect(0, 598, 1280, 2, '#c9d3de');
-    rect(0, 600, 1280, 2, '#23324a');
-
-    // Lower slate flagstone boardwalk terrace (y=674..720)
-    rect(0, 672, 1280, 3, '#26344a');
-    rect(0, 675, 1280, 2, '#c9d3de');
-    for (let y = 677; y < 720; y += 11) {
-      const off = ((y / 11) | 0) % 2 ? 12 : 0;
-      for (let x = -off; x < 1280; x += 24) {
-        const k = hash(x, y + 5);
-        rect(x, y, 23, 10, k > 0.5 ? '#75879c' : '#65778c');
-        rect(x, y, 22, 1, '#a8b9cc');
-      }
-    }
-
-    // Pedestrian crosswalk connecting Peranakan Shophouse Walk & Merlion Esplanade
-    for (let y = 550; y <= 686; y += 14) {
-      rect(332, y, 32, 7, '#eef2f5');
-      rect(332, y + 6, 32, 1, '#3d4c63');
-    }
-
-    // Vanda Miss Joaquim Orchid Mosaic Medallion at plaza center (cx=630, cy=648)
-    orchidMosaic(g, 630, 648);
-
-    // Central Merlion Viewing Pier cantilevered over Marina Bay (x=582..678, y=452..526)
-    shadow(632, 486, 56, 24);
-    frame(582, 452, 96, 74, '#eef2f5');
-    rect(584, 454, 92, 3, '#3de0c8');
-    // Warm recessed teak timber deck inset inside the concrete pier rim
-    for (let i = 0; i < 9; i++) {
-      rect(588, 459 + i * 7, 84, 6, i % 2 ? '#9c7450' : '#ad845d');
-      rect(588, 459 + i * 7, 84, 1, '#d1aa82');
-    }
-    // Sleek stainless-steel & cyan LED pier bollards
-    for (const x of [582, 676]) {
-      for (const y of [452, 484, 514]) {
-        frame(x - 4, y - 4, 9, 14, '#c9d3de');
-        rect(x - 3, y - 2, 7, 3, '#3de0c8');
-      }
-    }
-  }
-
-  function rafflesAndEsplanade(g) {
-    const { rect, frame, block, poly, oval, sign, ink } = g;
-    // Far-West Raffles Place CBD Skyscrapers (x=0..286, rising into twilight sky)
+    // Far-Left Raffles Place CBD neon skyscrapers rising behind the conservatories (x=0..162, y=75..370)
     const towers = [
-      [4, 134, 42, 222, '#243757', '#131f33', '#ffcf73'],
-      [48, 102, 48, 254, '#2d466b', '#17263d', '#3de0c8'],
-      [98, 76, 42, 280, '#1f3352', '#111d30', '#ffe594'],
-      [142, 128, 46, 228, '#32496e', '#1a2840', '#ff85c9'],
-      [190, 154, 44, 202, '#263b5c', '#142238', '#3de0c8'],
-      [236, 178, 46, 178, '#2b4266', '#16243b', '#ffcf73']
+      [0, 122, 36, 248, '#243757', '#131f33', '#ffcf73'],
+      [38, 78, 42, 292, '#2d466b', '#17263d', '#3de0c8'],
+      [82, 108, 38, 262, '#1f3352', '#111d30', '#ffe594'],
+      [122, 142, 38, 228, '#32496e', '#1a2840', '#ff85c9']
     ];
     for (let i = 0; i < towers.length; i++) {
       const [x, y, w, h, face, side, accent] = towers[i];
-      block(x, y, w, h, face, side, '#6585ad', 8);
-      // Glowing rooftop architectural neon crown
+      block(x, y, w, h, face, side, '#6585ad', 7);
       rect(x + 2, y + 2, w - 4, 3, accent);
-      // Illuminated office window grid
-      for (let wy = y + 10; wy < 330; wy += 9) {
+      for (let wy = y + 10; wy < 316; wy += 9) {
         for (let wx = x + 4; wx < x + w - 5; wx += 7) {
           const k = hash(wx, wy);
           if (k > 0.34) {
@@ -284,80 +106,139 @@
         }
       }
     }
-    // One Raffles Place spire & UOB Plaza stepped crown
-    rect(118, 58, 2, 20, '#eef2f5');
-    poly([[54, 102], [72, 86], [90, 102]], '#3de0c8', ink);
+    // One Raffles Place spire & UOB Plaza crown
+    rect(58, 58, 2, 22, '#eef2f5');
+    poly([[86, 108], [101, 92], [116, 108]], '#3de0c8', ink);
 
-    // Iconic Esplanade — Theatres on the Bay ("The Durian") twin spiky domes (x=136..286, y=286..356)
-    g.ctx.save();
-    g.ctx.beginPath();
-    g.ctx.rect(128, 284, 164, 72);
-    g.ctx.clip();
-    frame(130, 336, 160, 20, '#2b3c57');
-    rect(132, 338, 156, 4, '#c9d3de');
-    for (let dx = 0; dx < 2; dx++) {
-      const cx = dx === 0 ? 174 : 244;
-      const cy = 336;
-      const rx = 38;
-      const ry = 44;
-      // Warm glowing glass concert hall base inside the dome
-      oval(cx, cy, rx + 1, ry + 1, ink);
-      oval(cx, cy, rx, ry, '#283d59');
-      // Over 7,000 triangular aluminum sunshades rendered as crisp spiky silver-gold facets!
-      for (let row = 0; row < 7; row++) {
-        const py = cy - ry + 6 + row * 6;
-        const t = (cy - py) / ry;
-        const halfW = Math.floor(rx * Math.sqrt(Math.max(0, 1 - t * t)));
-        const step = 8;
-        const off = (row & 1) ? 4 : 0;
-        for (let px = cx - halfW + 2 + off; px < cx + halfW - 4; px += step) {
-          poly([[px, py + 4], [px + 3, py - 2], [px + 6, py + 4]],
-            (px + row) % 3 === 0 ? '#eef2f5' : '#cfd9e3', '#495e78');
-          rect(px + 2, py, 2, 2, '#ffe594');
-        }
-      }
-      // Trim bottom half below waterfront level cleanly
-      rect(cx - rx - 2, 336, rx * 2 + 4, 20, '#23344d');
-      // Glowing amber waterfront concert foyer glass along Esplanade base
-      for (let wx = cx - 28; wx <= cx + 22; wx += 10) {
-        rect(wx, 340, 7, 12, '#ffcf78');
-        rect(wx + 1, 341, 3, 10, '#fff5d6');
+    // Lush emerald background jungle canopy framing the conservatories
+    for (let x = 8; x <= 346; x += 26) {
+      cluster(x, 386 + (x % 3) * 4, 22 + (x % 9), p.leaves, x + 7);
+    }
+
+    // 1) Cloud Forest Conservatory (taller glowing ribbed glass biodome, x=14..174, y=242..394)
+    // Strictly clipped above y=394 so it sits cleanly grounded on land with ZERO oval bulge!
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(10, 236, 170, 158);
+    ctx.clip();
+    // Outer ink shell & glowing pale-cyan glass dome body
+    for (let dy = -146; dy <= 0; dy++) {
+      const t = dy / 146;
+      const span = round(78 * Math.sqrt(Math.max(0, 1 - t * t)));
+      const y = 394 + dy;
+      rect(92 - span - 2, y, span * 2 + 4, 1, ink);
+      const col = dy < -95 ? '#d8f4fc' : (dy < -48 ? '#9ed9eb' : '#58a8c7');
+      rect(92 - span, y, span * 2, 1, col);
+      // Sunlit / moonlit western glass highlight
+      if (span > 16) rect(92 - span + 3, y, round(span * 0.55), 1, dy < -60 ? '#f2fcff' : '#c4edf7');
+    }
+    // Silhouetted misty Cloud Mountain & waterfall glowing softly inside the dome!
+    poly([[54, 394], [68, 304], [88, 282], [106, 302], [124, 394]], '#1b594b');
+    rect(82, 294, 8, 98, '#8ef7eb');
+    rect(84, 296, 4, 96, '#ffffff');
+    // Curved white-and-cyan structural gridshell ribs arcing cleanly to apex (92, 248)
+    for (let r = -3; r <= 3; r++) {
+      let prevX = 92 + r * 22;
+      let prevY = 394;
+      for (let step = 1; step <= 14; step++) {
+        const u = step / 14;
+        const angle = u * Math.PI * 0.5;
+        const nx = round(92 + r * 22 * Math.cos(angle));
+        const ny = round(394 - 146 * Math.sin(angle));
+        line(prevX, prevY, nx, ny, Math.abs(r) <= 1 ? '#eef9ff' : '#2e5573', 1);
+        prevX = nx;
+        prevY = ny;
       }
     }
-    g.ctx.restore();
-    sign(209, 340, 'ESPLANADE', '#101624', '#ffe594', 1);
+    // Horizontal curved glass-panel mullion bands
+    for (let hy = 276; hy <= 376; hy += 20) {
+      const t = (hy - 394) / 146;
+      const span = round(78 * Math.sqrt(Math.max(0, 1 - t * t)));
+      rect(92 - span, hy, span * 2, 1, '#396887');
+      rect(92 - span + 2, hy + 1, span * 2 - 4, 1, '#c8f5ff');
+    }
+    ctx.restore();
+
+    // 2) Flower Dome Conservatory (sweeping wide white-and-cyan ribbed glass shell, x=142..334, y=306..400)
+    // Strictly clipped above y=400 — ZERO oval bulge!
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(138, 302, 200, 98);
+    ctx.clip();
+    for (let dy = -92; dy <= 0; dy++) {
+      const t = dy / 92;
+      const span = round(94 * Math.sqrt(Math.max(0, 1 - t * t)));
+      const y = 400 + dy;
+      rect(238 - span - 2, y, span * 2 + 4, 1, ink);
+      const col = dy < -56 ? '#e2f6fc' : (dy < -24 ? '#a9deed' : '#65b4cf');
+      rect(238 - span, y, span * 2, 1, col);
+      // Warm golden-orchid botanical exhibition glow inside lower glass bays
+      if (dy > -26 && span > 20) {
+        rect(238 - span + 10, y, span * 2 - 20, 1, dy > -14 ? '#ffd485' : '#85e6d9');
+      }
+    }
+    // Fanning white-and-steel architectural ribs from apex (238, 308)
+    for (let r = -4; r <= 4; r++) {
+      let prevX = 238 + r * 22;
+      let prevY = 400;
+      for (let step = 1; step <= 12; step++) {
+        const u = step / 12;
+        const angle = u * Math.PI * 0.5;
+        const nx = round(238 + r * 22 * Math.cos(angle));
+        const ny = round(400 - 92 * Math.sin(angle));
+        line(prevX, prevY, nx, ny, r % 2 === 0 ? '#ffffff' : '#2e5775', 1);
+        prevX = nx;
+        prevY = ny;
+      }
+    }
+    for (let hy = 330; hy <= 386; hy += 18) {
+      const t = (hy - 400) / 92;
+      const span = round(94 * Math.sqrt(Math.max(0, 1 - t * t)));
+      rect(238 - span, hy, span * 2, 1, '#396887');
+      rect(238 - span + 3, hy + 1, span * 2 - 6, 1, '#d9f8ff');
+    }
+    ctx.restore();
+
+    // Solid grounded architectural stone plinth & glowing foyer terrace for both Conservatories
+    frame(14, 388, 320, 16, '#2b3c57');
+    rect(16, 390, 316, 3, '#eef2f5');
+    rect(16, 394, 316, 2, '#3de0c8');
+    for (let wx = 26; wx <= 316; wx += 18) {
+      rect(wx, 397, 10, 5, wx % 36 === 26 ? '#ffe38f' : '#52ebdc');
+    }
+    sign(82, 384, 'CLOUD FOREST', '#101624', '#8ef7eb', 1);
   }
 
   function marinaBaySands(g) {
     const { rect, frame, poly, line, sign, ink } = g;
-    // Iconic Marina Bay Sands: 3 curved angled glass towers (cx=392, 484, 576) + SkyPark boat crown!
-    const towers = [392, 484, 576];
+    // Center-Right Hero Marina Bay Sands (x=460..890, y=95..385): 3 curved towers + cantilevered SkyPark!
+    const towers = [558, 652, 746];
     for (let t = 0; t < towers.length; t++) {
       const cx = towers[t];
-      // Sleek curved A-frame tower silhouette tapering gracefully toward SkyPark (y=138..356)
+      // Sweeping curved angled A-frame tower silhouette tapering toward SkyPark (y=138..385)
       poly([
-        [cx - 34, 356], [cx - 24, 240], [cx - 19, 138],
-        [cx + 19, 138], [cx + 24, 240], [cx + 34, 356]
-      ], '#263b5c', ink);
-      // Sunlit / twilight-lit left glass facade highlight
+        [cx - 36, 385], [cx - 25, 254], [cx - 19, 138],
+        [cx + 19, 138], [cx + 25, 254], [cx + 36, 385]
+      ], '#243959', ink);
+      // Twilight-lit western glass facade highlight
       poly([
-        [cx - 32, 356], [cx - 22, 240], [cx - 17, 138],
-        [cx - 3, 138], [cx - 4, 356]
+        [cx - 34, 385], [cx - 23, 254], [cx - 17, 138],
+        [cx - 3, 138], [cx - 4, 385]
       ], '#3c5882');
-      // Dramatic central architectural canyon notch at the lower half of each tower
+      // Dramatic central architectural canyon notch at lower half of each tower
       poly([
-        [cx - 8, 356], [cx - 4, 266], [cx + 4, 266], [cx + 8, 356]
+        [cx - 9, 385], [cx - 4, 276], [cx + 4, 276], [cx + 9, 385]
       ], '#121c2e', ink);
-      // Vertical structural glass fins
-      line(cx - 18, 138, cx - 32, 356, '#9cb5d1', 1);
-      line(cx + 18, 138, cx + 32, 356, '#152338', 1);
-      line(cx, 138, cx, 264, '#3de0c8', 1);
-      // Glowing warm amber hotel room ribbons & cyan atrium windows
-      for (let wy = 148; wy <= 324; wy += 9) {
-        const u = (wy - 138) / (356 - 138);
-        const halfW = round(16 + u * 13);
+      // Crisp structural glass fins
+      line(cx - 18, 138, cx - 34, 385, '#9cb5d1', 1);
+      line(cx + 18, 138, cx + 34, 385, '#152338', 1);
+      line(cx, 138, cx, 274, '#3de0c8', 1);
+      // Warm amber hotel room ribbons & cyan atrium windows
+      for (let wy = 148; wy <= 354; wy += 9) {
+        const u = (wy - 138) / (385 - 138);
+        const halfW = round(16 + u * 15);
         for (let wx = cx - halfW + 2; wx <= cx + halfW - 6; wx += 6) {
-          if (wy > 264 && Math.abs(wx - cx) < 7) continue;
+          if (wy > 274 && Math.abs(wx - cx) < 8) continue;
           const k = hash(wx + t * 19, wy);
           if (k > 0.24) {
             rect(wx, wy, 4, 5, k > 0.65 ? '#ffe38f' : (k > 0.4 ? '#ffbe66' : '#52ebdc'));
@@ -368,280 +249,571 @@
       }
     }
 
-    // Legendary Sands SkyPark cantilevered boat-shaped deck crowning all 3 towers (x=312..656, y=106..140)
-    // Dramatic cantilevered prow extending far west past Tower 1 (x=312..366)
+    // Legendary Sands SkyPark cantilevered boat-shaped deck crowning all 3 towers (x=468..838, y=104..140)
     poly([
-      [312, 114], [368, 110], [648, 110], [656, 120],
-      [642, 138], [362, 138], [318, 126]
+      [468, 114], [526, 108], [826, 108], [838, 120],
+      [822, 138], [522, 138], [474, 126]
     ], '#eef2f5', ink);
-    // Underside steel hull shadow
+    // Shaded steel hull underside
     poly([
-      [318, 126], [362, 138], [642, 138], [652, 126], [358, 126]
-    ], '#70849e');
-    // Glowing turquoise Infinity Pool waterline stripe running along the upper deck!
-    rect(348, 113, 294, 4, '#3de0c8');
-    rect(354, 114, 282, 2, '#b0fff5');
-    // Warm golden observation-deck lounge lights along the bow & parapet
-    for (let x = 322; x <= 644; x += 10) {
-      rect(x, 121, 5, 3, x < 370 ? '#ffe594' : '#ffcf78');
+      [474, 126], [522, 138], [822, 138], [834, 126], [518, 126]
+    ], '#6e839e');
+    // Glowing turquoise Infinity Pool waterline stripe running across the SkyPark!
+    rect(508, 112, 312, 4, '#3de0c8');
+    rect(516, 113, 296, 2, '#b8fff6');
+    // Warm golden sky-bar & observation deck lights along bow & parapet
+    for (let x = 478; x <= 824; x += 10) {
+      rect(x, 121, 5, 3, x < 532 ? '#ffe594' : '#ffcf78');
     }
-    // Tiny silhouetted tropical rooftop palms & sky-bar cabanas atop SkyPark!
-    for (let px = 382; px <= 616; px += 26) {
-      rect(px, 102, 2, 9, '#101624');
-      rect(px - 4, 99, 10, 3, '#1b4f3d');
-      rect(px - 2, 97, 6, 2, '#44a377');
+    // Tiny silhouetted tropical rooftop palms crowning the SkyPark!
+    for (let px = 540; px <= 796; px += 28) {
+      rect(px, 99, 2, 10, '#101624');
+      rect(px - 5, 96, 12, 3, '#1b4f3d');
+      rect(px - 3, 94, 8, 2, '#44a377');
     }
 
-    // Waterfront Event Plaza & glowing white glass Marina Bay Pavilions along base (y=328..356)
-    frame(324, 334, 326, 22, '#2b3c57');
-    rect(326, 336, 322, 3, '#eef2f5');
-    rect(326, 340, 322, 2, '#3de0c8');
-    // Faceted crystal Louis Vuitton / waterfront pavilion
-    poly([[336, 354], [346, 326], [376, 326], [386, 354]], '#eef2f5', ink);
-    rect(350, 334, 22, 16, '#ffe38f');
-    sign(484, 330, 'MARINA BAY SANDS', '#101624', '#ffe594', 1);
+    // Illuminated Marina Bay Sands podium base grounded neatly behind the botanical park
+    frame(492, 362, 336, 26, '#263854');
+    rect(494, 364, 332, 3, '#eef2f5');
+    rect(494, 368, 332, 2, '#3de0c8');
+    for (let wx = 504; wx <= 812; wx += 18) {
+      rect(wx, 373, 10, 10, wx % 36 === 0 ? '#ffe38f' : '#45e6d0');
+    }
+    sign(652, 356, 'MARINA BAY SANDS', '#101624', '#ffe594', 1);
   }
 
-  function artScienceMuseum(g) {
-    const { rect, poly, oval, sign, ink } = g;
-    // Tranquil reflecting lily pond base (x=666..844, y=336..356)
-    rect(666, 336, 178, 20, '#143d59');
-    rect(666, 336, 178, 2, '#3de0c8');
-    for (let x = 678; x <= 830; x += 18) {
-      oval(x, 348 + (x % 3), 5, 2, '#297558');
-      if (x % 36 === 6) rect(x - 1, 346, 2, 2, '#ff85c9');
+  function rightBayfrontCove(g) {
+    const { ctx, rect, frame, poly, oval, line, sign, ink } = g;
+
+    // 1) ArtScience Museum iconic 10-petal white lotus (x=890..1040, y=285..380)
+    const lcx = 965;
+    const baseY = 380;
+    // Tranquil reflecting lotus lily basin
+    rect(890, 366, 150, 16, '#143d59');
+    rect(890, 366, 150, 2, '#3de0c8');
+    for (let x = 900; x <= 1030; x += 16) {
+      oval(x, 374 + (x % 3), 4, 2, '#297558');
+      if (x % 32 === 4) rect(x - 1, 372, 2, 2, '#ff85c9');
     }
-
-    // Iconic white 10-petal open lotus sculpture of the ArtScience Museum (cx=754)
-    const cx = 754;
-    const baseY = 338;
-    // Recessed dark glass waist hovering above the lily pond
-    poly([[cx - 32, baseY], [cx - 42, 320], [cx + 42, 320], [cx + 32, baseY]], '#1c2f47', ink);
-    rect(cx - 24, 324, 48, 10, '#3de0c8');
-
-    // Back row outer petals fanning dramatically outward
+    // Recessed dark glass waist
+    poly([[lcx - 28, baseY - 2], [lcx - 36, 362], [lcx + 36, 362], [lcx + 28, baseY - 2]], '#1c2f47', ink);
+    rect(lcx - 20, 366, 40, 8, '#3de0c8');
+    // Back row outer petals
     const backPetals = [
-      [[cx - 36, 324], [cx - 84, 274], [cx - 62, 266], [cx - 20, 318]],
-      [[cx - 24, 322], [cx - 56, 248], [cx - 34, 244], [cx - 8, 316]],
-      [[cx + 24, 322], [cx + 56, 250], [cx + 34, 246], [cx + 8, 316]],
-      [[cx + 36, 324], [cx + 84, 276], [cx + 62, 268], [cx + 20, 318]]
+      [[lcx - 30, 364], [lcx - 74, 318], [lcx - 54, 310], [lcx - 16, 358]],
+      [[lcx - 20, 362], [lcx - 48, 294], [lcx - 28, 290], [lcx - 6, 356]],
+      [[lcx + 20, 362], [lcx + 48, 296], [lcx + 28, 292], [lcx + 6, 356]],
+      [[lcx + 30, 364], [lcx + 74, 320], [lcx + 54, 312], [lcx + 16, 358]]
     ];
     for (let i = 0; i < backPetals.length; i++) {
-      poly(backPetals[i], '#c9d6e3', ink);
+      poly(backPetals[i], '#c8d6e3', ink);
     }
-    // Front hero sculpted white concrete lotus fingers catching twilight glow
+    // Front hero gleaming white lotus petals
     const frontPetals = [
-      [[cx - 34, 326], [cx - 72, 286], [cx - 50, 278], [cx - 14, 324]],
-      [[cx - 18, 326], [cx - 34, 254], [cx - 12, 250], [cx, 324]],
-      [[cx - 4, 326], [cx - 8, 242], [cx + 14, 242], [cx + 14, 324]],
-      [[cx + 10, 326], [cx + 22, 256], [cx + 44, 260], [cx + 24, 324]],
-      [[cx + 22, 326], [cx + 54, 282], [cx + 74, 290], [cx + 34, 326]]
+      [[lcx - 28, 366], [lcx - 64, 328], [lcx - 44, 320], [lcx - 12, 364]],
+      [[lcx - 16, 366], [lcx - 30, 298], [lcx - 10, 294], [lcx, 364]],
+      [[lcx - 4, 366], [lcx - 8, 286], [lcx + 12, 286], [lcx + 12, 364]],
+      [[lcx + 8, 366], [lcx + 20, 300], [lcx + 40, 304], [lcx + 22, 364]],
+      [[lcx + 20, 366], [lcx + 48, 324], [lcx + 66, 332], [lcx + 30, 366]]
     ];
     for (let i = 0; i < frontPetals.length; i++) {
       const pts = frontPetals[i];
       poly(pts, '#eef2f5', ink);
-      // Subtle cyan-violet skylight oculus glint at each lotus petal tip
-      rect(pts[1][0] + 4, pts[1][1] + 2, 6, 2, i % 2 ? '#8ef7eb' : '#ffd1eb');
+      rect(pts[1][0] + 3, pts[1][1] + 2, 5, 2, i % 2 ? '#8ef7eb' : '#ffd1eb');
     }
-    // Bright lotus dish rim at waist
-    rect(cx - 40, 322, 80, 4, '#ffffff');
-    sign(cx, 342, 'ARTSCIENCE', '#101624', '#eef2f5', 1);
-  }
+    rect(lcx - 34, 362, 68, 3, '#ffffff');
+    sign(lcx, 366, 'ARTSCIENCE', '#101624', '#eef2f5', 1);
 
-  function drawSupertree(g, cx, topY, baseY, canopyW, trunkW) {
-    const { rect, poly, line, ink } = g;
-    // Tall tapered vertical-garden trunk wrapped in dark tropical emerald foliage
-    poly([
-      [cx - trunkW, baseY], [cx - round(trunkW * 0.65), topY + 26],
-      [cx + round(trunkW * 0.65), topY + 26], [cx + trunkW, baseY]
-    ], '#1b4f3d', ink);
-    // Glowing orchid-magenta & cyan bioluminescent trellis ribs climbing the trunk
-    line(cx - round(trunkW * 0.4), topY + 28, cx - round(trunkW * 0.7), baseY, '#e856a8', 1);
-    line(cx + round(trunkW * 0.4), topY + 28, cx + round(trunkW * 0.7), baseY, '#3de0c8', 1);
-    for (let y = topY + 34; y < baseY - 12; y += 14) {
-      rect(cx - 4, y, 8, 2, (y % 28 === 0) ? '#ff85c9' : '#3de0c8');
+    // 2) Far-Right Singapore Flyer Terminal & Angled Steel A-Frame Struts (cx=1140, cy=215, r=76 in effects.js!)
+    const fcx = 1140;
+    const fcy = 215;
+    frame(1078, 312, 194, 70, '#243754');
+    rect(1080, 314, 190, 4, '#eef2f5');
+    rect(1080, 319, 190, 2, '#e856a8');
+    for (let wx = 1090; wx <= 1256; wx += 16) {
+      rect(wx, 326, 10, 26, '#182942');
+      rect(wx + 1, 328, 8, 12, wx % 32 === 10 ? '#ffe38f' : '#52ebdc');
     }
-    // Dramatic flared trumpet-shaped futuristic Supertree steel canopy
-    poly([
-      [cx - canopyW, topY], [cx + canopyW, topY],
-      [cx + round(canopyW * 0.55), topY + 18],
-      [cx + round(trunkW * 0.7), topY + 32],
-      [cx - round(trunkW * 0.7), topY + 32],
-      [cx - round(canopyW * 0.55), topY + 18]
-    ], '#2c224a', ink);
-    // Bioluminescent orchid-magenta & cyan canopy ribs radiating outward
-    for (let i = -3; i <= 3; i++) {
-      const tx = cx + round((canopyW - 3) * (i / 3));
-      const bx = cx + round((trunkW * 0.5) * (i / 3));
-      line(tx, topY + 1, bx, topY + 30, i % 2 === 0 ? '#e856a8' : '#3de0c8', 1);
-    }
-    // Luminous crown rim & glowing orchid under-canopy
-    rect(cx - canopyW + 2, topY + 1, canopyW * 2 - 4, 3, '#ff85c9');
-    rect(cx - round(canopyW * 0.7), topY + 6, round(canopyW * 1.4), 3, '#3de0c8');
-  }
+    // Giant angled steel A-frame support legs rising cleanly to hub (1140, 215)
+    line(1100, 314, fcx - 2, fcy, ink, 6);
+    line(1101, 314, fcx - 1, fcy, '#cfd9e3', 3);
+    line(1180, 314, fcx + 2, fcy, ink, 6);
+    line(1179, 314, fcx + 1, fcy, '#cfd9e3', 3);
+    line(1114, 280, 1166, 280, '#8da2ba', 2);
+    sign(fcx, 366, 'FLYER', '#101624', '#ff85c9', 1);
 
-  function supertreesAndHelix(g) {
-    const { rect, poly, line, oval, sign, ink } = g;
-    // Flower Dome / Cloud Forest white glass conservatory shell peeking on the eastern edge (clipped at waterline)
-    g.ctx.save();
-    g.ctx.beginPath();
-    g.ctx.rect(1020, 304, 84, 52);
-    g.ctx.clip();
-    oval(1062, 336, 36, 28, ink);
-    oval(1062, 336, 35, 27, '#cfe3f0');
-    oval(1058, 334, 24, 18, '#eef6fc');
-    rect(1024, 338, 74, 18, '#182b42');
-    g.ctx.restore();
+    // 3) Glimmering Diagonal Crescent Cove of Marina Bay ONLY in right-midground (x=835..1280, y=380..512)!
+    const covePoly = [
+      [835, 380], [1280, 380], [1280, 514], [1155, 510],
+      [1040, 498], [948, 478], [888, 448], [852, 416]
+    ];
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(covePoly[0][0], covePoly[0][1]);
+    for (let i = 1; i < covePoly.length; i++) ctx.lineTo(covePoly[i][0], covePoly[i][1]);
+    ctx.closePath();
+    ctx.clip();
 
-    // 3 Towering Gardens by the Bay Supertrees
-    drawSupertree(g, 906, 166, 336, 32, 10);
-    drawSupertree(g, 1044, 170, 336, 30, 10);
-    drawSupertree(g, 978, 120, 336, 42, 13);
-
-    // Elevated OCBC Skyway glowing pedestrian bridge linking the 3 Supertrees
-    poly([[906, 238], [978, 246], [1044, 238], [1044, 244], [978, 252], [906, 244]], '#263854', ink);
-    line(908, 240, 978, 248, '#3de0c8', 2);
-    line(978, 248, 1042, 240, '#3de0c8', 2);
-    // Suspension cables from Supertree canopies down to the Skyway
-    line(922, 194, 938, 242, '#8da8c4', 1);
-    line(962, 152, 956, 245, '#8da8c4', 1);
-    line(994, 152, 1002, 245, '#8da8c4', 1);
-    line(1030, 198, 1018, 242, '#8da8c4', 1);
-
-    // Iconic Double-Helix Bridge skimming across the waterfront (x=834..1068, y=320..356)
-    rect(834, 344, 234, 12, '#1f2e45');
-    rect(834, 344, 234, 2, '#eef2f5');
-    // Intersecting DNA double-helix brushed-steel & glowing cyan/violet spirals
-    let px = 836, py1 = 332, py2 = 332;
-    for (let x = 842; x <= 1064; x += 6) {
-      const a = (x - 836) * 0.085;
-      const y1 = round(332 + Math.sin(a) * 11);
-      const y2 = round(332 - Math.sin(a) * 11);
-      line(px, py1, x, y1, '#3de0c8', 2);
-      line(px, py2, x, y2, '#c47dff', 2);
-      if ((x - 836) % 18 === 0) {
-        line(x, y1, x, y2, '#eef2f5', 1);
-      }
-      px = x; py1 = y1; py2 = y2;
-    }
-    sign(952, 343, 'HELIX BRIDGE', '#101624', '#3de0c8', 1);
-  }
-
-  function singaporeFlyerBase(g) {
-    const { rect, frame, line, sign, ink } = g;
-    // Far-East Singapore Flyer terminal & A-frame steel support struts (wheel rotates LIVE in effects.js!)
-    const cx = 1150, cy = 218;
-    // Modern illuminated Flyer terminal building along the bay edge
-    frame(1090, 304, 184, 52, '#243754');
-    rect(1092, 306, 180, 4, '#eef2f5');
-    rect(1092, 311, 180, 2, '#e856a8');
-    for (let wx = 1102; wx <= 1258; wx += 16) {
-      rect(wx, 318, 10, 26, '#182942');
-      rect(wx + 1, 320, 8, 12, wx % 32 === 6 ? '#ffe38f' : '#52ebdc');
-    }
-    // Giant angled steel A-frame support legs rising cleanly to the wheel hub at (1150, 218)
-    line(1112, 306, cx - 2, cy, ink, 6);
-    line(1113, 306, cx - 1, cy, '#cfd9e3', 3);
-    line(1188, 306, cx + 2, cy, ink, 6);
-    line(1187, 306, cx + 1, cy, '#cfd9e3', 3);
-    // Horizontal cross-strut stabilizing the Flyer A-frame
-    line(1126, 276, 1174, 276, '#8da2ba', 2);
-    sign(1150, 342, 'FLYER', '#101624', '#ff85c9', 1);
-  }
-
-  function peranakanTerrace(g) {
-    const { rect, frame, block, arch, awning, sign, shadow } = g;
-    // Heritage Peranakan Shophouse Terrace on far-left edge (x=-8..162, y=408..536)
-    shadow(84, 534, 96, 14);
-    block(-8, 410, 170, 124, '#56bfb5', '#2a6b65', '#eef2f5', 14);
-    // Terracotta barrel-tile roof lip & ornate Straits Chinese pink-and-gold plaster cornice
-    rect(0, 408, 164, 5, '#c94c4c');
-    rect(0, 414, 162, 6, '#f4ecd8');
-    for (let x = 8; x < 156; x += 16) {
-      rect(x, 415, 10, 4, '#e856a8');
-      rect(x + 3, 416, 4, 2, '#ffe594');
-    }
-    // Upper Peranakan louvered timber shutter windows with pastel cream surrounds
-    for (const x of [20, 66, 112]) {
-      frame(x - 2, 424, 28, 34, '#f4ecd8');
-      frame(x + 2, 427, 20, 28, '#1b4f3d');
-      rect(x + 4, 429, 16, 24, '#ffcf78');
-      // Louvered shutter slats on either side
-      rect(x - 1, 428, 5, 26, '#e05a72');
-      rect(x + 20, 428, 5, 26, '#e05a72');
-      for (let sy = 431; sy < 452; sy += 4) {
-        rect(x, sy, 3, 1, '#f4ecd8');
-        rect(x + 21, sy, 3, 1, '#f4ecd8');
+    const waterBands = [
+      '#0d253d', '#10314c', '#143e5c', '#174b69',
+      '#154461', '#113752', '#0e2a42', '#0a1e30'
+    ];
+    for (let y = 380; y <= 514; y++) {
+      const idx = Math.min(waterBands.length - 1, Math.floor((y - 380) / 17));
+      rect(835, y, 445, 1, waterBands[idx]);
+      if (idx > 0 && (y - 380) % 17 < 4) {
+        for (let x = 835; x < 1280; x += 20) {
+          if (hash(x, y) < 0.45) rect(x, y, 12, 1, waterBands[idx - 1]);
+        }
       }
     }
-    // Hand-painted Peranakan ceramic tile frieze & glowing five-foot-way arched colonnade
-    rect(0, 462, 162, 6, '#f4ecd8');
-    for (let x = 6; x < 156; x += 12) {
-      rect(x, 463, 8, 4, (x % 24 === 6) ? '#2aa69c' : '#e856a8');
+    // Fine twilight cove water ripples
+    for (let i = 0; i < 620; i++) {
+      const rx = 840 + round(hash(i, 71) * 436);
+      const ry = 384 + round(hash(i, 23) * 124);
+      ctx.globalAlpha = i % 3 ? 0.24 : 0.14;
+      rect(rx, ry, 4 + (i % 14), 1, i % 2 ? '#2c7a96' : '#081524');
     }
-    for (const x of [34, 86, 136]) {
-      arch(x, 532, 36, 50, '#1e2c42', '#f4ecd8');
-      rect(x - 11, 496, 22, 32, '#ffe094');
-      rect(x - 1, 496, 2, 32, '#2b3c57');
+    // Vibrant ArtScience white-cyan & Flyer violet-gold neon reflections strictly inside the right cove
+    for (let i = 0; i < 84; i++) {
+      const ry = 386 + round(hash(i, 31) * 114);
+      ctx.globalAlpha = 0.34;
+      rect(962 + round((hash(i, 19) - 0.5) * 116), ry, 6 + (i % 12), 2, i % 2 ? '#d9f0fa' : '#3de0c8');
+      ctx.globalAlpha = 0.34;
+      rect(1144 + round((hash(i, 41) - 0.5) * 124), ry, 6 + (i % 12), 2, i % 2 ? '#c47dff' : '#ffe08a');
     }
-    awning(2, 470, 160, 13, '#2aa69c');
-    sign(44, 456, 'RAFFLES', '#101624', '#ffe594', 1);
-    sign(122, 456, 'KOPITIAM', '#c93888', '#eef2f5', 1);
-  }
+    ctx.globalAlpha = 1;
+    line(835, 381, 1280, 381, '#f28c74');
+    ctx.restore();
 
-  function merlionStatue(g) {
-    const { rect, frame, poly, oval, ink } = g;
-    // Iconic gleaming white Merlion Statue perched on the Merlion Viewing Pier edge!
-    // Mouth coordinates (634, 412) align exactly with the LIVE animated water arc in effects.js.
-    const cx = 614;
-    // Wave-carved white architectural concrete pedestal with glowing cyan uplights
-    frame(cx - 18, 448, 38, 18, '#c9d3de');
-    rect(cx - 16, 450, 34, 3, '#eef2f5');
-    rect(cx - 16, 456, 34, 4, '#3de0c8');
-    rect(cx - 14, 460, 30, 4, '#7e8fa3');
-    // Curved scaly fish tail sweeping up into a proud lion torso
+    // Organic curved stone shoreline embankment hugging the diagonal crescent cove
+    const shorePts = [
+      [835, 382], [852, 416], [888, 448], [948, 478],
+      [1040, 498], [1155, 510], [1280, 514]
+    ];
+    for (let i = 0; i < shorePts.length - 1; i++) {
+      const [x0, y0] = shorePts[i];
+      const [x1, y1] = shorePts[i + 1];
+      line(x0, y0 + 2, x1, y1 + 2, '#101624', 5);
+      line(x0, y0, x1, y1, '#7e8fa3', 3);
+      line(x0, y0 - 1, x1, y1 - 1, '#3de0c8', 1);
+    }
+
+    // 4) Curved Granite Merlion Promontory & Sculpted White Merlion Statue at (980, 455)!
+    // Promontory jutting gracefully into the crescent cove
+    oval(980, 472, 34, 15, ink);
+    oval(980, 471, 32, 13, '#5c6e85');
+    oval(980, 468, 29, 10, '#c9d3de');
+    oval(980, 466, 24, 7, '#eef2f5');
+    // Glowing cyan architectural cove accent ring around promontory base
+    line(952, 472, 1008, 472, '#3de0c8', 2);
+
+    // Sculpted gleaming white Merlion Statue perched at (980, 455) facing right!
+    // Open fountain mouth sits at (998, 422), synced with the LIVE sparkling water arc in effects.js!
+    const mcx = 980;
+    frame(mcx - 16, 450, 34, 16, '#c9d3de');
+    rect(mcx - 14, 452, 30, 3, '#eef2f5');
+    rect(mcx - 14, 457, 30, 3, '#3de0c8');
+    rect(mcx - 12, 461, 26, 3, '#7e8fa3');
+    // Curved scaly fish tail sweeping up into lion chest
     poly([
-      [cx - 12, 448], [cx - 16, 434], [cx - 10, 412], [cx + 8, 408],
-      [cx + 16, 424], [cx + 12, 440], [cx + 18, 448]
+      [mcx - 11, 450], [mcx - 14, 438], [mcx - 9, 419], [mcx + 7, 416],
+      [mcx + 14, 429], [mcx + 10, 443], [mcx + 15, 450]
     ], '#eef2f5', ink);
-    // Cool slate shading & carved fish-scale bands on body
-    poly([[cx - 10, 447], [cx - 13, 434], [cx - 8, 418], [cx - 1, 447]], '#b8c7d9');
-    rect(cx - 6, 430, 14, 2, '#9fb0c4');
-    rect(cx - 4, 436, 14, 2, '#9fb0c4');
-    rect(cx - 6, 442, 16, 2, '#9fb0c4');
-    // Proud sculpted Lion Head & radiating mane facing right over Marina Bay
-    oval(cx + 2, 406, 13, 13, ink);
-    oval(cx + 2, 406, 12, 12, '#eef2f5');
-    // Sculpted mane tufts along the back of the head
-    poly([[cx - 11, 398], [cx - 15, 406], [cx - 11, 414], [cx - 3, 410], [cx - 3, 400]], '#cfd9e3', ink);
-    // Snout, eye & open fountain mouth at (634, 412)
-    rect(cx + 8, 401, 3, 3, '#101624');
-    poly([[cx + 10, 405], [cx + 21, 408], [cx + 20, 415], [cx + 9, 414]], '#eef2f5', ink);
-    rect(cx + 17, 410, 4, 3, '#3de0c8');
+    poly([[mcx - 9, 449], [mcx - 11, 438], [mcx - 7, 424], [mcx - 1, 449]], '#b8c7d9');
+    rect(mcx - 5, 434, 12, 2, '#9fb0c4');
+    rect(mcx - 3, 440, 12, 2, '#9fb0c4');
+    rect(mcx - 5, 445, 14, 2, '#9fb0c4');
+    // Proud Lion Head & radiating mane facing right into Marina Bay cove
+    oval(mcx + 2, 416, 12, 12, ink);
+    oval(mcx + 2, 416, 11, 11, '#eef2f5');
+    poly([[mcx - 10, 409], [mcx - 14, 416], [mcx - 10, 423], [mcx - 3, 420], [mcx - 3, 411]], '#cfd9e3', ink);
+    rect(mcx + 7, 411, 3, 3, '#101624');
+    poly([[mcx + 9, 415], [mcx + 19, 418], [mcx + 18, 425], [mcx + 8, 424]], '#eef2f5', ink);
+    rect(mcx + 15, 420, 4, 3, '#3de0c8');
+  }
+
+  function drawTeakPlanks(g, x0, y0, w, h) {
+    const { rect } = g;
+    rect(x0, y0, w, h, '#69492e');
+    for (let y = y0 + 1; y < y0 + h - 1; y += 6) {
+      const row = ((y - y0) / 6) | 0;
+      const off = (row & 1) ? 14 : 0;
+      for (let x = x0 - off; x < x0 + w; x += 28) {
+        const sx = Math.max(x0 + 1, x);
+        const ex = Math.min(x0 + w - 1, x + 27);
+        if (ex <= sx) continue;
+        const k = hash(x, y);
+        rect(sx, y, ex - sx, 5, k > 0.6 ? '#a87d56' : (k > 0.28 ? '#946c48' : '#825d3d'));
+        rect(sx, y, ex - sx, 1, '#c99e75');
+      }
+    }
+  }
+
+  function drawGraniteTerrace(g, x0, y0, w, h) {
+    const { rect } = g;
+    rect(x0, y0, w, h, '#48586e');
+    for (let y = y0 + 1; y < y0 + h - 1; y += 11) {
+      const row = ((y - y0) / 11) | 0;
+      const off = (row & 1) ? 12 : 0;
+      for (let x = x0 - off; x < x0 + w; x += 24) {
+        const sx = Math.max(x0 + 1, x);
+        const ex = Math.min(x0 + w - 1, x + 23);
+        if (ex <= sx) continue;
+        const k = hash(x + 3, y + 7);
+        rect(sx, y, ex - sx, 10, k > 0.6 ? '#99abc0' : (k > 0.25 ? '#8698ad' : '#74879c'));
+        rect(sx, y, ex - sx, 1, '#c5d3e0');
+      }
+    }
+  }
+
+  function botanicalParkGrounds(g) {
+    const { rect, poly, line, cluster, p, ink } = g;
+
+    // 1) Lush terraced emerald tropical botanical park lawn across the entire left & midground (x=0..960, y=386..720)
+    // and curving smoothly beneath the right crescent cove shoreline (x=835..1280, y=506..720)
+    poly([
+      [0, 392], [838, 392], [856, 420], [892, 452], [950, 482],
+      [1040, 502], [1155, 512], [1280, 514], [1280, 720], [0, 720]
+    ], '#184734');
+    // Subtle terraced emerald grass bands & organic botanical turf dither
+    for (let y = 398; y < 720; y += 6) {
+      const maxX = y < 514 ? (y < 420 ? 842 : (y < 454 ? 884 : (y < 484 ? 944 : 1140))) : 1280;
+      const shade = y < 488 ? '#1e543d' : (y < 612 ? '#246348' : '#1b4f3a');
+      rect(0, y, maxX, 4, shade);
+      for (let x = (y % 12); x < maxX; x += 14) {
+        const k = hash(x, y);
+        if (k > 0.52) rect(x, y, 5, 2, k > 0.8 ? '#41966c' : '#2d7554');
+        else if (k < 0.16) rect(x, y + 1, 3, 2, '#102e24');
+      }
+    }
+
+    // Lush layered tropical rainforest canopy & fern beds grounding the conservatories & MBS behind the upper boardwalk (y=386..492)
+    for (let x = 14; x <= 840; x += 30) {
+      const jitter = round((hash(x, 19) - 0.5) * 14);
+      cluster(x, 424 + jitter, 24 + (x % 9), p.leaves, x + 3);
+      if (hash(x, 43) > 0.55) {
+        cluster(x + 8, 454 + (x % 7), 16, p.leaves, x + 17);
+      }
+    }
+    // Lower lush garden verge just north of the upper boardwalk (y=462..492) with glowing orchid accents
+    for (let x = 22; x <= 832; x += 42) {
+      cluster(x, 474 + (x % 5), 14, p.leaves, x + 29);
+      if (hash(x, 77) > 0.45) {
+        cluster(x + 6, 478, 7, p.flowers, x + 41);
+      }
+    }
+    // Lush tropical bank hugging the diagonal cove shoreline between park & water (x=838..946, y=418..514)
+    const coveBanks = [[854, 444, 18], [878, 468, 17], [912, 488, 16], [858, 496, 15]];
+    for (let i = 0; i < coveBanks.length; i++) {
+      cluster(coveBanks[i][0], coveBanks[i][1], coveBanks[i][2], p.leaves, 90 + i * 11);
+      cluster(coveBanks[i][0] + 4, coveBanks[i][1] + 2, 7, p.flowers, 130 + i * 7);
+    }
+
+    // 2) Organic Warm-Teak Timber Boardwalks & Light-Granite Garden Paths matching walkableZones!
+    // Left Satay by the Bay Hawker Lawn (light granite garden courtyard, x=14..174, y=526..618)
+    drawGraniteTerrace(g, 14, 526, 160, 92);
+    rect(14, 526, 160, 2, '#d4e0eb');
+    rect(172, 526, 3, 92, '#c5d3e0');
+
+    // Central Supertree Amphitheater Boardwalk (wide organic warm-teak timber deck, x=400..632, y=526..618)
+    rect(398, 526, 236, 92, '#c5d3e0');
+    drawTeakPlanks(g, 402, 526, 228, 92);
+    // Subtle geometric timber-and-cyan amphitheater accent strips (NO circular medallion!)
+    for (let y = 540; y <= 602; y += 20) {
+      rect(406, y, 220, 1, '#5e4028');
+    }
+    rect(403, 528, 3, 88, '#3de0c8');
+    rect(626, 528, 3, 88, '#3de0c8');
+
+    // Upper Supertree Garden Walk (warm-teak elevated boardwalk passing right beneath the 3 colossal Supertrees!)
+    rect(14, 490, 828, 46, '#23324a');
+    rect(14, 490, 828, 2, '#d4e0eb');
+    drawTeakPlanks(g, 16, 492, 824, 42);
+    rect(16, 534, 824, 2, '#c5d3e0');
+    // Soft glowing cyan architectural boardwalk edge dots along upper walk
+    for (let x = 28; x < 832; x += 36) {
+      rect(x, 493, 8, 2, '#3de0c8');
+      rect(x + 16, 531, 8, 2, '#3de0c8');
+    }
+
+    // Right Merlion Cove & Flyer Terrace (curved bayfront light-granite terrace, x=848..1268, y=514..710)
+    drawGraniteTerrace(g, 848, 514, 420, 196);
+    rect(848, 514, 420, 3, '#eef2f5');
+    rect(848, 517, 420, 2, '#3de0c8');
+    // Warm teak viewing inset strip overlooking the Merlion cove & Flyer
+    drawTeakPlanks(g, 864, 522, 388, 24);
+    rect(864, 546, 388, 2, '#c5d3e0');
+
+    // Sweeping Lower Botanical Promenade (x=14..1268, y=610..710) connecting the whole park!
+    drawGraniteTerrace(g, 14, 610, 1254, 100);
+    rect(14, 610, 1254, 2, '#d9e5f0');
+    // Continuous warm-teak garden promenade ribbon running through the center of the lower walk
+    rect(16, 624, 1248, 42, '#4a3320');
+    drawTeakPlanks(g, 16, 626, 1248, 38);
+    rect(16, 624, 1248, 2, '#c5d3e0');
+    rect(16, 664, 1248, 2, '#c5d3e0');
+    // Subtle glowing cyan & orchid-pink garden path uplight accents
+    for (let x = 32; x < 1250; x += 56) {
+      rect(x, 627, 10, 2, (x % 112 === 32) ? '#3de0c8' : '#ff85c9');
+      rect(x + 24, 661, 10, 2, (x % 112 === 32) ? '#ff85c9' : '#3de0c8');
+    }
+    // Clean timber-to-granite threshold trim where upper & central boardwalks meet lower promenade
+    line(402, 610, 630, 610, '#c99e75', 2);
+    line(16, 708, 1264, 708, ink, 2);
+  }
+
+  function drawLotusPond(g, cx, cy, rx, ry, seed) {
+    const { ctx, rect, oval, cluster, p, ink } = g;
+    // Soft mossy garden basin recessed cleanly into emerald turf
+    oval(cx, cy, rx + 8, ry + 5, '#123628');
+    oval(cx, cy, rx + 4, ry + 3, '#2d4554');
+    // Deep sapphire-emerald tropical pond water with multi-lobed organic contour
+    oval(cx, cy, rx, ry, ink);
+    oval(cx, cy, rx - 2, ry - 2, '#0d3145');
+    oval(cx - round(rx * 0.22), cy - 2, round(rx * 0.68), round(ry * 0.78), '#13465e');
+    oval(cx + round(rx * 0.24), cy + 2, round(rx * 0.62), round(ry * 0.72), '#16526b');
+    // Subtle luminous bioluminescent cyan underwater rim
+    ctx.globalAlpha = 0.42;
+    oval(cx, cy, rx - 5, ry - 5, '#3de0c8');
+    ctx.globalAlpha = 1;
+    oval(cx, cy + 1, rx - 9, ry - 8, '#103b52');
+    oval(cx + 6, cy - 2, round(rx * 0.54), round(ry * 0.56), '#175069');
+
+    // Pond surface reflection glints (orchid-magenta & cyan from overhead Supertrees!)
+    for (let i = 0; i < 24; i++) {
+      const px = cx + round((hash(i + seed, 11) - 0.5) * rx * 1.45);
+      const py = cy + round((hash(i + seed, 29) - 0.5) * ry * 1.35);
+      ctx.globalAlpha = 0.32;
+      rect(px, py, 5 + (i % 7), 1, i % 2 ? '#3de0c8' : '#ff85c9');
+    }
+    ctx.globalAlpha = 1;
+
+    // Natural mossy granite river boulders & emerald ferns framing the curved pond shore
+    const rocks = [
+      [-0.92, -0.45, 9, 5], [-0.72, -0.82, 8, 4], [0.78, -0.78, 9, 5], [0.94, -0.32, 8, 5],
+      [-0.86, 0.58, 9, 5], [-0.46, 0.88, 8, 4], [0.54, 0.86, 9, 5], [0.88, 0.54, 8, 5]
+    ];
+    for (let i = 0; i < rocks.length; i++) {
+      const bx = cx + round(rocks[i][0] * rx);
+      const by = cy + round(rocks[i][1] * ry);
+      oval(bx, by, rocks[i][2], rocks[i][3], ink);
+      oval(bx, by - 1, rocks[i][2] - 1, rocks[i][3] - 1, i % 2 ? '#607387' : '#788b9e');
+      rect(bx - 3, by - rocks[i][3] + 1, 5, 1, '#c9d6e3');
+      if (i % 2 === 0) cluster(bx + (i < 4 ? -4 : 4), by + 1, 6, p.leaves, seed + i * 9);
+    }
+
+    // Floating emerald lily pads & sacred pink/orchid lotus blossoms!
+    const pads = [
+      [-0.52, -0.22, 9, 4, true], [-0.34, 0.28, 10, 4, false], [-0.08, -0.42, 8, 3, true],
+      [0.24, 0.34, 10, 4, true], [0.48, -0.18, 9, 4, false], [0.62, 0.14, 8, 3, true]
+    ];
+    for (let i = 0; i < pads.length; i++) {
+      const lx = cx + round(pads[i][0] * rx);
+      const ly = cy + round(pads[i][1] * ry);
+      oval(lx, ly + 1, pads[i][2], pads[i][3], '#0a222e');
+      oval(lx, ly, pads[i][2], pads[i][3], '#1b5e43');
+      oval(lx - 1, ly - 1, pads[i][2] - 2, pads[i][3] - 1, '#338c62');
+      // Characteristic V-notch in lily pad
+      rect(lx + pads[i][2] - 3, ly, 3, 1, '#103b52');
+      if (pads[i][4]) {
+        // Glowing pink-and-gold sacred lotus flower perched on the pad
+        rect(lx - 3, ly - 4, 7, 3, '#e856a8');
+        rect(lx - 2, ly - 5, 5, 2, '#ff94cf');
+        rect(lx - 1, ly - 5, 3, 1, '#ffe594');
+      }
+    }
+  }
+
+  function lotusAndKoiPonds(g) {
+    // Left Tropical Lotus & Koi Pond (x=180..390, y=538..604) inside Island 1
+    drawLotusPond(g, 285, 571, 98, 29, 17);
+    // Center-Right Tropical Lotus & Koi Pond (x=640..840, y=536..598) inside Island 2
+    drawLotusPond(g, 740, 568, 94, 28, 53);
+  }
+
+  function drawColossalSupertree(g, cx, topY, baseY, canopyW, trunkW, seed) {
+    const { rect, poly, oval, line, cluster, p, ink } = g;
+
+    // 1) Raised granite & orchid vertical-garden root planter sitting cleanly on the park floor (y=476..495)
+    oval(cx, baseY - 2, trunkW + 18, 10, ink);
+    oval(cx, baseY - 4, trunkW + 16, 8, '#364963');
+    oval(cx, baseY - 6, trunkW + 14, 6, '#7e8fa3');
+    rect(cx - trunkW - 10, baseY - 5, (trunkW + 10) * 2, 2, '#3de0c8');
+
+    // 2) Colossal waisted vertical-garden trunk rising straight from y=492 up into the flared trumpet canopy!
+    const neckY = topY + 48;
+    const midY = round((neckY + baseY) * 0.52);
+    const waistW = round(trunkW * 0.58);
+    poly([
+      [cx - trunkW - 4, baseY - 5],
+      [cx - waistW - 2, midY],
+      [cx - waistW, neckY],
+      [cx + waistW, neckY],
+      [cx + waistW + 2, midY],
+      [cx + trunkW + 4, baseY - 5]
+    ], '#174033', ink);
+    // Shaded eastern vertical-garden face & highlighted western lush fern face
+    poly([
+      [cx - trunkW - 2, baseY - 5],
+      [cx - waistW, midY],
+      [cx - waistW + 1, neckY],
+      [cx - 2, neckY],
+      [cx - 3, baseY - 5]
+    ], '#24634a');
+
+    // Dense climbing tropical ferns, bromeliads & orchids carpeting the towering concrete trunk!
+    for (let y = neckY + 8; y < baseY - 12; y += 13) {
+      const u = (y - neckY) / (baseY - neckY);
+      const halfW = round(waistW + u * (trunkW - waistW + 2));
+      for (let side = -1; side <= 1; side++) {
+        const fx = cx + round(side * (halfW - 4));
+        const r = 6 + ((y + seed) % 4);
+        cluster(fx, y, r, p.leaves, y + seed + side * 7);
+        if (hash(y, seed + side) > 0.52) {
+          rect(fx - 2, y - 1, 4, 2, (y % 26 === 0) ? '#ff85c9' : '#3de0c8');
+        }
+      }
+    }
+
+    // Dramatic criss-crossing bioluminescent steel lattice ribs spiraling up the colossal trunk
+    for (let y = neckY + 4; y < baseY - 16; y += 20) {
+      const u1 = (y - neckY) / (baseY - neckY);
+      const u2 = Math.min(1, (y + 20 - neckY) / (baseY - neckY));
+      const w1 = round(waistW + u1 * (trunkW - waistW + 2));
+      const w2 = round(waistW + u2 * (trunkW - waistW + 2));
+      line(cx - w1 + 1, y, cx + w2 - 1, y + 20, '#e856a8', 1);
+      line(cx + w1 - 1, y, cx - w2 + 1, y + 20, '#3de0c8', 1);
+    }
+
+    // 3) Massive Flared Futuristic Supertree Steel Trumpet Canopy Dish!
+    poly([
+      [cx - canopyW, topY + 2],
+      [cx - round(canopyW * 0.65), topY - 4],
+      [cx + round(canopyW * 0.65), topY - 4],
+      [cx + canopyW, topY + 2],
+      [cx + round(canopyW * 0.72), topY + 26],
+      [cx + round(waistW * 1.15), neckY + 4],
+      [cx - round(waistW * 1.15), neckY + 4],
+      [cx - round(canopyW * 0.72), topY + 26]
+    ], '#241b45', ink);
+
+    // Rich glowing neon orchid-magenta & cyan under-vault interior
+    poly([
+      [cx - canopyW + 6, topY + 4],
+      [cx + canopyW - 6, topY + 4],
+      [cx + round(canopyW * 0.58), topY + 24],
+      [cx + waistW, neckY + 2],
+      [cx - waistW, neckY + 2],
+      [cx - round(canopyW * 0.58), topY + 24]
+    ], '#352259');
+
+    // 11 dramatic curved structural ribs radiating up and out from the trunk throat to the flared crown!
+    for (let i = -5; i <= 5; i++) {
+      const f = i / 5;
+      const topX = cx + round(f * (canopyW - 2));
+      const topRibY = topY + round(f * f * 5) - 2;
+      const midX = cx + round(f * canopyW * 0.58);
+      const midRibY = topY + 24;
+      const botX = cx + round(f * waistW * 0.9);
+      const col = (i % 2 === 0) ? '#ff70bf' : '#3de0c8';
+      line(botX, neckY + 2, midX, midRibY, col, 2);
+      line(midX, midRibY, topX, topRibY, col, 2);
+      // Crisp glowing crown finial tips
+      rect(topX - 1, topRibY - 3, 3, 4, i % 2 === 0 ? '#ffd1eb' : '#aefcf2');
+    }
+
+    // Concentric luminous neon ring bands crowning the giant canopy
+    rect(cx - canopyW + 4, topY + 2, canopyW * 2 - 8, 4, '#ff7ac6');
+    rect(cx - round(canopyW * 0.82), topY + 9, round(canopyW * 1.64), 3, '#3de0c8');
+    rect(cx - round(canopyW * 0.55), topY + 18, round(canopyW * 1.1), 3, '#e856a8');
+    rect(cx - round(canopyW * 0.35), topY + 29, round(canopyW * 0.7), 2, '#9cfcf0');
+
+    // Draped glowing bioluminescent neon orchid & cyan vines cascading down from the canopy rim!
+    for (let i = -4; i <= 4; i++) {
+      if (i === 0) continue;
+      const vx = cx + round(i * (canopyW * 0.19));
+      const vLen = 14 + Math.floor(hash(cx + i, seed) * 26);
+      const vy = topY + 14 + Math.abs(i) * 2;
+      line(vx, vy, vx + (i > 0 ? 2 : -2), vy + vLen, '#1b4f3d', 2);
+      for (let d = 3; d < vLen; d += 5) {
+        rect(vx, vy + d, 2, 2, ((d + i) & 1) ? '#ff85c9' : '#3de0c8');
+      }
+    }
+
+    // Lush emerald ferns & orchid blooms hugging the base planter right at park level
+    for (let k = -2; k <= 2; k++) {
+      cluster(cx + k * round(trunkW * 0.65), baseY - 8, 9, p.leaves, seed + k * 13);
+      if (k % 2 !== 0) cluster(cx + k * round(trunkW * 0.55), baseY - 10, 5, p.flowers, seed + k * 5);
+    }
+  }
+
+  function colossalSupertreesAndSkyway(g) {
+    const { rect, line, ink } = g;
+
+    // 1) Draw the 3 COLOSSAL Glowing Gardens by the Bay Supertrees planted straight in the park (baseY=495)!
+    drawColossalSupertree(g, 190, 200, 495, 68, 19, 11);
+    drawColossalSupertree(g, 680, 188, 495, 74, 21, 37);
+    drawColossalSupertree(g, 415, 156, 495, 86, 24, 23);
+
+    // 2) Curving Glowing OCBC Skyway Overhead Pedestrian Bridge suspended between all 3 giant Supertrees!
+    // Suspension cables dropping from the 3 giant Supertree canopies down to the curved Skyway deck
+    const cables = [
+      [212, 238, 244], [244, 218, 286], [356, 192, 330], [384, 206, 372],
+      [446, 206, 464], [476, 192, 512], [622, 214, 588], [654, 230, 636]
+    ];
+    for (let i = 0; i < cables.length; i++) {
+      const [ax, ay, bx] = cables[i];
+      line(ax, ay, bx, round(skywayY(bx)), '#7e9cb8', 1);
+    }
+
+    // Smooth curved catenary steel girder, warm lit walkway deck & electric-cyan glass handrail
+    for (let x = 190; x <= 680; x += 2) {
+      const sy = round(skywayY(x));
+      // Dark outline & under-deck structural steel arch
+      rect(x, sy - 6, 3, 14, ink);
+      // Transparent dark twilight safety railing glass
+      rect(x, sy - 5, 2, 5, '#2a4a6e');
+      // Glowing cyan top handrail LED tube
+      rect(x, sy - 6, 2, 2, '#3de0c8');
+      // Warm amber illuminated Skyway pedestrian walkway deck
+      rect(x, sy, 2, 3, '#ffe38f');
+      // Sleek brushed-steel underside hull with orchid-pink uplight accents
+      rect(x, sy + 3, 2, 4, '#364d6e');
+      if (x % 14 === 0) {
+        rect(x, sy - 5, 1, 9, '#eef2f5');
+        rect(x, sy + 5, 4, 2, '#ff85c9');
+      }
+    }
   }
 
   function promenadeDetails(g) {
-    const { rect, frame, sign, cluster, p, ink } = g;
-    // Sleek stainless-steel & tinted glass bayfront railings along y=496..514 (open at Merlion Pier x=582..678)
-    const spans = [[174, 578], [682, 1272]];
-    for (let s = 0; s < spans.length; s++) {
-      const [left, right] = spans[s];
-      // Tinted architectural glass balustrade
-      rect(left, 499, right - left, 12, '#223854');
-      rect(left, 501, right - left, 2, '#4f7a9e');
-      // Brushed stainless-steel top handrail
-      rect(left, 496, right - left, 3, ink);
-      rect(left, 496, right - left, 1, '#eef2f5');
-      for (let x = left; x < right; x += 28) {
-        frame(x, 494, 5, 20, '#c9d3de');
-        rect(x + 1, 495, 3, 2, '#3de0c8');
+    const { rect, frame, line, cluster, sign, p, ink } = g;
+
+    // Sleek curved stainless-steel & glass balustrade ONLY along the right crescent cove terrace edge (x=852..1268)
+    for (let x = 852; x <= 1266; x += 2) {
+      const u = (x - 852) / (1266 - 852);
+      const ry = round(504 + Math.sin(u * Math.PI * 0.5) * 10);
+      rect(x, ry + 3, 2, 9, '#223854');
+      rect(x, ry + 4, 2, 2, '#4f7a9e');
+      rect(x, ry, 2, 3, ink);
+      rect(x, ry, 2, 1, '#eef2f5');
+      if ((x - 852) % 34 === 0) {
+        frame(x, ry - 2, 5, 16, '#c9d3de');
+        rect(x + 1, ry - 1, 3, 2, '#3de0c8');
       }
     }
-    sign(630, 440, 'MERLION PARK', '#101624', '#3de0c8', 1);
-    sign(1046, 488, 'MARINA BAY', '#101624', '#ff85c9', 1);
 
-    // Tropical bougainvillea (orchid-magenta) & emerald fern beds lining the bottom edge
-    for (const fx of [18, 296, 540, 728, 1020, 1262]) {
+    // Sleek warm-teak viewing overlook handrail at the eastern tip of the upper garden walk (x=838..844, y=492..534)
+    rect(839, 492, 4, 42, ink);
+    rect(840, 493, 2, 40, '#c99e75');
+    line(840, 493, 840, 533, '#3de0c8', 1);
+
+    sign(980, 476, 'MERLION COVE', '#101624', '#3de0c8', 1);
+    sign(415, 472, 'SUPERTREE GROVE', '#101624', '#ff85c9', 1);
+
+    // Lush orchid-magenta bougainvillea & emerald tropical ferns tucking naturally along the bottom edge
+    for (const fx of [18, 256, 512, 764, 1020, 1260]) {
       for (let j = -2; j <= 2; j++) {
         cluster(fx + j * 10, 714 + (j & 1) * 2, 9, p.leaves, fx + j);
         cluster(fx + j * 8, 715, 5, p.flowers, fx + j + 5);
@@ -651,23 +823,20 @@
 
   PC.SceneComposer.defineBackdrop('singapore', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
-    composer.pass(1, 'tropical twilight sky, Marina Bay neon reflections, granite seawall, boardwalk and Merlion pier', ctx => {
+    composer.pass(1, 'electric tropical twilight sky, Raffles CBD, Cloud Forest & Flower Dome conservatories, Marina Bay Sands & SkyPark, and right crescent cove with ArtScience, Flyer struts & Merlion', ctx => {
       const g = draw(ctx);
       sky(g);
-      marinaBay(g);
-      boardwalkAndPier(g);
-    });
-    composer.pass(2, 'Raffles CBD, Esplanade Durian domes, Marina Bay Sands, ArtScience Lotus, Supertrees, Helix Bridge, Flyer base, Peranakan shophouse and Merlion statue', ctx => {
-      const g = draw(ctx);
-      rafflesAndEsplanade(g);
+      rafflesAndConservatories(g);
       marinaBaySands(g);
-      artScienceMuseum(g);
-      supertreesAndHelix(g);
-      singaporeFlyerBase(g);
-      peranakanTerrace(g);
-      merlionStatue(g);
+      rightBayfrontCove(g);
     });
-    composer.pass(3, 'stainless-steel & glass bayfront railings, signage and tropical bougainvillea beds', ctx => {
+    composer.pass(2, 'lush emerald botanical park lawns, organic teak boardwalks, two glowing Lotus & Koi ponds, and 3 colossal Supertrees linked by curving OCBC Skyway', ctx => {
+      const g = draw(ctx);
+      botanicalParkGrounds(g);
+      lotusAndKoiPonds(g);
+      colossalSupertreesAndSkyway(g);
+    });
+    composer.pass(3, 'curved right cove balustrade, overlook rail, signage and tropical bougainvillea beds', ctx => {
       promenadeDetails(draw(ctx));
     });
   });

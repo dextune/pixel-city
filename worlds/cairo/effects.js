@@ -1,7 +1,8 @@
-/* Zero-GC Cairo live animations: Nile sunset water glints, twin gliding
-   traditional Felucca sailboats, Qasr El Nil Bridge taxis & microbuses,
-   Giza desert camel caravan silhouette, Cairo Tower & Citadel lantern glow,
-   and foreground drifting golden desert dust motes. */
+/* Zero-GC Cairo live animations: animated desert camel caravan trekking across
+   the Giza dune ridge, gliding white-sailed Felucca & turquoise glints on the
+   upper-right Nile valley oasis bend, swaying glowing hanging bazaar fanous
+   lanterns, shimmering Giza sunset rays & Cairo Tower/Citadel golden sparkles,
+   octagonal courtyard fountain water shimmer, and drifting golden desert motes. */
 (function (global) {
   'use strict';
 
@@ -10,247 +11,320 @@
   const round = Math.round;
 
   // Pre-allocated typed arrays (Strict Zero-GC in animation loop)
-  const GLINT_COUNT = 96;
-  const glints = new Int16Array(GLINT_COUNT * 2);
+  // 1. 42 turquoise & sunset glints tucked strictly inside the diagonal upper-right Nile bend
+  const GLINT_COUNT = 42;
+  const nileGlintsData = new Int16Array(GLINT_COUNT * 2);
   for (let i = 0; i < GLINT_COUNT; i++) {
-    glints[i * 2] = 16 + round(PC.MathUtils.hash2D(i, 41) * 1248);
-    glints[i * 2 + 1] = 364 + round(PC.MathUtils.hash2D(i, 73) * 118);
+    const u = PC.MathUtils.hash2D(i, 41);
+    const gx = round(734 + u * 268);
+    const midY = 366 + u * 44;
+    const gy = round(midY + (PC.MathUtils.hash2D(i, 73) - 0.5) * 9);
+    nileGlintsData[i * 2] = gx;
+    nileGlintsData[i * 2 + 1] = gy;
   }
 
-  // 26 foreground warm desert dust motes & bazaar lantern embers
-  const MOTE_COUNT = 26;
-  const motes = new Int16Array(MOTE_COUNT * 3);
-  for (let i = 0; i < MOTE_COUNT; i++) {
-    motes[i * 3] = round(PC.MathUtils.hash2D(i, 19) * 1280);
-    motes[i * 3 + 1] = 516 + round(PC.MathUtils.hash2D(i, 61) * 188);
-    motes[i * 3 + 2] = 7 + round(PC.MathUtils.hash2D(i, 97) * 9);
-  }
-
-  // 6 Cairo taxis & turquoise microbuses cruising Qasr El Nil Bridge
-  // Stride 4: [offsetX, speed, dir (1 or -1), kind (0=taxi, 1=microbus)]
-  const TRAFFIC_COUNT = 6;
-  const traffic = new Int16Array([
-    30, 34, 1, 0,
-    190, 28, 1, 1,
-    360, 38, 1, 0,
-    90, 32, -1, 0,
-    270, 26, -1, 1,
-    430, 36, -1, 0
+  // 2. 10 swaying hanging brass fanous lanterns across Khan el-Khalili & El Fishawi arches
+  // Stride 4: [anchorX, anchorY, chainLen, colorKind (0=gold, 1=amber, 2=ruby, 3=turquoise)]
+  const LANTERN_COUNT = 10;
+  const lanternsData = new Int16Array([
+    1018, 514, 14, 0,
+    1038, 510, 20, 2,
+    1054, 508, 16, 0,
+    1070, 510, 22, 3,
+    1088, 514, 14, 1,
+    1168, 514, 16, 0,
+    1188, 510, 20, 1,
+    1204, 508, 15, 0,
+    1222, 510, 21, 3,
+    1240, 514, 15, 2
   ]);
 
-  // 1. Shimmering Nile sunset water glints
-  function nileGlints(ctx, t) {
-    for (let i = 0; i < GLINT_COUNT; i++) {
-      const x = glints[i * 2];
-      const y = glints[i * 2 + 1];
-      if (x > 578 && x < 682 && y > 448) continue;
-      const phase = Math.sin(t * 2.3 + i * 0.87);
-      if (phase < 0.38) continue;
-      ctx.globalAlpha = phase * 0.72;
-      ctx.fillStyle = (i % 5 === 0) ? '#fff2ba' : ((i % 2 === 0) ? '#ffd275' : '#ff9e57');
-      ctx.fillRect(x + round(phase * 3), y, 4 + round(phase * 7), 1);
-    }
-    ctx.globalAlpha = 1;
+  // 3. 18 subtle Giza desert sunset heat-shimmer bands across the plateau basin
+  const HEAT_COUNT = 18;
+  const heatData = new Int16Array(HEAT_COUNT * 3);
+  for (let i = 0; i < HEAT_COUNT; i++) {
+    heatData[i * 3] = 24 + round(PC.MathUtils.hash2D(i, 17) * 650);
+    heatData[i * 3 + 1] = 368 + round(PC.MathUtils.hash2D(i, 53) * 44);
+    heatData[i * 3 + 2] = 14 + round(PC.MathUtils.hash2D(i, 89) * 20);
   }
 
-  // Helper to draw a traditional wooden Nile Felucca with tall curved lateen sail
-  function drawFelucca(ctx, x, y, dir, sway, t) {
-    // Trailing white Nile wake ripples
-    ctx.fillStyle = '#c9edf2';
-    for (let i = 0; i < 14; i++) {
-      const dist = 24 + i * 3;
-      ctx.globalAlpha = 0.48 - i * 0.03;
-      ctx.fillRect(x - dir * dist, y + 3 + round(Math.sin(i * 1.8 + t * 4.5) * 1.4), 5, 1);
-    }
-    ctx.globalAlpha = 1;
-
-    // Curved wooden felucca hull
-    ctx.fillStyle = '#1f1410';
-    ctx.fillRect(x - 24, y - 3, 48, 7);
-    ctx.fillStyle = '#7d4c2d';
-    ctx.fillRect(x - 22, y - 2, 44, 4);
-    ctx.fillStyle = '#c78c58';
-    ctx.fillRect(x - 20, y - 2, 40, 2);
-    // Pointed upswept bow & stern prows
-    ctx.fillStyle = '#1f1410';
-    ctx.fillRect(x + dir * 24, y - 5, 4, 5);
-    ctx.fillRect(x - dir * 26, y - 4, 3, 4);
-
-    // Tall slanted wooden mast & lateen yardarm
-    ctx.fillStyle = '#3b2418';
-    ctx.fillRect(x - dir * 2, y - 34, 2, 32);
-
-    // Billowing warm-cream triangular lateen sail (stacked horizontal pixel strips, Zero-GC)
-    const billow = round(sway * 2);
-    for (let row = 0; row < 28; row++) {
-      const sy = y - 34 + row;
-      const frac = row / 28;
-      const width = Math.max(2, round(frac * 26));
-      const sx = dir > 0
-        ? x - 4 - round(frac * 12) + billow
-        : x + 4 + round(frac * 12) - width + billow;
-      ctx.fillStyle = '#1f1410';
-      ctx.fillRect(sx - 1, sy, width + 2, 1);
-      ctx.fillStyle = (row < 16) ? '#fff5db' : '#f2dbb1';
-      ctx.fillRect(sx, sy, width, 1);
-      // Warm desert sunset rim light on the sunward (left) edge of the sail
-      ctx.fillStyle = '#ffd275';
-      ctx.fillRect(sx, sy, Math.min(3, width), 1);
-    }
-
-    // Small crimson Nile pennant fluttering at top of mast
-    ctx.fillStyle = '#c93832';
-    ctx.fillRect(x - dir * 2 + (dir > 0 ? -5 : 2), y - 36, 4, 2);
-
-    // Shimmering white & gold water reflection beneath the felucca
-    for (let j = 0; j < 5; j++) {
-      ctx.globalAlpha = 0.36 - j * 0.06;
-      ctx.fillStyle = (j & 1) ? '#ffe8b8' : '#73b3c4';
-      const rw = 36 - j * 4;
-      ctx.fillRect(x - (rw >> 1) + round(Math.sin(j + t * 4) * 3), y + 5 + j * 2, rw, 1);
-    }
-    ctx.globalAlpha = 1;
+  // 4. 28 foreground warm golden desert dust motes & bazaar lantern embers
+  const MOTE_COUNT = 28;
+  const motesData = new Int16Array(MOTE_COUNT * 3);
+  for (let i = 0; i < MOTE_COUNT; i++) {
+    motesData[i * 3] = round(PC.MathUtils.hash2D(i, 19) * 1280);
+    motesData[i * 3 + 1] = 496 + round(PC.MathUtils.hash2D(i, 61) * 206);
+    motesData[i * 3 + 2] = 7 + round(PC.MathUtils.hash2D(i, 97) * 10);
   }
 
-  // 2. Two graceful traditional white-sailed Felucca sailboats gliding in opposite spans
-  function feluccaSailboats(ctx, t) {
-    // Western Nile Felucca gliding smoothly between x=120..520
-    const a1 = t * 0.06 + 0.4;
-    const x1 = 320 + round(190 * Math.cos(a1));
-    const y1 = 434 + round(Math.sin(t * 2.0) * 1.2);
-    const dir1 = Math.sin(a1) > 0 ? -1 : 1;
-    drawFelucca(ctx, x1, y1, dir1, Math.sin(t * 1.8), t);
-
-    // Eastern Nile Felucca gliding smoothly in opposite phase between x=740..1180
-    const a2 = -t * 0.055 + 2.1;
-    const x2 = 960 + round(210 * Math.cos(a2));
-    const y2 = 456 + round(Math.sin(t * 2.2 + 1.5) * 1.2);
-    const dir2 = Math.sin(a2) > 0 ? 1 : -1;
-    drawFelucca(ctx, x2, y2, dir2, Math.sin(t * 1.6 + 1.0), t);
+  // Helper: Dune crest Y along the midground Sahara camel caravan trail
+  function duneY(x) {
+    return round(441 + Math.sin(x * 0.011) * 6);
   }
 
-  // 3. Cairo white-and-black cabs & turquoise microbuses cruising across Qasr El Nil Bridge
-  function bridgeTraffic(ctx, t) {
-    const left = 166;
-    const span = 454;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(left, 368, span, 16);
-    ctx.clip();
+  // 1. Shimmering Giza sunset heat/sun-rays & Cairo Tower / Saladin Citadel golden sparkles
+  function sunsetAndMonuments(ctx, t) {
+    // Soft pulsing golden sunset halo & sun-rays behind the Great Pyramids (cx=352, cy=196)
+    const sunPulse = 0.5 + 0.5 * Math.sin(t * 1.4);
+    ctx.globalAlpha = 0.08 + sunPulse * 0.06;
+    ctx.fillStyle = '#ffe394';
+    const rayW = 14 + round(sunPulse * 6);
+    ctx.fillRect(352 - (rayW >> 1), 62, rayW, 96);
+    ctx.fillRect(284, 96, 10, 74);
+    ctx.fillRect(410, 92, 10, 78);
 
-    for (let i = 0; i < TRAFFIC_COUNT; i++) {
-      const off = traffic[i * 4];
-      const spd = traffic[i * 4 + 1];
-      const dir = traffic[i * 4 + 2];
-      const kind = traffic[i * 4 + 3];
-      const raw = (off + t * spd) % (span + 40);
-      const x = dir > 0 ? (left - 20 + round(raw)) : (left + span + 20 - round(raw));
-      const y = dir > 0 ? 375 : 372;
-      const w = kind === 1 ? 16 : 12;
-
-      // Vehicle dark outline
-      ctx.fillStyle = '#1f1410';
-      ctx.fillRect(x, y, w, 6);
-      if (kind === 0) {
-        // Classic Cairo white-and-black taxi cab
-        ctx.fillStyle = '#f5f0e6';
-        ctx.fillRect(x + 1, y + 1, w - 2, 2);
-        ctx.fillStyle = '#242024';
-        ctx.fillRect(x + 1, y + 3, w - 2, 2);
-        ctx.fillStyle = '#ffd275';
-        ctx.fillRect(x + 4, y, 3, 1); // taxi roof sign
-      } else {
-        // Cairo turquoise-and-cream microbus
-        ctx.fillStyle = '#f2dbb1';
-        ctx.fillRect(x + 1, y + 1, w - 2, 2);
-        ctx.fillStyle = '#246b75';
-        ctx.fillRect(x + 1, y + 3, w - 2, 2);
-      }
-      // Glowing amber headlight & crimson tail light
-      const frontX = dir > 0 ? x + w - 1 : x;
-      const rearX = dir > 0 ? x : x + w - 1;
-      ctx.fillStyle = '#fff2ba';
-      ctx.fillRect(frontX, y + 3, 1, 2);
-      ctx.globalAlpha = 0.28;
-      ctx.fillStyle = '#ffd275';
-      ctx.fillRect(dir > 0 ? frontX + 1 : frontX - 6, y + 2, 6, 3);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#e04238';
-      ctx.fillRect(rearX, y + 3, 1, 2);
+    // Subtle horizontal desert heat-shimmer wisps drifting across the Giza sand basin
+    ctx.fillStyle = '#ffe8b8';
+    for (let i = 0; i < HEAT_COUNT; i++) {
+      const bx = heatData[i * 3];
+      const by = heatData[i * 3 + 1];
+      const bw = heatData[i * 3 + 2];
+      const wave = Math.sin(t * 2.2 + i * 1.3);
+      if (wave < 0.15) continue;
+      ctx.globalAlpha = wave * 0.22;
+      ctx.fillRect(bx + round(wave * 5), by, bw, 1);
     }
-    ctx.restore();
-  }
 
-  // 4. Slowly walking desert camel caravan silhouette along the Giza ridge below the pyramids
-  function camelCaravan(ctx, t) {
-    const minX = 14;
-    const span = 420;
-    const leadX = minX + round((t * 6.5) % span);
-    const baseY = 334;
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(10, 316, 444, 24);
-    ctx.clip();
-
-    // Robed Bedouin caravan guide walking in front
-    const gx = leadX + 14;
-    const gBob = round(Math.sin(t * 4.2) * 0.6);
-    ctx.fillStyle = '#2e1a14';
-    ctx.fillRect(gx, baseY - 7 + gBob, 3, 6);
-    ctx.fillStyle = '#f2e8d5';
-    ctx.fillRect(gx, baseY - 8 + gBob, 3, 2); // headwrap
-
-    // 4 camels trekking slowly in single file
-    for (let c = 0; c < 4; c++) {
-      const cx = leadX - c * 18;
-      const stride = Math.sin(t * 3.2 + c * 1.1);
-      const legA = stride > 0 ? 1 : 0;
-      const legB = stride > 0 ? 0 : 1;
-
-      ctx.fillStyle = '#2e1a14';
-      // Camel body & iconic hump
-      ctx.fillRect(cx - 5, baseY - 7, 9, 4);
-      ctx.fillRect(cx - 3, baseY - 9, 5, 2);
-      // Curved neck & raised head facing right
-      ctx.fillRect(cx + 3, baseY - 10, 2, 5);
-      ctx.fillRect(cx + 4, baseY - 11, 3, 2);
-      // Saddle blanket accent
-      ctx.fillStyle = (c & 1) ? '#c93832' : '#d99e32';
-      ctx.fillRect(cx - 2, baseY - 8, 3, 2);
-      // Animated walking legs
-      ctx.fillStyle = '#2e1a14';
-      ctx.fillRect(cx - 4 + legA, baseY - 3, 1, 4);
-      ctx.fillRect(cx - 2 + legB, baseY - 3, 1, 4);
-      ctx.fillRect(cx + 1 + legB, baseY - 3, 1, 4);
-      ctx.fillRect(cx + 3 + legA, baseY - 3, 1, 4);
-    }
-    ctx.restore();
-  }
-
-  // 5. Glowing golden lantern pulse on Cairo Tower lotus crown & Citadel minaret crescents
-  function monumentGlow(ctx, t) {
-    // Cairo Tower crown warm amber pulse
-    const pulse1 = 0.55 + 0.45 * Math.sin(t * 2.1);
-    ctx.globalAlpha = pulse1 * 0.24;
+    // Cairo Tower (cx=802) glowing revolving restaurant & spire beacon star-glint
+    const p1 = 0.55 + 0.45 * Math.sin(t * 2.1);
+    ctx.globalAlpha = p1 * 0.24;
     ctx.fillStyle = '#ffd275';
-    ctx.fillRect(558, 88, 52, 18);
-    ctx.globalAlpha = pulse1 * 0.75;
+    ctx.fillRect(778, 104, 48, 17);
+    ctx.globalAlpha = p1 * 0.78;
     ctx.fillStyle = '#fff5cc';
-    const arm1 = 3 + round(pulse1 * 4);
-    ctx.fillRect(584 - arm1, 54, arm1 * 2 + 1, 1);
-    ctx.fillRect(584, 54 - arm1, 1, arm1 * 2 + 1);
+    const arm1 = 3 + round(p1 * 4);
+    ctx.fillRect(802 - arm1, 72, arm1 * 2 + 1, 1);
+    ctx.fillRect(802, 72 - arm1, 1, arm1 * 2 + 1);
 
-    // Citadel of Saladin twin minaret golden crescent glints
-    const pulse2 = 0.5 + 0.5 * Math.sin(t * 1.8 + 1.2);
-    if (pulse2 > 0.35) {
-      ctx.globalAlpha = pulse2 * 0.80;
+    // Saladin Citadel & Mosque of Muhammad Ali dome + twin Ottoman minaret golden sparkles
+    const p2 = 0.5 + 0.5 * Math.sin(t * 1.7 + 1.1);
+    if (p2 > 0.3) {
+      ctx.globalAlpha = p2 * 0.82;
       ctx.fillStyle = '#fff2ba';
-      const arm2 = 2 + round(pulse2 * 3);
-      ctx.fillRect(974 - arm2, 85, arm2 * 2 + 1, 1);
-      ctx.fillRect(974, 85 - arm2, 1, arm2 * 2 + 1);
-      ctx.fillRect(1150 - arm2, 85, arm2 * 2 + 1, 1);
-      ctx.fillRect(1150, 85 - arm2, 1, arm2 * 2 + 1);
+      const arm2 = 2 + round(p2 * 3);
+      // Left minaret (1030, 134)
+      ctx.fillRect(1030 - arm2, 134, arm2 * 2 + 1, 1);
+      ctx.fillRect(1030, 134 - arm2, 1, arm2 * 2 + 1);
+      // Right minaret (1202, 134)
+      ctx.fillRect(1202 - arm2, 134, arm2 * 2 + 1, 1);
+      ctx.fillRect(1202, 134 - arm2, 1, arm2 * 2 + 1);
+      // Central alabaster dome crescent (1116, 141)
+      ctx.fillRect(1116 - arm2, 141, arm2 * 2 + 1, 1);
+      ctx.fillRect(1116, 141 - arm2, 1, arm2 * 2 + 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 2. Turquoise water glints & tiny white-sailed Felucca gliding along the upper-right Nile bend
+  function nileOasisBendAnim(ctx, t) {
+    // Shimmering turquoise & golden sunset glints inside the diagonal Nile valley bend
+    for (let i = 0; i < GLINT_COUNT; i++) {
+      const x = nileGlintsData[i * 2];
+      const y = nileGlintsData[i * 2 + 1];
+      const phase = Math.sin(t * 2.4 + i * 0.91);
+      if (phase < 0.32) continue;
+      ctx.globalAlpha = phase * 0.72;
+      ctx.fillStyle = (i % 4 === 0) ? '#fff2ba' : ((i % 2 === 0) ? '#9ae8f0' : '#ffd275');
+      ctx.fillRect(x + round(phase * 2), y, 3 + round(phase * 5), 1);
+    }
+    ctx.globalAlpha = 1;
+
+    // Tiny white-sailed Felucca gliding gently back and forth along the diagonal oasis valley bend
+    const u = 0.5 + 0.42 * Math.sin(t * 0.14 + 0.6);
+    const dir = Math.cos(t * 0.14 + 0.6) >= 0 ? 1 : -1;
+    const fx = round(762 + u * 204);
+    const fy = round(374 + u * 34 + Math.sin(t * 2.4) * 1);
+
+    // Trailing pale turquoise wake ripples
+    ctx.fillStyle = '#c4f0f5';
+    for (let w = 0; w < 6; w++) {
+      ctx.globalAlpha = 0.48 - w * 0.07;
+      ctx.fillRect(fx - dir * (11 + w * 3), fy + 2 - round(dir * w * 0.35), 3, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    // Slender wooden felucca hull
+    ctx.fillStyle = '#1f1410';
+    ctx.fillRect(fx - 10, fy - 1, 20, 4);
+    ctx.fillStyle = '#8c5330';
+    ctx.fillRect(fx - 9, fy, 18, 2);
+    ctx.fillStyle = '#d49a62';
+    ctx.fillRect(fx - 7, fy, 14, 1);
+
+    // Tall curved cream-white lateen sail (stacked Zero-GC pixel rows)
+    const billow = round(Math.sin(t * 1.9));
+    ctx.fillStyle = '#3b2418';
+    ctx.fillRect(fx - dir, fy - 17, 1, 16);
+    for (let row = 0; row < 15; row++) {
+      const sy = fy - 17 + row;
+      const frac = row / 15;
+      const sw = Math.max(1, round(frac * 13));
+      const sx = dir > 0
+        ? fx - 2 - round(frac * 6) + billow
+        : fx + 2 + round(frac * 6) - sw + billow;
+      ctx.fillStyle = '#1f1410';
+      ctx.fillRect(sx - 1, sy, sw + 2, 1);
+      ctx.fillStyle = (row < 9) ? '#fff7e0' : '#f2dbb1';
+      ctx.fillRect(sx, sy, sw, 1);
+    }
+    // Tiny crimson mast pennant
+    ctx.fillStyle = '#c93832';
+    ctx.fillRect(fx - dir + (dir > 0 ? -3 : 1), fy - 18, 3, 1);
+  }
+
+  // 3. LIVE Animated Desert Camel Caravan trekking slowly across the Giza Sahara dune ridge
+  function camelCaravan(ctx, t) {
+    const minX = -30;
+    const span = 780;
+    const leadX = minX + round((t * 8.5) % span);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 408, 756, 56);
+    ctx.clip();
+
+    // Robed Bedouin caravan guide walking ahead with wooden staff
+    const gx = leadX + 20;
+    const gy = duneY(gx);
+    const gBob = round(Math.sin(t * 4.4) * 0.7);
+    // Warm sand shadow beneath guide
+    ctx.globalAlpha = 0.28;
+    ctx.fillStyle = '#4f2c1a';
+    ctx.fillRect(gx - 3, gy + 1, 8, 2);
+    ctx.globalAlpha = 1;
+    // Flowing dark indigo robe & sunlit cream keffiyeh headwrap
+    ctx.fillStyle = '#241815';
+    ctx.fillRect(gx - 1, gy - 11 + gBob, 4, 11);
+    ctx.fillStyle = '#2e4a73';
+    ctx.fillRect(gx, gy - 9 + gBob, 3, 7);
+    ctx.fillStyle = '#faecc8';
+    ctx.fillRect(gx - 1, gy - 12 + gBob, 4, 3);
+    ctx.fillStyle = '#c93832';
+    ctx.fillRect(gx, gy - 12 + gBob, 3, 1);
+    // Walking staff
+    ctx.fillStyle = '#5c3824';
+    ctx.fillRect(gx + 4, gy - 10 + gBob, 1, 11);
+
+    // 5 camels trekking in single file across the curved golden sand dune crest
+    for (let c = 0; c < 5; c++) {
+      const cx = leadX - c * 24;
+      const cy = duneY(cx);
+      const stride = Math.sin(t * 3.4 + c * 1.25);
+      const legA = stride > 0 ? 1 : -1;
+      const legB = -legA;
+
+      // Subtle trailing dune-sand dust puff kicked up by hooves
+      if (stride > 0.35) {
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = '#ffe39c';
+        ctx.fillRect(cx - 8, cy - 1, 3, 2);
+      }
+
+      // Soft contact shadow on the sunlit sand
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = '#59321c';
+      ctx.fillRect(cx - 7, cy + 1, 15, 2);
+      ctx.globalAlpha = 1;
+
+      // Camel silhouette outline & warm desert-tan body with sunset rim highlight
+      ctx.fillStyle = '#2b1812';
+      ctx.fillRect(cx - 7, cy - 10, 12, 5);
+      ctx.fillRect(cx - 4, cy - 13, 6, 3); // hump
+      // Graceful curved neck & raised head facing east
+      ctx.fillRect(cx + 4, cy - 14, 3, 7);
+      ctx.fillRect(cx + 5, cy - 15, 4, 3);
+      // Warm sunlit camel coat & sunset rim
+      ctx.fillStyle = '#a86b3a';
+      ctx.fillRect(cx - 6, cy - 9, 10, 3);
+      ctx.fillRect(cx - 3, cy - 12, 4, 2);
+      ctx.fillStyle = '#f2c172';
+      ctx.fillRect(cx - 6, cy - 10, 3, 1);
+      ctx.fillRect(cx - 3, cy - 13, 3, 1);
+      ctx.fillRect(cx + 5, cy - 15, 2, 1);
+
+      // Colorful woven Egyptian saddle blanket (crimson, saffron, turquoise)
+      ctx.fillStyle = (c % 3 === 0) ? '#c93832' : ((c % 3 === 1) ? '#f0b24a' : '#246b75');
+      ctx.fillRect(cx - 4, cy - 11, 5, 3);
+      ctx.fillStyle = '#ffe394';
+      ctx.fillRect(cx - 3, cy - 10, 3, 1);
+
+      // Animated four walking legs
+      ctx.fillStyle = '#2b1812';
+      ctx.fillRect(cx - 6 + legA, cy - 5, 1, 6);
+      ctx.fillRect(cx - 3 + legB, cy - 5, 1, 6);
+      ctx.fillRect(cx + 1 + legB, cy - 5, 1, 6);
+      ctx.fillRect(cx + 4 + legA, cy - 5, 1, 6);
+
+      // Lead rope linking camel to the one ahead
+      ctx.fillStyle = '#5c3824';
+      ctx.fillRect(cx + 8, cy - 11, 7, 1);
+    }
+    ctx.restore();
+  }
+
+  // 4. Swaying glowing hanging bazaar fanous lanterns in Khan el-Khalili & El Fishawi arches
+  function hangingLanterns(ctx, t) {
+    for (let i = 0; i < LANTERN_COUNT; i++) {
+      const ax = lanternsData[i * 4];
+      const ay = lanternsData[i * 4 + 1];
+      const len = lanternsData[i * 4 + 2];
+      const kind = lanternsData[i * 4 + 3];
+      const sway = round(Math.sin(t * 1.85 + i * 1.15) * 1.6);
+      const lx = ax + sway;
+      const ly = ay + len;
+      const pulse = 0.65 + 0.35 * Math.sin(t * 3.1 + i * 1.7);
+
+      // Warm ambient pulsing glow halo (solid hex + globalAlpha, strict Zero-GC)
+      ctx.globalAlpha = pulse * 0.26;
+      ctx.fillStyle = (kind === 2) ? '#ff785a' : ((kind === 3) ? '#6be0e8' : '#ffd275');
+      ctx.fillRect(lx - 7, ly - 3, 15, 17);
+      ctx.globalAlpha = 1;
+
+      // Dark hanging iron chain from arch soffit
+      ctx.fillStyle = '#1f1410';
+      ctx.fillRect(ax, ay, 1, len >> 1);
+      ctx.fillRect(lx, ay + (len >> 1), 1, len - (len >> 1));
+
+      // Pierced brass lantern body & conical cap
+      ctx.fillStyle = '#1f1410';
+      ctx.fillRect(lx - 3, ly, 7, 10);
+      ctx.fillStyle = '#c7882c';
+      ctx.fillRect(lx - 2, ly - 2, 5, 2);
+      ctx.fillRect(lx - 1, ly + 10, 3, 2);
+
+      // Glowing stained-glass core
+      ctx.fillStyle = (kind === 0) ? '#ffd275'
+        : ((kind === 1) ? '#ffae4d'
+        : ((kind === 2) ? '#e84848' : '#42b8c2'));
+      ctx.fillRect(lx - 2, ly + 1, 5, 8);
+      ctx.fillStyle = (kind === 2) ? '#ffbd9e' : ((kind === 3) ? '#c4fafc' : '#fff7d1');
+      ctx.fillRect(lx - 1, ly + 2, 3, 5);
+    }
+  }
+
+  // 5. Octagonal souk courtyard desert fountain water shimmer & sparkling lotus spout droplets
+  function fountainShimmer(ctx, t) {
+    // Fountain prop anchored at (710, 592), basin surface y=558..570, lotus spout top y=540
+    const cx = 710;
+    // Animated arcing water droplets cascading from the hammered brass lotus chalice
+    for (let i = 0; i < 6; i++) {
+      const phase = (t * 2.6 + i * 0.34) % 1;
+      const side = (i & 1) ? 1 : -1;
+      const dx = round(side * (3 + phase * 10));
+      const dy = round(-4 + phase * phase * 22);
+      ctx.globalAlpha = 0.85 - phase * 0.45;
+      ctx.fillStyle = (i % 3 === 0) ? '#ffffff' : '#b8f5fa';
+      ctx.fillRect(cx + dx, 546 + dy, 2, 2);
+    }
+    // Rippling sunlit water glints inside the turquoise octagonal basin
+    for (let i = 0; i < 6; i++) {
+      const p = Math.sin(t * 3.0 + i * 1.25);
+      if (p < 0.1) continue;
+      const rx = cx - 22 + i * 9 + round(p * 2);
+      const ry = 562 + (i % 3) * 3;
+      ctx.globalAlpha = p * 0.78;
+      ctx.fillStyle = (i % 2 === 0) ? '#ffffff' : '#ffe8b8';
+      ctx.fillRect(rx, ry, 4 + round(p * 3), 1);
     }
     ctx.globalAlpha = 1;
   }
@@ -258,13 +332,13 @@
   // 6. Warm drifting golden desert dust motes & bazaar lantern embers in foreground
   function desertMotes(ctx, t) {
     for (let i = 0; i < MOTE_COUNT; i++) {
-      const baseX = motes[i * 3];
-      const baseY = motes[i * 3 + 1];
-      const spd = motes[i * 3 + 2];
+      const baseX = motesData[i * 3];
+      const baseY = motesData[i * 3 + 1];
+      const spd = motesData[i * 3 + 2];
       const x = round((baseX + t * spd) % 1280);
       const y = baseY + round(Math.sin(t * 1.7 + i * 1.45) * 5);
-      const twinkle = 0.45 + 0.55 * Math.sin(t * 2.8 + i * 1.9);
-      ctx.globalAlpha = twinkle * 0.78;
+      const twinkle = 0.42 + 0.58 * Math.sin(t * 2.8 + i * 1.9);
+      ctx.globalAlpha = twinkle * 0.76;
       ctx.fillStyle = (i % 3 === 0) ? '#fff2ba' : '#ffd275';
       ctx.fillRect(x, y, 2, 2);
     }
@@ -272,15 +346,15 @@
   }
 
   world.renderBehindEntities = function (ctx, t) {
-    nileGlints(ctx, t);
-    monumentGlow(ctx, t);
+    sunsetAndMonuments(ctx, t);
+    nileOasisBendAnim(ctx, t);
     camelCaravan(ctx, t);
-    bridgeTraffic(ctx, t);
-    feluccaSailboats(ctx, t);
+    hangingLanterns(ctx, t);
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {
     if (custom) return;
+    fountainShimmer(ctx, t);
     desertMotes(ctx, t);
   };
 })(window);

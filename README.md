@@ -32,7 +32,7 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
 
 ## Featured Cities
 
-**Paris** glows at golden hour along the Seine past the Eiffel Tower, Louvre Pyramid, Pont Alexandre III and Notre-Dame. **London** settles into blue-hour dusk across the Thames facing Big Ben, a rotating London Eye, St. Paul's Cathedral, The Shard and Tower Bridge. **Cairo** bathes the Great Pyramids of Giza, the Sphinx, Cairo Tower, Citadel Mosque and Nile feluccas in desert sunset. **Singapore** lights up Marina Bay at tropical twilight with Marina Bay Sands, the ArtScience Lotus, glowing Supertrees, a spouting Merlion and rotating Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
+**Paris** looks straight down the Champs-Elysees and Champ de Mars parterre gardens to a towering Eiffel Tower flanked by the Louvre Pyramid and Notre-Dame. **London** brings red double-decker buses through Trafalgar Square and Westminster past Big Ben toward a diagonal Thames bend with the London Eye and Tower Bridge. **Cairo** climbs from a stepped Khan el-Khalili sandstone souk across Sahara dunes to the Great Pyramids, Sphinx, Cairo Tower and Saladin Citadel. **Singapore** steps inside Gardens by the Bay beneath glowing Supertrees and lotus ponds facing Marina Bay Sands, the spouting Merlion cove and Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
 
 <table>
   <tr>

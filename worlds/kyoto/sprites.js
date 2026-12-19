@@ -7,7 +7,7 @@
 
   // Traditional Gion Matcha & Dango Teahouse stall with tiled eaves and emerald noren.
   const matcha = prop(114, 86, [92, 20], g => {
-    const { rect, frame, block, poly, oval, sign, shadow, p, ink } = g;
+    const { rect, frame, block, poly, oval, sign, shadow, ink } = g;
     shadow(57, 81, 53, 4);
     // Dark cedar machiya stall body
     block(8, 28, 88, 52, '#4a3531', '#2b1e1c', '#735349', 10);
@@ -22,7 +22,7 @@
       rect(nx + 2, 33, 12, 2, '#73a668');
       oval(nx + 8, 38, 2, 2, '#fff2d6');
     }
-    // Whisked matcha bowl & chasen whisk on counter
+    // Whisked matcha bowl & tea kettle on counter
     frame(22, 49, 12, 8, '#2b2430');
     rect(24, 50, 8, 3, '#6eb559');
     rect(26, 51, 4, 1, '#a6e08b');
@@ -39,7 +39,7 @@
     rect(75, 44, 8, 2, '#c94432');
     rect(75, 51, 8, 2, '#c94432');
     rect(77, 40, 4, 2, ink);
-    // Cedar serving counter & latticework base
+    // Cedar serving counter & koshi latticework base
     frame(7, 58, 90, 6, '#7a523e');
     rect(8, 59, 88, 2, '#b88463');
     rect(12, 65, 80, 13, '#3b2926');
@@ -56,7 +56,7 @@
 
   // Lantern-lit Gion Ramen & Izakaya yatai stall with vermilion noren.
   const ramen = prop(112, 86, [90, 20], g => {
-    const { rect, frame, block, poly, oval, sign, shadow, ink } = g;
+    const { rect, frame, block, poly, sign, shadow, ink } = g;
     shadow(56, 81, 51, 4);
     block(8, 28, 86, 52, '#3d2a28', '#241818', '#6b4942', 10);
     // Glowing warm kitchen counter
@@ -77,7 +77,7 @@
       rect(bx + 2, 51, 10, 3, '#e8a848');
       rect(bx + 3, 51, 4, 2, '#fff2d6');
       rect(bx + 8, 51, 3, 2, '#c94432');
-      // Rising steam wisps
+      // Subtle static vapor hints
       rect(bx + 4, 45, 2, 3, '#fff2d6');
       rect(bx + 8, 43, 2, 4, '#fff2d6');
     }
@@ -136,6 +136,32 @@
     rect(38, 20, 2, 8, '#1d1826');
   });
 
+  // Carved stone Kitsune (Inari fox guardian) with crimson votive bib on granite plinth.
+  const kitsune = prop(28, 46, [16, 10], g => {
+    const { rect, frame, poly, shadow, ink } = g;
+    shadow(14, 43, 11, 3);
+    // Mossy granite shrine plinth
+    frame(4, 33, 20, 10, '#8f867d');
+    rect(6, 34, 16, 2, '#cfc6bc');
+    rect(6, 39, 5, 2, '#4d6e46');
+    // Seated granite fox body & curved upright tail
+    frame(8, 18, 12, 16, '#c9bfb2');
+    rect(10, 20, 4, 12, '#ece2d4');
+    rect(16, 20, 3, 12, '#8c837a');
+    poly([[18, 30], [24, 20], [21, 14], [17, 22]], '#d9d0c7', ink);
+    // Pointed fox head & alert ears
+    frame(9, 10, 10, 9, '#d9d0c7');
+    rect(11, 12, 3, 5, '#f2eae0');
+    poly([[9, 11], [10, 4], [13, 10]], '#c9bfb2', ink);
+    poly([[15, 10], [18, 4], [19, 11]], '#c9bfb2', ink);
+    rect(11, 14, 2, 1, ink);
+    rect(15, 14, 2, 1, ink);
+    // Sacred crimson votive bib (yodarekake) & golden shrine key
+    poly([[9, 19], [19, 19], [17, 26], [11, 26]], '#c94432', ink);
+    rect(11, 20, 6, 2, '#eb6e5b');
+    rect(13, 16, 4, 2, '#e8b948');
+  });
+
   // Carved mossy granite Stone Toro Lantern with glowing firebox.
   const toro = prop(32, 58, [16, 10], g => {
     const { rect, frame, poly, shadow, ink } = g;
@@ -158,9 +184,10 @@
     poly([[5, 15], [11, 10], [21, 10], [27, 15]], '#c9bfb2');
     rect(13, 4, 6, 5, '#8c837a');
     rect(15, 2, 2, 3, '#d9d0c7');
-    // Subtle moss flecks
+    // Moss flecks
     rect(8, 49, 4, 2, '#567847');
     rect(20, 13, 4, 2, '#567847');
+    rect(12, 38, 3, 2, '#567847');
   });
 
   // Red Wagasa tea parasol over a scarlet-cloth chaya bench with tea tray.
@@ -212,8 +239,9 @@
     cluster(46, 52, 20, p.leaves, 53);
     // Trailing weeping blossom drapes
     for (const wx of [14, 24, 34, 58, 68, 78]) {
-      rect(wx, 56, 3, 14, '#f2b8c6');
-      rect(wx + 1, 62, 2, 12, '#ffe3ec');
+      rect(wx, 56, 3, 15, '#d9849f');
+      rect(wx, 58, 3, 12, '#f2b8c6');
+      rect(wx + 1, 63, 2, 12, '#ffe3ec');
     }
   });
 
@@ -270,6 +298,7 @@
     matcha,
     ramen,
     torii,
+    kitsune,
     toro,
     wagasa,
     sakura,

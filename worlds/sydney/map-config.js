@@ -1,10 +1,6 @@
-/* Sydney at golden-afternoon sunlit harbour, looking across Sydney Harbour toward
-   Luna Park, Sydney Harbour Bridge, Sydney Opera House on Bennelong Point,
-   Circular Quay, Customs House, Sydney Tower Eye and the Royal Botanic Garden.
-   0-185    Sunlit afternoon sky | Harbour Bridge arch | Sydney Tower Eye & CBD skyline
-   185-355  Luna Park | Harbour Bridge pylons & deck | Sydney Opera House | Customs House
-   355-505  Sparkling Sydney Harbour | Ferries & sailboats | Bennelong seawall & wharves
-   505-719  The Rocks Market | Circular Quay Promenade & Wharf | Royal Botanic Garden Walk */
+/* Sydney — Sweeping Diagonal Mrs Macquarie's Point & Royal Botanic Peninsula
+   overlooking Open Sydney Harbour, Sydney Harbour Bridge, Luna Park,
+   Sydney Opera House on Bennelong Point, CBD Glass Skyline & Sydney Tower Eye. */
 (function (global) {
   'use strict';
 
@@ -24,15 +20,16 @@
     tile: '#e3d6be',
     grout: '#948671',
     glass: '#233b56',
-    leaves: ['#1e3b2f', '#2f5944', '#4a7a52', '#7da05c', '#c8c46a'],
-    flowers: ['#b83b4a', '#e05c47', '#f0944d', '#f5c75d', '#ffe899']
+    leaves: ['#1d3b2d', '#2b5740', '#447a4f', '#72a158', '#b8c468'],
+    flowers: ['#9e2436', '#d63e47', '#f07c4a', '#f5c75d', '#ffe899']
   };
 
+  // Connected stepped rectangles hugging the diagonal curved headland & coastline
   const walkableZones = [
-    zone('rocks', 'The Rocks Market Terrace', 14, 540, 436, 166),
-    zone('quay', 'Circular Quay Promenade', 450, 526, 426, 180),
-    zone('wharf', 'Circular Quay Ferry Wharf', 588, 456, 84, 78),
-    zone('botanic', 'Royal Botanic Garden Walk', 876, 536, 390, 170)
+    zone('botanic', "Mrs Macquarie's Point & Botanic Lawn", 16, 456, 360, 250),
+    zone('coastal', 'Farm Cove Coastal Bend', 360, 494, 300, 212),
+    zone('promenade', 'Harbourside Sandstone Promenade', 645, 532, 315, 174),
+    zone('quay', 'Bennelong & Quay Terrace', 945, 576, 318, 130)
   ];
 
   const config = {
@@ -40,10 +37,10 @@
     height: 720,
     zoomLevels: [1],
     defaultZoomIndex: 0,
-    defaultZoneName: 'Circular Quay, Sydney',
+    defaultZoneName: "Mrs Macquarie's Point, Sydney",
     palette,
-    spawn: { x: 632, y: 616, dir: 'down' },
-    perspective: { minY: 454, maxY: 704, minScale: 0.76, maxScale: 1.12 },
+    spawn: { x: 490, y: 616, dir: 'down' },
+    perspective: { minY: 454, maxY: 706, minScale: 0.76, maxScale: 1.12 },
     extraSkins: [
       {
         hair: '#6b472c', hairHi: '#a8784a', skin: '#e8b48e',
@@ -65,175 +62,195 @@
     colliders: [],
     foregroundProps: [],
     regions: [
-      { tag: 'building', rect: [0, 120, 1280, 236] },
-      { tag: 'water', rect: [0, 356, 1280, 152] },
+      { tag: 'building', rect: [910, 38, 370, 390] },
+      {
+        tag: 'water',
+        polygon: [
+          [0, 224], [1280, 200], [1280, 566],
+          [960, 519], [660, 479], [376, 446], [0, 414]
+        ]
+      },
       ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
     ],
     placements: [
-      ['figTree', 194, 560],
-      ['cafeUmbrella', 102, 596],
-      ['sandstoneLamp', 248, 558],
-      ['pierPost', 292, 564],
-      ['ferrySign', 356, 560],
-      ['figTree', 426, 564],
-      ['sandstoneLamp', 554, 548],
-      ['sandstoneLamp', 706, 548],
-      ['fishChips', 536, 616],
-      ['coffeeGelato', 762, 614],
-      ['planter', 844, 554],
-      ['figTree', 908, 564],
-      ['cafeUmbrella', 1018, 614],
-      ['pierPost', 1098, 568],
-      ['cafeUmbrella', 1182, 594],
-      ['sandstoneLamp', 1244, 564],
-      ['planter', 48, 692],
-      ['bench', 142, 688],
-      ['sandstoneLamp', 246, 690],
-      ['ferrySign', 356, 688],
-      ['planter', 456, 692],
-      ['bench', 536, 688],
-      ['bench', 632, 692],
-      ['sandstoneLamp', 812, 690],
-      ['bench', 958, 688],
-      ['figTree', 1236, 704]
+      // Left Royal Botanic Garden Headland Lawn (organic coastal parkland)
+      ['figTree', 52, 526],
+      ['waratahBed', 132, 480],
+      ['bench', 216, 484],
+      ['sandstoneLamp', 284, 482],
+      ['figTree', 186, 594],
+      ['waratahBed', 68, 668],
+      ['bench', 158, 686],
+      ['sandstoneLamp', 278, 676],
+
+      // Center-Left Coastal Turn & Harbour Fish & Chips Kiosk
+      ['fishChips', 355, 585],
+      ['cafeUmbrella', 444, 590],
+      ['figTree', 418, 520],
+      ['sandstoneLamp', 526, 518],
+      ['pierPost', 598, 522],
+      ['bench', 464, 686],
+      ['waratahBed', 576, 688],
+
+      // Center-Right Sunlit Harbourside Sandstone Promenade
+      ['ferrySign', 678, 560],
+      ['surfRack', 758, 560],
+      ['cafeUmbrella', 798, 636],
+      ['sandstoneLamp', 846, 564],
+      ['pierPost', 916, 566],
+      ['bench', 706, 686],
+      ['sandstoneLamp', 884, 688],
+
+      // Lower-Right Quay Terrace & Coffee/Gelato Kiosk
+      ['coffeeGelato', 975, 628],
+      ['cafeUmbrella', 1076, 638],
+      ['surfRack', 1146, 608],
+      ['ferrySign', 1222, 608],
+      ['sandstoneLamp', 1044, 688],
+      ['bench', 1152, 688],
+      ['figTree', 1244, 694]
     ],
     landmarks: [
-      story('luna_park', 'Luna Park Sydney', 96, 622,
-        'Across the sparkling northern shore, the giant smiling face of Luna Park welcomes ferries and carnival-goers beneath Milsons Point.',
-        'Opened in 1935 beside the Harbour Bridge, its Art Deco towers and Ferris wheel still light up Lavender Bay every afternoon.'),
-      story('the_rocks', 'The Rocks Market', 218, 636,
-        'Honey-toned Hawkesbury sandstone terraces line Sydney\'s oldest harbourside quarter, where weekend stalls sell local crafts and bush honey.',
-        'Narrow cobblestone laneways wind past historic pubs and heritage bond stores carved straight into the bedrock.'),
-      story('harbour_bridge', 'Sydney Harbour Bridge', 306, 616,
-        'Affectionately nicknamed the Coathanger, the single-span steel arch leaps 503 meters across Port Jackson from Dawes Point to North Sydney.',
-        'Double-decker trains, cyclists, and climbers high on the upper steel chord share panoramic views of the blue harbour below.'),
-      story('bridge_pylon', 'Harbour Bridge Pylon Lookout', 396, 622,
-        'Twin monumental Moruya granite pylons frame the steel arch, standing 89 meters tall above the waterfront wharves.',
-        'Two hundred stone steps inside the south-east pylon lead to an open-air gallery overlooking both the bridge deck and Opera House.'),
-      story('circular_quay', 'Circular Quay Promenade', 474, 596,
-        'Salt breezes drift across Sydney\'s grand maritime front porch as commuter ferries berth just steps from bustling harbourfront cafes.',
-        'Street musicians and didgeridoo players fill the sunlit promenade while sailboats tack past Bennelong Point.'),
-      story('fish_chips', 'Harbour Fish & Chips & Flat White', 612, 646,
-        'Crisp beer-battered barramundi and hot chips wrapped in butcher paper pair with velvety Aussie flat whites and chilled gelato.',
-        'Keep a cheerful eye on the bold harbour seagulls perched on the sandstone bollards—they never miss a stray chip.'),
-      story('ferry_wharf', 'Circular Quay Ferry Wharf', 630, 480,
-        'Emerald-green and gold Sydney Ferries glide out of Wharves 3 and 4, bound for Manly\'s ocean surf, Taronga Zoo, and Watsons Bay.',
-        'Locals swear the thirty-minute Manly crossing past the Heads is the most scenic public transit commute on Earth.'),
-      story('opera_house', 'Sydney Opera House', 718, 578,
-        'Jorn Utzon\'s soaring concrete shells, clad in over one million glazed Swedish ceramic tiles, catch the warm apricot-gold afternoon sun.',
-        'Beneath the billowing sails on Bennelong Point, concert halls and theatres host symphonies, opera, and contemporary performances year-round.'),
-      story('bennelong', 'Bennelong Point Seawall', 878, 598,
-        'Broad pink-granite steps sweep around the tip of Bennelong Point, where waves slap rhythmically against the harbour seawall.',
-        'At golden hour, the Opera House concourse glows amber while yachts and twilight cruises trace silver wakes toward the Pacific.'),
-      story('customs_house', 'Customs House & Quay Skyline', 992, 636,
-        'The sandstone colonnade of 1845 Customs House anchors Circular Quay beneath the shimmering glass towers of Barangaroo and the CBD.',
-        'Inside its sunlit atrium, a vast under-floor scale model of Sydney lets visitors walk right over the city\'s streets and bays.'),
-      story('sydney_tower', 'Sydney Tower Eye', 1094, 620,
-        'Rising 309 meters above the central skyline, the faceted golden turret of Sydney Tower Eye gleams like a lighthouse in the late sun.',
-        'On clear afternoons, its 360-degree observation deck reveals everything from Bondi\'s surf line to the distant Blue Mountains.'),
-      story('botanic_garden', 'Royal Botanic Garden Walk', 1178, 650,
-        'Shaded by sprawling Moreton Bay figs and fragrant eucalypts, the harbourside path curves past crimson waratahs into Farm Cove.',
-        'Established in 1816, the waterfront gardens offer tranquil lawns and one of the finest postcard vistas of the Opera House and Bridge.')
+      story('mrs_macquaries_chair', "Mrs Macquarie's Chair", 86, 492,
+        'Hand-carved into a Hawkesbury sandstone ledge by convicts in 1810, this coastal bench was Elizabeth Macquarie\'s favorite vantage for watching ships enter Port Jackson.',
+        'From the tip of the Botanic peninsula, the sweeping diagonal panorama frames the Harbour Bridge, Opera House sails, and Pacific Heads in a single breath.'),
+      story('luna_park', 'Luna Park & Milsons Point', 132, 558,
+        'Across the sunlit northern channel beneath the steel bridge approach, the giant smiling face of Luna Park greets ferries gliding past Milsons Point.',
+        'Opened in 1935 beside Lavender Bay, its Art Deco towers and rotating harbourside Ferris wheel have delighted Sydney families for generations.'),
+      story('botanic_lawn', 'Royal Botanic Garden Lawn', 238, 636,
+        'Rolling emerald lawns shaded by gnarled Moreton Bay figs sweep down to the sandstone seawall, dotted with picnic blankets and crimson Australian waratahs.',
+        'Established in 1816 around Farm Cove, the waterfront gardens blend native eucalypts with breezy harbourside footpaths and cheeky cockatoos.'),
+      story('harbour_bridge', 'Sydney Harbour Bridge', 324, 508,
+        'Affectionately nicknamed the Coathanger, the 503-meter single-span steel arch leaps boldly across Port Jackson from North Sydney to Dawes Point.',
+        'Double-decker Waratah trains, harbor cyclists, and bridge climbers high along the upper arch share dazzling views of the sapphire bay below.'),
+      story('fish_chips_turn', 'Harbour Fish & Chips Kiosk', 368, 622,
+        'Crisp beer-battered barramundi and hot sea-salted chips wrapped in butcher paper are served right where the Botanic lawn curves onto the coastal walk.',
+        'Keep a cheerful eye on the bold harbour seagulls circling overhead—they know the exact rustle of an unguarded parcel of hot chips.'),
+      story('bridge_pylon', 'Harbour Bridge Pylon Lookout', 476, 540,
+        'Twin 89-meter Moruya granite pylons anchor both ends of the steel arch, standing guard above Dawes Point and the historic lanes of The Rocks.',
+        'Two hundred stone steps inside the south-east pylon climb to an open gallery with sweeping views across Bennelong Point and the eastern suburbs.'),
+      story('farm_cove', 'Farm Cove Coastal Bend', 572, 566,
+        'Warm Hawkesbury sandstone blocks trace the natural curve of Farm Cove as emerald-and-gold ferries trace silver foam wakes across the open bay.',
+        'Joggers, sketch artists, and harbour strollers follow this sunlit seawall all the way from Mrs Macquarie\'s Point to the Opera House steps.'),
+      story('opera_house', 'Sydney Opera House', 718, 588,
+        'Jutting proudly into the open harbour on Bennelong Point, Jorn Utzon\'s billowing concrete shells shimmer with over a million glazed Swedish ceramic tiles.',
+        'Surrounded on three sides by sparkling blue water, the sails catch the warm apricot-gold afternoon sun above the Concert Hall and Opera Theatre.'),
+      story('bennelong_point', 'Bennelong Point Peninsula', 862, 626,
+        'Broad pink-granite terraces wrap around Bennelong Point, named after Woollarawarre Bennelong, a senior Eora man who lived on this headland in the 1790s.',
+        'Yachts tack close past the seawall while twilight cruises steer toward the Pacific Heads beneath glowing cathedral-like glass atriums.'),
+      story('coffee_gelato', 'Aussie Flat White & Gelato', 974, 662,
+        'Velvety Sydney flat whites poured with silky microfoam pair with chilled mango, macadamia, and passionfruit gelato on the sunlit harbour terrace.',
+        'Beside the coastal surfboard racks, locals pause after an ocean swim to watch the late-afternoon sun gild the harbour waves.'),
+      story('sydney_tower', 'CBD Skyline & Sydney Tower Eye', 1106, 610,
+        'Soaring 309 meters above the glass towers of Circular Quay and Barangaroo, the faceted golden turret of Sydney Tower Eye gleams like a coastal beacon.',
+        'On clear Pacific afternoons, its 360-degree observation deck takes in Bondi\'s golden surf line, Botany Bay, and the distant Blue Mountains.'),
+      story('circular_quay', 'Circular Quay Ferry Wharves', 1206, 646,
+        'Across the eastern cove beneath Customs House, emerald-green and gold Sydney Ferries berth at Circular Quay for Manly, Taronga Zoo, and Watsons Bay.',
+        'Commuters insist the thirty-minute Manly ferry crossing past the Opera House and Sydney Heads is the finest public transit ride in the world.')
     ],
     npcSpawns: guests({
-      rocks: [
-        [36, 618],
-        [82, 636, 'photographer'],
-        [114, 656],
-        [168, 636, null, [[268, 636]]],
-        [192, 666],
-        [232, 596],
-        [274, 608, null, [[328, 608]]],
-        [318, 652, 'busker'],
-        [342, 626],
-        [388, 588, null, [[448, 588]]],
-        [418, 656],
-        [154, 596],
-        [204, 582]
+      botanic: [
+        [34, 480],
+        [72, 564, 'photographer'],
+        [106, 514, null, [[192, 514]]],
+        [124, 624],
+        [146, 562, 'busker'],
+        [184, 526],
+        [218, 562, null, [[284, 562]]],
+        [244, 608],
+        [268, 518, 'photographer'],
+        [296, 594],
+        [320, 648, null, [[224, 656]]],
+        [214, 682],
+        [114, 664],
+        [44, 610, null, [[122, 610]]],
+        [342, 476, 'photographer']
+      ],
+      coastal: [
+        [374, 536, null, [[452, 536]]],
+        [384, 654],
+        [414, 624, 'photographer'],
+        [442, 548],
+        [462, 640, null, [[548, 640]]],
+        [488, 574],
+        [516, 604, 'busker'],
+        [534, 552],
+        [558, 624, null, [[636, 624]]],
+        [574, 588],
+        [606, 556, 'photographer'],
+        [624, 652],
+        [520, 664, null, [[414, 664]]],
+        [636, 602],
+        [398, 692]
+      ],
+      promenade: [
+        [662, 594, null, [[742, 594]]],
+        [676, 648],
+        [704, 564, 'photographer'],
+        [726, 622],
+        [752, 656, null, [[838, 656]]],
+        [784, 588],
+        [818, 584, 'busker'],
+        [846, 614],
+        [868, 648, null, [[936, 648]]],
+        [892, 592, 'photographer'],
+        [916, 622],
+        [760, 688, null, [[842, 688]]],
+        [664, 682],
+        [934, 678]
       ],
       quay: [
-        [478, 634, null, [[560, 654]]],
-        [498, 584, 'photographer'],
-        [534, 572],
-        [566, 566, null, [[692, 566]]],
-        [608, 496, 'photographer'],
-        [652, 488, null, [[652, 548]]],
-        [612, 530, null, [[612, 586]]],
-        [636, 586],
-        [664, 620, 'busker'],
-        [682, 592],
-        [702, 646, null, [[784, 646]]],
-        [734, 564],
-        [798, 574, 'photographer'],
-        [828, 618],
-        [854, 646, null, [[760, 662]]],
-        [512, 668]
-      ],
-      botanic: [
-        [898, 626, null, [[978, 626]]],
-        [916, 656],
-        [942, 594, 'photographer'],
-        [976, 652],
-        [1024, 632],
-        [1046, 640, null, [[1132, 640]]],
-        [1078, 596],
-        [1116, 604, 'busker'],
-        [1142, 662, null, [[1036, 668]]],
-        [1186, 632],
-        [1218, 614, 'photographer'],
-        [1238, 650],
+        [958, 590, null, [[1046, 590]]],
+        [988, 672],
+        [1018, 648, 'photographer'],
+        [1044, 608],
+        [1074, 668, null, [[1148, 668]]],
+        [1106, 628],
+        [1128, 654, 'busker'],
+        [1168, 636, null, [[1228, 636]]],
+        [1188, 602, 'photographer'],
         [1202, 672],
-        [936, 636, null, [[874, 636]]],
-        [1008, 674]
+        [1238, 648],
+        [1028, 622]
       ],
       strollers: [
-        [164, 616, null, [[288, 616]]],
-        [330, 666, null, [[428, 666]]],
-        [470, 612, null, [[470, 664]]],
-        [670, 664, null, [[586, 664]]],
-        [746, 672, null, [[862, 672]]],
-        [882, 578, null, [[954, 578]]],
-        [1072, 604, null, [[1136, 604]]],
-        [1132, 682, null, [[1204, 682]]],
-        [56, 656, null, [[124, 656]]],
-        [278, 672, null, [[196, 672]]]
+        [88, 596, null, [[156, 596]]],
+        [264, 540, null, [[344, 540]]],
+        [458, 660, null, [[564, 660]]],
+        [610, 636, null, [[712, 636]]],
+        [788, 676, null, [[862, 676]]],
+        [1086, 594, null, [[1126, 594]]]
       ]
     }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
-    birds: [0, 1, 2, 3, 4, 5].map(i => ({
-      x: 160 + i * 44,
-      y: 72 + (i % 3) * 16,
-      speed: 15 + (i % 3) * 2,
+    birds: [0, 1, 2, 3, 4].map(i => ({
+      x: 240 + i * 74,
+      y: 66 + (i % 3) * 18,
+      speed: 14 + (i % 3) * 2,
       amp: 4,
-      phase: i * 1.05
+      phase: i * 1.15
     })),
     effects: {
       outline: palette.outline,
-      plane: { x: 860, y: 34, speed: 30, dir: -1, tailCol: '#d42a2a', stripeCol: '#f4ecdc' },
+      plane: { x: 880, y: 32, speed: 30, dir: -1, tailCol: '#d42a2a', stripeCol: '#f4ecdc' },
       crowdStreams: [
-        { minX: 622, maxX: 944, baseY: 346, spreadY: 3, count: 22, scale: 'small', layer: 'behind' },
-        { minX: 966, maxX: 1244, baseY: 348, spreadY: 3, count: 16, scale: 'small', layer: 'behind' }
-      ],
-      watercraft: [
-        { type: 'sailboat', x: 240, minX: 30, maxX: 550, y: 406, speed: 9, dir: 1 },
-        { type: 'sailboat', x: 860, minX: 700, maxX: 1230, y: 414, speed: 8, dir: -1 },
-        { type: 'kayak', x: 1120, minX: 740, maxX: 1240, y: 468, speed: 7, dir: -1 },
-        { type: 'paddleboard', x: 140, minX: 35, maxX: 480, y: 468, speed: 6, dir: 1 }
+        { minX: 544, maxX: 884, baseY: 344, spreadY: 3, count: 20, scale: 'small', layer: 'behind' },
+        { minX: 1020, maxX: 1260, baseY: 424, spreadY: 3, count: 14, scale: 'small', layer: 'behind' }
       ],
       beacons: [
-        { x: 1084, y: 20, speed: 2.0, phase: 0.0, coreSize: 3, glowSize: 9 },
-        { x: 1084, y: 82, speed: 2.0, phase: 1.3, coreSize: 2, glowSize: 7 },
-        { x: 368, y: 68, speed: 1.6, phase: 0.5, coreSize: 2, glowSize: 7 }
+        { x: 1086, y: 38, speed: 2.0, phase: 0.0, coreSize: 3, glowSize: 9 },
+        { x: 1086, y: 92, speed: 2.0, phase: 1.3, coreSize: 2, glowSize: 7 },
+        { x: 290, y: 56, speed: 1.6, phase: 0.5, coreSize: 2, glowSize: 7 }
       ],
       flickerLights: [
-        { x: 356, y: 506, color: '#ffe594', size: 4, speed: 2.4, phase: 0.4 },
-        { x: 536, y: 572, color: '#ffd373', size: 5, speed: 3.0, phase: 1.2 },
-        { x: 762, y: 572, color: '#7be3d2', size: 5, speed: 2.2, phase: 2.1 }
+        { x: 355, y: 540, color: '#ffd373', size: 5, speed: 2.8, phase: 0.8 },
+        { x: 975, y: 584, color: '#7be3d2', size: 5, speed: 2.2, phase: 1.9 },
+        { x: 678, y: 526, color: '#ffe594', size: 4, speed: 2.5, phase: 0.3 }
       ]
     }
   };
 
   PC.registerWorld('sydney', {
     config,
-    theme: { '--ui-accent': '#45b8c9' }
+    theme: { '--ui-accent': '#3fa9c4' }
   });
 })(window);

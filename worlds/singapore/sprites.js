@@ -1,11 +1,11 @@
-/* Bespoke Singapore foreground props built with StreetKit. */
+/* Bespoke Singapore Gardens by the Bay & Bayfront foreground props built with StreetKit. */
 (function (global) {
   'use strict';
 
   const PC = global.PixelCity;
   const { prop, furniture } = PC.StreetKit;
 
-  // Lau Pa Sat / Marina Bay SATAY charcoal hawker stall with glowing hood & skewers.
+  // Satay by the Bay charcoal hawker stall with glowing copper hood & sizzling skewers.
   const satayStall = prop(116, 86, [96, 20], g => {
     const { rect, frame, block, awning, sign, shadow, p } = g;
     shadow(58, 81, 55, 4);
@@ -45,7 +45,7 @@
     sign(54, 65, 'HAWKER', '#101624', '#3de0c8', 1);
   });
 
-  // Chilli Crab & Kaya Toast Kopitiam stall with Peranakan turquoise tiles.
+  // Bayfront Chilli Crab & Kaya Toast Kopitiam stall with Peranakan turquoise tiles.
   const chiliCrab = prop(108, 84, [88, 20], g => {
     const { rect, frame, block, awning, sign, shadow, oval, p } = g;
     shadow(54, 79, 51, 4);
@@ -85,24 +85,19 @@
   const merlionMini = prop(44, 68, [24, 12], g => {
     const { rect, frame, poly, oval, sign, shadow, ink } = g;
     shadow(22, 64, 18, 4);
-    // Tiered granite & turquoise-mosaic plinth
     frame(6, 52, 32, 12, '#7e8fa3');
     rect(8, 53, 28, 2, '#eef2f5');
     rect(8, 56, 28, 4, '#2aa69c');
     rect(10, 57, 24, 2, '#3de0c8');
-    // Sculpted white Merlion Cub silhouette facing right
     poly([[14, 52], [11, 38], [15, 22], [27, 22], [32, 30], [29, 44], [32, 52]], '#eef2f5', ink);
-    // Lion head & mane
     oval(22, 22, 9, 9, ink);
     oval(22, 22, 8, 8, '#eef2f5');
     rect(15, 17, 6, 9, '#c9d3de');
     rect(24, 19, 3, 2, '#101624');
     rect(26, 23, 5, 3, '#3de0c8');
-    // Curved fish scales detail
     rect(17, 36, 8, 2, '#b8c7d9');
     rect(19, 41, 8, 2, '#b8c7d9');
     rect(17, 46, 9, 2, '#b8c7d9');
-    // Delicate cyan water-mist glint at mouth
     rect(32, 24, 3, 2, '#8ef7eb');
     rect(35, 27, 2, 2, '#eef2f5');
     sign(22, 53, 'MERLION', '#101624', '#3de0c8', 1);
@@ -136,14 +131,12 @@
   const raintree = prop(98, 118, [20, 10], g => {
     const { rect, line, cluster, shadow, p, ink } = g;
     shadow(49, 113, 38, 5);
-    // Dark textured trunk & wide forked umbrella boughs
     rect(44, 56, 10, 57, ink);
     rect(45, 57, 8, 55, '#4c413a');
     rect(46, 58, 3, 53, '#75665c');
     line(48, 66, 20, 44, ink, 3);
     line(50, 66, 78, 44, ink, 3);
     line(49, 60, 49, 36, ink, 3);
-    // Wide, layered umbrella rain-tree emerald canopy
     cluster(22, 42, 22, p.leaves, 17);
     cluster(76, 42, 22, p.leaves, 31);
     cluster(49, 28, 28, p.leaves, 47);
@@ -154,10 +147,8 @@
   const palmCluster = prop(58, 62, [32, 12], g => {
     const { rect, block, line, cluster, shadow, p, ink } = g;
     shadow(29, 58, 22, 4);
-    // Sleek Marina Bay concrete planter with cyan trim
     block(11, 44, 34, 14, '#7e8fa3', '#3d4c63', '#c9d3de', 5);
     rect(13, 49, 30, 2, '#3de0c8');
-    // Iconic symmetrical fanned Traveller's Palm fronds
     const tips = [[8, 20], [14, 10], [22, 5], [29, 3], [36, 5], [44, 10], [50, 20]];
     for (let i = 0; i < tips.length; i++) {
       const [tx, ty] = tips[i];
@@ -165,7 +156,6 @@
       line(29, 41, tx, ty, i % 2 ? '#297558' : '#44a377', 2);
       rect(tx - 2, ty - 1, 4, 3, '#7dd49e');
     }
-    // Radiant orchid-magenta blossoms tucked at the palm base
     cluster(20, 40, 7, p.flowers, 9);
     cluster(38, 40, 7, p.flowers, 21);
     cluster(29, 38, 6, p.flowers, 33);
@@ -175,17 +165,14 @@
   const hawkerTable = prop(68, 48, [42, 14], g => {
     const { rect, frame, oval, shadow, ink } = g;
     shadow(34, 44, 28, 4);
-    // Left teal & right crimson molded plastic hawker stools
     frame(6, 30, 11, 14, '#2aa69c');
     rect(7, 31, 9, 2, '#5ce6d8');
     frame(51, 30, 11, 14, '#d94560');
     rect(52, 31, 9, 2, '#ff7d96');
-    // Pedestal & crisp round hawker tabletop
     rect(32, 26, 4, 18, '#2b3c57');
     rect(26, 42, 16, 3, ink);
     oval(34, 24, 20, 7, ink);
     oval(34, 23, 18, 6, '#eef2f5');
-    // Satay platter, chilli crab bowl & cold lime / teh tarik mugs
     rect(23, 20, 8, 4, '#d96b38');
     rect(25, 19, 4, 2, '#ffe594');
     oval(37, 22, 5, 3, '#e04238');
@@ -193,29 +180,27 @@
     rect(29, 25, 3, 3, '#f5c75d');
   });
 
-  // Sleek modern green-and-white Singapore MRT Bayfront station totem sign.
-  const mrtSign = prop(36, 70, [14, 8], g => {
+  // Sleek modern Singapore MRT BAYFRONT station wayfinding totem.
+  const mrtSign = prop(48, 70, [14, 8], g => {
     const { rect, frame, sign, shadow } = g;
-    shadow(18, 66, 14, 3);
-    // Slate granite plinth & stainless twin posts
-    frame(8, 58, 20, 8, '#7e8fa3');
-    rect(9, 59, 18, 2, '#eef2f5');
-    rect(11, 18, 3, 41, '#2b3c57');
-    rect(22, 18, 3, 41, '#2b3c57');
-    // Illuminated Bayfront MRT line directory panel
-    frame(4, 18, 28, 34, '#101624');
-    // Iconic Singapore MRT emerald-green header & amber Circle Line bar
-    rect(6, 20, 24, 5, '#1f9e5e');
-    rect(8, 21, 20, 2, '#eef2f5');
-    rect(6, 26, 24, 3, '#f5a82e');
-    rect(6, 30, 24, 3, '#2d7be0');
-    // Glowing station schematic map lines
-    rect(6, 34, 24, 16, '#182438');
-    rect(9, 37, 18, 2, '#3de0c8');
-    rect(9, 42, 14, 2, '#e856a8');
-    rect(9, 46, 16, 2, '#ffe594');
-    sign(18, 4, 'MRT', '#1f9e5e', '#eef2f5', 1);
-    sign(18, 50, 'BAY', '#101624', '#3de0c8', 1);
+    shadow(24, 66, 15, 3);
+    // Slate granite plinth & twin stainless steel posts
+    frame(14, 58, 20, 8, '#7e8fa3');
+    rect(15, 59, 18, 2, '#eef2f5');
+    rect(17, 18, 3, 41, '#2b3c57');
+    rect(28, 18, 3, 41, '#2b3c57');
+    // Illuminated Bayfront MRT Circle & Downtown line panel
+    frame(10, 18, 28, 32, '#101624');
+    rect(12, 20, 24, 5, '#1f9e5e');
+    rect(14, 21, 20, 2, '#eef2f5');
+    rect(12, 26, 24, 3, '#f5a82e');
+    rect(12, 30, 24, 3, '#2d7be0');
+    rect(12, 34, 24, 14, '#182438');
+    rect(15, 37, 18, 2, '#3de0c8');
+    rect(15, 41, 14, 2, '#e856a8');
+    rect(15, 45, 16, 2, '#ffe594');
+    sign(24, 4, 'MRT', '#1f9e5e', '#eef2f5', 1);
+    sign(24, 50, 'BAYFRONT', '#101624', '#3de0c8', 1);
   });
 
   PC.WorldLayout.defineProps(PC.Worlds.singapore, {

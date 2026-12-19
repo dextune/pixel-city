@@ -1,10 +1,9 @@
-/* London at crisp blue-hour twilight, looking across the River Thames toward
-   the Palace of Westminster & Big Ben, the London Eye, St. Paul's Cathedral,
-   The Gherkin, The Shard, and Tower Bridge from the South Bank Promenade.
-   0-185    Blue-hour twilight sky | Moon & stars | Big Ben & Shard spires | Heathrow airliner
-   185-356  Westminster & Big Ben | London Eye | St. Paul's Dome | City Skyline | Tower Bridge
-   356-494  River Thames dusk reflections | Thames Clippers | Stone Embankment Wall
-   494-719  The Crown Pub | South Bank Promenade & Thames Pier | Red Phone Boxes & Black Cabs */
+/* London at crisp blue-hour twilight: Westminster & Piccadilly Street Crossroads
+   meeting an upper-right diagonal River Thames bend.
+   0-185    Royal blue-hour twilight sky | Crescent moon & stars | Big Ben & Shard spires | Heathrow jet
+   185-415  Palace of Westminster & Big Ben | St. Paul's Dome & Whitehall / West End | Upper-Right Thames Bend, London Eye & Tower Bridge
+   412-492  Sweeping London Red-Bus Avenue | Zebra Crossing & LOOK RIGHT | Live Double-Decker Buses & Black Cabs
+   492-719  Trafalgar Square Fountain & Bronze Lions | Tube Roundel & Red Phone Boxes | Right-Side Victorian Crown Pub & Soho Arcade */
 (function (global) {
   'use strict';
 
@@ -21,19 +20,21 @@
     roof: '#445166',
     crimson: '#c9342b',
     copper: '#3c7a78',
-    paving: '#788091',
-    tile: '#979faf',
-    grout: '#474f61',
+    paving: '#747c8e',
+    tile: '#949cad',
+    grout: '#434b5c',
     glass: '#1f324d',
     leaves: ['#172924', '#244238', '#38614e', '#5d8259', '#b59a5c'],
     flowers: ['#a62632', '#c9342b', '#e07a52', '#e8ba58', '#fff0b3']
   };
 
+  // Connected asymmetric walkable rectangles wrapping cleanly around the sunken
+  // Trafalgar Fountain (190..430, 525..620) and avoiding the Right Pub (1010..1280, 496..622).
   const walkableZones = [
-    zone('westminster_walk', 'Westminster Bridge Embankment', 14, 536, 428, 170),
-    zone('south_bank', 'South Bank Promenade', 432, 524, 434, 182),
-    zone('thames_pier', 'Westminster Thames Pier', 584, 456, 92, 76),
-    zone('tower_walk', 'Tower Bridge & Shad Thames Walk', 858, 534, 408, 172)
+    zone('whitehall_sidewalk', 'Whitehall & Parliament Street Walk', 16, 496, 988, 28),
+    zone('westminster_square', 'Westminster & Parliament Square', 16, 518, 170, 190),
+    zone('trafalgar_plaza', 'Trafalgar Square & Tube Plaza', 436, 496, 568, 212),
+    zone('soho_boulevard', 'Trafalgar & Soho Pub Boulevard', 16, 626, 1248, 82)
   ];
 
   const config = {
@@ -41,10 +42,10 @@
     height: 720,
     zoomLevels: [1],
     defaultZoomIndex: 0,
-    defaultZoneName: 'South Bank, London',
+    defaultZoneName: 'Westminster & Trafalgar Square, London',
     palette,
-    spawn: { x: 630, y: 612, dir: 'down' },
-    perspective: { minY: 454, maxY: 704, minScale: 0.76, maxScale: 1.12 },
+    spawn: { x: 640, y: 652, dir: 'down' },
+    perspective: { minY: 492, maxY: 708, minScale: 0.78, maxScale: 1.12 },
     extraSkins: [
       { // 9: Classic London trench-coat commuter
         hair: '#3a2920', hairHi: '#5e4334', skin: '#f0c4a2',
@@ -56,7 +57,7 @@
         shirt: '#263042', shirtHi: '#3d4c66', shirtShade: '#171e2b',
         accent: '#e8d9b8', pack: '#593724', pants: '#1e2636', boots: '#11151f', hat: '#1a202e'
       },
-      { // 11: Cozy tartan-scarf South Bank stroller
+      { // 11: Cozy tartan-scarf Soho & West End stroller
         hair: '#8a482c', hairHi: '#bd6c46', skin: '#f5ccb0',
         shirt: '#254a42', shirtHi: '#396e62', shirtShade: '#18302b',
         accent: '#c9342b', pack: '#6e4c36', pants: '#2c3547', boots: '#211917', hat: '#8f2c27'
@@ -66,183 +67,192 @@
     colliders: [],
     foregroundProps: [],
     regions: [
-      { tag: 'building', rect: [0, 110, 1280, 246] },
-      { tag: 'water', rect: [0, 356, 1280, 150] },
+      { tag: 'building', rect: [0, 120, 688, 294] },
+      { tag: 'water', polygon: [[674, 268], [1280, 296], [1280, 430], [674, 368]] },
+      { tag: 'road', polygon: [[0, 412], [1280, 436], [1280, 490], [0, 466]] },
       ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
     ],
     placements: [
-      ['phoneBox', 194, 560],
-      ['londonLamp', 248, 558],
-      ['postBox', 284, 562],
-      ['roundel', 354, 560],
-      ['planeTree', 418, 562],
-      ['blackCab', 92, 606],
-      ['londonLamp', 554, 548],
-      ['londonLamp', 706, 548],
-      ['fishChips', 518, 610],
-      ['teaStall', 754, 610],
-      ['planter', 842, 554],
-      ['planeTree', 906, 562],
-      ['roundel', 972, 560],
-      ['phoneBox', 1036, 562],
-      ['postBox', 1100, 562],
-      ['londonLamp', 1168, 560],
-      ['planeTree', 1236, 564],
-      ['blackCab', 1140, 616],
-      ['planter', 48, 694],
-      ['bench', 148, 690],
-      ['londonLamp', 248, 692],
-      ['bench', 356, 690],
-      ['planter', 460, 694],
-      ['bench', 544, 692],
-      ['bench', 716, 692],
-      ['londonLamp', 816, 692],
-      ['bench', 954, 690],
-      ['planter', 1068, 694],
-      ['londonLamp', 1168, 692],
-      ['planeTree', 1244, 702]
+      // Far-left Westminster square & tucked Fish & Chips stall
+      ['planeTree', 38, 550],
+      ['fishChips', 96, 598],
+      ['postBox', 162, 548],
+      // North sidewalk lamps flanking Trafalgar fountain & zebra crossing
+      ['londonLamp', 222, 504],
+      ['londonLamp', 398, 504],
+      ['londonLamp', 636, 506],
+      ['londonLamp', 796, 506],
+      ['londonLamp', 936, 506],
+      // Central Trafalgar Plaza: K6 Phone Box, Royal Mail, Tube Roundel & parked Black Cab
+      ['planeTree', 452, 616],
+      ['phoneBox', 480, 548],
+      ['postBox', 512, 548],
+      ['roundel', 550, 544],
+      ['blackCab', 718, 550],
+      // Right-center garden Tea Pavilion, K6 Phone Box & plane tree
+      ['teaStall', 864, 596],
+      ['planeTree', 954, 616],
+      ['phoneBox', 974, 548],
+      // Right-side Victorian Crown Pub & Soho Arcade sidewalk café umbrellas
+      ['cafeTable', 1054, 648],
+      ['cafeTable', 1142, 648],
+      // Foreground boulevard seating, planters & Victorian globe lamps
+      ['planter', 56, 696],
+      ['bench', 152, 694],
+      ['londonLamp', 226, 696],
+      ['bench', 310, 694],
+      ['planter', 402, 696],
+      ['londonLamp', 476, 696],
+      ['bench', 562, 694],
+      ['londonLamp', 734, 696],
+      ['bench', 834, 694],
+      ['planter', 936, 696],
+      ['londonLamp', 1018, 696],
+      ['bench', 1110, 694],
+      ['londonLamp', 1196, 696],
+      ['planeTree', 1246, 702]
     ],
     landmarks: [
-      story('victorian_pub', 'The Crown Victorian Pub', 92, 562,
-        'Warm amber light spills through etched leaded-glass windows onto the damp Yorkstone paving of this riverside Victorian tavern.',
-        'Inside, dark mahogany paneling and brass hand-pumps pour traditional cask ales while locals gather after the evening commute.'),
-      story('big_ben', 'Big Ben & Elizabeth Tower', 170, 636,
-        'Rising 96 meters above Westminster, the four glowing opal-glass clockfaces of Elizabeth Tower anchor London\'s blue-hour skyline.',
-        'Though nicknamed Big Ben after the 13.7-tonne Great Bell inside, the Ayrton Light at its spire glows whenever Parliament sits after dusk.'),
-      story('red_phone_box', 'K6 Red Telephone Box', 224, 578,
-        'Designed by Sir Giles Gilbert Scott in 1935 for King George V\'s Silver Jubilee, the crimson cast-iron K6 kiosk is a London icon.',
+      story('westminster_palace', 'Palace of Westminster & Victoria Tower', 64, 514,
+        'Charles Barry and Augustus Pugin\'s neo-Gothic masterpiece rises above Parliament Street, crowned by Victoria Tower\'s fluttering Union Jack.',
+        'Warm floodlit Portland limestone pinnacles and pointed lancet arches glow vividly against the crisp blue-hour twilight sky.'),
+      story('big_ben', 'Big Ben & Elizabeth Tower', 148, 514,
+        'Soaring 96 meters above Westminster, the four luminous opal-glass clockfaces of Elizabeth Tower anchor London\'s evening crossroads.',
+        'Nicknamed Big Ben after the 13.7-tonne Great Bell inside, the Ayrton Light atop its slate spire shines whenever Parliament sits after dusk.'),
+      story('fish_chips_stall', 'Westminster Fish & Chips', 96, 614,
+        'Tucked on the cobblestone corner of Parliament Square, crisp battered cod and thick-cut chips doused in malt vinegar perfume the evening air.',
+        'Beneath the royal-blue striped awning, piping-hot steak pies and mushy peas draw commuters and late-night theatregoers alike.'),
+      story('trafalgar_fountain', 'Trafalgar Square Fountain & Bronze Lions', 310, 638,
+        'Turquoise uplights illuminate Sir Edwin Lutyens\'s tiered Baroque fountain as parabolic water jets cascade into the carved Portland granite basin.',
+        'Crouching bronze lions guard each stone plinth, keeping watch over London\'s grandest public gathering square.'),
+      story('whitehall_west_end', 'St. Paul\'s Dome & West End Theatres', 462, 514,
+        'Beyond Whitehall\'s classical Corinthian portico, Sir Christopher Wren\'s monumental Baroque dome of St. Paul\'s Cathedral crowns the twilight horizon.',
+        'Along the streetfront, glowing Piccadilly and West End theatre marquees beckon evening crowds toward curtain rise.'),
+      story('red_phone_box', 'K6 Red Telephone Box & Royal Mail', 496, 566,
+        'Designed by Sir Giles Gilbert Scott in 1935 for King George V\'s Silver Jubilee, the crimson cast-iron K6 kiosk remains an unmistakable London icon.',
         'Beside it stands a matching cylindrical Royal Mail pillar box, painted the same bright pillar-box red since Victorian times.'),
-      story('westminster_palace', 'Palace of Westminster', 286, 632,
-        'Charles Barry and Augustus Pugin\'s neo-Gothic masterpiece stretches nearly 300 meters along the north bank of the River Thames.',
-        'Hundreds of carved Portland limestone pinnacles and golden arched windows reflect in the tide between Victoria Tower and Big Ben.'),
-      story('london_eye', 'The London Eye', 382, 628,
-        'Turning gracefully above Jubilee Gardens, the 135-meter cantilevered observation wheel lifts thirty-two glass capsules over the Thames.',
-        'One full revolution takes thirty leisurely minutes, rewarding riders with 360-degree twilight views from Windsor Castle to Greenwich.'),
-      story('fish_chips_stall', 'South Bank Fish & Chips', 518, 636,
-        'Golden battered cod, thick-cut chips doused in malt vinegar, and piping-hot steak pies draw hungry strollers along the embankment.',
-        'Steam curls into the crisp evening air beneath royal-blue canvas stripes while river gulls keep watch from the cast-iron railings.'),
-      story('thames_pier', 'Westminster Thames Pier', 630, 480,
-        'Sleek Thames Clipper catamarans skim past the timber pier, linking Westminster and the South Bank to Tower Pier and Canary Wharf.',
-        'From the end of the viewing deck, the river widens into a shimmering ribbon of reflected bridge lamps and cathedral stone.'),
-      story('st_pauls', 'St. Paul\'s Cathedral', 630, 650,
-        'Sir Christopher Wren\'s monumental Baroque dome crowns Ludgate Hill, flanked by twin western bell towers and a gilded cross.',
-        'Completed in 1710 after the Great Fire of London, its Whispering Gallery still carries quiet murmurs cleanly across the vast dome.'),
-      story('tea_kiosk', 'British Tea & Scones Pavilion', 754, 636,
-        'Fragrant Earl Grey steeped in brass teapots pairs with warm buttermilk scones, clotted cream, and ruby strawberry jam.',
-        'The cozy burgundy-striped pavilion is a favorite South Bank refuge whenever a cool Thames breeze sweeps off the water.'),
-      story('the_shard', 'The Shard & City Skyline', 896, 630,
-        'Eleven thousand angled glass panels taper 310 meters into the twilight sky, making The Shard the tallest silhouette in Western Europe.',
-        'Across the river, the diamond lattice of The Gherkin and flared glass of the Walkie-Talkie gleam beside centuries-old church spires.'),
-      story('tube_roundel', 'London Underground Roundel', 992, 586,
-        'The crimson circle and royal-blue crossbar of the Underground Roundel have guided Londoners to the Tube since 1908.',
-        'Beneath the flagstones run eleven lines of the world\'s oldest subterranean railway, humming quietly under the Thames.'),
-      story('tower_bridge', 'Tower Bridge & Red Double-Deckers', 1072, 654,
-        'Twin neo-Gothic stone towers, powder-blue suspension chains, and twin upper walkways frame London\'s most recognizable Thames crossing.',
-        'Crimson double-decker buses and gleaming black Hackney cabs stream across its bascule deck while boats slip cleanly beneath.')
+      story('tube_roundel', 'London Underground Tube Entrance', 550, 566,
+        'The bold crimson ring and royal-blue bar of the Underground Roundel have guided Londoners down to the Tube since 1908.',
+        'Below the flagstones run eleven lines of the world\'s oldest subterranean railway, humming quietly beneath Westminster and Piccadilly.'),
+      story('piccadilly_bus_avenue', 'Red Double-Deckers & Zebra Crossing', 606, 514,
+        'Crimson Routemaster double-decker buses and glossy black Hackney cabs glide in both directions past crisp white zig-zag zebra stripes and Belisha beacons.',
+        'Look down at the asphalt warning painted for visitors: LOOK RIGHT before stepping out onto bustling Whitehall Avenue.'),
+      story('london_eye', 'The London Eye & Upper Thames Bend', 780, 514,
+        'Where Whitehall opens onto a diagonal bend of the River Thames, the 135-meter cantilevered London Eye turns gracefully with sixteen glowing glass capsules.',
+        'Sleek Thames Clipper catamarans carve silver wakes below while riders take in twilight views across Westminster and the City.'),
+      story('tea_kiosk', 'British Tea & Scones Pavilion', 864, 616,
+        'Fragrant Earl Grey steeped in gleaming brass teapots pairs with warm buttermilk scones, clotted cream, and ruby strawberry jam.',
+        'Set beside the square\'s plane trees, the burgundy-striped pavilion offers a warm refuge from the brisk evening breeze.'),
+      story('tower_bridge_shard', 'Tower Bridge, The Shard & The Gherkin', 918, 514,
+        'Receding along the diagonal River Thames vista, The Shard\'s 310-meter glass pyramid and The Gherkin\'s diamond lattice gleam beside historic stone.',
+        'Spanning the channel ahead, Tower Bridge\'s twin neo-Gothic granite towers and powder-blue suspension chains carry evening traffic across the tide.'),
+      story('victorian_pub', 'The Crown Victorian Pub & Soho Arcade', 1102, 666,
+        'On the eastern Soho corner, warm amber light spills through etched leaded-glass windows of The Crown Pub onto dark-green mahogany paneling.',
+        'Under striped sidewalk café umbrellas, locals raise golden cask-ale pints beside the glowing shopfronts of Soho Arcade.')
     ],
     npcSpawns: guests({
       westminster: [
-        [32, 574, 'umbrella'],
-        [62, 558],
-        [130, 566, null, [[168, 566]]],
-        [152, 608, 'photographer'],
-        [176, 586, null, [[262, 586]]],
-        [214, 616],
-        [244, 648, 'umbrella'],
-        [270, 608, null, [[340, 608]]],
-        [306, 586],
-        [322, 652, 'busker'],
-        [356, 622, 'photographer'],
-        [388, 584, null, [[444, 584]]],
-        [414, 654],
-        [44, 646, null, [[146, 646]]],
-        [188, 668, null, [[284, 668]]]
+        [28, 514, 'umbrella'],
+        [98, 514, 'photographer'],
+        [182, 514, null, [[284, 514]]],
+        [330, 514, 'photographer'],
+        [362, 516, 'umbrella'],
+        [82, 548, null, [[132, 548]]],
+        [124, 564, 'umbrella'],
+        [30, 588],
+        [168, 584, null, [[168, 636]]],
+        [52, 618, 'photographer'],
+        [136, 620],
+        [44, 658, null, [[168, 658]]],
+        [104, 672, 'umbrella'],
+        [176, 644, 'busker']
       ],
-      southbank: [
-        [466, 638, 'umbrella', [[548, 654]]],
-        [494, 572, 'photographer'],
-        [534, 568],
-        [572, 562, null, [[688, 562]]],
-        [606, 496, 'photographer'],
-        [654, 488, null, [[654, 548]]],
-        [610, 526, null, [[610, 584]]],
-        [634, 582, 'umbrella'],
-        [664, 618, 'busker'],
-        [682, 586],
-        [702, 646, null, [[786, 646]]],
-        [736, 566],
-        [798, 574, 'photographer'],
-        [826, 618, 'umbrella'],
-        [854, 646, null, [[760, 662]]],
-        [508, 668],
-        [594, 668, null, [[668, 668]]]
+      whitehall: [
+        [446, 514, 'umbrella'],
+        [512, 514, null, [[592, 514]]],
+        [572, 516, 'photographer'],
+        [670, 514, null, [[754, 514]]],
+        [720, 516, 'umbrella'],
+        [828, 514, 'photographer'],
+        [866, 516, null, [[916, 516]]],
+        [972, 514, 'umbrella'],
+        [588, 544, 'photographer'],
+        [626, 558, null, [[626, 616]]],
+        [654, 574, 'umbrella'],
+        [794, 544, null, [[894, 544]]],
+        [926, 548],
+        [932, 572, 'photographer']
       ],
-      tower: [
-        [894, 612, null, [[978, 612]]],
-        [914, 656, 'umbrella'],
-        [942, 584, 'photographer'],
-        [976, 648],
-        [1018, 624],
-        [1036, 642, null, [[1126, 642]]],
-        [1066, 586, 'umbrella'],
-        [1110, 584, 'busker'],
-        [1138, 658, null, [[1034, 664]]],
-        [1198, 614],
-        [1218, 594, 'photographer'],
-        [1236, 646, 'umbrella'],
-        [1202, 670],
-        [934, 636, null, [[874, 636]]],
-        [1008, 672]
+      trafalgar: [
+        [232, 646, 'photographer'],
+        [274, 642, null, [[368, 642]]],
+        [348, 662, 'umbrella'],
+        [418, 648, 'busker'],
+        [478, 584, null, [[566, 584]]],
+        [516, 608, 'umbrella'],
+        [548, 638, null, [[626, 638]]],
+        [602, 594, 'busker'],
+        [668, 612, 'photographer'],
+        [702, 582, null, [[792, 582]]],
+        [744, 624, 'umbrella'],
+        [784, 648, null, [[876, 648]]],
+        [820, 616],
+        [902, 622, 'photographer'],
+        [488, 664, null, [[598, 664]]],
+        [668, 668, null, [[764, 668]]],
+        [868, 666, null, [[968, 666]]]
       ],
-      strollers: [
-        [204, 632, null, [[310, 632]]],
-        [338, 666, null, [[428, 666]]],
-        [458, 612, null, [[458, 662]]],
-        [668, 664, null, [[586, 664]]],
-        [746, 670, null, [[862, 670]]],
-        [882, 580, null, [[952, 580]]],
-        [1054, 584, null, [[1142, 584]]],
-        [1126, 672, null, [[1204, 672]]],
-        [52, 662, 'umbrella', [[126, 662]]],
-        [278, 668, null, [[196, 668]]]
+      soho: [
+        [996, 638, 'umbrella'],
+        [1020, 662, null, [[1112, 662]]],
+        [1098, 642, 'photographer'],
+        [1138, 668, 'busker'],
+        [1184, 646, 'umbrella'],
+        [1218, 642],
+        [1236, 662, 'photographer'],
+        [1156, 672, null, [[1224, 672]]],
+        [1054, 674, 'umbrella'],
+        [974, 664, null, [[1046, 664]]],
+        [204, 666, null, [[318, 666]]],
+        [374, 668, null, [[452, 668]]],
+        [608, 674, 'umbrella']
       ]
     }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
     birds: [0, 1, 2, 3, 4, 5].map(i => ({
-      x: 150 + i * 48,
-      y: 74 + (i % 3) * 18,
+      x: 190 + i * 54,
+      y: 66 + (i % 3) * 18,
       speed: 14 + (i % 3) * 2,
       amp: 4,
       phase: i * 1.1
     })),
     effects: {
       outline: palette.outline,
-      plane: { x: 960, y: 32, speed: 28, dir: -1, tailCol: '#c9342b', stripeCol: '#244b8f' },
+      plane: { x: 980, y: 30, speed: 28, dir: -1, tailCol: '#c9342b', stripeCol: '#244b8f' },
       crowdStreams: [
-        { minX: 112, maxX: 244, baseY: 350, spreadY: 2, count: 14, scale: 'small', layer: 'behind' },
-        { minX: 520, maxX: 682, baseY: 350, spreadY: 2, count: 16, scale: 'small', layer: 'behind' },
-        { minX: 1072, maxX: 1150, baseY: 228, spreadY: 1, count: 10, scale: 'mini', layer: 'behind' }
+        { minX: 46, maxX: 650, baseY: 410, spreadY: 2, count: 22, scale: 'small', layer: 'behind' },
+        { minX: 1084, maxX: 1160, baseY: 238, spreadY: 1, count: 8, scale: 'mini', layer: 'behind' }
       ],
       watercraft: [
-        { type: 'sailboat', x: 250, minX: 36, maxX: 540, y: 406, speed: 8, dir: 1 },
-        { type: 'sailboat', x: 880, minX: 700, maxX: 1220, y: 414, speed: 7, dir: -1 },
-        { type: 'kayak', x: 1100, minX: 730, maxX: 1235, y: 466, speed: 6, dir: -1 },
-        { type: 'kayak', x: 170, minX: 40, maxX: 510, y: 466, speed: 6, dir: 1 }
+        { type: 'sailboat', x: 840, minX: 740, maxX: 1020, y: 326, speed: 6, dir: 1 },
+        { type: 'kayak', x: 1120, minX: 980, maxX: 1240, y: 382, speed: 5, dir: -1 }
       ],
       beacons: [
-        { x: 863, y: 38, speed: 1.8, phase: 0.0, coreSize: 3, glowSize: 10 },
-        { x: 82, y: 54, speed: 1.5, phase: 0.9, coreSize: 2, glowSize: 8 },
-        { x: 1051, y: 158, speed: 2.1, phase: 1.4, coreSize: 2, glowSize: 7 },
-        { x: 1173, y: 158, speed: 2.1, phase: 2.4, coreSize: 2, glowSize: 7 }
+        { x: 928, y: 42, speed: 1.8, phase: 0.0, coreSize: 3, glowSize: 10 },
+        { x: 166, y: 42, speed: 1.5, phase: 0.9, coreSize: 3, glowSize: 9 },
+        { x: 1063, y: 170, speed: 2.1, phase: 1.4, coreSize: 2, glowSize: 7 },
+        { x: 1183, y: 170, speed: 2.1, phase: 2.4, coreSize: 2, glowSize: 7 }
       ],
       flickerLights: [
-        { x: 194, y: 514, color: '#ffd885', size: 4, speed: 2.3, phase: 0.2 },
-        { x: 248, y: 504, color: '#ffe39c', size: 5, speed: 2.0, phase: 0.8 },
-        { x: 518, y: 566, color: '#ffd885', size: 5, speed: 2.8, phase: 1.3 },
-        { x: 554, y: 494, color: '#ffe39c', size: 5, speed: 2.1, phase: 1.9 },
-        { x: 706, y: 494, color: '#ffe39c', size: 5, speed: 2.1, phase: 2.5 },
-        { x: 754, y: 566, color: '#ffcf7d', size: 5, speed: 2.6, phase: 0.6 },
-        { x: 1036, y: 516, color: '#ffd885', size: 4, speed: 2.4, phase: 1.7 },
-        { x: 1168, y: 506, color: '#ffe39c', size: 5, speed: 1.9, phase: 2.9 }
+        { x: 96, y: 554, color: '#ffd885', size: 5, speed: 2.6, phase: 0.3 },
+        { x: 222, y: 452, color: '#ffe39c', size: 5, speed: 2.0, phase: 0.8 },
+        { x: 398, y: 452, color: '#ffe39c', size: 5, speed: 2.0, phase: 1.4 },
+        { x: 480, y: 504, color: '#ffd885', size: 4, speed: 2.4, phase: 1.9 },
+        { x: 636, y: 454, color: '#ffe39c', size: 5, speed: 2.1, phase: 2.3 },
+        { x: 796, y: 454, color: '#ffe39c', size: 5, speed: 2.1, phase: 0.5 },
+        { x: 864, y: 552, color: '#ffcf7d', size: 5, speed: 2.7, phase: 1.1 },
+        { x: 936, y: 454, color: '#ffe39c', size: 5, speed: 2.0, phase: 2.8 },
+        { x: 1054, y: 616, color: '#ffd885', size: 4, speed: 2.5, phase: 0.9 },
+        { x: 1142, y: 616, color: '#ffd885', size: 4, speed: 2.3, phase: 2.1 }
       ]
     }
   };

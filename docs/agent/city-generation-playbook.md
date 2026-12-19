@@ -5,8 +5,9 @@ This playbook is the mandatory standard operating protocol for all agents creati
 
 > **Working from a Visual Reference Image?** Follow [reference-image-pipeline.md](./reference-image-pipeline.md) for `80px` coordinate grid preprocessing (`tools/qa-city.py --ref`), two-phase quantitative/visual QA, overhead occlusion rules, and optional multi-agent/subagent role division.
 
-> **Core Rule — Never Ship a 1-Shot Render**:
-> A city delivered after a single build pass—or with only 4–5 isolated landmarks surrounded by generic boxes and flat green fill—**fails Visual QA**. Every city must meet the **Quantitative Density & Content Benchmark** below, progress through **Stage 0 → Pass 1 → Pass 2 → Pass 3 → Pass 4**, and complete **at least 3 autonomous visual render-inspect-refine rounds** using `tools/qa-city.py` before declaring completion.
+> **Core Rule — Never Ship a 1-Shot or Cookie-Cutter Render**:
+> 1. **Zero Cookie-Cutter Templates (Hard Reject)**: **NEVER** clone another city's `map-config.js` / `backdrop.js` spatial template. Specifically, the repetitive **"horizontal river strip (`y=356..490`) + far-bank buildings + straight lower promenade + far-left corner shop + central pier (`x=584..676`) + twin flanking stalls (`x≈520/760`) + center circular medallion (`cx=630, cy=648`)"** pattern is **STRICTLY PROHIBITED** for new cities. Every city MUST invent its own unmistakable spatial geometry, horizon height, walkable-stage silhouette, and landmark arrangement—matching the genuine variety of `seoul` (elevated hillside overlook), `busan` (diagonal curved crescent bay), `napoli` (aerial coastal circuit), and `mexico-city` (grand landlocked colonial plaza & boulevard).
+> 2. **Iterative Quality**: A city delivered after a single build pass—or with only 4–5 isolated landmarks surrounded by generic boxes and flat fill—**fails Visual QA**. Every city must meet the **Quantitative Density & Content Benchmark** below, progress through **Stage 0 → Pass 1 → Pass 2 → Pass 3 → Pass 4**, and complete **at least 3 autonomous visual render-inspect-refine rounds** using `tools/qa-city.py` before declaring completion.
 
 ---
 
@@ -32,12 +33,17 @@ Before considering any new city "complete", verify it meets or exceeds these con
 Before writing any code, complete the 8-point blueprint below and lock it into `worlds/<city_slug>/map-config.js`.
 
 ### 2.1 Eight-Point City Specification
-1. **Spatial Archetype (Combine 1 Primary + 1 Secondary)**:
-   - **A. Overlook Panorama**: Elevated foreground plaza + midground river/districts + distant skyline (Seoul, Florence, Rio, Edinburgh)
-   - **B. Waterfront & Canal**: Waterway cutting across the frame with bridges and dual-bank promenades (London Thames, Paris Seine, Venice, Amsterdam, Singapore)
-   - **C. Urban Canyon & Crossing**: Low sky ratio, 3/4 skyscrapers, iconic junctions, neon billboards, transit (Tokyo Shibuya/Shinjuku, New York Times Square, Hong Kong)
-   - **D. Coastal & Terraced Cliff**: Harbor/sea + stepped hillside village (Santorini, Amalfi, Sydney, Lisbon, Busan)
-   - **E. Historic Plaza & Citadel**: Cobblestone square, cathedral/dome/spire, arcades, open-air cafes (Prague, Rome, Vienna, Kyoto)
+1. **Spatial Archetype & Anti-Duplication Lock (MANDATORY — Check Existing Gallery First)**:
+   Before writing a single line of code, inspect the 4–6 most recently added city PNGs in `assets/` and pick a **completely different spatial archetype & geometry** that shares ZERO structural similarity with recent entries:
+   - **A. Elevated Hillside / Overlook Terrace**: Elevated diagonal/terraced plaza looking down over cascading rooftops and a side valley or distant bay (`seoul`, `istanbul`)
+   - **B. Converging Axial Boulevard & Formal Gardens**: One-point perspective avenue or tree-lined parterre leading straight into a colossal centered hero monument — **no horizontal river band** (`paris`)
+   - **C. Urban Street Crossroads & Canyon**: Diagonal or multi-lane city avenue cutting right through the foreground/midground with live transit, crosswalks, theatre marquees, and side squares (`london`)
+   - **D. Sweeping Curved Crescent Bay / Peninsula**: Diagonal S-curve coastline, grassy headland, or curved beach slicing obliquely from one corner to another — **never a flat horizontal water rectangle** (`busan`, `sydney`, `rio`)
+   - **E. Uphill Historic Alley / Temple Steps**: Winding stepped stone lane framed on BOTH left and right by heritage facades, lanterns, trees, and hillside shrines rising toward a central spire (`kyoto`)
+   - **F. Desert Plateau / Terraced Souk Courtyard**: Rolling dunes, cliff citadel, stepped sandstone bazaar terrace, and caravan trail (`cairo`)
+   - **G. Botanical Park / Elevated Skywalk Garden**: Organic terraced lawns, lily ponds, glass conservatories, and elevated walkways surrounding hero towers (`singapore`)
+   - **H. Grand Landlocked Civic Plaza & Avenue**: Wide cobblestone square fronted by a live multi-lane boulevard and monumental civic facades (`mexico-city`)
+   - **Banned Copy-Paste Motifs**: Do NOT reuse the exact `y=356..490` full-width horizontal river, `x=584..676` central pier, `x=-8..162` far-left corner shop, twin center stalls at `x≈520/760`, or `(630, 648)` circular mosaic medallion across cities. Vary horizon height (`y=120..260`), water placement (none, diagonal cove, corner bend, pond, or S-curve coast), and `walkableZones` shape (L-shaped, T-shaped, stepped terraces, diagonal boulevards, curved headlands, split plazas)!
 2. **Vertical Y-Band Depth Partitioning (`1280×720`)**:
    - Assign exact Y ranges for Sky (`y0..y1`), Distant Mountains/Skyline (`y1..y2`), Waterway/Midground Districts (`y2..y3`), and Foreground Walkable Stage (`y3..720`).
    - Configure optional `cfg.perspective = { minY, maxY, minScale, maxScale }` for deep-perspective layouts.
@@ -134,16 +140,17 @@ Structure every city backdrop with `SceneComposer.defineBackdrop('<city_slug>', 
 | **Round 2 — 2× Quadrant Detail & Seam Audit** | Open all 4 zoomed crops (`quad_nw.png`, `quad_ne.png`, `quad_sw.png`, `quad_se.png`) | Inspect every district at 2× zoom for Dead Zones, flush/colliding rooftops, stray streetlamps on roofs, trees intruding on roads/water, over-saturated neon clashing with ambient lighting, illegible micro-fonts, and repetitive tree shapes. Backport fixes into Pass 2/3 and re-run `tools/qa-city.py`. |
 | **Round 3 — Multi-Frame Motion & Lifecycle Polish** | Open `motion_t0.png`, `motion_t3.png`, `motion_t6.png` + check switch regression output | Confirm vehicles, watercraft, trains, NPCs, lighting, and bespoke animations visibly progress smoothly across `t = 0s → 3s → 6s` with proper Y-sorting and zero clipping. Confirm 0 console/page errors across repeated city switching. |
 
-### 4.2 Self-Critique Gate Scorecard (6/6 Must Pass)
+### 4.2 Self-Critique Gate Scorecard (7/7 Must Pass)
 
-After Round 3, score the rendered city strictly across all 6 axes. If **any axis fails**, run another targeted refinement round until all 6 pass:
+After Round 3, score the rendered city strictly across all 7 axes. If **any axis fails**, run another targeted refinement round until all 7 pass:
 
-1. **Zero Dead Zones**: Every cell of the 3×3 or 4×3 district grid contains intentional architecture, landmarks, parks, transit, or street-life activity.
-2. **Hero Silhouette Recognition**: All 10–15 signature landmarks are immediately recognizable by silhouette without reading labels.
-3. **Color & Lighting Cohesion**: One directional key light and one unified ambient temperature govern sky, water, roofs, signs, and vehicles.
-4. **Depth & Grounding**: Clear visual separation between horizon, midground, and walkable foreground; crisp curbs/retaining walls and contact shadows under buildings, props, and NPCs.
-5. **Living World Motion**: 8–12 concurrent moving systems confirmed alive across `motion_t0/t3/t6.png` (`mean diff > 0`).
-6. **Zero-Defect Runtime & Lifecycle**: `python tools/qa-city.py <city_slug>` exits with code `0` (0 syntax errors, 0 unreachable landmarks, 0 console errors, 0 city-switch `InvalidStateError` issues).
+1. **Compositional Uniqueness (Anti-Template Gate)**: Compare `full.png` side-by-side against existing cities in `assets/`. Confirm the city does NOT duplicate the horizontal river-strip + central pier + twin center stalls + circular medallion + left corner shop template, and introduces a genuinely distinct spatial geometry, horizon height, and walkable-stage silhouette.
+2. **Zero Dead Zones**: Every cell of the 3×3 or 4×3 district grid contains intentional architecture, landmarks, parks, transit, or street-life activity.
+3. **Hero Silhouette Recognition**: All 10–15 signature landmarks are immediately recognizable by silhouette without reading labels.
+4. **Color & Lighting Cohesion**: One directional key light and one unified ambient temperature govern sky, water, roofs, signs, and vehicles.
+5. **Depth & Grounding**: Clear visual separation between horizon, midground, and walkable foreground; crisp curbs/retaining walls and contact shadows under buildings, props, and NPCs.
+6. **Living World Motion**: 8–12 concurrent moving systems confirmed alive across `motion_t0/t3/t6.png` (`mean diff > 0`).
+7. **Zero-Defect Runtime & Lifecycle**: `python tools/qa-city.py <city_slug>` exits with code `0` (0 syntax errors, 0 unreachable landmarks, 0 console errors, 0 city-switch `InvalidStateError` issues).
 
 ### 4.3 Official Showcase Media Generation (`tools/capture-media.py`)
 

@@ -1,7 +1,9 @@
-/* Istanbul Anatolian crimson-gold sunset panorama: Blue Mosque (6 minarets),
-   Hagia Sophia (4 minarets), Topkapi Palace, Bosphorus Suspension Bridge,
-   Maiden's Tower (Kiz Kulesi), Galata Tower, Karakoy terraced houses,
-   Galata Bridge with fishermen, Spice Bazaar arcade & Eminonu Promenade. */
+/* Istanbul elevated Galata Tower hillside panorama at golden-rose sunset:
+   Colossal cylindrical Galata Tower (far-left hero), cascading terracotta
+   Karakoy/Beyoglu cumba rooftops with cypresses, upper-right diagonal Golden
+   Horn & Galata Bridge facing Hagia Sophia (4 minarets) and Blue Mosque
+   (6 minarets), cobblestone Istiklal Avenue tramway, Grand Bazaar ornate
+   archway (right), and Galata Cobblestone Plaza (no circular medallion, no pier). */
 (function (global) {
   'use strict';
 
@@ -9,271 +11,36 @@
   const hash = PC.MathUtils.hash2D;
   const round = Math.round;
 
-  function sky(g) {
-    const { ctx, rect, cloud, oval, poly, line } = g;
-    // Anatolian crimson-gold sunset bands: deep plum-indigo to saffron-honey
-    const bands = [
-      '#2b1e3d', '#3e244a', '#592b52', '#7a3354', '#9e3e50',
-      '#bf5149', '#d96e48', '#eb9150', '#f5b769', '#fad98e'
-    ];
-    for (let i = 0; i < bands.length; i++) {
-      const h = (i === bands.length - 1) ? 175 : 22;
-      rect(0, i * 21, 1280, h, bands[i]);
-      if (i > 0) PC.DrawUtils.drawDitherSeam(ctx, 0, i * 21 - 4, 1280, 4, bands[i], 0.55);
-    }
-    // Crisp twilight crescent moon & subtle stars in the upper plum-indigo sky
-    oval(148, 44, 11, 11, '#fff3d1');
-    oval(153, 41, 10, 10, '#3e244a');
-    for (let i = 0; i < 24; i++) {
-      const sx = round(hash(i, 13) * 1240) + 20;
-      const sy = 10 + round(hash(i, 29) * 58);
-      if (sx > 130 && sx < 168 && sy > 28 && sy < 60) continue;
-      rect(sx, sy, (i % 4 === 0) ? 2 : 1, (i % 4 === 0) ? 2 : 1, i % 2 ? '#ffe5a3' : '#f2c4b8');
-    }
-    // Low golden sunset sun behind the Historic Peninsula
-    PC.SkyWaterKit.drawCelestialGlow(ctx, 496, 178, [
-      { rx: 165, ry: 108, col: '#f5b769', alpha: 0.16 },
-      { rx: 108, ry: 74, col: '#ffd77a', alpha: 0.22 },
-      { rx: 58, ry: 46, col: '#fff1bd', alpha: 0.32 }
-    ]);
-    oval(496, 178, 26, 26, '#fff7d9');
-    // Sunset clouds lit from beneath in rose-crimson and saffron gold
-    const sunsetCloud = ['#6e3a59', '#c96b59', '#f7c582'];
-    const placements = [
-      [78, 72, 72], [256, 54, 68], [468, 76, 86], [684, 58, 76],
-      [878, 78, 84], [1114, 52, 74], [1238, 88, 60]
-    ];
-    for (let i = 0; i < placements.length; i++) {
-      cloud(placements[i][0], placements[i][1], placements[i][2], sunsetCloud, placements[i][0]);
-    }
-    // Distant Anatolian shore hills (Uskudar / Kadikoy silhouette)
-    poly([
-      [0, 232], [72, 214], [180, 208], [312, 224], [488, 218],
-      [648, 212], [790, 226], [924, 216], [1084, 204], [1280, 214],
-      [1280, 360], [0, 360]
-    ], '#4d3a54');
-
-    // Distant Bosphorus Suspension Bridge spanning the upper strait (x=760..990)
-    const bY = 258;
-    // Bridge deck
-    rect(752, bY, 248, 4, '#2d2438');
-    rect(752, bY, 248, 1, '#f2b56b');
-    // Twin steel suspension towers (x=816, x=936)
-    for (const tx of [816, 936]) {
-      rect(tx - 4, 154, 3, 124, '#6e4c5e');
-      rect(tx + 3, 154, 3, 124, '#473142');
-      rect(tx - 4, 166, 10, 3, '#c23b34');
-      rect(tx - 4, 198, 10, 3, '#c23b34');
-      rect(tx - 4, 230, 10, 3, '#c23b34');
-      rect(tx - 2, 150, 6, 4, '#ffd77a');
-    }
-    // Parabolic main suspension cables & vertical hangers
-    for (let x = 758; x <= 994; x += 3) {
-      let cy = bY;
-      if (x < 816) {
-        const u = (816 - x) / 58;
-        cy = 156 + round(u * u * 100);
-      } else if (x <= 936) {
-        const u = (x - 876) / 60;
-        cy = 156 + round((1 - u * u) * 78);
-      } else {
-        const u = (x - 936) / 58;
-        cy = 156 + round(u * u * 100);
-      }
-      rect(x, cy, 3, 2, '#f2c48d');
-      if (x % 9 === 0 && cy < bY - 4) {
-        line(x, cy + 2, x, bY, '#6e4c5e');
-      }
-    }
+  // Shared diagonal Golden Horn water boundaries (upper-right wedge ONLY: x=445..1280)
+  function waterTopY(x) {
+    if (x <= 860) return round(326 - (x - 445) * 0.053);
+    return round(304 - (x - 860) * 0.033);
   }
 
-  function bosphorusWater(g) {
-    const { rect, ctx, line } = g;
-    // Shimmering Aegean-teal to deep indigo Bosphorus & Golden Horn water
-    const bands = [
-      '#153240', '#1c4454', '#235669', '#2b697a',
-      '#347887', '#296373', '#1f4d5c', '#163847'
-    ];
-    for (let y = 355; y <= 488; y++) {
-      const idx = Math.min(bands.length - 1, Math.floor((y - 355) / 17));
-      rect(0, y, 1280, 1, bands[idx]);
-      if (idx > 0 && (y - 355) % 17 < 5) {
-        for (let x = 0; x < 1280; x += 22) {
-          if (hash(x, y) < 0.46) rect(x, y, 13, 1, bands[idx - 1]);
-        }
-      }
-    }
-    // Horizontal Bosphorus current texture
-    for (let i = 0; i < 1800; i++) {
-      const x = round(hash(i, 71) * 1280);
-      const y = 358 + round(hash(i, 23) * 124);
-      ctx.globalAlpha = i % 3 ? 0.24 : 0.14;
-      rect(x, y, 4 + (i % 18), 1, i % 2 ? '#7fc2c9' : '#0f2430');
-    }
-    // Warm saffron-gold sunset reflection path across the central strait
-    for (let i = 0; i < 220; i++) {
-      const u = hash(i, 83);
-      const x = 492 + (hash(i, 17) - 0.5) * (50 + u * 185);
-      ctx.globalAlpha = 0.52 - u * 0.34;
-      rect(x, 362 + u * 112, 3 + (i % 16), 1, '#ffd985');
-    }
-    // Glowing reflections of Blue Mosque, Hagia Sophia, Maiden's Tower & Galata Tower
-    for (let i = 0; i < 100; i++) {
-      const y = 364 + round(hash(i, 31) * 108);
-      ctx.globalAlpha = 0.28;
-      rect(176 + round((hash(i, 5) - 0.5) * 96), y, 6 + (i % 12), 2, '#9aa5b8');
-      rect(448 + round((hash(i, 9) - 0.5) * 92), y, 6 + (i % 12), 2, '#de8b66');
-      rect(804 + round((hash(i, 11) - 0.5) * 32), y, 5 + (i % 9), 2, '#ffd77a');
-      rect(1072 + round((hash(i, 15) - 0.5) * 44), y, 5 + (i % 10), 2, '#e8b574');
-    }
-    // Quay shadow band beneath the Eminonu limestone wall
-    ctx.globalAlpha = 0.48;
-    rect(0, 478, 1280, 10, '#0f212b');
-    ctx.globalAlpha = 0.28;
-    for (let x = 0; x < 1280; x += 14) {
-      rect(x, 476 + (x % 3), 8, 1, '#7fc2c9');
-    }
-    ctx.globalAlpha = 1;
-    line(0, 355, 1280, 355, '#f2b76d');
-
-    // Cut-limestone Eminonu embankment quay wall (y=486..514)
-    rect(0, 486, 1280, 26, '#594e4c');
-    rect(0, 486, 1280, 2, '#1e1924');
-    for (let row = 0; row < 3; row++) {
-      const ry = 489 + row * 6;
-      const off = (row & 1) ? 14 : 0;
-      for (let x = -off; x < 1280; x += 28) {
-        rect(x, ry, 26, 5, (x + row * 7) % 56 === 0 ? '#786961' : '#665a55');
-        rect(x, ry, 26, 1, '#9c8c7e');
-        rect(x + 26, ry, 2, 5, '#3b3233');
-      }
-    }
-    // Waterline foam glint at base of stone quay
-    for (let x = 4; x < 1280; x += 24) {
-      rect(x, 485, 10 + (x % 9), 1, '#b8e3e6');
-    }
+  function waterBotY(x) {
+    if (x <= 560) return round(326 + (x - 445) * 0.47);
+    if (x <= 760) return round(380 + (x - 560) * 0.16);
+    if (x <= 1020) return round(412 + (x - 760) * 0.054);
+    return round(426 + (x - 1020) * 0.031);
   }
 
-  // Ornate Ottoman Iznik Tulip & 8-Pointed Star Plaza Mosaic at Eminonu Promenade
-  function iznikPlazaMosaic(g, cx, cy) {
-    const { rect, oval, line, ink } = g;
-    oval(cx, cy, 98, 41, '#283044');
-    oval(cx, cy, 94, 39, '#dfc8a4');
-    oval(cx, cy, 86, 35, '#2a6f73');
-    oval(cx, cy, 80, 32, '#e0d1b8');
-    // 16 radial Iznik tile spokes alternating turquoise & Turkish crimson
-    for (let i = 0; i < 16; i++) {
-      const a = (Math.PI * 2 * i) / 16;
-      const x1 = cx + round(Math.cos(a) * 34);
-      const y1 = cy + round(Math.sin(a) * 14);
-      const x2 = cx + round(Math.cos(a) * 80);
-      const y2 = cy + round(Math.sin(a) * 32);
-      line(x1, y1, x2, y2, i % 2 ? '#2a6f73' : '#c23b34', 2);
-      rect(x2 - 2, y2 - 1, 4, 2, '#fff3d1');
-    }
-    // Inner Ottoman medallion with stylized crimson tulip & golden crescent star
-    oval(cx, cy, 40, 18, ink);
-    oval(cx, cy, 38, 17, '#c23b34');
-    oval(cx, cy, 33, 14, '#f2e2c4');
-    oval(cx, cy, 29, 12, '#1f5459');
-    // Golden geometric star & crimson tulip petals in center
-    rect(cx - 8, cy - 2, 16, 4, '#ffd77a');
-    rect(cx - 2, cy - 8, 4, 16, '#ffd77a');
-    rect(cx - 6, cy - 5, 12, 10, '#c23b34');
-    rect(cx - 4, cy - 7, 2, 3, '#e85d52');
-    rect(cx + 2, cy - 7, 2, 3, '#e85d52');
-    rect(cx - 2, cy - 3, 4, 6, '#ffd77a');
-    rect(cx - 1, cy - 1, 2, 2, '#fff3d1');
-  }
-
-  function promenadeAndPier(g) {
-    const { rect, frame, paving, shadow } = g;
-    paving(512);
-    // Upper travertine coping curb along the Bosphorus embankment
-    rect(0, 504, 1280, 10, '#786961');
-    rect(0, 504, 1280, 3, '#f2e2c4');
-    for (let x = 0; x < 1280; x += 24) rect(x, 508, 22, 5, '#b09e8c');
-
-    // Waterfront cobblestone border strip (y=514..544)
-    for (let y = 515; y < 543; y += 7) {
-      const off = ((y / 7) | 0) % 2 ? 7 : 0;
-      for (let x = -off; x < 1280; x += 14) {
-        const k = hash(x, y);
-        rect(x, y, 13, 6, k > 0.6 ? '#9c8c7e' : (k > 0.25 ? '#87786d' : '#73665f'));
-        rect(x, y, 12, 1, '#bfa995');
-      }
-    }
-    rect(0, 543, 1280, 3, '#594a5e');
-    rect(0, 546, 1280, 2, '#f2e2c4');
-
-    // Terracotta Ottoman herringbone walkway accent band along y=576..596
-    rect(0, 574, 1280, 2, '#594a5e');
-    rect(0, 576, 1280, 20, '#a8473b');
-    for (let row = 0; row < 4; row++) {
-      const ry = 576 + row * 5;
-      const off = (row & 1) ? 7 : 0;
-      for (let x = -off; x < 1280; x += 14) {
-        const k = hash(x, ry);
-        rect(x, ry, 13, 4, k > 0.55 ? '#c25444' : '#943c32');
-        rect(x, ry, 12, 1, '#d9765f');
-      }
-    }
-    rect(0, 596, 1280, 2, '#f2e2c4');
-    rect(0, 598, 1280, 2, '#594a5e');
-
-    // Lower limestone & travertine curb band (y=674..720)
-    rect(0, 672, 1280, 3, '#594a5e');
-    rect(0, 675, 1280, 2, '#f2e2c4');
-    for (let y = 677; y < 720; y += 11) {
-      const off = ((y / 11) | 0) % 2 ? 12 : 0;
-      for (let x = -off; x < 1280; x += 24) {
-        const k = hash(x, y + 3);
-        rect(x, y, 23, 10, k > 0.5 ? '#bdab94' : '#a89682');
-        rect(x, y, 22, 1, '#e0d1b8');
-      }
-    }
-
-    // Ottoman Iznik Tulip & Star Plaza Mosaic in center of Eminonu Promenade
-    iznikPlazaMosaic(g, 624, 622);
-
-    // Galata Ferry Pier (Vapur Iskele) jutting into the Bosphorus (x=576..672, y=452..524)
-    shadow(626, 484, 54, 24);
-    frame(576, 452, 96, 70, '#593d32');
-    for (let i = 0; i < 10; i++) {
-      rect(578, 454 + i * 7, 92, 6, i % 2 ? '#b88558' : '#cfa06e');
-      rect(578, 454 + i * 7, 92, 1, '#f0d2a8');
-      rect(582, 457 + i * 7, 2, 2, '#3d2a24');
-      rect(664, 457 + i * 7, 2, 2, '#3d2a24');
-    }
-    // Mooring bollards with brass caps
-    for (const x of [576, 670]) {
-      for (const y of [450, 482, 512]) {
-        frame(x - 4, y - 4, 10, 16, '#3b4457');
-        rect(x - 3, y - 3, 8, 3, '#ffd77a');
-      }
-    }
-  }
-
-  // Helper: Draw a slender Ottoman minaret with serefe balconies & pointed lead spire
+  // Helper: Draw a slender Ottoman minaret with carved serefe balconies & pointed spire
   function minaret(g, cx, baseY, height, spireColor, bodyColor) {
     const { rect, poly, ink } = g;
     const topY = baseY - height;
-    // Square plinth & slender fluted shaft
-    rect(cx - 5, baseY - 22, 10, 22, ink);
-    rect(cx - 4, baseY - 21, 8, 20, bodyColor);
-    rect(cx - 3, topY + 26, 6, height - 46, ink);
-    rect(cx - 2, topY + 26, 4, height - 46, bodyColor);
-    rect(cx - 2, topY + 26, 1, height - 46, '#fff3d1');
-    // Two carved serefe (balconies) with warm lantern glow
-    for (const by of [topY + 42, topY + 72]) {
-      if (by < baseY - 26) {
-        rect(cx - 6, by, 12, 4, ink);
-        rect(cx - 5, by + 1, 10, 2, '#f2e2c4');
-        rect(cx - 4, by - 1, 8, 1, '#ffd77a');
+    rect(cx - 4, baseY - 18, 9, 18, ink);
+    rect(cx - 3, baseY - 17, 7, 16, bodyColor);
+    rect(cx - 3, topY + 24, 6, Math.max(8, height - 40), ink);
+    rect(cx - 2, topY + 24, 4, Math.max(8, height - 40), bodyColor);
+    rect(cx - 2, topY + 24, 1, Math.max(8, height - 40), '#fff3d1');
+    for (const by of [topY + 38, topY + 66]) {
+      if (by < baseY - 22) {
+        rect(cx - 5, by, 11, 4, ink);
+        rect(cx - 4, by + 1, 9, 2, '#f2e2c4');
+        rect(cx - 3, by - 1, 7, 1, '#ffd77a');
       }
     }
-    // Conical lead-gray spire & golden alem finial
-    poly([[cx - 4, topY + 26], [cx, topY + 4], [cx + 4, topY + 26]], spireColor, ink);
+    poly([[cx - 4, topY + 24], [cx, topY + 4], [cx + 4, topY + 24]], spireColor, ink);
     rect(cx, topY - 4, 1, 9, '#ffd77a');
     rect(cx - 1, topY - 2, 3, 2, '#ffd77a');
   }
@@ -285,7 +52,7 @@
       const span = round(rx * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry))));
       rect(cx - span - 1, baseY + dy, span * 2 + 2, 1, ink);
       rect(cx - span, baseY + dy, span * 2, 1, mainCol);
-      if (span > 6) rect(cx - span + 2, baseY + dy, round(span * 0.58), 1, hiCol);
+      if (span > 6) rect(cx - span + 2, baseY + dy, round(span * 0.52), 1, hiCol);
       if (span > 10) rect(cx + round(span * 0.25), baseY + dy, round(span * 0.68), 1, shadeCol);
     }
     if (finialCol) {
@@ -294,354 +61,847 @@
     }
   }
 
-  // Blue Mosque (Sultanahmet Camii) — cascading lead-gray domes & 6 slender minarets
-  function blueMosque(g) {
-    const { rect, block, arch, sign } = g;
-    // Six iconic slender minarets (2 outer courtyard, 4 main hall corners)
-    minaret(g, 52, 342, 186, '#5c6678', '#e6d5b8');
-    minaret(g, 88, 326, 206, '#5c6678', '#efe0c6');
-    minaret(g, 124, 310, 212, '#697487', '#f2e2c4');
-    minaret(g, 224, 310, 212, '#697487', '#f2e2c4');
-    minaret(g, 260, 326, 206, '#5c6678', '#efe0c6');
-    minaret(g, 294, 342, 186, '#5c6678', '#e6d5b8');
-
-    // Limestone courtyard & lower prayer hall walls
-    block(74, 274, 200, 82, '#dfc8a4', '#85715f', '#f5e7ce', 12);
-    // Cascading side semi-domes & corner cupolas
-    dome(g, 114, 274, 32, 24, '#6e788a', '#9aa5b8', '#475061', '#e8b948');
-    dome(g, 234, 274, 32, 24, '#6e788a', '#9aa5b8', '#475061', '#e8b948');
-    // Upper central nave & cascading main semi-domes
-    block(118, 242, 112, 56, '#e8d7bc', '#85715f', '#fff3d1', 10);
-    dome(g, 138, 244, 28, 22, '#6e788a', '#9aa5b8', '#475061', null);
-    dome(g, 210, 244, 28, 22, '#6e788a', '#9aa5b8', '#475061', null);
-    // Grand central drum & monumental lead-gray dome
-    block(140, 218, 68, 28, '#efe0c6', '#85715f', '#fff3d1', 6);
-    for (let wx = 146; wx <= 200; wx += 8) {
-      rect(wx, 226, 4, 10, '#283044');
-      rect(wx + 1, 228, 2, 7, '#ffd77a');
+  // Helper: Slender hillside Mediterranean cypress silhouette with warm sunset rim
+  function hillCypress(g, cx, baseY, h) {
+    const { rect, oval, ink } = g;
+    const rx = Math.max(4, round(h * 0.16));
+    rect(cx - 1, baseY - 8, 3, 9, ink);
+    rect(cx, baseY - 7, 1, 7, '#6b4737');
+    const tiers = 5;
+    for (let i = 0; i < tiers; i++) {
+      const frac = i / (tiers - 1);
+      const ty = baseY - 10 - round(frac * (h - 14));
+      const tr = Math.max(2, round(rx * (1 - frac * 0.68)));
+      const tryH = Math.max(4, round(h * 0.16));
+      oval(cx, ty, tr + 1, tryH + 1, ink);
+      oval(cx, ty, tr, tryH, '#192e25');
+      oval(cx + 1, ty - 1, Math.max(1, tr - 2), Math.max(2, tryH - 2), '#294b39');
+      if (i > 0 && tr > 2) rect(cx + tr - 2, ty - 2, 2, 4, '#b89450');
     }
-    dome(g, 174, 218, 42, 38, '#6e788a', '#a3aec2', '#475061', '#ffd77a');
-
-    // Rhythmic Ottoman arched windows & blue Iznik tile accents on the facade
-    for (let wx = 88; wx <= 260; wx += 18) {
-      arch(wx, 316, 11, 22, '#283044', '#f5e7ce');
-      rect(wx - 2, 302, 4, 10, '#ffd77a');
-      arch(wx, 346, 11, 20, '#2a6f73', '#dfc8a4');
-    }
-    sign(174, 336, 'BLUE MOSQUE', '#1f5459', '#ffd77a', 1);
   }
 
-  // Hagia Sophia (Ayasofya) — monumental ochre dome, massive buttresses & 4 minarets
-  function hagiaSophia(g) {
-    const { rect, block, arch, sign } = g;
-    // Four Ottoman minarets framing Hagia Sophia (including the red-brick left minaret)
-    minaret(g, 338, 346, 214, '#5c6678', '#b85c49');
-    minaret(g, 372, 326, 202, '#697487', '#e6d2b5');
-    minaret(g, 520, 326, 202, '#697487', '#e6d2b5');
-    minaret(g, 554, 346, 214, '#5c6678', '#e6d2b5');
-
-    // Massive terracotta-ochre & rose-plaster basilica body
-    block(356, 260, 180, 96, '#d99b72', '#824d3b', '#f2c89b', 14);
-    // Horizontal Byzantine plaster banding
-    rect(357, 294, 178, 5, '#b86c4d');
-    rect(357, 324, 178, 5, '#b86c4d');
-    // Four heavy stepped stone flying buttresses
-    for (const bx of [366, 404, 476, 514]) {
-      block(bx, 286, 16, 70, '#dfc8a4', '#856e5c', '#f5e7ce', 6);
-    }
-    // Flanking semi-domes in weathered ochre-terracotta
-    dome(g, 396, 260, 34, 24, '#bd6a4c', '#de8b66', '#7d3d2b', null);
-    dome(g, 496, 260, 34, 24, '#bd6a4c', '#de8b66', '#7d3d2b', null);
-    // Iconic central tympanum wall with rows of glowing arched windows
-    block(404, 224, 84, 44, '#e3ad84', '#8c5540', '#f7d5b0', 8);
-    for (let wx = 412; wx <= 480; wx += 10) {
-      arch(wx, 258, 7, 16, '#283044', '#f7d5b0');
-      rect(wx - 1, 246, 3, 9, '#ffd77a');
-    }
-    // Clerestory drum ringed with glowing windows + monumental ochre dome
-    block(406, 204, 80, 22, '#d99b72', '#824d3b', '#f5cba0', 6);
-    for (let wx = 410; wx <= 482; wx += 6) {
-      rect(wx, 210, 3, 10, '#ffd77a');
-    }
-    dome(g, 446, 204, 48, 42, '#c46d4e', '#e39671', '#85402c', '#ffd77a');
-
-    // Ground-level Byzantine arcade arches
-    for (let wx = 388; wx <= 506; wx += 20) {
-      arch(wx, 346, 14, 26, '#283044', '#f2d9b6');
-      rect(wx - 3, 330, 6, 12, '#e8a85a');
-    }
-    sign(446, 336, 'HAGIA SOPHIA', '#7a2c24', '#ffd77a', 1);
-  }
-
-  // Topkapi Palace & Seraglio Point cypress hilltop
-  function topkapiPalace(g) {
-    const { rect, block, poly, arch, oval, sign, ink } = g;
-    // Green cypress-clad Seraglio Point hill
-    poly([[574, 356], [596, 280], [656, 266], [728, 282], [758, 356]], '#243d30');
-    // Tall dark Mediterranean cypress silhouettes crowning the hilltop
-    const cypX = [586, 602, 620, 646, 684, 712, 730, 744];
-    for (let i = 0; i < cypX.length; i++) {
-      const cx = cypX[i];
-      const ch = 36 + (i % 3) * 14;
-      const by = 296 + (i % 2) * 10;
-      oval(cx, by - (ch >> 1), 6, ch >> 1, '#1a2e25');
-      oval(cx - 1, by - (ch >> 1), 3, (ch >> 1) - 4, '#2f523e');
-    }
-    // Crenellated Ottoman fortress wall along the waterfront
-    block(584, 316, 160, 40, '#d6c19e', '#7d6b5a', '#f2e2c4', 8);
-    for (let x = 588; x < 740; x += 14) {
-      rect(x, 310, 8, 6, '#e6d5b8');
-    }
-    // Imperial pavilion kiosks with overhanging eaves
-    block(606, 276, 52, 40, '#f2e2c4', '#8c7866', '#fff3d1', 8);
-    poly([[598, 276], [632, 260], [666, 276]], '#6e788a', ink);
-    for (const wx of [618, 632, 646]) {
-      arch(wx, 304, 8, 16, '#283044', '#fff3d1');
-      rect(wx - 2, 294, 4, 8, '#ffd77a');
-    }
-    // Iconic Tower of Justice (Adalet Kulesi) with steep conical spire
-    block(668, 232, 24, 84, '#efe0c6', '#85715f', '#fff3d1', 6);
-    rect(672, 242, 4, 10, '#ffd77a');
-    rect(680, 242, 4, 10, '#ffd77a');
-    poly([[665, 232], [680, 184], [695, 232]], '#5c6678', ink);
-    poly([[669, 232], [680, 190], [683, 232]], '#9aa5b8');
-    rect(679, 174, 2, 12, '#ffd77a');
-    sign(664, 336, 'TOPKAPI', '#243d30', '#ffd77a', 1);
-  }
-
-  // Maiden's Tower (Kiz Kulesi) on a rocky Bosphorus islet (x=768..840, y=366..442)
-  function maidensTower(g) {
-    const { rect, block, poly, oval, arch, sign, ink } = g;
-    // Rocky islet & tiny stone quay in the shimmering Bosphorus
-    oval(804, 434, 40, 10, '#163847');
-    oval(804, 431, 36, 8, '#6e635c');
-    rect(774, 422, 60, 10, '#dfc8a4');
-    rect(774, 422, 60, 2, '#fff3d1');
-    // Whitewashed octagonal pavilion & red-tiled roof
-    block(780, 402, 48, 22, '#f5ebd8', '#998978', '#fff8e8', 6);
-    poly([[776, 402], [804, 392], [832, 402]], '#c23b34', ink);
-    // Central whitewashed watchtower & conical cupola
-    block(794, 380, 20, 42, '#f5ebd8', '#998978', '#fff8e8', 5);
-    arch(804, 398, 6, 12, '#283044', '#fff8e8');
-    rect(802, 390, 4, 6, '#ffd77a');
-    // Lantern gallery & steep pointed spire
-    rect(792, 376, 24, 4, '#283044');
-    rect(796, 377, 16, 2, '#ffd77a');
-    poly([[795, 376], [804, 360], [813, 376]], '#5c6678', ink);
-    rect(803, 354, 2, 7, '#ffd77a');
-    sign(804, 444, 'KIZ KULESI', '#1f5459', '#ffd77a', 1);
-  }
-
-  // Galata Tower & colorful Karakoy / Beyoglu terraced houses on the right slope
-  function galataAndKarakoy(g) {
-    const { rect, frame, block, poly, arch, sign, ink } = g;
-    // Layered colorful Beyoglu & Karakoy terraced houses climbing the hill
-    const houses = [
-      [924, 286, 46, 72, '#d98c5f', '#874c34', '#c23b34'],
-      [966, 266, 52, 92, '#e6c58a', '#947850', '#b84a39'],
-      [1014, 248, 44, 110, '#c7685c', '#7a3733', '#9e3b34'],
-      [1096, 244, 54, 114, '#5c948f', '#325957', '#b84a39'],
-      [1146, 264, 52, 94, '#e0a965', '#8c6239', '#c23b34'],
-      [1194, 242, 48, 116, '#d97b66', '#824136', '#9e3b34'],
-      [1238, 268, 44, 90, '#efe0c6', '#94836e', '#b84a39']
+  // 1. Golden-Rose Ottoman Sunset Sky (plum-violet -> coral-crimson -> blazing apricot-gold)
+  function sunsetSky(g) {
+    const { ctx, rect, cloud, oval, poly } = g;
+    const bands = [
+      '#241838', '#382047', '#542852', '#783154', '#9e3d50',
+      '#c25247', '#de7246', '#f0974f', '#f9c26f', '#fde29a'
     ];
-    for (let i = 0; i < houses.length; i++) {
-      const [x, y, w, h, face, side, roofCol] = houses[i];
-      block(x, y, w, h, face, side, '#fff3d1', 8);
-      poly([[x - 2, y], [x + (w >> 1), y - 12], [x + w + 2, y]], roofCol, ink);
-      for (let wy = y + 10; wy < y + h - 14; wy += 16) {
-        for (let wx = x + 6; wx < x + w - 8; wx += 12) {
-          frame(wx, wy, 7, 10, '#283044');
-          if (hash(wx, wy) > 0.35) rect(wx + 1, wy + 2, 5, 6, '#ffd77a');
-        }
+    for (let i = 0; i < bands.length; i++) {
+      const h = (i === bands.length - 1) ? 140 : 20;
+      rect(0, i * 19, 1280, h, bands[i]);
+      if (i > 0) PC.DrawUtils.drawDitherSeam(ctx, 0, i * 19 - 4, 1280, 4, bands[i], 0.56);
+    }
+    // Crisp twilight crescent moon & subtle evening stars
+    oval(286, 40, 11, 11, '#fff5d6');
+    oval(291, 37, 10, 10, '#382047');
+    for (let i = 0; i < 28; i++) {
+      const sx = round(hash(i, 17) * 1240) + 20;
+      const sy = 8 + round(hash(i, 37) * 62);
+      if (sx > 268 && sx < 306 && sy > 24 && sy < 56) continue;
+      if (sx > 60 && sx < 140 && sy > 36) continue;
+      rect(sx, sy, (i % 5 === 0) ? 2 : 1, (i % 5 === 0) ? 2 : 1, i % 2 ? '#ffe9ad' : '#f5c7ba');
+    }
+    // Blazing sunset sun glowing softly behind the Sultanahmet peninsula
+    PC.SkyWaterKit.drawCelestialGlow(ctx, 788, 198, [
+      { rx: 195, ry: 112, col: '#f7b96b', alpha: 0.16 },
+      { rx: 126, ry: 78, col: '#ffd97d', alpha: 0.22 },
+      { rx: 68, ry: 48, col: '#fff3c4', alpha: 0.34 }
+    ]);
+    oval(788, 198, 28, 26, '#fff8dc');
+
+    // Glowing sunset clouds lit from underneath in coral-rose and apricot-gold
+    const sunsetCloud = ['#693253', '#cc6252', '#f9c882'];
+    const placements = [
+      [230, 68, 70], [435, 50, 82], [652, 74, 86],
+      [918, 52, 78], [1142, 68, 76], [1252, 92, 54]
+    ];
+    for (let i = 0; i < placements.length; i++) {
+      cloud(placements[i][0], placements[i][1], placements[i][2], sunsetCloud, placements[i][0]);
+    }
+
+    // Distant Anatolian / Marmara violet-plum hills framing the upper-right horizon
+    poly([
+      [380, 268], [460, 246], [568, 238], [712, 248],
+      [856, 236], [1030, 228], [1180, 238], [1280, 232],
+      [1280, 325], [380, 325]
+    ], '#5c3c57');
+  }
+
+  // 2. Upper-Right Sultanahmet Peninsula: Hagia Sophia (4 minarets) & Blue Mosque (6 minarets)
+  function sultanahmetPeninsula(g) {
+    const { rect, block, poly, arch, oval } = g;
+
+    // Historic Peninsula ridge massing sloping slightly toward the Golden Horn
+    poly([
+      [428, 332], [496, 286], [625, 272], [790, 276],
+      [960, 266], [1140, 264], [1280, 272], [1280, 310],
+      [860, 316], [428, 336]
+    ], '#2c3d35');
+
+    // === HAGIA SOPHIA (x=530..820, y=140..315) ===
+    // Four Ottoman minarets (leftmost red-brick minaret + three warm limestone minarets)
+    minaret(g, 548, 314, 162, '#5c6678', '#b85c49');
+    minaret(g, 594, 304, 156, '#697487', '#e6d2b5');
+    minaret(g, 756, 304, 156, '#697487', '#e6d2b5');
+    minaret(g, 802, 310, 160, '#5c6678', '#e6d2b5');
+
+    // Monumental terracotta-rose & warm ochre basilica body
+    block(572, 244, 206, 72, '#d9956e', '#7d4a3a', '#f2c69c', 12);
+    rect(573, 272, 204, 4, '#b86248');
+    rect(573, 294, 204, 4, '#b86248');
+    // Four stepped Byzantine stone buttresses
+    for (const bx of [584, 626, 712, 754]) {
+      block(bx, 266, 15, 50, '#dfc8a4', '#856e5c', '#f5e7ce', 5);
+    }
+    // Flanking cascading terracotta-rose semi-domes
+    dome(g, 624, 244, 36, 25, '#bd644a', '#e08967', '#7d3a2c', null);
+    dome(g, 726, 244, 36, 25, '#bd644a', '#e08967', '#7d3a2c', null);
+    // Central arched tympanum wall with rows of glowing windows
+    block(630, 212, 90, 42, '#e3a882', '#8a5240', '#f7d5b0', 7);
+    for (let wx = 638; wx <= 712; wx += 10) {
+      arch(wx, 246, 7, 16, '#283044', '#f7d5b0');
+      rect(wx - 1, 234, 3, 9, '#ffd77a');
+    }
+    // Glowing 40-window clerestory drum + monumental terracotta-rose dome
+    block(633, 194, 84, 20, '#d9956e', '#7d4a3a', '#f5cba0', 5);
+    for (let wx = 637; wx <= 711; wx += 6) {
+      rect(wx, 200, 3, 9, '#ffd77a');
+    }
+    dome(g, 675, 194, 52, 42, '#c4684b', '#e69470', '#853c2b', '#ffd77a');
+    // Ground-level Byzantine arcade windows
+    for (let wx = 606; wx <= 744; wx += 18) {
+      arch(wx, 312, 12, 20, '#283044', '#f2d9b6');
+      rect(wx - 2, 298, 4, 10, '#f2b866');
+    }
+
+    // === BLUE MOSQUE — SULTANAHMET CAMII (x=865..1235, y=125..310) ===
+    // Six iconic slender limestone minarets with glowing serefe balconies
+    minaret(g, 882, 304, 166, '#566278', '#e6d5b8');
+    minaret(g, 926, 294, 169, '#5c6980', '#efe0c6');
+    minaret(g, 974, 282, 157, '#68778f', '#f5e7ce');
+    minaret(g, 1122, 282, 157, '#68778f', '#f5e7ce');
+    minaret(g, 1170, 294, 169, '#5c6980', '#efe0c6');
+    minaret(g, 1214, 304, 166, '#566278', '#e6d5b8');
+
+    // Limestone courtyard & lower prayer hall
+    block(904, 244, 288, 60, '#dfc8a4', '#85715f', '#f5e7ce', 10);
+    // Cascading outer blue-gray semi-domes & corner cupolas
+    dome(g, 948, 244, 36, 24, '#5f6f87', '#94a7c2', '#3d495c', '#e8b948');
+    dome(g, 1148, 244, 36, 24, '#5f6f87', '#94a7c2', '#3d495c', '#e8b948');
+    // Upper central nave & inner cascading blue-gray semi-domes
+    block(980, 214, 136, 44, '#e8d7bc', '#85715f', '#fff3d1', 8);
+    dome(g, 1004, 216, 32, 22, '#62738c', '#9cb0cc', '#3f4b5e', null);
+    dome(g, 1092, 216, 32, 22, '#62738c', '#9cb0cc', '#3f4b5e', null);
+    // Windowed central drum & grand cascading blue-gray dome
+    block(1010, 190, 76, 26, '#efe0c6', '#85715f', '#fff3d1', 5);
+    for (let wx = 1016; wx <= 1078; wx += 8) {
+      rect(wx, 197, 4, 10, '#283044');
+      rect(wx + 1, 199, 2, 7, '#ffd77a');
+    }
+    dome(g, 1048, 190, 46, 40, '#5c6e8a', '#98aec9', '#3b475c', '#ffd77a');
+
+    // Rhythmic Ottoman arched windows & blue Iznik tile panels on the facade
+    for (let wx = 922; wx <= 1174; wx += 18) {
+      arch(wx, 276, 10, 18, '#283044', '#f5e7ce');
+      rect(wx - 2, 264, 4, 8, '#ffd77a');
+      arch(wx, 300, 10, 16, '#2a6f73', '#dfc8a4');
+    }
+
+    // Mediterranean cypresses & twilight waterfront silhouettes along Sultanahmet shore
+    const ridgeCypress = [466, 484, 504, 522, 822, 840, 858, 1230, 1248, 1266];
+    for (let i = 0; i < ridgeCypress.length; i++) {
+      const cx = ridgeCypress[i];
+      const by = waterTopY(cx) + 2;
+      const ch = 26 + (i % 3) * 10;
+      oval(cx, by - (ch >> 1), 5, ch >> 1, '#1a2e25');
+      oval(cx + 1, by - (ch >> 1), 2, (ch >> 1) - 3, '#2f523e');
+    }
+    // Warm glowing Eminonu / Sirkeci waterfront stone wall & dock lights along far shore
+    for (let x = 450; x < 1278; x += 14) {
+      const sy = waterTopY(x);
+      rect(x, sy - 4, 13, 5, '#473c4a');
+      if (hash(x, 41) > 0.42) rect(x + 4, sy - 3, 3, 2, '#ffd77a');
+    }
+  }
+
+  // 3. Upper-Right Diagonal Golden Horn & Bosphorus Strait (x=445..1280 ONLY!)
+  function diagonalGoldenHorn(g) {
+    const { ctx, rect } = g;
+    const bands = [
+      '#1a3a4a', '#214d5e', '#296073', '#337385',
+      '#2a6273', '#204e5e', '#173a48'
+    ];
+    for (let x = 445; x < 1280; x += 2) {
+      const ty = waterTopY(x);
+      const by = waterBotY(x);
+      const span = by - ty;
+      if (span <= 0) continue;
+      for (let y = ty; y < by; y++) {
+        const frac = (y - ty) / Math.max(1, span);
+        const idx = Math.min(bands.length - 1, Math.floor(frac * bands.length));
+        rect(x, y, 2, 1, bands[idx]);
+      }
+      // Subtle horizon shoreline shimmer
+      rect(x, ty, 2, 1, '#f2b872');
+    }
+
+    // Horizontal current ripples strictly inside the upper-right diagonal strait
+    for (let i = 0; i < 950; i++) {
+      const x = 468 + round(hash(i, 71) * 804);
+      const ty = waterTopY(x) + 3;
+      const by = waterBotY(x) - 3;
+      if (by <= ty + 4) continue;
+      const y = ty + round(hash(i, 23) * (by - ty));
+      const w = Math.min(4 + (i % 15), 1278 - x);
+      ctx.globalAlpha = i % 3 ? 0.24 : 0.14;
+      rect(x, y, w, 1, i % 2 ? '#87cbd1' : '#102633');
+    }
+
+    // Blazing apricot-gold sunset reflection track shimmering across the Golden Horn
+    for (let i = 0; i < 210; i++) {
+      const u = hash(i, 83);
+      const x = round(786 + (hash(i, 19) - 0.5) * (46 + u * 190));
+      if (x < 500 || x > 1265) continue;
+      const ty = waterTopY(x) + 4;
+      const by = waterBotY(x) - 4;
+      const y = ty + round(u * Math.max(4, by - ty));
+      ctx.globalAlpha = 0.54 - u * 0.30;
+      rect(x, y, 4 + (i % 15), 1, '#ffde8a');
+    }
+
+    // Soft reflections of Hagia Sophia (terracotta) and Blue Mosque (slate-blue & gold)
+    for (let i = 0; i < 90; i++) {
+      const hx = 618 + round(hash(i, 5) * 116);
+      const hty = waterTopY(hx) + 4;
+      const hby = waterBotY(hx) - 6;
+      if (hby > hty + 4) {
+        ctx.globalAlpha = 0.26;
+        rect(hx, hty + round(hash(i, 31) * (hby - hty)), 6 + (i % 10), 2, '#de8864');
+      }
+      const bx = 970 + round(hash(i, 11) * 160);
+      const bty = waterTopY(bx) + 4;
+      const bby = waterBotY(bx) - 6;
+      if (bby > bty + 4) {
+        ctx.globalAlpha = 0.24;
+        rect(bx, bty + round(hash(i, 37) * (bby - bty)), 6 + (i % 12), 2, i % 3 === 0 ? '#ffd77a' : '#8da1bd');
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 4. Diagonal Galata Bridge spanning the Golden Horn from Karakoy (572, 392) to Sultanahmet (862, 305)
+  function diagonalGalataBridge(g) {
+    const { rect, line, ink } = g;
+    const x0 = 568, y0 = 394;
+    const x1 = 862, y1 = 305;
+    const steps = 11;
+
+    // Dark stone piers & glowing lower-deck seafood restaurant arches along the diagonal span
+    for (let i = 0; i < steps; i++) {
+      const t0 = i / steps;
+      const t1 = (i + 1) / steps;
+      const tm = (t0 + t1) * 0.5;
+      const ax = round(x0 + (x1 - x0) * t0);
+      const ay = round(y0 + (y1 - y0) * t0);
+      const mx = round(x0 + (x1 - x0) * tm);
+      const my = round(y0 + (y1 - y0) * tm);
+      const pierH = round(18 - tm * 8);
+      // Bridge pier foot
+      rect(ax - 3, ay, 6, pierH, '#363d4f');
+      rect(ax - 2, ay, 2, pierH, '#5b667d');
+      // Glowing lower-deck fish-restaurant arch bays
+      const bayW = Math.max(8, round(15 - tm * 5));
+      const bayH = Math.max(4, round(8 - tm * 3));
+      rect(mx - (bayW >> 1), my + 3, bayW, bayH, '#242938');
+      rect(mx - (bayW >> 1) + 2, my + 4, bayW - 4, Math.max(2, bayH - 2), '#ffcf75');
+      rect(mx - (bayW >> 1) + 2, my + 4, bayW - 4, 2, '#c23b34');
+    }
+
+    // Upper roadway deck, steel truss & bright sunlit railing
+    for (let dy = 0; dy < 7; dy++) {
+      const col = dy === 0 ? '#f5e4c6' : (dy < 3 ? '#7c869c' : '#434b5e');
+      line(x0, y0 + dy, x1, y1 + dy, col, 2);
+    }
+    line(x0, y0 - 4, x1, y1 - 4, ink, 1);
+
+    // Bridge lamp posts & tiny silhouetted Istanbul fishermen along the diagonal deck
+    for (let i = 1; i < 14; i++) {
+      const t = i / 14;
+      const fx = round(x0 + (x1 - x0) * t);
+      const fy = round(y0 + (y1 - y0) * t);
+      // Railing stanchion
+      rect(fx, fy - 4, 1, 5, '#343b4a');
+      if (i % 3 === 0) {
+        // Warm bridge lamp
+        rect(fx, fy - 11, 1, 8, ink);
+        rect(fx - 1, fy - 13, 3, 2, '#ffe599');
+      } else if (i < 11) {
+        // Silhouetted angler casting a slender fishing rod toward the Golden Horn
+        rect(fx - 1, fy - 9, 3, 7, ink);
+        line(fx + 1, fy - 7, fx + 9, fy - 15, '#3b4354');
+      }
+    }
+  }
+
+  // Helper: Stepped Ottoman bay-window (cumba) house for cascading Karakoy/Beyoglu hillside
+  function cumbaHouse(g, x, y, w, h, wallCol, sideCol, roofCol, bayCol, seed) {
+    const { rect, frame, block, poly, ink } = g;
+    // Main stepped hillside house massing
+    block(x, y, w, h, wallCol, sideCol, '#f2dfc2', 7);
+    // Projecting upper wooden Ottoman bay window (cumba) with dark timber brackets
+    const bayW = Math.max(18, w - 10);
+    const bayX = x + 4;
+    const bayH = Math.min(26, Math.max(14, round(h * 0.42)));
+    frame(bayX - 2, y + 6, bayW + 4, bayH, bayCol);
+    rect(bayX, y + 7, bayW, 2, '#fff0d4');
+    // Timber corbel brackets beneath the cumba bay
+    for (let bx = bayX; bx <= bayX + bayW - 3; bx += 7) {
+      rect(bx, y + 6 + bayH, 3, 4, '#473028');
+    }
+    // Warm lit dusk windows across cumba & lower story
+    for (let wx = bayX + 2; wx <= bayX + bayW - 7; wx += 9) {
+      frame(wx, y + 11, 6, 9, '#283044');
+      if (hash(wx + seed, y) > 0.25) rect(wx + 1, y + 13, 4, 5, '#ffd77a');
+    }
+    for (let wy = y + bayH + 14; wy < y + h - 12; wy += 16) {
+      for (let wx = x + 6; wx < x + w - 9; wx += 11) {
+        frame(wx, wy, 6, 9, '#283044');
+        if (hash(wx, wy + seed) > 0.45) rect(wx + 1, wy + 2, 4, 5, '#ffca6b');
+      }
+    }
+    // Pitched terracotta pantile roof with subtle ridge highlights & chimney
+    const peakH = Math.max(10, round(w * 0.22));
+    poly([[x - 3, y + 1], [x + (w >> 1), y - peakH], [x + w + 5, y + 1]], roofCol, ink);
+    poly([[x + (w >> 1), y - peakH + 2], [x + w + 3, y], [x + (w >> 1) + 4, y]], '#de6e52');
+    // Subtle roof tile ridges
+    for (let ry = y - peakH + 4; ry < y; ry += 3) {
+      const span = round(((ry - (y - peakH)) / peakH) * (w * 0.48));
+      rect(x + (w >> 1) - span, ry, span * 2, 1, '#7a2c24');
+    }
+    // Little brick chimney
+    frame(x + w - 12, y - peakH + 1, 6, 10, '#a64d3f');
+  }
+
+  // 5. Cascading Terracotta Karakoy / Beyoglu Hillside Rooftops (x=150..645, y=260..456)
+  //    plus Karakoy waterfront retaining embankment along the lower edge of the Golden Horn
+  function cascadingHillsideRooftops(g) {
+    const { rect, frame, poly, arch } = g;
+
+    // Warm shaded hillside slope massing descending from Galata (left) to Golden Horn (right)
+    poly([
+      [0, 268], [160, 256], [280, 286], [420, 326],
+      [560, 378], [760, 412], [1020, 426], [1280, 434],
+      [1280, 458], [0, 458]
+    ], '#403445');
+
+    // Stone Karakoy embankment terrace wall separating the Golden Horn from the lower slope
+    for (let x = 540; x < 1020; x += 18) {
+      const by = waterBotY(x);
+      rect(x, by - 2, 18, 456 - by, '#6e5e5c');
+      rect(x, by - 2, 17, 3, '#dfc8a4');
+      for (let ry = by + 4; ry < 450; ry += 10) {
+        rect(x + 1, ry, 15, 8, (x + ry) % 36 === 0 ? '#85736c' : '#756460');
+        rect(x + 1, ry, 15, 1, '#a89687');
       }
     }
 
-    // Iconic medieval stone Galata Tower (x=1046..1098, y=110..346)
-    const tx = 1048;
-    frame(tx, 174, 48, 174, '#cbb99e');
-    // Cylindrical limestone shading (sunlit left, warm mid, cool twilight right)
-    rect(tx + 2, 175, 11, 172, '#efe0c6');
-    rect(tx + 13, 175, 16, 172, '#d6c19e');
-    rect(tx + 29, 175, 10, 172, '#a8937b');
-    rect(tx + 39, 175, 7, 172, '#736257');
-    // Stone masonry courses
-    for (let y = 190; y < 340; y += 16) {
-      rect(tx + 2, y, 44, 1, '#8c7a69');
+    // Back-to-front cascading tiers of Ottoman bay-window (cumba) hillside houses
+    // Tier 1 (upper hillside descending right toward the inner Golden Horn)
+    const tier1 = [
+      [158, 266, 48, 72, '#e3ba78', '#8f6c43', '#b84435', '#d9a45b'],
+      [204, 278, 52, 74, '#cf6f64', '#7d3a37', '#a3382c', '#de8676'],
+      [254, 292, 46, 70, '#4d827e', '#294d4c', '#b84435', '#689e99'],
+      [298, 304, 54, 72, '#e8cda0', '#947e5e', '#c7513c', '#f0dbb4'],
+      [350, 318, 48, 66, '#d68c54', '#854e2e', '#a83b2e', '#e3a26b'],
+      [396, 330, 50, 62, '#c7685e', '#753734', '#b54335', '#d98073'],
+      [444, 344, 48, 58, '#e0b36c', '#8c693c', '#a3382c', '#ebc583'],
+      [490, 358, 46, 54, '#568c87', '#2f5452', '#c24d3b', '#72a8a2']
+    ];
+    for (let i = 0; i < tier1.length; i++) {
+      const h = tier1[i];
+      cumbaHouse(g, h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], i * 13 + 7);
     }
-    // Arched medieval windows ascending the tower shaft
-    for (const wy of [224, 264, 304]) {
-      arch(tx + 24, wy, 10, 18, '#283044', '#f2e2c4');
-      rect(tx + 22, wy - 12, 4, 9, '#ffd77a');
-    }
-    // Overhanging corbelled observation balcony & glowing arched gallery
-    block(tx - 4, 172, 56, 10, '#9c8a78', '#5e5049', '#f2e2c4', 4);
-    for (let cx = tx - 2; cx <= tx + 48; cx += 6) rect(cx, 182, 3, 4, '#5e5049');
-    frame(tx + 2, 152, 44, 22, '#dfd0b8');
-    for (let gx = tx + 6; gx <= tx + 38; gx += 8) {
-      arch(gx + 2, 172, 6, 14, '#283044', '#fff3d1');
-      rect(gx + 1, 162, 3, 8, '#ffd77a');
-    }
-    // Steep conical lead-gray Galata roof with dormers & golden finial
-    poly([[tx - 3, 152], [tx + 24, 104], [tx + 51, 152]], '#5c6678', ink);
-    poly([[tx + 1, 152], [tx + 24, 109], [tx + 27, 152]], '#8f9cb0');
-    poly([[tx + 28, 152], [tx + 24, 109], [tx + 49, 152]], '#3d4554');
-    // Tiny roof dormers
-    rect(tx + 14, 136, 4, 6, '#ffd77a');
-    rect(tx + 30, 136, 4, 6, '#ffd77a');
-    rect(tx + 23, 92, 2, 14, '#ffd77a');
-    rect(tx + 21, 95, 6, 2, '#ffd77a');
-    sign(1072, 336, 'GALATA', '#283044', '#ffd77a', 1);
-  }
 
-  // Double-deck Galata Bridge spanning the Golden Horn with fish restaurants & fishermen
-  function galataBridge(g) {
-    const { rect, arch, line, sign, ink } = g;
-    // Lower deck with warm glowing seafood restaurants & piers (x=856..1280, y=384..414)
-    rect(856, 384, 424, 30, '#4a5366');
-    rect(856, 382, 424, 3, '#dfc8a4');
-    for (let x = 876; x < 1268; x += 36) {
-      arch(x, 414, 26, 24, '#283044', '#9aa5b8');
-      rect(x - 8, 396, 16, 12, '#ffcf75');
-      rect(x - 8, 396, 16, 3, '#c23b34');
-    }
-    // Upper roadway deck & railings (y=364..382)
-    rect(856, 366, 424, 16, '#697285');
-    rect(856, 364, 424, 3, '#f2e2c4');
-    rect(856, 358, 424, 2, ink);
-    for (let x = 860; x < 1278; x += 12) {
-      rect(x, 358, 2, 8, '#343b4a');
-    }
-    // Silhouettes of iconic Istanbul anglers with slender fishing rods along the bridge
-    const anglers = [884, 916, 952, 1004, 1046, 1102, 1148, 1196, 1236];
-    for (let i = 0; i < anglers.length; i++) {
-      const ax = anglers[i];
-      rect(ax, 350, 4, 12, '#1e1924');
-      rect(ax + 1, 347, 2, 3, '#e0a984');
-      line(ax + 3, 353, ax + 16, 336, '#343b4a');
-      line(ax + 16, 336, ax + 18, 408, '#9aa5b8');
-    }
-    sign(1018, 388, 'GALATA BRIDGE', '#1e1924', '#ffd77a', 1);
-  }
+    // Mid-slope cypresses peeking up between Tier 1 and Tier 2 roofs
+    hillCypress(g, 198, 342, 48);
+    hillCypress(g, 294, 360, 44);
+    hillCypress(g, 392, 378, 42);
+    hillCypress(g, 486, 396, 38);
+    hillCypress(g, 542, 408, 40);
 
-  // Far-left Spice Bazaar (Misir Carsisi) Ottoman Stone Arcade (x=0..176, y=412..534)
-  function spiceBazaarArcade(g) {
-    const { rect, frame, block, arch, awning, oval, sign, shadow, ink } = g;
-    shadow(86, 536, 100, 14);
-    block(-10, 412, 182, 122, '#dfc8a4', '#7a685c', '#f5e7ce', 16);
-    // Ottoman alternating red-brick & stone striping on upper facade
-    for (let y = 418; y < 462; y += 8) {
-      rect(0, y, 172, 3, '#b85344');
+    // Tier 2 (middle cascading Karakoy rooftops with larger cumba detail)
+    const tier2 = [
+      [152, 326, 56, 86, '#d98e55', '#824d2c', '#b54133', '#e6a56e'],
+      [206, 338, 60, 84, '#467a77', '#254747', '#c44f3b', '#639994'],
+      [264, 350, 54, 82, '#e8c484', '#94754a', '#a3382c', '#f2d59b'],
+      [316, 360, 58, 78, '#c9685d', '#7a3733', '#b84435', '#db8072'],
+      [372, 372, 54, 72, '#e6d3b3', '#8f7d64', '#c7513c', '#f2e4ca'],
+      [424, 382, 56, 66, '#d99a59', '#855830', '#a6392d', '#e6b173'],
+      [478, 392, 54, 60, '#bd5b4a', '#703028', '#993329', '#d4745f'],
+      [530, 400, 52, 54, '#528783', '#2c504f', '#b84435', '#6ea39e'],
+      [580, 408, 52, 46, '#e3ba78', '#8f6c43', '#c24d3b', '#edd095']
+    ];
+    for (let i = 0; i < tier2.length; i++) {
+      const h = tier2[i];
+      cumbaHouse(g, h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], i * 19 + 31);
     }
-    // Lead-gray bazaar roof edge
-    rect(0, 408, 174, 5, '#5c6678');
-    // Upper arched bazaar windows
-    for (const x of [24, 72, 120]) {
-      frame(x, 424, 26, 28, '#283044');
-      rect(x + 2, 426, 22, 24, '#f2b866');
-      rect(x + 12, 426, 2, 24, '#283044');
-      rect(x + 2, 437, 22, 2, '#283044');
-    }
-    // Lower vaulted stone bazaar arches with hanging mosaic lamps
-    for (const x of [36, 92, 146]) {
-      arch(x, 532, 38, 52, '#281d2b', '#f5e7ce');
-      rect(x - 12, 496, 24, 32, '#ffd478');
-      oval(x, 502, 4, 5, ink);
-      oval(x, 502, 3, 4, '#52c7bd');
-    }
-    awning(2, 468, 172, 13, '#c23b34');
-    sign(86, 454, 'SPICE BAZAAR', '#7a222b', '#ffd77a', 1);
-  }
 
-  // Far-right Karakoy Ottoman Stone Arch & Iznik Tile Wall (x=1072..1276, y=452..514)
-  function karakoyTerraceWall(g) {
-    const { rect, frame, arch, oval, sign, ink } = g;
-    frame(1072, 458, 204, 54, '#dfc8a4');
-    frame(1070, 454, 208, 6, '#8f7d6b');
-    rect(1072, 455, 204, 2, '#f5e7ce');
-    // Three Iznik blue-and-crimson tiled recessed arches
-    for (let i = 0; i < 3; i++) {
-      const ax = 1106 + i * 64;
-      arch(ax, 510, 42, 42, '#1f5459', '#f5e7ce');
-      // Floral Iznik tile diamond motif inside each arch
-      rect(ax - 12, 480, 24, 20, '#2a6f73');
-      oval(ax, 490, 7, 7, '#f2e2c4');
-      oval(ax, 490, 4, 4, '#c23b34');
-      rect(ax - 1, 489, 2, 2, '#ffd77a');
+    // Lower terraced rooftop eaves & Karakoy arched garden vaults stepping right toward Bazaar
+    const lowerRoofs = [
+      [636, 418, 54, 36, '#d98c57', '#824d2e', '#b54234', '#e6a670'],
+      [692, 422, 50, 32, '#e6d1b0', '#8c7a62', '#a83b2e', '#f2e2c4'],
+      [744, 424, 52, 30, '#4c807c', '#294c4a', '#c24e3a', '#689c97'],
+      [798, 426, 54, 28, '#c96b5f', '#783834', '#a6392d', '#db8474'],
+      [854, 426, 54, 28, '#e3ba78', '#8f6c43', '#b84435', '#f0cf92'],
+      [910, 426, 62, 28, '#d69458', '#82522d', '#a83b2e', '#e3ad74']
+    ];
+    for (let i = 0; i < lowerRoofs.length; i++) {
+      const h = lowerRoofs[i];
+      cumbaHouse(g, h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], i * 23 + 53);
     }
-    // Cozy tuxedo Istanbul street cat lounging atop the Karakoy wall
-    oval(1138, 452, 6, 3, ink);
-    oval(1138, 452, 5, 2, '#1e1924');
-    rect(1136, 452, 4, 2, '#fff3d1');
-    rect(1134, 448, 2, 2, '#1e1924');
-    rect(1139, 448, 2, 2, '#1e1924');
-    sign(1174, 442, 'KARAKOY', '#1f5459', '#ffd77a', 1);
-  }
 
-  // Balustrade, lounging Istanbul street cats & foreground Turkish tulip beds
-  function promenadeDetails(g) {
-    const { rect, frame, oval, sign, cluster, p, ink } = g;
-    // Ornate Ottoman waterfront balustrade along y=496..514 (with opening for Ferry Pier)
-    const spans = [[182, 572], [676, 1068]];
-    for (let s = 0; s < spans.length; s++) {
-      const [left, right] = spans[s];
-      rect(left, 496, right - left, 3, ink);
-      rect(left, 496, right - left, 1, '#dfc8a4');
-      for (let x = left; x < right; x += 24) {
-        frame(x, 494, 6, 20, '#5a4a5e');
-        rect(x + 1, 495, 4, 2, '#ffd77a');
-        for (let b = x + 8; b < Math.min(right, x + 24); b += 5) {
-          rect(b, 499, 1, 13, '#283044');
-        }
+    // Prominent flame-shaped Mediterranean cypresses punctuating the terraced hillside
+    const fgCypress = [
+      [172, 444, 62], [258, 446, 56], [354, 446, 52],
+      [464, 446, 50], [568, 446, 48], [668, 446, 46],
+      [776, 446, 48], [890, 446, 52], [970, 446, 54]
+    ];
+    for (let i = 0; i < fgCypress.length; i++) {
+      hillCypress(g, fgCypress[i][0], fgCypress[i][1], fgCypress[i][2]);
+    }
+
+    // Small glowing hillside terrace windows peeking along the lower stone retaining wall
+    for (let x = 180; x < 960; x += 48) {
+      if (hash(x, 89) > 0.4) {
+        arch(x, 446, 12, 16, '#283044', '#dfc8a4');
+        rect(x - 3, 436, 6, 7, '#ffcf75');
       }
     }
-    // Lounging Istanbul street cats curled along the waterfront balustrade & pier bollard
-    const cats = [
-      [318, 494, '#e0853c', '#fff3d1'], // Ginger tabby
-      [578, 447, '#d6cfc4', '#8c6a4a'], // Calico on pier bollard
-      [796, 494, '#343b4a', '#ffd77a']  // Charcoal cat with golden collar
-    ];
-    for (let i = 0; i < cats.length; i++) {
-      const [cx, cy, coat, accent] = cats[i];
-      oval(cx, cy, 6, 3, ink);
-      oval(cx, cy, 5, 2, coat);
-      rect(cx - 4, cy - 4, 2, 2, coat);
-      rect(cx + 1, cy - 4, 2, 2, coat);
-      rect(cx - 2, cy, 3, 1, accent);
+  }
+
+  // 6a. North Overlook Balustrade, Catenary Poles & Upper Cobblestone Roadway (behind Galata Tower plinth)
+  function istiklalNorthAndPoles(g) {
+    const { rect, frame, oval, ink } = g;
+
+    // Panoramic stone overlook balustrade along the north edge of Istiklal Avenue (y=440..456)
+    rect(152, 442, 844, 14, '#7d6e66');
+    rect(152, 440, 844, 3, '#f2e2c4');
+    rect(152, 443, 844, 2, ink);
+    for (let x = 160; x < 992; x += 26) {
+      frame(x, 439, 7, 17, '#594a5e');
+      rect(x + 1, 440, 5, 2, '#ffd77a');
+      for (let b = x + 9; b < Math.min(990, x + 26); b += 5) {
+        rect(b, 445, 1, 9, '#283044');
+      }
     }
 
-    sign(624, 442, 'BOSPHORUS', '#1f5459', '#ffd77a', 1);
-    karakoyTerraceWall(g);
+    // North travertine sidewalk strip (y=456..468)
+    rect(0, 456, 998, 12, '#cbb89e');
+    rect(0, 456, 998, 2, '#efe0c6');
+    rect(0, 466, 998, 2, '#5c4e57');
 
-    // Foreground Turkish tulip flowerbeds framing the bottom promenade edge
-    for (const fx of [18, 298, 536, 728, 1054, 1262]) {
+    // Upper cobblestone Istiklal Avenue tramway roadway (y=468..493)
+    rect(0, 468, 998, 26, '#695c63');
+    for (let y = 469; y < 493; y += 6) {
+      const off = ((y / 6) | 0) % 2 ? 6 : 0;
+      for (let x = -off; x < 998; x += 12) {
+        const k = hash(x, y);
+        const col = k > 0.65 ? '#8a7a78' : (k > 0.30 ? '#78696c' : '#63565e');
+        rect(x, y, 11, 5, col);
+        rect(x, y, 10, 1, '#a6968d');
+      }
+    }
+
+    // Vintage cast-iron Istiklal overhead catenary poles (x=194..944)
+    const poles = [194, 384, 574, 764, 944];
+    for (let i = 0; i < poles.length; i++) {
+      const px = poles[i];
+      frame(px - 2, 412, 5, 50, '#2c3345');
+      rect(px - 1, 414, 2, 46, '#58647d');
+      rect(px - 10, 420, 20, 2, ink);
+      oval(px, 412, 4, 4, ink);
+      oval(px, 412, 3, 3, '#ffd77a');
+      rect(px - 1, 411, 2, 2, '#fff7db');
+    }
+  }
+
+  // 6b. Foreground Istiklal Tramway Track Bed, Twin Steel Rails, Overhead Wire & Plaza Curb
+  function istiklalRailsAndWire(g) {
+    const { rect, ink } = g;
+
+    // Lower cobblestone track bed running full-width directly in front of Galata Tower's base
+    rect(0, 492, 998, 22, '#695c63');
+    for (let y = 493; y < 513; y += 6) {
+      const off = ((y / 6) | 0) % 2 ? 6 : 0;
+      for (let x = -off; x < 998; x += 12) {
+        const k = hash(x, y);
+        const col = k > 0.65 ? '#8a7a78' : (k > 0.30 ? '#78696c' : '#63565e');
+        rect(x, y, 11, 5, col);
+        rect(x, y, 10, 1, '#a6968d');
+      }
+    }
+
+    // Twin gleaming steel Istiklal tramway rails (y=495 and y=507)
+    for (const ry of [495, 507]) {
+      rect(0, ry - 1, 996, 4, '#241e29');
+      rect(0, ry, 996, 2, '#a8b2c4');
+      rect(0, ry, 996, 1, '#f2dfc0');
+    }
+    // Wooden sleeper ties peeking between granite setts
+    for (let x = 8; x < 994; x += 20) {
+      rect(x, 498, 4, 8, '#52444a');
+    }
+
+    // Raised limestone curb separating the tramway from the walkable Galata Plaza (y=514..520)
+    rect(0, 513, 996, 2, ink);
+    rect(0, 515, 996, 5, '#dfc8a4');
+    rect(0, 515, 996, 2, '#fff0d4');
+    for (let x = 0; x < 996; x += 28) {
+      rect(x, 517, 1, 3, '#857366');
+    }
+
+    // Overhead catenary support wire & live pantograph contact wire (y=456)
+    rect(0, 422, 994, 1, '#282230');
+    rect(0, 456, 994, 2, '#1e1924');
+    rect(0, 456, 994, 1, '#58637a');
+    for (let x = 166; x < 990; x += 44) {
+      rect(x, 423, 1, 33, '#2d2638');
+    }
+  }
+
+  // 7. Far-Left Towering Hero: COLOSSAL CYLINDRICAL GALATA TOWER (x=18..178, y=58..515)
+  function colossalGalataTower(g) {
+    const { rect, frame, block, poly, arch, oval, ink } = g;
+
+    // Grounding Beyoglu side-house & dark cypress tucked behind the tower's far-left flank
+    block(-12, 326, 54, 168, '#b86854', '#6b3830', '#e3a884', 8);
+    poly([[-14, 326], [16, 304], [46, 326]], '#9e382c', ink);
+    for (let wy = 342; wy < 462; wy += 24) {
+      frame(6, wy, 12, 16, '#283044');
+      rect(8, wy + 2, 8, 12, wy === 390 ? '#5c6678' : '#ffd77a');
+    }
+    hillCypress(g, 24, 488, 68);
+
+    // === GALATA TOWER CYLINDRICAL SHAFT (x=42..152, base y=505) ===
+    const x0 = 42;
+    const w = 110;
+    const cx = x0 + (w >> 1); // 97
+
+    // Main outer stone outline & 5-tone cylindrical limestone shading (sunset-lit on right!)
+    rect(x0 - 2, 204, w + 4, 294, ink);
+    rect(x0, 204, 14, 292, '#5c4e5e');       // Deep twilight left shadow
+    rect(x0 + 14, 204, 20, 292, '#85736e');  // Cool taupe mid-shade
+    rect(x0 + 34, 204, 34, 292, '#bfa890');  // Warm limestone core
+    rect(x0 + 68, 204, 26, 292, '#dfc8a6');  // Sunlit travertine
+    rect(x0 + 94, 204, 16, 292, '#f7dfb8');  // Blazing sunset golden rim
+
+    // Horizontal ashlar stone masonry courses & staggered weathered block joints
+    for (let y = 216; y < 490; y += 14) {
+      rect(x0, y, w, 1, '#5e5059');
+      rect(x0 + 34, y, 76, 1, '#8c7a6b');
+      const off = ((y / 14) | 0) % 2 ? 12 : 0;
+      for (let bx = x0 + 8 + off; bx < x0 + w - 6; bx += 22) {
+        rect(bx, y + 1, 1, 13, bx < x0 + 34 ? '#4d404f' : '#857364');
+      }
+    }
+
+    // Subtle medieval weathered stone patches for 16-bit texture
+    for (let i = 0; i < 42; i++) {
+      const sx = x0 + 6 + round(hash(i, 43) * (w - 16));
+      const sy = 218 + round(hash(i, 79) * 246);
+      rect(sx, sy, 6 + (i % 6), 3, sx > x0 + 70 ? '#f2d9b3' : '#736264');
+    }
+
+    // Four ascending tiers of deep arched medieval illuminated windows
+    const winRows = [254, 316, 378, 436];
+    for (let r = 0; r < winRows.length; r++) {
+      const wy = winRows[r];
+      // Central tall arched medieval window
+      arch(cx, wy, 18, 28, '#283044', '#f5e7ce');
+      rect(cx - 5, wy - 19, 10, 15, '#ffd77a');
+      rect(cx - 1, wy - 19, 2, 15, '#283044');
+      rect(cx - 5, wy - 12, 10, 2, '#283044');
+      // Flanking narrow curved-perspective windows on left & right curves
+      arch(cx - 34, wy + 2, 10, 20, '#283044', '#b5a191');
+      rect(cx - 36, wy - 11, 4, 9, '#f0b865');
+      arch(cx + 34, wy + 2, 10, 20, '#283044', '#fff0d4');
+      rect(cx + 32, wy - 11, 4, 9, '#ffe28f');
+    }
+
+    // Battered stone base plinth & medieval arched Galata entrance portal (y=452..494)
+    frame(34, 456, 126, 36, '#9c8a7c');
+    rect(36, 458, 22, 32, '#695b66');
+    rect(58, 458, 44, 32, '#baa48c');
+    rect(102, 458, 38, 32, '#dfc8a6');
+    rect(140, 458, 18, 32, '#f5dfb8');
+    // Recessed arched medieval entrance glowing warm amber
+    arch(cx, 490, 34, 36, '#281d2b', '#f2e2c4');
+    rect(cx - 10, 466, 20, 22, '#ffcf75');
+    rect(cx - 2, 466, 4, 22, '#593d32');
+    // Stepped stone plinth base grounding onto the hillside tramway edge (base y=488..495)
+    frame(28, 486, 138, 8, '#cbb99e');
+    rect(30, 487, 134, 2, '#fff0d4');
+
+    // === CORBELLED OBSERVATION BALCONY RING (x=30..164, y=184..216) ===
+    // Stone machicolation brackets beneath the overhanging circular deck
+    frame(34, 198, 126, 12, '#85736b');
+    rect(36, 199, 122, 3, '#f2e2c4');
+    for (let bx = 38; bx <= 152; bx += 10) {
+      rect(bx, 209, 5, 7, '#4d404f');
+      rect(bx + 1, 209, 3, 5, bx > 100 ? '#d9c2a3' : '#786764');
+    }
+    // Wrought-iron balcony railing & tiny silhouetted sunset sightseers
+    rect(31, 184, 132, 3, ink);
+    rect(31, 184, 132, 1, '#ffd77a');
+    for (let rx = 32; rx <= 162; rx += 6) {
+      rect(rx, 186, 2, 12, '#283044');
+    }
+    // Tiny silhouetted visitors admiring the view from Galata Balcony
+    for (const vx of [54, 78, 112, 138]) {
+      rect(vx, 178, 4, 10, ink);
+      rect(vx + 1, 175, 2, 3, '#e8b994');
+    }
+
+    // === UPPER CYLINDRICAL ARCHED GALLERY DRUM (x=46..148, y=148..186) ===
+    frame(46, 148, 102, 38, '#d9c4a6');
+    rect(48, 150, 16, 34, '#6e5e69');
+    rect(64, 150, 26, 34, '#bda78e');
+    rect(90, 150, 38, 34, '#e3cca8');
+    rect(128, 150, 18, 34, '#fae3be');
+    // Seven perspective-curved glowing gallery arches wrapping around the drum
+    const arches = [
+      [54, 8], [66, 11], [81, 13], [97, 14], [113, 13], [128, 11], [140, 8]
+    ];
+    for (let i = 0; i < arches.length; i++) {
+      const [ax, aw] = arches[i];
+      arch(ax, 184, aw, 24, '#283044', '#fff0d4');
+      rect(ax - Math.max(1, (aw >> 1) - 2), 166, Math.max(2, aw - 4), 15, '#ffe082');
+    }
+
+    // === STEEP CONICAL SLATE-GRAY LEAD SPIRE (tip y=58, flared eaves y=148) ===
+    // Sweeping flared conical roof rasterized with curved cylindrical slate shading
+    for (let y = 58; y <= 148; y++) {
+      const t = (y - 58) / 90;
+      // Subtle concave flare at the bottom eaves for iconic Galata silhouette
+      const halfW = round(2 + t * 54 + t * t * 10);
+      rect(cx - halfW - 1, y, halfW * 2 + 2, 1, ink);
+      rect(cx - halfW, y, halfW * 2, 1, '#58637a');
+      if (halfW > 4) {
+        // Cool deep twilight slate on left
+        rect(cx - halfW, y, round(halfW * 0.45), 1, '#373e52');
+        // Warm rose-lit slate on right
+        rect(cx + round(halfW * 0.25), y, round(halfW * 0.55), 1, '#858fa6');
+        // Blazing sunset rim highlight on far right edge
+        rect(cx + halfW - Math.max(2, round(halfW * 0.16)), y, Math.max(2, round(halfW * 0.16)), 1, '#d9a47c');
+      }
+    }
+    // Conical lead seam ribs radiating from spire apex (97, 58)
+    for (const dx of [-36, -16, 16, 36]) {
+      g.line(cx, 62, cx + dx, 147, '#2d3345');
+    }
+    // Twin glowing conical roof dormers
+    for (const dx of [75, 119]) {
+      frame(dx - 5, 118, 10, 15, '#3d4659');
+      rect(dx - 3, 121, 6, 10, '#ffe082');
+      poly([[dx - 7, 118], [dx, 110], [dx + 7, 118]], '#58637a', ink);
+    }
+    // Gleaming golden Ottoman spire alem finial (y=40..58)
+    rect(cx - 1, 40, 2, 19, '#ffd77a');
+    oval(cx, 53, 4, 3, '#e8b948');
+    oval(cx, 47, 3, 2, '#ffd77a');
+    oval(cx, 42, 3, 3, '#fff3d1');
+    oval(cx + 1, 41, 2, 2, '#382047');
+  }
+
+  // 8. Foreground Galata Cobblestone Plaza & Diagonal Travertine Terrace (NO circular medallion!)
+  function galataCobblestonePlaza(g) {
+    const { rect, poly, oval, cluster, p, ink } = g;
+
+    // Warm interlocking granite & travertine cobblestones across y=518..720
+    rect(0, 518, 1280, 202, p.paving);
+    for (let y = 519, row = 0; y < 720; row++) {
+      const h = 9 + Math.floor(row * 0.52);
+      const w = h * 2;
+      const off = (row & 1) ? h : 0;
+      for (let x = -w + off; x < 1280; x += w) {
+        const k = hash(x, y + 13);
+        rect(x, y, w, h, p.grout);
+        rect(x + 1, y + 1, w - 1, h - 1, k > 0.66 ? p.tile : (k > 0.28 ? p.paving : '#b8a38a'));
+        rect(x + 1, y + 1, w - 2, 1, '#ebe0cc');
+        if (k > 0.55) rect(x + 3, y + 3, Math.floor(k * 7), 1, '#f2e5cf');
+      }
+      y += h;
+    }
+
+    // Sweeping Diagonal Sunlit Travertine Walkway connecting Galata Tower (left) to Grand Bazaar (right)
+    // Border strip in Ottoman turquoise & terracotta stone runner (straight/diagonal — NOT circular!)
+    poly([
+      [54, 520], [198, 520], [1168, 608], [1238, 654], [992, 676], [28, 574]
+    ], '#857366');
+    poly([
+      [62, 520], [190, 520], [1156, 610], [1222, 650], [996, 670], [36, 568]
+    ], '#dfd0b8');
+    // Crisp terracotta & Iznik-teal mosaic trim stripes bordering the diagonal walkway
+    g.line(62, 520, 36, 568, '#2a6f73', 2);
+    g.line(190, 520, 1156, 610, '#2a6f73', 3);
+    g.line(190, 523, 1156, 613, '#c23b34', 2);
+    g.line(36, 568, 996, 670, '#c23b34', 2);
+    g.line(36, 571, 996, 673, '#2a6f73', 3);
+
+    // Subtle limestone flagstone joints inside the diagonal walkway
+    for (let i = 0; i < 24; i++) {
+      const t = i / 23;
+      const sx = round(50 + t * 1060);
+      const sy = round(544 + t * 92);
+      g.line(sx, sy - 22, sx + 22, sy + 24, '#b5a28c', 1);
+    }
+
+    // Stepped warm stone terrace edge along the bottom foreground (y=698..720)
+    rect(0, 696, 1280, 3, '#594a5e');
+    rect(0, 699, 1280, 2, '#fff0d4');
+    for (let y = 701; y < 720; y += 10) {
+      const off = ((y / 10) | 0) % 2 ? 14 : 0;
+      for (let x = -off; x < 1280; x += 28) {
+        const k = hash(x, y + 5);
+        rect(x, y, 27, 9, k > 0.5 ? '#c4b197' : '#b09d85');
+        rect(x, y, 26, 1, '#ebe0cc');
+      }
+    }
+
+    // Foreground Turkish tulip flowerbeds & curled sleeping street cat along warm bottom stones
+    for (const fx of [22, 344, 654, 988, 1258]) {
       for (let j = -2; j <= 2; j++) {
         cluster(fx + j * 10, 714 + (j & 1) * 2, 9, p.leaves, fx + j);
         cluster(fx + j * 8, 715, 5, p.flowers, fx + j + 3);
       }
     }
+    // Cozy calico street cat curled asleep on the warm lower Galata step
+    oval(412, 700, 6, 3, ink);
+    oval(412, 700, 5, 2, '#f0e6d8');
+    rect(410, 699, 3, 2, '#d97b38');
+    rect(414, 700, 2, 1, '#282430');
+    rect(408, 696, 2, 2, '#f0e6d8');
+    rect(413, 696, 2, 2, '#d97b38');
+  }
+
+  // 9. Right-Side Grand Bazaar Ornate Archway (x=990..1280, y=420..595)
+  function grandBazaarArchway(g) {
+    const { rect, frame, block, arch, oval, sign, shadow, ink } = g;
+
+    // Ground cast shadow onto the Bazaar forecourt cobblestones
+    shadow(1138, 598, 148, 12);
+
+    // Three lead-gray Ottoman Bazaar roof domes crowning the ornate archway
+    dome(g, 1044, 430, 32, 24, '#5e6b82', '#95a5bd', '#3c4557', '#ffd77a');
+    dome(g, 1136, 426, 42, 32, '#5e6b82', '#95a5bd', '#3c4557', '#ffd77a');
+    dome(g, 1230, 430, 32, 24, '#5e6b82', '#95a5bd', '#3c4557', '#ffd77a');
+
+    // Main monumental stone-and-brick banded Grand Bazaar gateway wall (x=990..1280, y=430..595)
+    block(990, 430, 294, 165, '#dfc8a4', '#7a6558', '#f5e7ce', 12);
+    // Scalloped stone crenellations along roof parapet
+    for (let x = 994; x < 1278; x += 14) {
+      frame(x, 424, 10, 8, '#ebe0cc');
+      rect(x + 2, 425, 6, 2, '#fff3d1');
+    }
+    // Historic alternating Ottoman terracotta brick & cream limestone courses
+    for (let y = 440; y < 588; y += 12) {
+      rect(992, y, 286, 4, '#b54d3e');
+      rect(992, y + 4, 286, 1, '#85342b');
+    }
+
+    // Ornate turquoise & cobalt Iznik floral tile panel framing the archway spandrels
+    frame(1004, 466, 264, 127, '#e8d8be');
+    rect(1008, 470, 256, 36, '#1f5b61');
+    for (let tx = 1014; tx < 1258; tx += 16) {
+      rect(tx, 474, 10, 28, '#2d7d82');
+      oval(tx + 5, 488, 4, 4, '#f5e8cc');
+      oval(tx + 5, 488, 2, 2, '#c23b34');
+      rect(tx + 4, 487, 2, 2, '#ffd77a');
+    }
+
+    // === GRAND CENTRAL POINTED PORTAL ARCH (cx=1136, base=595, w=122, h=110) ===
+    arch(1136, 595, 124, 110, '#241826', '#f5e7ce');
+    // Warm golden vaulted Bazaar interior recess
+    rect(1082, 514, 108, 79, '#4a2630');
+    rect(1088, 520, 96, 73, '#73383b');
+    rect(1096, 536, 80, 57, '#d98a47');
+    rect(1106, 548, 60, 45, '#ffcf75');
+    // Conical spice piles & draped Anatolian carpets inside the Bazaar entrance
+    const spices = [
+      [1094, '#e8b938'], [1108, '#c23b34'], [1162, '#d96e38'], [1176, '#5c9442']
+    ];
+    for (let i = 0; i < spices.length; i++) {
+      const [sx, col] = spices[i];
+      g.poly([[sx - 8, 592], [sx, 576], [sx + 8, 592]], col, ink);
+    }
+    // Seven hanging glowing colorful Ottoman mosaic glass lamps across the Grand Bazaar arch
+    const archLamps = [
+      [1092, 518, '#ffd77a'], [1106, 510, '#52c7bd'], [1121, 504, '#e85d52'],
+      [1136, 500, '#ffd77a'], [1151, 504, '#c97ae8'], [1166, 510, '#52c7bd'],
+      [1180, 518, '#f2a54a']
+    ];
+    for (let i = 0; i < archLamps.length; i++) {
+      const [lx, ly, col] = archLamps[i];
+      rect(lx, 494, 1, ly - 494, ink);
+      oval(lx, ly + 4, 5, 6, ink);
+      oval(lx, ly + 4, 4, 5, col);
+      rect(lx - 1, ly + 3, 2, 2, '#fff8de');
+    }
+
+    // === FLANKING IZNIK-TILED SIDE NICHES WITH HANGING NAZAR CHARMS & LANTERNS ===
+    for (const sx of [1034, 1238]) {
+      arch(sx, 592, 46, 76, '#1f4e54', '#f5e7ce');
+      rect(sx - 14, 534, 28, 54, '#2a6f73');
+      // Hanging mosaic lantern in each side niche
+      rect(sx, 524, 1, 12, ink);
+      oval(sx, 540, 4, 5, ink);
+      oval(sx, 540, 3, 4, '#ffd77a');
+      rect(sx - 1, 539, 2, 2, '#fff8de');
+      // Hanging cobalt-blue Nazar evil-eye charms
+      for (const nx of [sx - 10, sx + 10]) {
+        rect(nx, 532, 1, 22, ink);
+        oval(nx, 544, 3, 3, '#1d56c4');
+        rect(nx - 1, 543, 2, 2, '#f5f2ea');
+        rect(nx, 544, 1, 1, '#12203d');
+        oval(nx, 554, 3, 3, '#1d56c4');
+        rect(nx - 1, 553, 2, 2, '#f5f2ea');
+        rect(nx, 554, 1, 1, '#12203d');
+      }
+      // Small arched carpet display below
+      frame(sx - 10, 566, 20, 22, '#c23b34');
+      rect(sx - 4, 572, 8, 8, '#ffd77a');
+    }
+
+    // Crisp Ottoman painted tile signage: GRAND BAZAAR & BAZAAR
+    sign(1136, 444, 'GRAND BAZAAR', '#7a1f24', '#ffd77a', 2);
+    sign(1136, 474, 'BAZAAR', '#1b4a4f', '#fff3d1', 1);
+
+    // Warm stone entry step threshold into the walkable Bazaar Forecourt (y=593..599)
+    frame(1070, 592, 132, 7, '#dfc8a4');
+    rect(1072, 593, 128, 2, '#fff3d1');
   }
 
   PC.SceneComposer.defineBackdrop('istanbul', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
-    composer.pass(1, 'Anatolian crimson-gold sunset sky, Bosphorus Bridge, strait and Eminonu promenade', ctx => {
+    composer.pass(1, 'Golden-rose Ottoman sunset sky, Sultanahmet peninsula, Hagia Sophia, Blue Mosque, diagonal Golden Horn and Galata Bridge', ctx => {
       const g = draw(ctx);
-      sky(g);
-      bosphorusWater(g);
-      promenadeAndPier(g);
+      sunsetSky(g);
+      sultanahmetPeninsula(g);
+      diagonalGoldenHorn(g);
+      diagonalGalataBridge(g);
     });
-    composer.pass(2, 'Blue Mosque, Hagia Sophia, Topkapi Palace, Maiden\'s Tower, Galata Tower and Galata Bridge', ctx => {
+    composer.pass(2, 'Cascading terracotta Karakoy/Beyoglu cumba rooftops, cypresses, colossal Galata Tower and cobblestone Istiklal tramway', ctx => {
       const g = draw(ctx);
-      blueMosque(g);
-      hagiaSophia(g);
-      topkapiPalace(g);
-      galataAndKarakoy(g);
-      galataBridge(g);
-      maidensTower(g);
-      spiceBazaarArcade(g);
+      cascadingHillsideRooftops(g);
+      istiklalNorthAndPoles(g);
+      colossalGalataTower(g);
+      istiklalRailsAndWire(g);
     });
-    composer.pass(3, 'waterfront balustrade, lounging Istanbul street cats, Karakoy wall and tulip beds', ctx => {
-      promenadeDetails(draw(ctx));
+    composer.pass(3, 'Galata cobblestone plaza, diagonal travertine terrace, Grand Bazaar ornate archway and foreground details', ctx => {
+      const g = draw(ctx);
+      galataCobblestonePlaza(g);
+      grandBazaarArchway(g);
     });
   });
 })(window);

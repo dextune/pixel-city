@@ -24,13 +24,13 @@
     city('ho-chi-minh', 'Ho Chi Minh City', 'Vietnam', 'Saigon River, Landmark 81 & Ben Thanh Market', standard, street),
     city('shanghai', 'Shanghai', 'China', 'The Bund, Oriental Pearl & Lujiazui Twilight', standard, street),
     city('new-york', 'New York', 'USA', 'Manhattan Skyline, Brooklyn Bridge & Central Park', standard, street),
-    city('kyoto', 'Kyoto', 'Japan', 'Kiyomizu-dera, Yasaka Pagoda, Fushimi Inari & Kamo River', standard, street),
-    city('sydney', 'Sydney', 'Australia', 'Sydney Opera House, Harbour Bridge & Circular Quay', standard, street),
-    city('istanbul', 'Istanbul', 'Turkey', 'Hagia Sophia, Blue Mosque, Galata Tower & the Bosphorus', standard, street),
-    city('rio', 'Rio de Janeiro', 'Brazil', 'Christ the Redeemer, Sugarloaf Mountain & Copacabana', standard, street),
-    city('paris', 'Paris', 'France', 'Eiffel Tower, Louvre Pyramid, Notre-Dame & the Seine', standard, street),
-    city('london', 'London', 'United Kingdom', 'Big Ben, London Eye, Tower Bridge & the Thames', standard, street),
-    city('cairo', 'Cairo', 'Egypt', 'Great Pyramids of Giza, Sphinx, Cairo Tower & the Nile', standard, street),
-    city('singapore', 'Singapore', 'Singapore', 'Marina Bay Sands, Supertree Grove, Merlion & Singapore Flyer', standard, street)
+    city('kyoto', 'Kyoto', 'Japan', 'Ninenzaka Steps, Yasaka Pagoda, Kiyomizu-dera & Fushimi Inari', standard, street, '1.1.0'),
+    city('sydney', 'Sydney', 'Australia', 'Mrs Macquarie Point, Sydney Opera House & Harbour Bridge', standard, street, '1.1.0'),
+    city('istanbul', 'Istanbul', 'Turkey', 'Galata Tower, Istiklal Tram, Grand Bazaar & the Golden Horn', standard, street, '1.1.0'),
+    city('rio', 'Rio de Janeiro', 'Brazil', 'Christ the Redeemer, Santa Teresa, Copacabana & Sugarloaf', standard, street, '1.1.0'),
+    city('paris', 'Paris', 'France', 'Eiffel Tower, Champs-Elysees, Champ de Mars & Notre-Dame', standard, street, '1.1.0'),
+    city('london', 'London', 'United Kingdom', 'Big Ben, Trafalgar Square, Red Buses & Tower Bridge', standard, street, '1.1.0'),
+    city('cairo', 'Cairo', 'Egypt', 'Great Pyramids of Giza, Sphinx & Khan el-Khalili Souk', standard, street, '1.1.0'),
+    city('singapore', 'Singapore', 'Singapore', 'Gardens by the Bay Supertrees, Marina Bay Sands & Merlion', standard, street, '1.1.0')
   ]);
 })(window);

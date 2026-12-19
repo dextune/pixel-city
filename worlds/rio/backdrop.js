@@ -1,7 +1,8 @@
-/* Rio de Janeiro tropical Carioca sunset & Carnival twilight panorama:
-   Corcovado & Christ the Redeemer, Two Brothers Peak, Tijuca Rainforest,
-   Santa Teresa & Escadaria Selaron, Arcos da Lapa, Copacabana Palace & Skyline,
-   Sugarloaf Mountain & Morro da Urca, Guanabara Bay, Copacabana Beach & Wave Calcadao. */
+/* Rio de Janeiro — Dramatic Sweeping S-Curve Copacabana Crescent Bay,
+   Towering Emerald Corcovado Peak & Christ the Redeemer, Cascading Colorful
+   Santa Teresa Hillside, White Multi-Arched Arcos da Lapa Aqueduct,
+   Escadaria Selaron Mosaic Steps, Twin-Peak Sugarloaf Mountain, and Curving
+   Black-and-White Burle Marx Wave Calcadao Promenade. */
 (function (global) {
   'use strict';
 
@@ -9,523 +10,717 @@
   const hash = PC.MathUtils.hash2D;
   const round = Math.round;
 
+  // Bold diagonal S-curve Atlantic shoreline: (475, 395) -> (860, 455) -> (1280, 505)
+  function shoreY(x) {
+    const u = (x - 475) / 805;
+    return round(395 + 110 * u + 8 * Math.sin(u * Math.PI) - 5 * Math.sin(u * Math.PI * 2));
+  }
+
+  // Curving Copacabana Wave Promenade seawall curb (strictly above all walkable zones)
+  function promY(x) {
+    if (x <= 430) return 524;
+    const v = (x - 430) / 850;
+    return round(524 + 48 * v - 4 * Math.sin(v * Math.PI * 2));
+  }
+
+  // Curved stone transition border between Lapa cobblestone terrace & Copacabana wave calcadao
+  function lapaBorderX(y) {
+    const t = (y - 524) / 196;
+    return round(428 - 44 * t + 18 * Math.sin(t * Math.PI * 1.35));
+  }
+
+  // Gently arching crown height of the Arcos da Lapa Aqueduct (x=110..500)
+  function aqueductY(x) {
+    const u = (x - 110) / 390;
+    return round(318 + 24 * u - 6 * Math.sin(u * Math.PI));
+  }
+
+  // Curved far shoreline of Guanabara Bay wrapping from behind Lapa toward Morro da Urca
+  function farShoreY(x) {
+    if (x < 875) {
+      const u = (x - 450) / 425;
+      return round(296 - 30 * Math.sin(u * Math.PI) + 6 * u);
+    }
+    const v = (x - 875) / 405;
+    return round(302 + 20 * v - 6 * Math.sin(v * Math.PI));
+  }
+
   function sky(g) {
     const { ctx, rect, cloud, oval, poly } = g;
-    // Tropical Carioca sunset bands: twilight violet -> coral-pink -> mango-gold
+    // Radiant Brazilian golden-afternoon tropical sky:
+    // turquoise-cobalt zenith -> sunlit aqua -> mango-gold horizon
     const bands = [
-      '#2d2c66', '#453573', '#6b407d', '#994c7d', '#c45b73',
-      '#df6f64', '#f08e54', '#f7ae5c', '#fcc96f', '#ffe394'
+      '#155f9e', '#1c77b5', '#2991c7', '#42add4', '#6bc6cf',
+      '#a8dbb0', '#e3db8a', '#ffd26e', '#ffbe59', '#ffac52'
     ];
     for (let i = 0; i < bands.length; i++) {
-      const h = (i === bands.length - 1) ? 180 : 21;
+      const h = (i === bands.length - 1) ? 140 : 21;
       rect(0, i * 20, 1280, h, bands[i]);
       if (i > 0) PC.DrawUtils.drawDitherSeam(ctx, 0, i * 20 - 4, 1280, 4, bands[i], 0.55);
     }
-    // Warm tropical sunset sun glowing above the central bay horizon
-    PC.SkyWaterKit.drawCelestialGlow(ctx, 480, 174, [
-      { rx: 160, ry: 102, col: '#fcc96f', alpha: 0.16 },
-      { rx: 102, ry: 70, col: '#ffe394', alpha: 0.22 },
-      { rx: 56, ry: 44, col: '#fff5c2', alpha: 0.32 }
-    ]);
-    oval(480, 174, 24, 24, '#fff8d9');
 
-    // Tropical sunset clouds lit from below in coral & mango-gold
-    const sunsetCloud = ['#7d4c78', '#d9716c', '#ffd185'];
+    // Glowing afternoon tropical sun near Sugarloaf (cx=824, cy=146)
+    PC.SkyWaterKit.drawCelestialGlow(ctx, 824, 146, [
+      { rx: 168, ry: 108, col: '#ffd26e', alpha: 0.18 },
+      { rx: 108, ry: 74, col: '#ffe89c', alpha: 0.24 },
+      { rx: 58, ry: 44, col: '#fff7cc', alpha: 0.36 }
+    ]);
+    oval(824, 146, 24, 24, '#fffbe3');
+    oval(822, 144, 18, 18, '#ffffff');
+
+    // Warm sunlit tropical cumulus clouds
+    const tropCloud = ['#e69d75', '#ffd899', '#fff7db'];
     const placements = [
-      [78, 56, 74], [210, 40, 60], [418, 66, 86], [620, 48, 76],
-      [796, 72, 88], [978, 50, 70], [1228, 44, 62]
+      [88, 48, 72], [326, 40, 82], [564, 62, 88],
+      [742, 46, 68], [1004, 52, 74], [1222, 42, 58]
     ];
     for (let i = 0; i < placements.length; i++) {
-      cloud(placements[i][0], placements[i][1], placements[i][2], sunsetCloud, placements[i][0]);
+      cloud(placements[i][0], placements[i][1], placements[i][2], tropCloud, placements[i][0] + 7);
     }
 
-    // Distant Two Brothers Peak (Morro Dois Irmaos) silhouette on far west
+    // Distant hazy blue-turquoise Serra dos Orgaos & Niteroi ridge across the open bay
     poly([
-      [0, 224], [28, 152], [58, 128], [86, 158], [108, 140],
-      [138, 174], [186, 218], [186, 356], [0, 356]
-    ], '#354969');
+      [440, 266], [492, 232], [546, 242], [608, 224], [666, 236],
+      [726, 222], [784, 238], [846, 226], [908, 248], [940, 286], [440, 286]
+    ], '#5c8aa8');
     poly([
-      [58, 128], [86, 158], [108, 140], [138, 174], [96, 218], [52, 218]
-    ], '#475e7d');
-
-    // Distant Serra dos Orgaos blue-violet mountain haze across center-right bay
-    poly([
-      [420, 232], [495, 206], [568, 216], [648, 202], [730, 218],
-      [818, 204], [898, 218], [950, 234], [950, 356], [420, 356]
-    ], '#575882');
+      [512, 264], [574, 244], [638, 250], [708, 238], [772, 252],
+      [838, 244], [898, 266], [898, 294], [512, 294]
+    ], '#759fb5');
   }
 
   function corcovadoAndChrist(g) {
     const { rect, poly, cluster, line, ink } = g;
-    // Steep lush Tijuca rainforest granite peak of Corcovado (x=150..420, summit x=280, y=96)
+    const ridgeLeaves = ['#113627', '#1a5237', '#2b7a4b', '#54a356', '#99c95e'];
+
+    // Secondary western Tijuca jungle ridge framing far-left (x=0..165)
     poly([
-      [126, 260], [182, 198], [228, 144], [256, 102], [280, 94],
-      [304, 102], [334, 146], [386, 202], [438, 260]
-    ], '#1c4f3d', ink);
-    // Sunlit eastern granite cliff face catching mango-gold light
+      [0, 178], [32, 146], [68, 142], [116, 172], [168, 234], [168, 320], [0, 320]
+    ], '#1a4f3b', ink);
     poly([
-      [280, 94], [304, 102], [334, 146], [372, 196], [316, 230], [278, 180]
-    ], '#2a6b4f');
+      [68, 142], [116, 172], [142, 214], [92, 228], [58, 178]
+    ], '#2a704c');
+
+    // Towering emerald Corcovado Peak (summit cx=210, y=118, sweeping diagonally down-right to x=510)
     poly([
-      [256, 102], [280, 94], [284, 134], [260, 148]
-    ], '#5a7368');
-    // Dense Tijuca rainforest canopy puffs clothing the Corcovado slopes
-    const ridgeLeaves = ['#163b2d', '#1f573d', '#2f7a4e', '#569c56', '#94bd62'];
-    for (let i = 0; i < 34; i++) {
+      [34, 292], [96, 214], [148, 158], [186, 122], [210, 116],
+      [234, 122], [274, 158], [336, 210], [414, 258], [504, 306], [504, 355], [34, 355]
+    ], '#174c37', ink);
+    // Sunlit eastern granite cliff & emerald slope catching golden afternoon light
+    poly([
+      [210, 116], [234, 122], [274, 158], [336, 210], [398, 252], [320, 276], [238, 214], [208, 162]
+    ], '#2a734c');
+    // Sheer sunlit Corcovado granite crag right beneath Christ's pedestal
+    poly([
+      [194, 122], [210, 116], [228, 124], [234, 162], [208, 174], [184, 156]
+    ], '#6e8275');
+    poly([
+      [210, 116], [228, 124], [232, 154], [212, 162]
+    ], '#a8b099');
+    line(206, 124, 198, 162, '#43574f', 1);
+    line(222, 128, 226, 158, '#5a6b60', 1);
+
+    // Dense Tijuca tropical rainforest canopy puffs cascading diagonally down Corcovado
+    for (let i = 0; i < 54; i++) {
       const u = hash(i, 17);
-      const x = 152 + round(u * 246);
-      const dist = Math.abs(x - 280);
-      const minY = 128 + round(dist * 0.72);
-      const y = minY + round(hash(i, 31) * 78);
-      if (y < 246) cluster(x, y, 10 + (i % 8), ridgeLeaves, i + 11);
+      const x = 18 + round(u * 452);
+      const slopeY = x < 210
+        ? 148 + round((210 - x) * 0.52)
+        : 144 + round((x - 210) * 0.56);
+      const y = slopeY + round(hash(i, 31) * 76);
+      if (y < 306) cluster(x, y, 10 + (i % 9), ridgeLeaves, i + 11);
     }
 
-    // Art Deco stone pedestal on Corcovado summit (x=268..292, y=80..96)
-    rect(267, 81, 26, 16, ink);
-    rect(268, 82, 24, 14, '#cfc3ae');
-    rect(268, 82, 12, 14, '#efe4cf');
-    rect(284, 82, 8, 14, '#8c8173');
-    rect(266, 80, 28, 3, '#fff6dc');
+    // Art Deco stone pedestal on Corcovado summit (cx=210, y=102..118)
+    rect(196, 102, 29, 16, ink);
+    rect(197, 103, 27, 14, '#d6cab6');
+    rect(210, 103, 14, 14, '#f5ebd8');
+    rect(197, 103, 9, 14, '#8d9699');
+    rect(195, 101, 31, 3, '#fff9e6');
 
-    // Iconic Art Deco Christ the Redeemer (Cristo Redentor) statue (x=250..310, y=34..80)
-    // Outstretched arms silhouette with dark crisp rim
-    rect(250, 44, 61, 8, ink);
-    rect(251, 45, 59, 6, '#e6dcc8');
-    rect(251, 45, 59, 2, '#fff8e3');
-    rect(251, 49, 59, 2, '#9e9588');
-    // Flowing Art Deco torso & robe
-    poly([[272, 46], [288, 46], [290, 80], [270, 80]], '#e6dcc8', ink);
-    // Sunlit left side & soft violet-stone shadow right side
-    rect(273, 47, 7, 32, '#fff8e3');
-    rect(281, 47, 7, 32, '#a89f91');
-    // Draped sleeve folds under arms
-    poly([[256, 51], [272, 51], [272, 57]], '#cfc3ae', ink);
-    poly([[288, 51], [304, 51], [288, 57]], '#9e9588', ink);
-    // Sculpted head & gentle halo glint
-    rect(276, 35, 9, 10, ink);
-    rect(277, 36, 7, 8, '#f5ebd6');
-    rect(277, 36, 3, 8, '#fff8e3');
-    rect(281, 36, 3, 8, '#a89f91');
-    // Subtle vertical Art Deco pleat lines
-    line(279, 52, 279, 78, '#b8ae9e');
-    line(283, 52, 283, 78, '#857c70');
+    // Iconic Art Deco Christ the Redeemer (Cristo Redentor) — cx=210, top y=56
+    // Wide outstretched arms (x=176..244, y=65..73)
+    rect(176, 65, 69, 8, ink);
+    rect(177, 66, 67, 6, '#ebe1ce');
+    rect(177, 66, 67, 2, '#fffbe8');
+    rect(177, 70, 67, 2, '#99a1a3');
+    // Draped sleeve folds beneath outstretched arms
+    poly([[184, 72], [202, 72], [202, 79]], '#b8b2a6', ink);
+    poly([[218, 72], [236, 72], [218, 79]], '#e3d9c5', ink);
+    // Flowing pleated soapstone robe (y=66..102)
+    poly([[201, 66], [219, 66], [221, 102], [199, 102]], '#ebe1ce', ink);
+    rect(200, 67, 8, 34, '#9ea6a8');
+    rect(211, 67, 9, 34, '#fffbe8');
+    line(208, 73, 208, 100, '#b5afa2');
+    line(213, 73, 213, 100, '#d1c7b4');
+    // Sculpted Art Deco head (cx=210, top y=56)
+    rect(205, 56, 11, 10, ink);
+    rect(206, 57, 9, 8, '#f5ebd8');
+    rect(206, 57, 4, 8, '#a6adb0');
+    rect(211, 57, 4, 8, '#fffbe8');
   }
 
   function sugarloafAndUrca(g) {
     const { rect, frame, poly, line, cluster, ink } = g;
-    const tropLeaves = ['#153d2e', '#1e5c40', '#2d7d4f', '#579e55', '#99bf62'];
+    const tropLeaves = ['#123c2d', '#1c5e41', '#2c8251', '#58a857', '#9ec962'];
 
-    // Morro da Urca (left peak: x=886..1048, summit at x=966, y=150)
+    // Morro da Urca (upper-right inner peak: x=865..1055, summit x=955, y=188)
     poly([
-      [882, 356], [902, 250], [928, 184], [952, 154], [978, 152],
-      [1006, 178], [1038, 240], [1058, 356]
-    ], '#225942', ink);
-    // Warm sunset-lit western granite slab on Morro da Urca
+      [865, 306], [886, 248], [916, 208], [940, 188], [968, 186],
+      [998, 206], [1034, 248], [1058, 314]
+    ], '#215c44', ink);
+    // Sunlit western granite bluff on Morro da Urca
     poly([
-      [928, 184], [952, 154], [968, 156], [952, 248], [916, 290]
-    ], '#7c7b7d');
+      [902, 232], [940, 188], [958, 188], [942, 260], [892, 286]
+    ], '#9e8c82');
     poly([
-      [936, 184], [954, 156], [960, 176], [944, 224]
-    ], '#b89f8d');
+      [918, 214], [942, 190], [950, 208], [928, 248]
+    ], '#d6b292');
+    // Deep eastern shadow on Morro da Urca
+    poly([
+      [968, 186], [998, 206], [1034, 248], [1054, 310], [972, 310], [964, 224]
+    ], '#1a4738');
 
-    // Iconic Sugarloaf Mountain (Pao de Acucar) granite monolith (x=1030..1280, summit x=1162, y=72)
+    // Iconic Sugarloaf Monolith (Pao de Acucar: x=1024..1278, summit x=1158, y=105)
     poly([
-      [1028, 356], [1052, 246], [1082, 158], [1114, 100], [1144, 74],
-      [1172, 72], [1198, 92], [1226, 148], [1262, 234], [1280, 356]
-    ], '#4d5263', ink);
-    // Sunlit western granite dome face (warm rose-gold stone)
+      [1022, 316], [1048, 238], [1078, 174], [1110, 128], [1140, 106],
+      [1172, 105], [1198, 122], [1228, 168], [1260, 238], [1280, 324]
+    ], '#4d5b70', ink);
+    // Golden-afternoon sunlit western granite dome face
     poly([
-      [1082, 158], [1114, 100], [1144, 74], [1162, 74], [1146, 178], [1106, 260], [1052, 246]
-    ], '#8c8384');
+      [1078, 174], [1110, 128], [1140, 106], [1158, 106], [1142, 198], [1096, 268], [1046, 250]
+    ], '#9e8e85');
     poly([
-      [1108, 114], [1144, 74], [1156, 78], [1136, 148], [1096, 192]
-    ], '#cfab91');
-    // Deep eastern twilight cliff shadow
+      [1102, 140], [1140, 106], [1154, 110], [1132, 176], [1088, 214]
+    ], '#e0b792');
+    // Cool cobalt-slate eastern cliff shadow
     poly([
-      [1172, 72], [1198, 92], [1226, 148], [1262, 234], [1280, 356], [1174, 356], [1166, 168]
-    ], '#30394f');
-    // Subtle granite striation cracks
-    line(1118, 118, 1094, 214, '#5e5a63', 2);
-    line(1152, 96, 1142, 206, '#52525e', 2);
+      [1172, 105], [1198, 122], [1228, 168], [1260, 238], [1280, 324], [1166, 322], [1162, 188]
+    ], '#2c3d54');
+    // Granite striation fissures catching sunlight
+    line(1116, 138, 1088, 226, '#696266', 2);
+    line(1148, 122, 1138, 220, '#595966', 2);
+    line(1190, 140, 1216, 232, '#1f2c3d', 2);
 
-    // Lush emerald rainforest foliage clinging to base of Morro da Urca & Sugarloaf
-    for (let i = 0; i < 42; i++) {
-      const x = 890 + round(hash(i, 41) * 380);
-      const y = 248 + round(hash(i, 59) * 102);
-      cluster(x, y, 11 + (i % 9), tropLeaves, i + 23);
+    // Emerald Atlantic rainforest apron clinging to the bases of Urca & Sugarloaf
+    for (let i = 0; i < 44; i++) {
+      const x = 874 + round(hash(i, 41) * 394);
+      const maxY = farShoreY(x) - 4;
+      const y = maxY - 12 - round(hash(i, 59) * 44);
+      cluster(x, y, 10 + (i % 8), tropLeaves, i + 23);
     }
 
-    // White Bondinho cable car station perched on Morro da Urca (x=950..982, y=144..158)
-    frame(950, 144, 32, 14, '#f5e8d0');
-    rect(952, 146, 28, 4, '#24344d');
-    rect(954, 147, 24, 2, '#ffe07a');
-    rect(948, 142, 36, 3, '#1e9c89');
+    // White & teal Bondinho station on Morro da Urca (cx=955, y=174..188)
+    frame(939, 174, 32, 14, '#f7ebd4');
+    rect(941, 176, 28, 4, '#213a54');
+    rect(943, 177, 24, 2, '#ffe484');
+    rect(937, 172, 36, 3, '#1ca392');
 
-    // White Bondinho cable car station perched on Sugarloaf Summit (x=1142..1174, y=78..92)
-    frame(1142, 78, 32, 14, '#f5e8d0');
-    rect(1144, 80, 28, 4, '#24344d');
-    rect(1146, 81, 24, 2, '#ffe07a');
-    rect(1140, 76, 36, 3, '#1e9c89');
+    // White & teal Bondinho station on Sugarloaf Summit (cx=1156, y=108..122)
+    frame(1140, 108, 32, 14, '#f7ebd4');
+    rect(1142, 110, 28, 4, '#213a54');
+    rect(1144, 111, 24, 2, '#ffe484');
+    rect(1138, 106, 36, 3, '#1ca392');
 
-    // Taut steel Bondinho cableway wires spanning Morro da Urca (966,152) -> Sugarloaf (1156,86)
-    line(966, 150, 1156, 84, '#1a1d2b', 1);
-    line(966, 154, 1156, 88, '#39465e', 1);
+    // Taut diagonal steel cables spanning Morro da Urca (955,185) -> Sugarloaf (1156,115)
+    line(955, 185, 1156, 115, '#192233', 1);
+    line(955, 189, 1156, 119, '#394c66', 1);
+    // Lower access cable descending from Morro da Urca toward Praia Vermelha
+    line(856, 258, 944, 184, '#2b3b52', 1);
   }
 
-  function santaTeresaAndSelaron(g) {
-    const { rect, frame, block, poly, cluster, sign, p, ink } = g;
-    // Lush Tijuca hillside foliage behind Santa Teresa
-    for (let i = 0; i < 36; i++) {
-      const x = 4 + round(hash(i, 13) * 244);
-      const y = 208 + round(hash(i, 29) * 92);
-      cluster(x, y, 11 + (i % 8), p.leaves, i + 5);
-    }
-    // Colorful tiered colonial houses of Santa Teresa (x=0..226, y=236..356)
-    const houses = [
-      [4, 248, 46, 56, '#f2c84b', '#b58d26', '#cc5b3e'],
-      [54, 240, 44, 64, '#eb6b76', '#a33c48', '#b84a39'],
-      [102, 254, 48, 52, '#4bc7b4', '#278274', '#cc5b3e'],
-      [154, 246, 52, 60, '#f5e8d0', '#aba08e', '#cc5b3e'],
-      [14, 294, 54, 62, '#f58c42', '#ad5723', '#a63e2e'],
-      [74, 290, 56, 66, '#f5e8d0', '#a39785', '#cc5b3e'],
-      [136, 296, 58, 60, '#3a86a8', '#22546e', '#b84a39']
-    ];
-    for (let i = 0; i < houses.length; i++) {
-      const [x, y, w, h, face, side, roofCol] = houses[i];
-      block(x, y, w, h, face, side, '#fff6dc', 8);
-      // Terracotta pitched roof
-      poly([[x - 2, y], [x + (w >> 1), y - 12], [x + w + 2, y]], roofCol, ink);
-      // Colonial shuttered windows with glowing twilight interiors
-      for (let wx = x + 7; wx < x + w - 10; wx += 15) {
-        frame(wx, y + 10, 9, 14, '#24344d');
-        rect(wx + 2, y + 12, 5, 10, hash(wx, y) > 0.35 ? '#ffe07a' : '#455373');
-        rect(wx - 1, y + 24, 11, 2, '#fff6dc');
-      }
-      for (let wx = x + 7; wx < x + w - 10; wx += 15) {
-        if (y + 34 < 346) {
-          frame(wx, y + 32, 9, 14, '#24344d');
-          rect(wx + 2, y + 34, 5, 10, '#f7b85c');
-        }
+  function farBayShoreline(g) {
+    const { rect, ctx } = g;
+    // Distant curved crescent of Botafogo / Copacabana sunlit beachfront Art Deco buildings
+    // hugging the curving far shoreline (x=470..865) — gradually curving back & shrinking!
+    const bCols = ['#f5ebd8', '#f2d3b1', '#dcebe6', '#f7dfd0', '#ede2cc'];
+    const sCols = ['#a89d8c', '#b08b6a', '#85a39e', '#ad8f7e', '#9e927f'];
+    for (let x = 474; x < 854; x += 14) {
+      const base = farShoreY(x);
+      const u = (x - 474) / 380;
+      const distScale = 1 - Math.sin(u * Math.PI) * 0.35;
+      const w = 10 + (x % 5);
+      const h = round((16 + hash(x, 19) * 20) * distScale);
+      const ci = (x / 14 | 0) % bCols.length;
+      rect(x, base - h, w, h, bCols[ci]);
+      rect(x + w - 3, base - h, 3, h, sCols[ci]);
+      rect(x, base - h, w, 2, '#fff9eb');
+      // Tiny sunlit facade windows
+      ctx.fillStyle = '#3b5875';
+      for (let wy = base - h + 4; wy < base - 3; wy += 4) {
+        rect(x + 2, wy, 2, 2, '#3b5875');
+        if (w > 10) rect(x + 6, wy, 2, 2, hash(x, wy) > 0.5 ? '#ffe484' : '#3b5875');
       }
     }
-
-    // Iconic Escadaria Selaron colorful ceramic tile steps (x=202..244, y=282..356)
-    frame(202, 282, 42, 74, '#b83232');
-    const stepCols = ['#f2c84b', '#1f8f4e', '#25528a', '#eb5367', '#fff6dc', '#1e9c89'];
-    for (let s = 0; s < 14; s++) {
-      const sy = 285 + s * 5;
-      rect(206, sy, 34, 3, stepCols[s % stepCols.length]);
-      rect(206, sy + 3, 34, 2, '#1a1d2b');
-      // Mosaic tile glints on side walls
-      rect(203, sy, 3, 4, stepCols[(s + 2) % stepCols.length]);
-      rect(240, sy, 3, 4, stepCols[(s + 4) % stepCols.length]);
+    // Thin sunlit golden sand ribbon hugging the far crescent bay shore
+    for (let x = 468; x < 872; x += 4) {
+      rect(x, farShoreY(x) - 1, 4, 3, '#f2d69b');
     }
-    sign(116, 338, 'SANTA TERESA', '#24344d', '#ffe07a', 1);
   }
 
-  function arcosDaLapa(g) {
-    const { rect, frame, arch, line, sign, ink } = g;
-    // Iconic white double-tiered colonial Arcos da Lapa Aqueduct (x=246..548, y=246..356)
-    // Upper tier deck & parapet carrying the yellow Santa Teresa Bondinho tram
-    rect(246, 246, 302, 54, '#f5efe4');
-    rect(246, 244, 302, 4, '#fff9eb');
-    rect(246, 248, 302, 2, '#bfb6a6');
-    // Subtle plaster weathering & cornice band
-    rect(246, 298, 302, 58, '#ebe3d5');
-    rect(246, 296, 302, 4, '#fff9eb');
-    rect(246, 300, 302, 2, '#aba293');
-    // Upper Roman arches
-    for (let x = 266; x <= 530; x += 38) {
-      arch(x, 298, 26, 40, '#5a6382', '#fff9eb', '#8f877b');
-    }
-    // Lower taller Roman arches
-    for (let x = 266; x <= 530; x += 38) {
-      arch(x, 356, 28, 48, '#2b3954', '#f5efe4', '#7d756b');
-    }
-    // Overhead trolley wire poles along aqueduct crown
-    for (let x = 258; x <= 538; x += 56) {
-      rect(x, 224, 2, 22, '#2d3b4d');
-      rect(x - 3, 224, 8, 2, '#2d3b4d');
-    }
-    line(246, 226, 548, 226, '#2d3b4d');
-    frame(368, 290, 56, 16, '#24344d');
-    sign(396, 292, 'LAPA', '#1f8f4e', '#ffe07a', 1);
-  }
+  function curvingBayAndBeach(g) {
+    const { rect, ctx, oval, poly, frame, sign, ink } = g;
 
-  function copacabanaSkyline(g) {
-    const { rect, frame, block, arch, sign } = g;
-    // Pastel tropical beachfront high-rises framing Copacabana Palace (x=554..892)
-    const towers = [
-      [554, 232, 42, 124, '#e8d8c3', '#968775'],
-      [600, 214, 42, 142, '#f2cfa5', '#a6825b'],
-      [790, 224, 44, 132, '#d5e3e0', '#7c9491'],
-      [838, 240, 48, 116, '#f2d9c9', '#9c8070']
-    ];
-    for (let i = 0; i < towers.length; i++) {
-      const [x, y, w, h, face, side] = towers[i];
-      block(x, y, w, h, face, side, '#fff6dc', 9);
-      for (let wy = y + 10; wy < y + h - 12; wy += 11) {
-        for (let wx = x + 5; wx < x + w - 7; wx += 9) {
-          const lit = hash(wx, wy) > 0.34;
-          rect(wx, wy, 6, 6, lit ? (hash(wy, wx) > 0.5 ? '#ffe07a' : '#f7b060') : '#2d4059');
-        }
-      }
-    }
-
-    // Grand Art Deco Copacabana Palace Hotel centerpiece (x=644..786, y=246..356)
-    block(644, 246, 142, 110, '#f7f1e3', '#a69c8d', '#ffffff', 12);
-    // Stepped classical roofline & pediment
-    block(686, 232, 58, 15, '#fff9eb', '#b0a696', '#ffffff', 6);
-    rect(644, 286, 142, 4, '#cfc5b4');
-    rect(644, 284, 142, 2, '#ffffff');
-    rect(644, 322, 142, 3, '#cfc5b4');
-    // Arched luxury hotel balconies glowing warm gold
-    for (let x = 656; x <= 774; x += 17) {
-      arch(x, 282, 11, 22, '#24344d', '#ffffff');
-      rect(x - 3, 268, 6, 12, '#ffe07a');
-      arch(x, 318, 11, 22, '#24344d', '#ffffff');
-      rect(x - 3, 304, 6, 12, '#ffd26b');
-      arch(x, 354, 12, 24, '#24344d', '#f5e8d0');
-      rect(x - 3, 338, 6, 14, '#f7b85c');
-    }
-    // Terracotta hotel canopy accents
-    rect(644, 244, 142, 3, '#cc5b3e');
-    sign(715, 234, 'COPACABANA', '#24344d', '#ffe07a', 1);
-  }
-
-  function bayAndBeach(g) {
-    const { rect, ctx, line, oval, poly, frame, sign, ink } = g;
-    // Turquoise Atlantic Ocean & Guanabara Bay (y=356..428)
+    // 1. CURVING TURQUOISE ATLANTIC OCEAN & GUANABARA BAY (x=445..1280)
+    // Water color bands follow DISTANCE from the curving S-curve shoreline, NEVER flat horizontal stripes!
     const waterBands = [
-      '#135875', '#176e8c', '#1c859e', '#229dad',
-      '#32b5ba', '#4ec9c4', '#72dbd0'
+      '#7ee6da', // translucent seafoam shallows right next to surf
+      '#47cfc8', // luminous tropical turquoise
+      '#24b3bd', // vibrant Atlantic teal
+      '#1793ab', // rich ocean cyan
+      '#127596', // deep bay cerulean
+      '#0e5b80'  // outer deep sapphire-cobalt
     ];
-    for (let y = 356; y <= 428; y++) {
-      const idx = Math.min(waterBands.length - 1, Math.floor((y - 356) / 11));
-      rect(0, y, 1280, 1, waterBands[idx]);
-      if (idx > 0 && (y - 356) % 11 < 4) {
-        for (let x = 0; x < 1280; x += 20) {
-          if (hash(x, y) < 0.45) rect(x, y, 12, 1, waterBands[idx - 1]);
-        }
+    for (let x = 444; x < 1280; x += 2) {
+      const top = farShoreY(x);
+      const bot = shoreY(x);
+      for (let y = top; y <= bot; y += 2) {
+        const dist = bot - y;
+        let idx = 5;
+        if (dist < 14) idx = 0;
+        else if (dist < 32) idx = 1;
+        else if (dist < 56) idx = 2;
+        else if (dist < 84) idx = 3;
+        else if (dist < 118) idx = 4;
+        // Organic pixel dither along curved depth contours
+        if (idx > 0 && ((dist % 14) < 3) && hash(x, y) < 0.45) idx -= 1;
+        rect(x, y, 2, 2, waterBands[idx]);
       }
     }
-    // Ocean swell ripples
-    for (let i = 0; i < 1100; i++) {
-      const x = round(hash(i, 71) * 1280);
-      const y = 360 + round(hash(i, 23) * 62);
-      ctx.globalAlpha = i % 3 ? 0.24 : 0.14;
-      rect(x, y, 4 + (i % 16), 1, i % 2 ? '#a8f0e4' : '#0e4259');
+
+    // Subtle rocky granite foam wash around the base of Morro da Urca & Sugarloaf
+    for (let x = 870; x < 1280; x += 6) {
+      const sy = farShoreY(x);
+      rect(x, sy, 6, 2, '#d8faf5');
+      rect(x + 2, sy + 2, 4, 1, '#7ee6da');
     }
-    // Golden sunset shimmer path on open bay water
-    for (let i = 0; i < 180; i++) {
+
+    // Diagonal sunlit ocean swell ripples following the S-curve flow
+    for (let i = 0; i < 950; i++) {
+      const x = 465 + round(hash(i, 71) * 805);
+      const top = farShoreY(x) + 4;
+      const bot = shoreY(x) - 10;
+      if (bot <= top) continue;
+      const y = top + round(hash(i, 23) * (bot - top));
+      ctx.globalAlpha = i % 3 ? 0.28 : 0.16;
+      rect(x, y, 5 + (i % 14), 1, i % 2 ? '#b8fcf2' : '#0b4463');
+    }
+
+    // Diagonal golden afternoon sun-path shimmer reflecting from sun (x=824) across the curving bay
+    for (let i = 0; i < 210; i++) {
       const u = hash(i, 83);
-      const x = 478 + (hash(i, 17) - 0.5) * (46 + u * 150);
-      ctx.globalAlpha = 0.52 - u * 0.34;
-      rect(x, 360 + u * 60, 4 + (i % 14), 1, '#ffe89c');
+      const sx = 824 + round((u - 0.15) * 95) + round((hash(i, 17) - 0.5) * (44 + u * 150));
+      if (sx < 470 || sx > 1272) continue;
+      const top = farShoreY(sx) + 2;
+      const bot = shoreY(sx) - 14;
+      const sy = top + round(u * Math.max(4, bot - top));
+      ctx.globalAlpha = 0.58 - u * 0.34;
+      rect(sx, sy, 5 + (i % 13), 1, '#fff0ad');
     }
     ctx.globalAlpha = 1;
-    line(0, 356, 1280, 356, '#f7c986');
 
-    // Rolling white Atlantic surf foam edge (y=420..434)
-    for (let x = 0; x < 1280; x += 6) {
-      const wave = round(Math.sin(x * 0.032) * 3);
-      rect(x, 422 + wave, 8, 5, '#e8fbf8');
-      rect(x, 427 + wave, 8, 3, '#c7b897');
+    // 2. CURVING GOLDEN COPACABANA SAND BEACH (from shoreY(x) down to promY(x) + 12)
+    for (let x = 420; x < 1280; x += 2) {
+      const sy = shoreY(x);
+      const py = promY(x) + 14;
+      // Wet-sand dark golden edge kissed by surf
+      rect(x, sy, 2, 8, '#cfa968');
+      for (let y = sy + 8; y <= py; y += 2) {
+        const d = y - sy;
+        let col = '#f5dc9f';
+        if (d > 78) col = '#e6c077';
+        else if (d > 44) col = '#efd08b';
+        rect(x, y, 2, 2, col);
+      }
     }
 
-    // Golden Copacabana Sand Beach (y=428..506)
-    const sandBands = ['#f0d69c', '#edd091', '#e6c580', '#dbb770'];
-    for (let y = 428; y <= 506; y++) {
-      const idx = Math.min(sandBands.length - 1, Math.floor((y - 428) / 20));
-      rect(0, y, 1280, 1, sandBands[idx]);
-    }
-    // Subtle sunlit sand grain speckles
-    for (let i = 0; i < 1200; i++) {
-      const x = round(hash(i, 19) * 1280);
-      const y = 434 + round(hash(i, 61) * 68);
-      rect(x, y, 2, 1, i % 2 ? '#fae6b8' : '#c9a45f');
+    // Crisp angled white Atlantic surf foam hugging the diagonal S-curve shoreline
+    for (let x = 446; x < 1280; x += 4) {
+      const w = round(Math.sin(x * 0.042) * 3);
+      const sy = shoreY(x) + w;
+      rect(x, sy - 3, 6, 4, '#f2fffd');
+      rect(x, sy + 1, 6, 2, '#c8f2ec');
+      // Secondary curling offshore breaker line
+      if ((x % 24) < 16) {
+        rect(x, sy - 14 + round(Math.cos(x * 0.03) * 2), 6, 2, '#e2fcf8');
+      }
     }
 
-    // Lifeguard Tower (Posto 5) on the western-central beach (x=426..464, y=440..486)
-    frame(432, 464, 24, 22, '#9e6238');
-    rect(436, 466, 16, 18, '#6e4124');
-    frame(428, 444, 32, 22, '#f5efe4');
-    rect(432, 448, 24, 10, '#24344d');
-    rect(434, 450, 20, 6, '#ffe07a');
-    poly([[424, 444], [444, 434], [464, 444]], '#eb5367', ink);
-    sign(444, 466, 'POSTO 5', '#25528a', '#fff6dc', 1);
+    // Warm sunlit sand grain sparkles across the curved beach
+    for (let i = 0; i < 1100; i++) {
+      const x = 440 + round(hash(i, 19) * 835);
+      const top = shoreY(x) + 9;
+      const bot = promY(x) - 2;
+      if (bot <= top) continue;
+      const y = top + round(hash(i, 61) * (bot - top));
+      rect(x, y, 2, 1, i % 2 ? '#fff0c4' : '#cfa863');
+    }
 
-    // Colorful Copacabana beach umbrellas & towels dotted across the golden sand
-    const umbrellas = [
-      [148, 464, '#eb5367', '#fff6dc'],
-      [216, 474, '#1e9c89', '#ffe07a'],
-      [304, 460, '#f2c84b', '#25528a'],
-      [368, 478, '#eb5367', '#ffe07a'],
-      [512, 466, '#1e9c89', '#fff6dc'],
-      [718, 464, '#f58c42', '#fff6dc'],
-      [898, 466, '#eb5367', '#fff6dc'],
-      [968, 476, '#1f8f4e', '#f2c84b'],
-      [1066, 462, '#25528a', '#ffe07a'],
-      [1146, 474, '#eb5367', '#fff6dc'],
-      [1222, 460, '#1e9c89', '#ffe07a']
+    // 3. BEACH LIFE FOLLOWING THE CURVED SAND ARC
+    // Lifeguard Tower (Posto 6) perched along the upper-center golden curve (x=554..592)
+    const postBase = shoreY(572) + 66;
+    frame(560, postBase - 22, 24, 22, '#a36438');
+    rect(564, postBase - 20, 16, 18, '#6e4124');
+    frame(556, postBase - 42, 32, 22, '#f7f1e3');
+    rect(560, postBase - 38, 24, 10, '#213a54');
+    rect(562, postBase - 36, 20, 6, '#ffe484');
+    poly([[552, postBase - 42], [572, postBase - 52], [592, postBase - 42]], '#eb5367', ink);
+    sign(572, postBase - 20, 'POSTO 6', '#225494', '#fff8e0', 1);
+
+    // Colorful Copacabana beach umbrellas & Carioca cangas sweeping diagonally along the sand
+    const umbrellaXs = [496, 628, 686, 756, 822, 892, 1098, 1166, 1234];
+    const uPal = [
+      ['#eb5367', '#fff8e0'], ['#1ca392', '#ffe27a'], ['#f4c842', '#225494'],
+      ['#f58c42', '#fff8e0'], ['#1c944f', '#f4c842'], ['#eb5367', '#ffe27a']
     ];
-    for (let i = 0; i < umbrellas.length; i++) {
-      const [ux, uy, c1, c2] = umbrellas[i];
-      // Sand shadow & towel
+    for (let i = 0; i < umbrellaXs.length; i++) {
+      const ux = umbrellaXs[i];
+      const offset = 34 + (i % 3) * 14;
+      const uy = Math.min(promY(ux) - 18, shoreY(ux) + offset);
+      const [c1, c2] = uPal[i % uPal.length];
       ctx.globalAlpha = 0.22;
-      oval(ux + 2, uy + 10, 12, 3, ink);
+      oval(ux + 3, uy + 10, 12, 3, ink);
       ctx.globalAlpha = 1;
       rect(ux - 10, uy + 9, 20, 5, i % 2 ? c2 : c1);
-      // Pole & striped canopy
       rect(ux, uy - 2, 2, 13, '#5c3c28');
       poly([[ux - 13, uy + 1], [ux, uy - 9], [ux + 13, uy + 1]], c1, ink);
       poly([[ux - 5, uy + 1], [ux, uy - 8], [ux + 5, uy + 1]], c2);
     }
 
-    // Footvolley / Beach Volleyball Net on Copacabana sand (x=764..848, y=456..484)
-    rect(764, 456, 3, 28, '#5c3c28');
-    rect(846, 456, 3, 28, '#5c3c28');
-    rect(766, 458, 80, 2, '#fff6dc');
-    rect(766, 470, 80, 1, '#fff6dc');
-    for (let nx = 770; nx < 846; nx += 6) {
-      rect(nx, 460, 1, 10, '#e8e2d5');
+    // Upright colorful surfboards planted in the golden sand near the water's edge
+    const sandBoards = [[654, '#eb5367', '#ffe27a'], [856, '#1ca392', '#fff8e0'], [1132, '#f4c842', '#225494']];
+    for (let i = 0; i < sandBoards.length; i++) {
+      const [bx, body, stripe] = sandBoards[i];
+      const by = shoreY(bx) + 26;
+      poly([[bx, by - 16], [bx + 3, by - 8], [bx + 2, by + 2], [bx - 2, by + 2], [bx - 3, by - 8]], body, ink);
+      rect(bx, by - 12, 1, 13, stripe);
     }
-    rect(766, 464, 80, 1, '#e8e2d5');
-    // Flying yellow footvolley ball above net
-    oval(808, 449, 3, 3, '#f2c84b');
+
+    // Beach Volleyball / Footvolley Net angled diagonally on the lower-right golden sand (x=956..1048)
+    const nL = shoreY(958) + 48;
+    const nR = shoreY(1044) + 52;
+    rect(956, nL - 26, 3, 28, '#5c3c28');
+    rect(1042, nR - 26, 3, 28, '#5c3c28');
+    for (let k = 0; k <= 14; k++) {
+      const nx = 958 + round((k / 14) * 84);
+      const ny = round(nL - 24 + (k / 14) * (nR - nL));
+      rect(nx, ny, 6, 2, '#fff8e0');
+      rect(nx, ny + 12, 6, 1, '#fff8e0');
+      rect(nx, ny + 2, 1, 10, '#ebe4d5');
+      rect(nx, ny + 6, 6, 1, '#ebe4d5');
+    }
+    // Soaring yellow-and-blue footvolley ball above the net
+    oval(1002, nL - 33, 3, 3, ink);
+    oval(1002, nL - 33, 2, 2, '#f4c842');
+    // Tiny lively beach silhouettes playing footvolley
+    rect(976, nL - 8, 4, 9, '#eb5367');
+    rect(977, nL - 11, 2, 3, '#c98863');
+    rect(1024, nR - 9, 4, 9, '#1ca392');
+    rect(1025, nR - 12, 2, 3, '#996043');
   }
 
-  function cariocaSunburstMosaic(g, cx, cy) {
-    const { rect, oval, line, ink } = g;
-    // Festive emerald, gold & cobalt Carioca mosaic medallion at the heart of Copacabana Plaza
-    oval(cx, cy, 94, 39, '#1a1d2b');
-    oval(cx, cy, 90, 37, '#f7f2e8');
-    oval(cx, cy, 82, 33, '#1f8f4e');
-    oval(cx, cy, 76, 31, '#f2c84b');
-    oval(cx, cy, 66, 27, '#f7f2e8');
+  function drawColonialHouse(g, x, y, w, h, face, side, roofCol) {
+    const { rect, frame, block, poly, ink } = g;
+    block(x, y, w, h, face, side, '#fff8e0', 7);
+    poly([[x - 2, y], [x + (w >> 1), y - 10], [x + w + 2, y]], roofCol, ink);
+    // Warm sunlit terracotta roof ridge highlight
+    rect(x + (w >> 1) - 2, y - 9, 4, 2, '#f2956b');
+    // Colonial shuttered windows
+    for (let wx = x + 6; wx < x + w - 9; wx += 14) {
+      frame(wx, y + 8, 8, 12, '#1e354f');
+      rect(wx + 2, y + 10, 4, 8, hash(wx, y) > 0.35 ? '#ffe484' : '#3a5d7a');
+      rect(wx - 1, y + 20, 10, 2, '#fff8e0');
+      if (h > 40) {
+        frame(wx, y + 26, 8, 12, '#1e354f');
+        rect(wx + 2, y + 28, 4, 8, hash(y, wx) > 0.4 ? '#f7bd63' : '#2f4e69');
+      }
+    }
+  }
+
+  function santaTeresaUpperHillside(g) {
+    const { cluster, p } = g;
+    // Lush cascading emerald Tijuca jungle behind upper Santa Teresa (x=0..460, y=215..360)
+    for (let i = 0; i < 48; i++) {
+      const x = round(hash(i, 13) * 445);
+      const y = 224 + round((x / 445) * 90) + round(hash(i, 29) * 58);
+      cluster(x, y, 11 + (i % 8), p.leaves, i + 5);
+    }
+
+    // Upper tier of vibrant cascading Santa Teresa colonial homes tumbling diagonally down-right
+    const upperHouses = [
+      [4, 232, 42, 48, '#f4c842', '#b88e22', '#cf5d3e'],
+      [48, 246, 44, 52, '#eb5965', '#a63340', '#b84836'],
+      [96, 260, 42, 48, '#26b5a2', '#177a6d', '#cf5d3e'],
+      [142, 272, 46, 52, '#f7ebd4', '#aba08e', '#c45235'],
+      [192, 286, 44, 48, '#e07043', '#9e4726', '#a83c2b'],
+      [240, 298, 44, 46, '#2e6da4', '#1d4970', '#cf5d3e'],
+      [2, 278, 48, 56, '#26b5a2', '#177a6d', '#b84836'],
+      [54, 292, 52, 54, '#f7ebd4', '#a39785', '#cf5d3e'],
+      [110, 306, 48, 50, '#f4c842', '#b88e22', '#a83c2b']
+    ];
+    for (let i = 0; i < upperHouses.length; i++) {
+      const [x, y, w, h, face, side, roof] = upperHouses[i];
+      drawColonialHouse(g, x, y, w, h, face, side, roof);
+    }
+
+    // Tropical palms & bougainvillea spilling between the upper colonial roofs
     for (let i = 0; i < 16; i++) {
-      const a = (Math.PI * 2 * i) / 16;
-      const x1 = cx + round(Math.cos(a) * 28);
-      const y1 = cy + round(Math.sin(a) * 12);
-      const x2 = cx + round(Math.cos(a) * 66);
-      const y2 = cy + round(Math.sin(a) * 27);
-      line(x1, y1, x2, y2, i % 2 ? '#1e9c89' : '#25528a', 2);
-      rect(x2 - 2, y2 - 1, 4, 2, '#1a1d2b');
+      const x = 18 + i * 24;
+      const y = 266 + round(i * 4.5) + (i % 2) * 14;
+      cluster(x, y, 7 + (i % 4), p.leaves, i + 41);
+      if (i % 3 === 0) cluster(x + 4, y + 3, 4, p.flowers, i + 61);
     }
-    oval(cx, cy, 34, 15, ink);
-    oval(cx, cy, 32, 14, '#25528a');
-    // Stylized golden globe band & stars inspired by Rio's crest
-    line(cx - 24, cy + 2, cx + 24, cy - 2, '#fff6dc', 2);
-    rect(cx - 10, cy - 6, 2, 2, '#ffe07a');
-    rect(cx + 8, cy - 5, 2, 2, '#ffe07a');
-    rect(cx - 2, cy + 5, 2, 2, '#ffe07a');
-    rect(cx + 12, cy + 4, 2, 2, '#ffe07a');
-    rect(cx - 14, cy + 4, 2, 2, '#ffe07a');
   }
 
-  function copacabanaPromenadeAndPier(g) {
-    const { rect, frame, shadow } = g;
-    // Base Portuguese limestone promenade
-    rect(0, 504, 1280, 216, '#f4efe4');
-
-    // Sandstone seawall coping curb separating beach sand from promenade (y=504..516)
-    rect(0, 504, 1280, 12, '#9e9688');
-    rect(0, 504, 1280, 3, '#fff9eb');
-    for (let x = 0; x < 1280; x += 26) {
-      rect(x, 508, 24, 6, '#c7bfb0');
+  function arcosDaLapaAqueduct(g) {
+    const { rect, frame, arch, line, sign } = g;
+    // Iconic White Multi-Arched Arcos da Lapa Aqueduct curving across the left-midground valley (x=110..500)
+    // Paint solid whitewashed masonry along the gently arching aqueduct curve
+    for (let x = 110; x <= 500; x += 2) {
+      const top = aqueductY(x);
+      // Upper parapet & sunlit coping ledge
+      rect(x, top - 2, 2, 4, '#fffcf2');
+      rect(x, top + 2, 2, 2, '#c7bdb0');
+      // Upper arcade spandrel wall
+      rect(x, top + 4, 2, 34, '#f7f1e6');
+      // Mid-level projecting cornice
+      rect(x, top + 36, 2, 4, '#fffcf2');
+      rect(x, top + 40, 2, 2, '#b0a698');
+      // Lower taller arcade masonry
+      rect(x, top + 42, 2, 46, '#ede5d8');
     }
 
-    // Iconic Black-and-White Copacabana Wave Pavement (Calcadao) along y=516..672
-    // Sinuous alternating black basalt & white limestone waves across the entire promenade
-    for (let x = 0; x < 1280; x += 4) {
-      const wave = Math.sin(x * 0.044) * 10;
-      for (let band = 0; band < 5; band++) {
-        const yTop = round(522 + band * 30 + wave);
-        const yBot = Math.min(672, yTop + 14);
-        const yStart = Math.max(516, yTop);
+    // Crisp double-tiered Roman colonial arches following the aqueduct slope
+    for (let cx = 128; cx <= 482; cx += 38) {
+      const top = aqueductY(cx);
+      const upperFill = cx >= 410 ? '#2b88a8' : '#2f5370';
+      const lowerFill = cx >= 410 ? '#1b6d8a' : '#1f4259';
+      // Upper tier Roman arch
+      arch(cx, top + 36, 22, 28, upperFill, '#fffcf2', '#8f877b');
+      // Lower tier taller Roman arch revealing lush valley/bay depths behind
+      arch(cx, top + 86, 24, 40, lowerFill, '#f7f1e6', '#7d756b');
+    }
+
+    // Overhead Santa Teresa Bondinho tram wire & iron poles along aqueduct crown
+    for (let x = 120; x <= 490; x += 60) {
+      const top = aqueductY(x);
+      rect(x, top - 20, 2, 20, '#2a3c52');
+      rect(x - 3, top - 20, 8, 2, '#2a3c52');
+    }
+    for (let x = 110; x < 500; x += 10) {
+      line(x, aqueductY(x) - 18, x + 10, aqueductY(x + 10) - 18, '#2a3c52', 1);
+    }
+
+    // Small colonial LAPA plaque embedded in the central pier
+    const midY = aqueductY(305);
+    frame(281, midY + 32, 48, 14, '#1e354f');
+    sign(305, midY + 33, 'LAPA', '#1c944f', '#ffe27a', 1);
+  }
+
+  function lowerLapaCascadingHouses(g) {
+    const { cluster, poly, p, ink } = g;
+
+    // Lush emerald rocky coastal headland tucking the Lapa hillside cleanly into the curving bay (x=426..504)
+    poly([
+      [420, 392], [456, 386], [488, 398], [504, 418], [472, 434], [420, 434]
+    ], '#1c5e41', ink);
+    for (let i = 0; i < 16; i++) {
+      const x = 424 + round(hash(i, 47) * 68);
+      const y = 382 + round(hash(i, 53) * 38);
+      cluster(x, y, 8 + (i % 6), p.leaves, i + 77);
+    }
+
+    // Cascading lower Santa Teresa & Lapa colorful colonial houses (x=0..465, y=344..526)
+    // Stepped diagonally down from the left hillside while keeping Arcos da Lapa arches prominent!
+    const lowerHouses = [
+      // Left hillside cascade framing Arcos da Lapa
+      [0, 344, 46, 62, '#eb5965', '#a63340', '#b84836'],
+      [50, 360, 48, 60, '#f4c842', '#b88e22', '#cf5d3e'],
+      [102, 384, 46, 56, '#2e6da4', '#1d4970', '#c45235'],
+      // Mid-valley colorful homes tucked cleanly below the tall lower arches
+      [152, 404, 48, 52, '#f7ebd4', '#aba08e', '#cf5d3e'],
+      [204, 412, 46, 50, '#26b5a2', '#177a6d', '#b84836'],
+      [254, 418, 48, 50, '#e07043', '#9e4726', '#a83c2b'],
+      [306, 424, 46, 50, '#f4c842', '#b88e22', '#cf5d3e'],
+      [356, 430, 46, 48, '#eb5965', '#a63340', '#b84836'],
+      [406, 436, 48, 48, '#f7ebd4', '#a39785', '#cf5d3e'],
+      // Front Lapa hillside tier stepping right down to the cobblestone terrace & Selaron steps
+      [0, 414, 52, 74, '#f7ebd4', '#aba08e', '#cf5d3e'],
+      [56, 424, 52, 68, '#26b5a2', '#177a6d', '#b84836'],
+      [112, 436, 52, 86, '#e07043', '#9e4726', '#a83c2b'],
+      [168, 446, 54, 78, '#f4c842', '#b88e22', '#cf5d3e'],
+      [226, 454, 54, 72, '#2e6da4', '#1d4970', '#c45235'],
+      [284, 460, 54, 66, '#eb5965', '#a63340', '#b84836'],
+      [342, 466, 56, 60, '#f7ebd4', '#aba08e', '#cf5d3e'],
+      [402, 472, 54, 54, '#26b5a2', '#177a6d', '#b84836']
+    ];
+    for (let i = 0; i < lowerHouses.length; i++) {
+      const [x, y, w, h, face, side, roof] = lowerHouses[i];
+      drawColonialHouse(g, x, y, w, h, face, side, roof);
+    }
+
+    // Lush hillside tropical foliage & vibrant magenta bougainvillea weaving between terraces
+    const bushPos = [
+      [44, 410], [104, 426], [160, 442], [220, 450], [278, 456],
+      [338, 462], [398, 468], [452, 478], [446, 506]
+    ];
+    for (let i = 0; i < bushPos.length; i++) {
+      const [bx, by] = bushPos[i];
+      cluster(bx, by, 9 + (i % 4), p.leaves, i + 91);
+      if (i % 2 === 0) cluster(bx + 3, by - 2, 5, p.flowers, i + 107);
+    }
+  }
+
+  function escadariaSelaron(g) {
+    const { rect, poly, cluster, sign, p, ink } = g;
+    // Iconic Escadaria Selaron colorful mosaic tiled steps climbing the far-left edge (x=14..135, y=476..556)
+    // Vibrant Selaron crimson-red ceramic tile cheek walls framing the ascending steps
+    poly([[14, 546], [56, 478], [68, 478], [30, 550]], '#c72c3b', ink);
+    poly([[102, 548], [122, 478], [134, 478], [122, 550]], '#c72c3b', ink);
+
+    // 15 vivid hand-laid Brazilian mosaic tile risers climbing diagonally up into Santa Teresa
+    const tileCols = ['#f4c842', '#1c944f', '#225494', '#eb5367', '#fff8e0', '#1ca392'];
+    for (let s = 0; s < 15; s++) {
+      const t = s / 14;
+      const sy = round(480 + t * 66);
+      const xL = round(62 - t * 34);
+      const xR = round(120 - t * 14);
+      const w = xR - xL;
+      const col = tileCols[s % tileCols.length];
+      rect(xL, sy, w, 3, col);
+      rect(xL, sy + 3, w, 2, ink);
+      // Individual hand-painted ceramic mosaic tile glints across each riser
+      for (let tx = xL + 4; tx < xR - 4; tx += 9) {
+        rect(tx, sy, 4, 2, tileCols[(s + tx) % tileCols.length]);
+      }
+      // Colorful mosaic tile inlays along the crimson side cheek walls
+      rect(xL - 8, sy, 5, 3, tileCols[(s + 2) % tileCols.length]);
+      rect(xR + 3, sy, 5, 3, tileCols[(s + 4) % tileCols.length]);
+    }
+
+    // Lush tropical ferns draping over the red Selaron cheek walls
+    cluster(34, 488, 9, p.leaves, 141);
+    cluster(130, 492, 8, p.leaves, 149);
+    cluster(22, 514, 7, p.flowers, 157);
+    sign(76, 466, 'SELARON', '#c72c3b', '#ffe27a', 1);
+  }
+
+  function promenadeAndLapaTerrace(g) {
+    const { rect, frame, poly, line, ink } = g;
+
+    // 1. BASE CURVING COPACABANA PORTUGUESE LIMESTONE PROMENADE (x=340..1280, y=promY(x)..720)
+    for (let x = 340; x < 1280; x += 2) {
+      const top = promY(x);
+      rect(x, top, 2, 720 - top, '#f7f2e6');
+    }
+
+    // 2. ICONIC BLACK-AND-WHITE BURLE MARX WAVE-PATTERNED COPACABANA CALCADAO
+    // Every black basalt & white limestone wave sweeps diagonally parallel to the curving seawall promY(x)!
+    for (let x = 356; x < 1280; x += 2) {
+      const top = promY(x) + 10;
+      const wave = Math.sin(x * 0.048) * 11;
+      for (let band = 0; band < 7; band++) {
+        const yTop = round(top + 8 + band * 28 + wave);
+        const yBot = Math.min(720, yTop + 13);
+        const yStart = Math.max(top, yTop);
         if (yBot > yStart) {
-          rect(x, yStart, 4, yBot - yStart, '#232633');
-          // Subtle basalt stone texture flecks inside black wave
+          rect(x, yStart, 2, yBot - yStart, '#212636');
+          // Subtle Portuguese basalt stone tesserae texture flecks
           if (((x >> 2) + band) % 3 === 0 && yStart + 3 < yBot) {
-            rect(x + 1, yStart + 3, 2, 2, '#34394a');
+            rect(x, yStart + 3, 2, 2, '#343c52');
           }
         }
       }
     }
-    // Crisp Portuguese stone grout stippling across the white wave bands
-    for (let y = 518; y < 672; y += 8) {
-      for (let x = (y % 16 === 0 ? 4 : 12); x < 1280; x += 24) {
-        if (hash(x, y) > 0.55) rect(x, y, 2, 1, '#cfc7b8');
+    // Crisp white Portuguese limestone grout stippling
+    for (let y = 536; y < 718; y += 8) {
+      for (let x = Math.max(368, lapaBorderX(y) + 8); x < 1278; x += 22) {
+        if (y > promY(x) + 12 && hash(x, y) > 0.52) {
+          rect(x, y, 2, 1, '#d6cebe');
+        }
       }
     }
 
-    // Authentic Rio red-terracotta beachfront bicycle lane (Ciclovia) along y=674..694
-    rect(0, 672, 1280, 2, '#232633');
-    rect(0, 674, 1280, 20, '#b8493b');
-    for (let x = 0; x < 1280; x += 28) {
-      rect(x, 675, 26, 2, '#d46657');
+    // 3. WARM COLONIAL SANTA TERESA / LAPA COBBLESTONE TERRACE (far-left, y=522..720 up to lapaBorderX(y))
+    for (let y = 522; y < 720; y += 2) {
+      const bx = lapaBorderX(y);
+      rect(0, y, bx, 2, '#e3d2b5');
     }
-    // White painted ciclovia center dashes
-    for (let x = 18; x < 1260; x += 46) {
-      rect(x, 683, 18, 2, '#fff6dc');
-    }
-    rect(0, 694, 1280, 2, '#232633');
-
-    // Warm sandstone flagstones along the bottom edge (y=696..720)
-    for (let y = 696; y < 720; y += 12) {
-      const off = ((y / 12) | 0) % 2 ? 12 : 0;
-      for (let x = -off; x < 1280; x += 24) {
-        rect(x, y, 23, 11, hash(x, y) > 0.5 ? '#d9ceb8' : '#c9bda6');
-        rect(x, y, 22, 1, '#f2ead9');
+    // Warm sunlit fan-laid colonial Portuguese flagstones & cobbles
+    for (let y = 524; y < 720; y += 12) {
+      const row = ((y - 524) / 12) | 0;
+      const bx = lapaBorderX(y);
+      const off = (row & 1) ? 10 : 0;
+      for (let x = -off; x < bx - 4; x += 20) {
+        const w = Math.min(19, bx - x - 2);
+        if (w <= 2) continue;
+        const k = hash(x, y + 17);
+        const col = k > 0.66 ? '#efe2c8' : (k > 0.33 ? '#e3d0b1' : '#d4bd9b');
+        rect(x, y, w, 11, '#9e8b72');
+        rect(x + 1, y + 1, w - 1, 9, col);
+        rect(x + 1, y + 1, w - 2, 1, '#faf2e1');
       }
     }
 
-    // Carioca Sunburst Plaza Mosaic at center of Copacabana Promenade
-    cariocaSunburstMosaic(g, 630, 616);
-
-    // Arpoador Timber Beach Pier jutting onto the golden sand (x=582..678, y=452..524)
-    shadow(634, 486, 54, 24);
-    frame(582, 452, 96, 70, '#5e3c24');
-    for (let i = 0; i < 10; i++) {
-      rect(584, 454 + i * 7, 92, 6, i % 2 ? '#b8824d' : '#cfa06b');
-      rect(584, 454 + i * 7, 92, 1, '#f2d3a2');
-      rect(588, 457 + i * 7, 2, 2, '#3d281a');
-      rect(670, 457 + i * 7, 2, 2, '#3d281a');
-    }
-    for (const x of [582, 676]) {
-      for (const y of [450, 482, 512]) {
-        frame(x - 4, y - 4, 10, 16, '#1e9c89');
-        rect(x - 3, y - 3, 8, 3, '#ffe07a');
+    // Colorful hand-laid Escadaria Selaron mosaic landing apron at the foot of the steps (x=14..144, y=544..566)
+    const apronCols = ['#f4c842', '#1c944f', '#225494', '#eb5367', '#1ca392', '#fff8e0'];
+    for (let y = 544; y < 564; y += 4) {
+      for (let x = 16; x < 138; x += 6) {
+        const dist = Math.hypot((x - 76) * 0.6, (y - 544) * 1.4);
+        if (dist < 42) {
+          rect(x, y, 5, 3, apronCols[((x + y) / 2 | 0) % apronCols.length]);
+        }
       }
+    }
+
+    // Curved mosaic stone trim border separating Lapa cobblestones from Copacabana wave calcadao
+    for (let y = 524; y < 720; y += 4) {
+      const bx = lapaBorderX(y);
+      rect(bx - 3, y, 7, 4, '#212636');
+      rect(bx - 2, y, 5, 3, (y % 8 === 0) ? '#f4c842' : '#fff8e0');
+    }
+
+    // 4. CURVING SANDSTONE SEAWALL COPING & COASTAL POSTS FOLLOWING promY(x) (x=428..1280)
+    for (let x = 428; x < 1280; x += 2) {
+      const py = promY(x);
+      rect(x, py - 2, 2, 12, '#a3998a');
+      rect(x, py - 2, 2, 3, '#fffaf0');
+      rect(x, py + 2, 2, 6, '#cfc6b6');
+      rect(x, py + 10, 2, 2, '#212636');
+    }
+    // Stone coping joint lines & low beachside timber/stone bollards curving down the shore
+    for (let x = 448; x < 1264; x += 48) {
+      const py = promY(x);
+      rect(x, py + 1, 1, 9, '#7a7266');
+      frame(x - 3, py - 10, 7, 15, '#96653d');
+      rect(x - 2, py - 9, 5, 2, '#ffe484');
+    }
+
+    // 5. COLONIAL STONE PARAPET & WROUGHT-IRON OVERLOOK RAILING ALONG LAPA TERRACE (x=136..430)
+    rect(136, 518, 296, 8, '#b5a996');
+    rect(136, 518, 296, 2, '#fff9eb');
+    rect(136, 526, 296, 2, ink);
+    line(136, 510, 430, 510, ink, 2);
+    for (let x = 140; x <= 428; x += 24) {
+      frame(x, 508, 6, 18, '#8a5d3b');
+      rect(x + 1, 509, 4, 2, '#ffe484');
+    }
+
+    // Festive Brazilian Carnival bunting strung above the Lapa terrace (x=138..396)
+    line(138, 516, 396, 520, ink, 1);
+    const buntingCols = ['#f4c842', '#1c944f', '#eb5367', '#225494', '#ffe27a', '#1ca392'];
+    for (let i = 0; i < 16; i++) {
+      const bx = 142 + i * 16;
+      const sag = round(Math.sin((i / 15) * Math.PI) * 5);
+      const base = round(516 + (i / 15) * 4) + sag;
+      poly([[bx, base], [bx + 12, base], [bx + 6, base + 9]], buntingCols[i % buntingCols.length], ink);
     }
   }
 
-  function promenadeDetails(g) {
-    const { rect, frame, poly, line, sign, cluster, p, ink } = g;
-    // Coastal wooden & rope balustrade along the beach curb (opening for Pier x=582..678)
-    const spans = [[14, 578], [682, 1266]];
-    for (let s = 0; s < spans.length; s++) {
-      const [left, right] = spans[s];
-      rect(left, 498, right - left, 3, ink);
-      rect(left, 498, right - left, 1, '#f5e8d0');
-      for (let x = left; x < right; x += 32) {
-        frame(x, 496, 6, 18, '#8f623c');
-        rect(x + 1, 497, 4, 2, '#ffe07a');
-      }
-    }
-    sign(630, 442, 'ARPOADOR', '#1e9c89', '#ffe07a', 1);
-
-    // Festive Carnival bunting strung across Lapa Samba Plaza left edge (x=18..258)
-    line(18, 520, 258, 520, ink, 1);
-    const buntingCols = ['#f2c84b', '#1f8f4e', '#eb5367', '#25528a', '#ffe07a', '#1e9c89'];
-    for (let i = 0; i < 16; i++) {
-      const bx = 22 + i * 15;
-      const sag = round(Math.sin((i / 15) * Math.PI) * 5);
-      poly([[bx, 521 + sag], [bx + 12, 521 + sag], [bx + 6, 530 + sag]], buntingCols[i % buntingCols.length], ink);
-    }
-
-    // Lush tropical hibiscus & bougainvillea flowerbeds framing the bottom promenade edge
-    for (const fx of [18, 298, 548, 732, 1054, 1262]) {
+  function foregroundAccents(g) {
+    const { cluster, p } = g;
+    // Lush tropical hibiscus & magenta bougainvillea clusters framing the lower foreground edges
+    for (const fx of [24, 168, 410, 718, 994, 1258]) {
       for (let j = -2; j <= 2; j++) {
         cluster(fx + j * 10, 714 + (j & 1) * 2, 9, p.leaves, fx + j);
         cluster(fx + j * 8, 715, 5, p.flowers, fx + j + 3);
@@ -535,22 +730,25 @@
 
   PC.SceneComposer.defineBackdrop('rio', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
-    composer.pass(1, 'tropical sunset sky, Corcovado, Sugarloaf, Guanabara Bay and Copacabana beach', ctx => {
+    composer.pass(1, 'golden-afternoon tropical sky, Corcovado & Christ, Sugarloaf, curving S-curve ocean and golden Copacabana beach', ctx => {
       const g = draw(ctx);
       sky(g);
       corcovadoAndChrist(g);
       sugarloafAndUrca(g);
-      bayAndBeach(g);
-      copacabanaPromenadeAndPier(g);
+      farBayShoreline(g);
+      curvingBayAndBeach(g);
     });
-    composer.pass(2, 'Santa Teresa colonial hillside, Selaron steps, Arcos da Lapa and Copacabana skyline', ctx => {
+    composer.pass(2, 'cascading Santa Teresa colonial hillside and curved Arcos da Lapa Aqueduct', ctx => {
       const g = draw(ctx);
-      santaTeresaAndSelaron(g);
-      arcosDaLapa(g);
-      copacabanaSkyline(g);
+      santaTeresaUpperHillside(g);
+      arcosDaLapaAqueduct(g);
+      lowerLapaCascadingHouses(g);
     });
-    composer.pass(3, 'beachfront balustrade, Carnival bunting and tropical hibiscus flowerbeds', ctx => {
-      promenadeDetails(draw(ctx));
+    composer.pass(3, 'Lapa cobblestone terrace, Escadaria Selaron mosaic steps, sweeping Burle Marx wave promenade and tropical flowerbeds', ctx => {
+      const g = draw(ctx);
+      promenadeAndLapaTerrace(g);
+      escadariaSelaron(g);
+      foregroundAccents(g);
     });
   });
 })(window);

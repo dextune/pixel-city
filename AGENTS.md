@@ -2,7 +2,11 @@
 
 `Pixel City` is a web-based interactive pixel-city project that recreates major cities around the world—starting with Seoul—in 16-bit pixel art for exploration.
 
-All agents and developers working on this project must adhere to the category guides and plan document conventions below.
+All agents and developers working on this project must adhere to the category guides, **Strict Anti-Template Compositional Diversity Rules**, and plan document conventions below.
+
+> **MANDATORY ANTI-TEMPLATE RULE (Zero Cookie-Cutter Cities)**:
+> **NEVER** copy or reuse the repetitive 4-band horizontal waterfront template (full-width horizontal river `y=356..490` + far-bank skyline strip + straight bottom promenade + far-left corner building + central pier `x=584..676` + twin center stalls + circular plaza medallion at `(630, 648)`).
+> Before designing any new city, inspect at least 4 existing cities' PNGs in `assets/` and lock a **distinct spatial archetype, camera angle, walkable-stage geometry, and water/horizon treatment** (e.g., converging axial boulevard, elevated hillside terrace, curved diagonal crescent bay, uphill historic temple lane, desert dune plateau, urban street crossroads, botanical park boardwalk). If two adjacent cities in the gallery share the same horizontal band structure or prop layout, the new city **FAILS Visual QA** and must be redesigned.
 
 ---
 

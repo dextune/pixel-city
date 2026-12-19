@@ -275,6 +275,35 @@
     cluster(44, 50, 19, p.leaves, 61);
   });
 
+  // Iconic dark-green cast-iron Parisian Fontaine Wallace drinking fountain with caryatids.
+  const wallaceFountain = prop(34, 66, [16, 10], g => {
+    const { rect, frame, poly, oval, shadow, ink } = g;
+    shadow(17, 63, 13, 3);
+    // Stepped octagonal green cast-iron base pedestal
+    frame(7, 52, 20, 11, '#1f4739');
+    rect(9, 54, 16, 7, '#2b5e4c');
+    rect(11, 55, 4, 5, '#4c8f7f');
+    frame(10, 44, 14, 10, '#1f4739');
+    rect(12, 46, 10, 6, '#356e5c');
+    // Four slender caryatid pillars framing the fresh water stream
+    rect(10, 22, 3, 22, ink);
+    rect(11, 23, 2, 20, '#3f8578');
+    rect(21, 22, 3, 22, ink);
+    rect(21, 23, 2, 20, '#2b5e4c');
+    rect(15, 23, 4, 21, '#19382e');
+    // Sparkling thin stream of Parisian drinking water in center
+    rect(16, 26, 2, 16, '#96d4f0');
+    rect(16, 28, 1, 12, '#e6f7ff');
+    // Ornate scalloped dome canopy & spire finial
+    poly([[6, 23], [11, 14], [23, 14], [28, 23]], '#1f4739', ink);
+    rect(9, 20, 16, 3, '#3f8578');
+    oval(17, 13, 7, 5, ink);
+    oval(17, 13, 6, 4, '#2b5e4c');
+    oval(15, 11, 3, 2, '#65b3a3');
+    rect(16, 4, 2, 7, '#1f4739');
+    rect(15, 6, 4, 2, '#ffd670');
+  });
+
   PC.WorldLayout.defineProps(PC.Worlds.paris, {
     ...furniture(),
     bistro,
@@ -284,6 +313,7 @@
     morrisColumn,
     cafeTable,
     parisLamp,
-    chestnutTree
+    chestnutTree,
+    wallaceFountain
   });
 })(window);

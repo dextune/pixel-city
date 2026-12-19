@@ -210,8 +210,9 @@ Using `SceneComposer.defineBackdrop` enables cumulative pass inspection via `?ci
 
 ## 5. Pre-Ship World Pack Verification Checklist
 
-Every new city must pass all 8 verification gates before completion:
+Every new city must pass all 9 verification gates before completion:
 
+0. **Anti-Template Compositional Uniqueness**: Verify `full.png` side-by-side against existing `assets/<city>/pixel-city-<city>.png` renders. Confirm the city uses a genuinely original spatial layout (horizon band, water shape or landlocked layout, walkable-stage geometry, prop/building placement) and does **NOT** reuse the banned horizontal-river + central-pier + twin-center-stalls + center-medallion + left-corner-shop cookie-cutter template (see [city-generation-playbook.md](./city-generation-playbook.md)).
 1. **Zero Engine Coupling**: Confirm `?city=<city_slug>` and runtime city switching work with **zero city-specific edits** in `engine/`.
 2. **Seoul Density Benchmark Met**: Verify `8–12` distinct districts across `1280×720`, `10–15` bespoke hand-drawn hero landmarks, `15–25` crisp signs, `4+` everyday-life cultural hubs, `45–75+` NPCs, and `8–12` concurrent live animation layers (see [city-generation-playbook.md](./city-generation-playbook.md)).
 3. **Automated QA & Multi-City Switch Regression (`tools/qa-city.py`)**: Run `python tools/qa-city.py <city_slug>` and verify exit code `0`:

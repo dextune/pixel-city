@@ -1,10 +1,11 @@
-/* Istanbul at Anatolian crimson-gold sunset, looking across the Bosphorus and
-   Golden Horn toward the Blue Mosque, Hagia Sophia, Topkapi Palace, Maiden's
-   Tower, Galata Bridge, Galata Tower, and the distant Bosphorus Bridge.
-   0-185    Anatolian crimson-gold sunset sky | Crescent moon | Minarets & Galata spire
-   185-355  Blue Mosque | Hagia Sophia | Topkapi Palace | Karakoy & Galata Tower
-   355-505  Bosphorus & Golden Horn | Maiden's Tower | Galata Bridge | Vapur ferries
-   505-719  Spice Bazaar | Eminonu Promenade | Galata Ferry Pier | Karakoy Tea Terrace */
+/* Istanbul elevated Galata Tower hillside panorama overlooking cascading
+   Karakoy/Beyoglu terracotta rooftops, the nostalgic red Istiklal tramway,
+   the upper-right diagonal Golden Horn & Galata Bridge, Hagia Sophia, the
+   Blue Mosque, and the Grand Bazaar archway forecourt at golden-rose sunset.
+   0-175    Golden-rose Ottoman sunset sky | Crescent moon | Galata spire & minarets
+   130-445  Hagia Sophia & Blue Mosque | Diagonal Golden Horn | Cascading rooftops
+   452-516  Cobblestone Istiklal Avenue tramway | Galata Tower base | Grand Bazaar arch
+   518-719  Galata Cobblestone Plaza | Carpet Pavilion | Tea/Tavla Terrace | Bazaar Forecourt */
 (function (global) {
   'use strict';
 
@@ -20,19 +21,17 @@
     stucco: '#f2e2c4',
     roof: '#c23b34',
     copper: '#3a7d7b',
-    paving: '#cbb99e',
-    tile: '#e0d1b8',
-    grout: '#8d7c6b',
+    paving: '#c7b398',
+    tile: '#dfd0b8',
+    grout: '#827164',
     glass: '#283044',
     leaves: ['#1e362b', '#2c4f3b', '#3f6b49', '#6e8c4c', '#b89e52'],
     flowers: ['#7a222b', '#c23b34', '#e06443', '#f2a54a', '#ffe082']
   };
 
   const walkableZones = [
-    zone('bazaar', 'Spice Bazaar Courtyard', 16, 540, 424, 166),
-    zone('eminonu', 'Eminonu Waterfront Promenade', 440, 526, 436, 180),
-    zone('pier', 'Galata Ferry Pier', 582, 456, 84, 78),
-    zone('karakoy', 'Karakoy Tea Terrace', 876, 536, 388, 170)
+    zone('galata_plaza', 'Galata Tower Cobblestone Plaza', 16, 518, 966, 188),
+    zone('bazaar_forecourt', 'Grand Bazaar Archway Forecourt', 970, 600, 294, 106)
   ];
 
   const config = {
@@ -40,10 +39,10 @@
     height: 720,
     zoomLevels: [1],
     defaultZoomIndex: 0,
-    defaultZoneName: 'Eminonu Waterfront Promenade, Istanbul',
+    defaultZoneName: 'Galata Tower Cobblestone Plaza, Istanbul',
     palette,
-    spawn: { x: 624, y: 618, dir: 'down' },
-    perspective: { minY: 454, maxY: 704, minScale: 0.76, maxScale: 1.12 },
+    spawn: { x: 540, y: 636, dir: 'down' },
+    perspective: { minY: 518, maxY: 706, minScale: 0.80, maxScale: 1.12 },
     extraSkins: [
       {
         hair: '#241c24', hairHi: '#4a3a4a', skin: '#e0a984',
@@ -65,172 +64,179 @@
     colliders: [],
     foregroundProps: [],
     regions: [
-      { tag: 'building', rect: [0, 120, 1280, 235] },
-      { tag: 'water', rect: [0, 355, 1280, 150] },
+      { tag: 'landmark', rect: [18, 58, 160, 457] },
+      { tag: 'building', rect: [165, 260, 465, 195] },
+      { tag: 'building', rect: [520, 125, 750, 195] },
+      { tag: 'water', polygon: [[455, 326], [980, 298], [1280, 290], [1280, 428], [760, 412], [585, 386]] },
+      { tag: 'road', rect: [0, 452, 994, 64] },
+      { tag: 'building', rect: [990, 420, 290, 175] },
       ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
     ],
     placements: [
-      ['cypress', 194, 558],
-      ['bazaar', 102, 594],
-      ['bosphorusLamp', 238, 556],
-      ['simitCart', 302, 566],
-      ['cesme', 384, 562],
-      ['cypress', 432, 558],
-      ['bosphorusLamp', 548, 546],
-      ['bosphorusLamp', 702, 546],
-      ['cayStand', 524, 616],
-      ['bazaar', 762, 616],
-      ['planter', 846, 554],
-      ['cypress', 898, 562],
-      ['tramStop', 944, 564],
-      ['teaTable', 1014, 614],
-      ['bosphorusLamp', 1094, 562],
-      ['teaTable', 1178, 594],
-      ['cypress', 1244, 564],
-      ['planter', 46, 692],
-      ['bench', 142, 688],
-      ['bosphorusLamp', 246, 690],
-      ['teaTable', 352, 684],
-      ['planter', 454, 692],
-      ['bench', 536, 688],
-      ['bench', 632, 692],
-      ['bosphorusLamp', 812, 690],
-      ['bench', 958, 688],
-      ['planter', 1104, 692],
-      ['cypress', 1238, 704]
+      ['cypress', 42, 548],
+      ['cesme', 112, 560],
+      ['cypress', 172, 538],
+      ['bosphorusLamp', 212, 542],
+      ['bazaar', 250, 612],
+      ['catSteps', 114, 624],
+      ['simitCart', 436, 562],
+      ['bosphorusLamp', 500, 540],
+      ['tramStop', 576, 548],
+      ['cypress', 646, 538],
+      ['bosphorusLamp', 734, 542],
+      ['cypressPlanter', 810, 544],
+      ['cayStand', 855, 624],
+      ['cypress', 940, 544],
+      ['bosphorusLamp', 964, 564],
+      ['teaTable', 384, 656],
+      ['teaTable', 708, 654],
+      ['nazarRack', 1034, 632],
+      ['teaTable', 1152, 658],
+      ['cypressPlanter', 1234, 634],
+      ['planter', 54, 694],
+      ['bosphorusLamp', 146, 692],
+      ['bench', 268, 694],
+      ['planter', 482, 694],
+      ['bosphorusLamp', 584, 694],
+      ['bench', 814, 694],
+      ['cypressPlanter', 924, 694],
+      ['bosphorusLamp', 1066, 694],
+      ['catSteps', 1214, 694]
     ],
     landmarks: [
-      story('blue_mosque', 'Blue Mosque (Sultanahmet Camii)', 92, 636,
-        'Cascading lead-gray domes and six slender minarets rise into the Anatolian crimson sunset above the Historic Peninsula.',
-        'Inside, more than twenty thousand hand-painted blue Iznik tiles give Sultanahmet Mosque its enduring nickname.'),
-      story('spice_bazaar', 'Spice Bazaar (Misir Carsisi)', 208, 634,
-        'Warm stone arches spill out the fragrance of saffron, sumac, rose petals, and freshly roasted Turkish coffee.',
-        'Built in 1664 as part of the Yeni Camii complex, the L-shaped covered market still hums with merchants at dusk.'),
-      story('simit_cart', 'Simit & Chestnut Cart', 304, 614,
-        'Crisp sesame-crusted simit rings stack behind the gilded crimson glass of an Eminonu street cart.',
-        'Paired with roasted chestnuts and a tulip glass of hot tea, simit is the quintessential taste of an Istanbul evening.'),
-      story('hagia_sophia', 'Hagia Sophia (Ayasofya)', 392, 622,
-        'Its monumental ochre dome floats above forty glowing clerestory windows, framed by four sturdy Ottoman minarets.',
-        'Raised in 537 AD under Emperor Justinian, the great sanctuary has watched over the Golden Horn for nearly fifteen centuries.'),
-      story('ottoman_cesme', 'Ottoman Stone Fountain (Cesme)', 468, 594,
-        'Carved limestone and turquoise Iznik tilework frame a cool brass spout at this historic neighborhood cesme.',
-        'For centuries, charitable Ottoman fountains offered fresh spring water to ferry passengers, porters, and stray cats alike.'),
-      story('cay_baklava', 'Cay & Pistachio Baklava Stand', 598, 646,
-        'A steaming brass semaver pours ruby-red Black Sea tea into slender waisted glasses beside trays of honeyed Gaziantep baklava.',
-        'Around Eminonu, clinking tea spoons provide the gentle evening soundtrack to conversations overlooking the strait.'),
-      story('ferry_pier', 'Galata Ferry Pier (Vapur Iskele)', 624, 480,
-        'Step onto the timber ferry jetty where white-and-yellow Vapur steamers depart between Europe and Asia.',
-        'As each ferry sounds its brass horn, flocks of Bosphorus seagulls wheel overhead hoping for tossed pieces of simit.'),
-      story('topkapi', 'Topkapi Palace & Seraglio Point', 706, 578,
-        'Dark Mediterranean cypresses crown the terraced headland where Ottoman sultans ruled for four hundred years.',
-        'From the Tower of Justice to the marble kiosks, Topkapi commands the meeting point of the Golden Horn and Sea of Marmara.'),
-      story('maidens_tower', 'Maiden\'s Tower (Kiz Kulesi)', 872, 596,
-        'On a tiny rocky islet in the middle of the Bosphorus, the whitewashed Kiz Kulesi lights its golden lantern at dusk.',
-        'Once a Byzantine watchtower and Ottoman lighthouse, it stands as one of Istanbul\'s most romantic silhouettes.'),
-      story('galata_bridge', 'Galata Bridge & Fishermen', 974, 636,
-        'Rows of local anglers cast their lines from the upper deck of Galata Bridge while fish restaurants glow warmly below.',
-        'Across the double-deck span, the nostalgic red tram rings its bell as it connects Karakoy and the old peninsula.'),
-      story('galata_tower', 'Galata Tower & Beyoglu Hills', 1094, 622,
-        'Topped by its steep conical lead roof, the medieval Genoese stone tower rises high above the terraced rooftops of Karakoy.',
-        'Built in 1348 as the Tower of Christ, its circular balcony offers a sweeping panorama of both continents.'),
-      story('karakoy_terrace', 'Karakoy Tea Terrace & Street Cats', 1174, 650,
-        'Low woven stools and hammered brass tables gather friends along the Karakoy quay as twilight settles over the water.',
-        'Well-fed Istanbul street cats nap peacefully on the warm stone balustrade, beloved guardians of every waterfront corner.')
+      story('galata_tower', 'Galata Tower (Galata Kulesi)', 76, 588,
+        'Raised in 1348 by Genoese merchants, this colossal cylindrical limestone tower anchors the steep Beyoglu ridge.',
+        'From its corbelled circular observation balcony beneath the conical slate spire, all of Europe and Asia unfold below.'),
+      story('ottoman_cesme', 'Galata Stone Fountain (Cesme)', 156, 586,
+        'Carved limestone and turquoise Iznik floral tilework frame a cool brass spout at the foot of Galata Hill.',
+        'For centuries, charitable neighborhood fountains refreshed hillside travelers, tram conductors, and street cats alike.'),
+      story('carpet_pavilion', 'Anatolian Kilim & Mosaic Lantern Pavilion', 252, 638,
+        'Hand-woven Anatolian kilims in crimson, saffron, and teal hang beneath glowing constellations of stained-glass lanterns.',
+        'Each diamond motif carries centuries-old nomadic blessings of abundance, safe journeys, and warm hospitality.'),
+      story('beyoglu_rooftops', 'Karakoy & Beyoglu Cumba Rooftops', 344, 558,
+        'Stepped Ottoman townhouses with overhanging wooden cumba bay windows cascade down the slope toward the Golden Horn.',
+        'Dark Mediterranean cypresses rise between weathered terracotta roofs as twilight lights flicker on across the hill.'),
+      story('simit_cart', 'Istiklal Simit & Chestnut Cart', 438, 594,
+        'Crisp sesame-crusted simit rings stack inside the gilded red glass cabinet of a classic Beyoglu street cart.',
+        'Paired with roasted chestnuts and a hot glass of tea, simit is the unmistakable taste of an Istanbul sunset.'),
+      story('istiklal_tram', 'Nostalgic Red Istiklal Caddesi Tram', 576, 578,
+        'Clanging its brass bell along stone-set rails, Istanbul\'s crimson vintage tram glides between Taksim and Tunel.',
+        'Overhead sparks dance along the catenary wire as riders lean out to wave at musicians and pedestrians along the terrace.'),
+      story('golden_horn_bridge', 'Golden Horn & Diagonal Galata Bridge', 686, 558,
+        'Below the hillside, the sparkling Golden Horn meets the Bosphorus while anglers cast lines along the Galata Bridge.',
+        'Classic white-and-yellow Sehir Hatlari vapur ferries steam gracefully between European and Anatolian shores.'),
+      story('hagia_sophia', 'Hagia Sophia (Ayasofya)', 604, 622,
+        'Across the Golden Horn, Hagia Sophia\'s monumental terracotta-rose dome floats above forty glowing clerestory windows.',
+        'Completed in 537 AD and framed by four Ottoman minarets, it has watched over Istanbul\'s skyline for fifteen centuries.'),
+      story('blue_mosque', 'Blue Mosque (Sultanahmet Camii)', 764, 586,
+        'Cascading blue-gray lead domes and six slender minarets soar into the golden-rose sunset over the Historic Peninsula.',
+        'At dusk, glowing mahya light strands illuminate the sky between its central minarets above twenty thousand blue Iznik tiles.'),
+      story('cay_baklava', 'Turkish Tea, Baklava & Tavla Terrace', 855, 650,
+        'A steaming brass semaver pours ruby Black Sea tea beside trays of honeyed pistachio baklava and clacking backgammon boards.',
+        'Friends linger over Turkish coffee and tavla matches as the evening breeze drifts up from the Golden Horn.'),
+      story('nazar_charms', 'Nazar Evil-Eye Charms & Street Cats', 1034, 662,
+        'Cobalt-blue glass Nazar boncugu charms catch the sunset light outside the bazaar, warding off bad luck for travelers.',
+        'Curled on the warm stone steps below, well-fed Istanbul street cats nap peacefully as beloved guardians of the quarter.'),
+      story('grand_bazaar', 'Grand Bazaar (Kapalicarsi) Portal', 1136, 616,
+        'Beneath banded Ottoman limestone-and-brick arches and turquoise tilework, glowing mosaic lamps beckon into the Grand Bazaar.',
+        'Founded in 1461, its labyrinth of sixty vaulted streets still hums with goldsmiths, spice merchants, and carpet weavers.')
     ],
     npcSpawns: guests({
-      bazaar: [
-        [38, 620],
-        [76, 642, 'photographer'],
-        [118, 658],
-        [164, 636, null, [[264, 636]]],
-        [196, 666],
-        [236, 594],
-        [278, 608, null, [[344, 608]]],
-        [314, 648, 'busker'],
-        [346, 628],
-        [388, 596, null, [[444, 596]]],
-        [416, 656],
-        [162, 592],
-        [214, 580]
+      galata_west: [
+        [36, 594],
+        [62, 636, 'photographer'],
+        [84, 658],
+        [152, 620, null, [[152, 664]]],
+        [182, 574, null, [[320, 574]]],
+        [184, 646],
+        [214, 660, 'busker'],
+        [284, 654],
+        [324, 608, null, [[324, 666]]],
+        [346, 586],
+        [136, 540],
+        [258, 558, 'photographer'],
+        [90, 678, null, [[192, 678]]],
+        [308, 634]
       ],
-      eminonu: [
-        [476, 636, null, [[562, 654]]],
-        [496, 582, 'photographer'],
-        [534, 570],
-        [566, 564, null, [[688, 564]]],
-        [604, 496, 'photographer'],
-        [648, 488, null, [[648, 548]]],
-        [608, 530, null, [[608, 586]]],
-        [636, 586],
-        [664, 620, 'busker'],
-        [682, 590],
-        [702, 646, null, [[784, 646]]],
-        [734, 562],
-        [798, 574, 'photographer'],
-        [828, 618],
-        [854, 646, null, [[762, 662]]],
-        [510, 666]
+      istiklal_terrace: [
+        [372, 540, null, [[372, 596]]],
+        [398, 604, 'photographer'],
+        [478, 578, null, [[542, 578]]],
+        [516, 606],
+        [538, 556, 'photographer'],
+        [612, 566, null, [[698, 566]]],
+        [624, 596],
+        [658, 626, 'busker'],
+        [692, 592],
+        [726, 572, null, [[786, 572]]],
+        [758, 614],
+        [784, 588, 'photographer'],
+        [882, 564, null, [[882, 594]]],
+        [914, 586]
       ],
-      karakoy: [
-        [898, 624, null, [[978, 624]]],
-        [918, 654],
-        [942, 598, 'photographer'],
-        [976, 650],
-        [1024, 644],
-        [1048, 638, null, [[1134, 638]]],
-        [1078, 594],
-        [1116, 604, 'busker'],
-        [1142, 660, null, [[1038, 666]]],
-        [1186, 632],
-        [1218, 614, 'photographer'],
-        [1238, 648],
-        [1202, 672],
-        [936, 636, null, [[876, 636]]],
-        [1008, 672]
+      plaza_center: [
+        [446, 624, null, [[518, 624]]],
+        [462, 658],
+        [520, 668, null, [[644, 668]]],
+        [566, 616],
+        [594, 648, 'photographer'],
+        [634, 660],
+        [746, 636],
+        [768, 668, null, [[868, 668]]],
+        [802, 644],
+        [896, 652],
+        [932, 620, null, [[932, 664]]],
+        [960, 638, null, [[1006, 638]]],
+        [432, 668],
+        [338, 676]
+      ],
+      bazaar_forecourt: [
+        [988, 666, null, [[1046, 666]]],
+        [1002, 618, 'photographer'],
+        [1078, 618, null, [[1174, 618]]],
+        [1086, 654],
+        [1112, 636, 'busker'],
+        [1116, 680, null, [[1182, 680]]],
+        [1164, 626],
+        [1198, 654, 'photographer'],
+        [1218, 666],
+        [1246, 660],
+        [1066, 668],
+        [996, 682],
+        [1188, 632]
       ],
       strollers: [
-        [164, 616, null, [[288, 616]]],
-        [330, 660, null, [[428, 660]]],
-        [468, 612, null, [[468, 664]]],
-        [670, 664, null, [[586, 664]]],
-        [746, 672, null, [[862, 672]]],
-        [884, 586, null, [[958, 586]]],
-        [1072, 604, null, [[1136, 604]]],
-        [1132, 678, null, [[1204, 678]]],
-        [56, 656, null, [[124, 656]]],
-        [274, 668, null, [[196, 668]]]
+        [204, 636, null, [[316, 636]]],
+        [438, 608, null, [[512, 608]]],
+        [616, 612, null, [[736, 612]]],
+        [764, 654, null, [[874, 654]]],
+        [978, 650, null, [[1084, 650]]]
       ]
     }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
     birds: [0, 1, 2, 3, 4, 5].map(i => ({
-      x: 160 + i * 44,
-      y: 74 + (i % 3) * 16,
-      speed: 13 + (i % 3) * 2,
+      x: 210 + i * 136,
+      y: 54 + (i % 3) * 18,
+      speed: 14 + (i % 3) * 3,
       amp: 5,
-      phase: i * 1.05
+      phase: i * 1.1
     })),
     effects: {
       outline: palette.outline,
       crowdStreams: [
-        { minX: 30, maxX: 430, baseY: 356, spreadY: 4, count: 22, scale: 'small', layer: 'behind' },
-        { minX: 866, maxX: 1254, baseY: 374, spreadY: 2, count: 20, scale: 'small', layer: 'behind' }
-      ],
-      watercraft: [
-        { type: 'kayak', x: 210, minX: 36, maxX: 540, y: 424, speed: 8, dir: 1 },
-        { type: 'sailboat', x: 420, minX: 84, maxX: 650, y: 396, speed: 7, dir: -1 },
-        { type: 'kayak', x: 740, minX: 690, maxX: 1080, y: 468, speed: 6, dir: 1 }
+        { minX: 168, maxX: 966, baseY: 462, spreadY: 3, count: 16, scale: 'small', layer: 'behind' }
       ],
       beacons: [
-        { x: 1072, y: 112, speed: 1.8, phase: 0.0, coreSize: 3, glowSize: 9 },
-        { x: 172, y: 124, speed: 1.5, phase: 0.8, coreSize: 2, glowSize: 7 },
-        { x: 446, y: 130, speed: 1.5, phase: 1.6, coreSize: 2, glowSize: 7 },
-        { x: 804, y: 368, speed: 2.2, phase: 0.4, coreSize: 2, glowSize: 7 }
+        { x: 97, y: 44, speed: 1.8, phase: 0.0, coreSize: 3, glowSize: 9 },
+        { x: 675, y: 142, speed: 1.5, phase: 0.7, coreSize: 2, glowSize: 7 },
+        { x: 1048, y: 140, speed: 1.6, phase: 1.4, coreSize: 2, glowSize: 7 }
       ],
       flickerLights: [
-        { x: 102, y: 556, color: '#ffd77a', size: 5, speed: 2.8, phase: 0.2 },
-        { x: 302, y: 540, color: '#ffbd59', size: 4, speed: 2.4, phase: 0.9 },
-        { x: 524, y: 576, color: '#ffe082', size: 5, speed: 3.1, phase: 1.5 },
-        { x: 762, y: 576, color: '#70e0d4', size: 5, speed: 2.6, phase: 2.2 },
-        { x: 1014, y: 598, color: '#ffd77a', size: 4, speed: 2.1, phase: 2.9 }
+        { x: 250, y: 566, color: '#ffd77a', size: 5, speed: 2.8, phase: 0.2 },
+        { x: 436, y: 534, color: '#ffbd59', size: 4, speed: 2.3, phase: 0.9 },
+        { x: 576, y: 522, color: '#ffe082', size: 4, speed: 2.6, phase: 1.5 },
+        { x: 855, y: 580, color: '#70e0d4', size: 5, speed: 3.0, phase: 2.1 },
+        { x: 1034, y: 598, color: '#ffd77a', size: 4, speed: 2.4, phase: 2.7 },
+        { x: 1136, y: 514, color: '#ffcf75', size: 6, speed: 2.9, phase: 0.5 }
       ]
     }
   };
