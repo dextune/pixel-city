@@ -21,7 +21,7 @@ Create a `worlds/<city_slug>/` directory containing the 4 modular files below (f
 
 Every city-specific asset or document MUST be isolated inside a folder named after its lowercase `<city_slug>` (never placed directly in `assets/` or `docs/`):
 
-- **Media (`assets/<city_slug>/`)**: Store full-panorama showcase media such as `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps animated overview), `pixel-city-<city_slug>.png`, and optional `.mp4` video. Keep `assets/` root strictly for shared project-wide assets (`favicon.svg`, `social-preview.png`). Do not create district close-up crop folders.
+- **Media (`assets/<city_slug>/`)**: Store full-panorama showcase media generated via `python tools/capture-media.py <city_slug> --only all+short`: `pixel-city-<city_slug>.png` (`1280×720`), `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), `pixel-city-<city_slug>-25s.mp4` (`1280×720`, 30 fps, 25s), and `pixel-city-<city_slug>-short.mp4` (`1080×1920`, 9:16 vertical Shorts pan, 25s). Keep `assets/` root strictly for shared project-wide assets (`favicon.svg`, `social-preview.png`). Do not create district close-up crop folders.
 - **Documentation (`docs/<city_slug>/`)**: Whenever a city requires dedicated reference docs, lore notes, or design sheets, place them inside `docs/<city_slug>/`.
 
 ---
@@ -139,9 +139,9 @@ pc.WorldLayout.defineProps(pc.Worlds.example, pc.StreetKit.furniture());
 
 The bench's bottom edge and `yBase` are both 562. A type's `[width, depth]` footprint is centered at the same anchor. `defineProps` expands the layout once and installs a sprite builder that repaints each used type once per entry. Keep canvases in the atlas. Add custom types with `StreetKit.prop(width, height, footprint, paint)`.
 
-`WorldLayout.guests(groups, skins)` accepts named groups of `[x, y, trait, route, direction]` entries. The last three fields are optional. A route is an array of destination pairs and automatically returns to the spawn point. `WorldLayout.zone` and `WorldLayout.story` construct rectangular walkable polygons and two-page triggers. Existing packs can continue using raw objects.
+`WorldLayout.guests(groups, skins)` accepts named groups of `[x, y, trait, route, direction]` entries. The last three fields are optional. A route is an array of destination pairs and automatically returns to the spawn point. **Active Moving Crowd Rule**: Any entry without a `route` receives `speed: 0` and stands frozen like a statue—give moving patrol/stroll routes to NPCs (as in `worlds/rovaniemi/`, where all 72/72 NPCs actively stroll) and keep pedestrian waypoints clear of dedicated vehicle/sleigh/bus boulevards. `WorldLayout.zone` and `WorldLayout.story` construct rectangular walkable polygons and two-page triggers. Existing packs can continue using raw objects.
 
-Run `node --test tests/*.test.js` from the root for loader and path regression tests. Include the new slug in the layout tests when adopting this format and set the expected story count. See [the two example packs](../../README.md#featured-cities).
+Run `node --test tests/*.test.js` from the repository root for loader, opt-in kit, and path regression tests. Add the new city slug to the list in [tests/world-layout.test.js](../../tests/world-layout.test.js) (which verifies `spawn` walkability, `landmarks.length >= 12` with flood-connectivity from `spawn`, and **pixel-by-pixel clearance along every NPC patrol segment**). When opting into all 4 dynamic kits, also consider covering the new slug in [tests/dynamic-kits.test.js](../../tests/dynamic-kits.test.js).
 
 ### 3.2 Opt-In Dynamic & Shader Kits (Special Cases Only)
 
@@ -210,6 +210,15 @@ Using `SceneComposer.defineBackdrop` enables cumulative pass inspection via `?ci
 
 *(For finer Z-order control, individual layers from `L0_SKY` through `L7_MICRO_DETAIL` can be declared via `composer.layer('L0_SKY', 1, 'sky', fn)`.)*
 
+### 4.1 Split 3-File Backdrop & Ground-Before-Buildings Pattern (`split` Preset)
+
+For dense flagship worlds (`preikestolen`, `zermatt`, `salzburg`, `rovaniemi`), use the `split` preset (`backdrop-pass1.js`, `backdrop-pass2.js`, `backdrop-pass3.js`):
+- `backdrop-pass1.js` attaches its Pass 1 renderer (`sky/horizon/terrain`) to a world namespace object (e.g., `PixelCity.<City>Passes.pass1`).
+- `backdrop-pass2.js` attaches its Pass 2 renderer (`hero landmarks/architecture`) to `PixelCity.<City>Passes.pass2`.
+- `backdrop-pass3.js` registers `SceneComposer.defineBackdrop('<city_slug>', ...)` and orchestrates all 3 passes.
+- **Ground-Before-Buildings Seam Rule**: Inside `composer.pass(2, ...)`, paint the undulating snow/plaza ground surface and pathways **before** invoking `pass2` buildings so staggered 3/4 building foundations sit naturally on top of the terrain with **zero horizontal cut seam**.
+- **Shared Coordinate Lock**: When authoring `pass2`, `pass3`, and `effects.js` in parallel, lock exact `[x, y]` landmark base centers, chimney tops, lamp/pillar anchors, and dedicated vehicle lanes upfront so ground light pools, catenary cables, and rising smoke plumes align pixel-for-pixel with buildings.
+
 ---
 
 ## 5. Pre-Ship World Pack Verification Checklist
@@ -217,17 +226,17 @@ Using `SceneComposer.defineBackdrop` enables cumulative pass inspection via `?ci
 Every new city must pass all 9 verification gates before completion:
 
 0. **Anti-Template & Zero-Cloning Uniqueness**: Visually compare `full.png` against existing `assets/<city>/pixel-city-<city>.png` renders and confirm an original spatial archetype with **zero** banned horizontal-waterfront template reuse and **zero** transplanted Seoul/other-city motifs (see [city-generation-playbook.md](./city-generation-playbook.md)).
-1. **Zero Engine Coupling**: Confirm `?city=<city_slug>` and runtime city switching work with **zero city-specific edits** in `engine/`.
-2. **Authentic Flagship Craft & Richness**: Verify `10–15` bespoke 3/4-depth hero landmarks, varied non-repetitive street facades, foreshortened ground features, organic district transitions, `50–75+` NPCs, and `8–12` path-accurate live animation layers.
+1. **Zero Engine Coupling & Unit Test Suite (`tests/*.test.js`)**: Confirm `?city=<city_slug>` and runtime city switching work with **zero city-specific edits** in `engine/`, zero optional-kit `<script>` tags in `index.html`, and `node --test tests/*.test.js` passes 100% (including flood-connected landmarks and pixel-by-pixel NPC route clearance for the new slug in `tests/world-layout.test.js`).
+2. **Authentic Flagship Craft, Moving Crowds & Richness**: Verify `10–15` bespoke 3/4-depth hero landmarks, varied non-repetitive street facades, foreshortened ground features, organic district transitions, `50–75+` **actively moving** NPCs (no static statue crowds), and `8–12` path-accurate live animation layers.
 3. **Automated Runtime & Switch Regression (`tools/qa-city.py`)**: Run `python tools/qa-city.py <city_slug>` and verify exit code `0`:
-   - `0` JS syntax errors across `manifest.js` and `worlds/<city_slug>/*.js`, and full static hygiene audit across all `backdrop*.js`.
+   - `0` JS syntax errors across `manifest.js` and `worlds/<city_slug>/*.js`, and `0` static hygiene warnings across all `backdrop*.js` and `effects.js`.
    - `spawn` inside `walkableZones` and outside all `colliders`; **0** unreachable `landmarks`; **0** plaza `npcSpawns` overlapping `colliders`.
-   - `0` dynamic `rgba(...)`/`hsla(...)` allocations in `effects.js` and `0` console/page/HTTP errors across repeated & rapid multi-city switching (`disposeWorld()` re-entry check).
-4. **Mandatory Agent Adversarial Visual Review Loop**: Because scripts cannot judge visual physics or pixel craft, directly inspect **all 8 generated PNGs** (`full.png`, `quad_nw/ne/sw/se.png` at 2× zoom, `motion_t0/t3/t6.png`)—and ideally run an independent fresh-eyes Adversarial Critic subagent—against the **8-Point Adversarial Rejection Rubric** in [city-generation-playbook.md](./city-generation-playbook.md#42-ultra-strict-8-point-adversarial-rejection-rubric-any-1-violation--hard-fail). Rewrite and re-render in a loop until there are **0** floating/submerged buildings or trees, **0** mid-air water-walking crowds, **0** vertical-wall floor grids, **0** harsh vertical floor cuts, **0** flat MS-Paint triangle mountains or Lego-box landmarks, and **0** copy-paste row houses.
+   - `0` dynamic `rgba(...)`/`hsla(...)` allocations in `effects.js` and `0` console/page/HTTP errors across repeated & rapid multi-city switching (`disposeWorld()` / `disposeDirector()` re-entry check).
+4. **Mandatory Agent Adversarial Visual Review Loop**: Because scripts cannot judge visual physics or pixel craft, directly inspect **all 8 generated PNGs** (`full.png`, `quad_nw/ne/sw/se.png` at 2× zoom, `motion_t0/t3/t6.png`)—and ideally run an independent fresh-eyes Adversarial Critic subagent—against the **8-Point Adversarial Rejection Rubric** in [city-generation-playbook.md](./city-generation-playbook.md#42-ultra-strict-8-point-adversarial-rejection-rubric-any-1-violation--hard-fail). Rewrite and re-render in a loop until there are **0** floating/submerged buildings or trees, **0** mid-air water-walking crowds or pillar-clipping wildlife, **0** vertical-wall floor grids, **0** harsh vertical floor cuts, **0** flat MS-Paint triangle mountains or Lego-box landmarks, and **0** copy-paste row houses.
 5. **Strict Zero-GC & Lifecycle Compliance**:
    - **0** dynamic `rgba(...)` / `hsla(...)` string concatenations and **0** per-frame array/object/closure allocations in `effects.js`.
    - No standalone `window.addEventListener('load', ...)` boot handlers; any global event listener guards `if (PixelCity.activeWorld !== world) return;`.
-   - Confirm `buildSprites(atlas, cfg)` rebuilds cleanly after `SpriteAtlas.disposeWorld()` zeroes out `props`, `worldSprites`, and `extraSheet`.
-6. **English Code & Documentation Consistency**: Write all comments, identifiers, signage defaults, lore pages, and documentation in clean English.
+   - Confirm `buildSprites(atlas, cfg)` rebuilds cleanly after `SpriteAtlas.disposeWorld()` zeroes out `props`, `worldSprites`, and `extraSheet`, and `disposeDirector()` resets shared `_directorState` & timelines if `DirectorKit` is used.
+6. **English Code & Documentation Consistency**: Write all comments, identifiers, signage defaults, lore pages, commit messages, and documentation in clean English.
 7. **Shared Kit Promotion**: Whenever a new pixel structure, tree species, vehicle, or effect is reusable across 2+ cities, promote it into `engine/kits/` or `engine/effects-kit.js` and document it in [city-generation-playbook.md](./city-generation-playbook.md).
-8. **Per-City Media & README Registration**: Run `python tools/capture-media.py <city_slug>` to generate `pixel-city-<city_slug>.png`, `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), and `pixel-city-<city_slug>-25s.mp4` (`1280×720`, deterministic 30 fps, 25s) inside `assets/<city_slug>/`, and add the city as a still PNG card (linking to its GIF & 25s video) inside the 2-column Featured Cities gallery in `README.md` (only the single top hero banner uses an inline animated GIF).
+8. **Per-City Media & Concise README Registration**: Run `python tools/capture-media.py <city_slug> --only all+short` to generate `pixel-city-<city_slug>.png`, `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), `pixel-city-<city_slug>-25s.mp4` (`1280×720`, deterministic 30 fps, 25s), and `pixel-city-<city_slug>-short.mp4` (`1080×1920`, 9:16 Shorts, 25s) inside `assets/<city_slug>/`. Add a crisp 1-line highlight bullet (if featured) and a still PNG card linking to its GIF, 25s video, and 9:16 Shorts MP4 in the 2-column gallery in `README.md` (only the single top hero banner uses an inline animated GIF).

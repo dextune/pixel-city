@@ -36,10 +36,10 @@ The 60fps main loop (`Game.loop`, `EntityPool.updateAll`, `Renderer.render`, `Ef
 
 ### 3.3 Offscreen Canvas Reuse & Explicit Disposal
 - **Singleton Buffer Reuse**: Allocate `MapBackdrop.canvas` and `Renderer.bufferCanvas` once and reuse them, updating `width`/`height` only when resolution changes.
-- **Reclaiming Memory on World Switch**: Immediately before switching worlds, `SpriteAtlas.disposeWorld()` sets `canvas.width = 0; canvas.height = 0;` on all world-specific offscreen canvases (`SpriteAtlas.props`, `SpriteAtlas.worldSprites`, `SpriteAtlas.extraSheet`) to release browser raster memory promptly.
+- **Reclaiming Memory on World Switch**: Immediately before switching worlds, `SpriteAtlas.disposeWorld()` sets `canvas.width = 0; canvas.height = 0;` on all world-specific offscreen canvases (`SpriteAtlas.props`, `SpriteAtlas.worldSprites`, `SpriteAtlas.extraSheet`), `EntityPool.dispose()` calls `entity.dispose()` on custom `ActorKit` entities to release their outline surfaces, `Game.activate` calls `world.disposeDirector?.()` (resetting timelines, PRNG seeds, and shared `world._directorState`) and `ParticleKit.clearAll()`.
 - **Re-Entry Cache Safety**: Every city's `world.buildSprites(atlas, cfg)` is invoked on every re-entry; always rebuild sprites cleanly or verify `canvas.width > 0 && canvas.height > 0` before drawing/reusing any module-cached canvas so switching cities never throws `InvalidStateError`.
 - **Global Listener Isolation**: Because all world packs share one browser `window`, any global `window`/`document` listener added by a world pack MUST check `if (PixelCity.activeWorld !== world) return;` at entry.
-- **Preserve Pixel Crispness**: Maintain `imageSmoothingEnabled = false` on all canvas contexts and use integer coordinates (`Math.round()` / `Math.floor()`). Never use `createLinearGradient` or `shadowBlur`.
+- **Preserve Pixel Crispness & Static Hygiene Scanner**: Maintain `imageSmoothingEnabled = false` on all canvas contexts and use integer coordinates (`Math.round()` / `Math.floor()`). Never use `createLinearGradient`, `createRadialGradient`, or `shadowBlur` in `backdrop*.js`—and avoid writing those literal token names even inside code comments, as `tools/qa-city.py` runs substring static-hygiene checks across `backdrop*.js` and `effects.js`.
 
 ---
 

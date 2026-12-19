@@ -45,6 +45,9 @@ Before writing any code, complete the 8-point blueprint below and lock it into `
    - **F. Desert Plateau / Terraced Souk Courtyard**: Rolling dunes, cliff citadel, stepped sandstone bazaar terrace, and caravan trail (`cairo`)
    - **G. Botanical Park / Elevated Skywalk Garden**: Organic terraced lawns, lily ponds, glass conservatories, and elevated walkways surrounding hero towers (`singapore`)
    - **H. Grand Landlocked Civic Plaza & Avenue**: Wide cobblestone square fronted by a live multi-lane boulevard and monumental civic facades (`mexico-city`)
+   - **I. Vertical Alpine Peak & Diagonal Viaduct**: Towering shader-sculpted mountain pinnacle rising over a multi-arch railway viaduct, terraced chalet street, and cliffside wildlife (`zermatt`)
+   - **J. Polar-Night Village, Aurora & Frozen Pond**: Curved snow-bowl plaza under a shader-dithered aurora sky, diagonal latitude line, octagonal market terrace, frozen skating pond, and dedicated groomed sleigh-bus boulevard (`rovaniemi`)
+   - **K. Cliffside Fortress, River Bridges & Formal Gardens**: Cliff-perched fortress and funicular overlooking guild shopfronts, diagonal river bridges, and foreshortened baroque gardens (`salzburg`)
    - **Banned Copy-Paste Motifs**: Do NOT reuse the exact `y=356..490` full-width horizontal river, `x=584..676` central pier, `x=-8..162` far-left corner shop, twin center stalls at `x≈520/760`, or `(630, 648)` circular mosaic medallion across cities. Vary horizon height (`y=120..260`), water placement (none, diagonal cove, corner bend, pond, or S-curve coast), and `walkableZones` shape (L-shaped, T-shaped, stepped terraces, diagonal boulevards, curved headlands, split plazas)!
 2. **Vertical Y-Band Depth Partitioning (`1280×720`)**:
    - Assign exact Y ranges for Sky (`y0..y1`), Distant Mountains/Skyline (`y1..y2`), Waterway/Midground Districts (`y2..y3`), and Foreground Walkable Stage (`y3..720`).
@@ -95,9 +98,15 @@ Use these reference blueprints to calibrate content density when creating new ci
 4. **Crisp District Boundaries & Grounding**:
    - Separate adjacent terraced districts with `3–4px` stone retaining curbs, sidewalks, stairs, or tree buffers so rooftops never jam flush against an upper terrace.
    - Ground every prop, vehicle, building, tree, and character with subtle contact shadows or plinths.
-5. **Walkable Stage Legibility**:
+5. **Walkable Stage Legibility & Active Moving Crowds**:
    - Keep `walkableZones` slightly calmer in value contrast than surrounding roofs/trees so `16×24` characters and `!` speech bubbles read instantaneously.
    - Keep aerial wires/cables subtle (`globalAlpha ~0.55–0.65`) when crossing over shop signage.
+   - **Active Moving NPCs (Zero Static Statues)**: When using `WorldLayout.guests`, give walking routes to NPCs rather than leaving crowds frozen at `speed: 0`. Separate pedestrian walking routes from dedicated moving vehicle/sleigh/bus boulevards and confirm zero blocked segments with `node --test tests/world-layout.test.js`.
+6. **Night & Twilight Value Contrast + Accurate Light Bounce**:
+   - In night or twilight scenes (`rovaniemi`, `zermatt`), avoid painting ambient ground/snow daytime-bright. Deepen ground snow or plaza values so glowing golden windows, 4-ring stepped ground light pools, glowing lanterns, and white props pop with rich 16-bit contrast.
+   - Align every ground light pool to exact landmark/lamp coordinates, and anchor `flickerLights` strictly onto real lanterns or interior windows—never let translucent squares float on shop awnings.
+7. **Hero Wildlife & Vehicle Z-Order Isolation**:
+   - Keep roaming `ActorKit` animals and vehicles strictly on clear lanes away from tall streetlamp globes, pillars, and props—verify across `motion_t0/t3/t6.png` that no creature or vehicle clips a lamp globe or pillar shaft.
 
 ---
 
@@ -167,13 +176,13 @@ If an honest adversarial review finds **even one** of the following flaws in `fu
 
 ### 4.3 Official Showcase Media Generation (`tools/capture-media.py`)
 
-Once all 6 Scorecard axes pass, generate the city's official media bundle inside `assets/<city_slug>/` with one command:
+Once the **8-Point Adversarial Visual Review** passes with **0 must-fix defects** and `node --test tests/*.test.js` passes 100%, generate the city's official media bundle inside `assets/<city_slug>/` with one command:
 
 ```bash
-python tools/capture-media.py <city_slug>
+python tools/capture-media.py <city_slug> --only all+short
 ```
 
-This produces `pixel-city-<city_slug>.png` (`1280×720`), `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), and `pixel-city-<city_slug>-25s.mp4` (`1280×720`, deterministic 30 fps, 25s / 750 frames, zero startup stutter).
+This produces `pixel-city-<city_slug>.png` (`1280×720`), `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), `pixel-city-<city_slug>-25s.mp4` (`1280×720`, deterministic 30 fps, 25s / 750 frames, zero startup stutter), and `pixel-city-<city_slug>-short.mp4` (`1080×1920`, 9:16 vertical Shorts pan, 30 fps, 25s).
 
 ### 4.4 Custom Dynamic Simulation Pattern (`world.createEntities`)
 
@@ -201,7 +210,7 @@ For action-heavy or simulation-driven cities (such as `worlds/napoli/` with mult
 
 ## 6. Shared Pixel Kits & `EffectsKit` Quick Reference (Synced)
 
-Access via the `kits` argument in `SceneComposer.defineBackdrop` (`{ MathUtils, DrawUtils, ColorUtils, PathUtils, PixelFont, SkyWaterKit, TerrainKit, ArchKit, FoliageKit }`) or `PixelCity.<Kit>`.
+Access via the `kits` argument in `SceneComposer.defineBackdrop` (`{ MathUtils, DrawUtils, ColorUtils, PathUtils, PixelFont, SkyWaterKit, TerrainKit, ArchKit, FoliageKit, ShaderKit }`) or `PixelCity.<Kit>`. *(For opt-in `ShaderKit`, `ActorKit`, `DirectorKit`, and `ParticleKit` loaded via `worlds/manifest.js` dependencies, see [dynamic-kits-guide.md](./dynamic-kits-guide.md).)*
 
 ### 6.1 Core & Geometry (`engine/core.js`, `engine/draw-utils.js`)
 - **`ColorUtils`**: `hslToHex(h, s, l)`, `buildHueLUT(steps, sat, light)`, `fillRectAlpha(ctx, x, y, w, h, hex, alpha)`, `HUE_LUT_64`, `HUE_LUT_BRIGHT_64`
@@ -289,14 +298,14 @@ When instructing an AI agent in a fresh session to create a new city matching Se
 Create a new Pixel City world pack for <CITY_NAME> (<COUNTRY>, slug: `<city_slug>`) following `AGENTS.md` and every guide in `docs/agent/`.
 
 Requirements:
-1. Read `docs/agent/city-generation-playbook.md`, `docs/agent/world-pack-guide.md`, `docs/agent/coding-standards.md`, and `docs/agent/ui-ux-guidelines.md` first.
-2. Do NOT modify `engine/` or `index.html` unless promoting a genuinely city-agnostic kit primitive.
-3. Build `worlds/<city_slug>/{map-config.js,sprites.js,backdrop.js,effects.js}` and register the city in `worlds/manifest.js` (`name: '<CITY_NAME>'`, `country: '<COUNTRY>'`).
-4. Build a richly inhabited, 100% locally authentic world (ZERO horizontal-waterfront template reuse and ZERO cloning of Seoul's or any other city's motifs): 10–15 bespoke 3/4-depth hero landmarks, varied non-repetitive street architecture, foreshortened ground perspective, organic district transitions, 50–75+ NPCs, and 8–12 path-accurate Zero-GC live animation systems. Opt into `shader-kit` when sculpting major mountains, cliffs, or atmospheric skies.
-5. Execute the **Mandatory Agent Adversarial Visual Review Loop**:
-   - Run `python tools/qa-city.py <city_slug>` to verify runtime mechanics and emit `full.png`, `quad_nw/ne/sw/se.png` (2× zoom), and `motion_t0/t3/t6.png`.
-   - Directly inspect all 8 PNGs (and ideally spawn an independent read-only Adversarial Critic subagent) against all **8 Adversarial Rejection Criteria** in Section 4.2 (physical grounding, water/land embankments, lane-locked motion, 3/4 ground foreshortening, organic district seams, sculpted 16-bit craft vs. flat primitives, varied street facades, prop readability).
+1. Read `docs/agent/city-generation-playbook.md`, `docs/agent/world-pack-guide.md`, `docs/agent/coding-standards.md`, `docs/agent/dynamic-kits-guide.md`, and `docs/agent/ui-ux-guidelines.md` first.
+2. Do NOT modify `engine/` or `index.html` (except bumping `worlds/manifest.js?v=...` when updating the catalog) unless promoting a genuinely city-agnostic kit primitive.
+3. Build `worlds/<city_slug>/{map-config.js,sprites.js,backdrop.js,effects.js}` (or `split` `backdrop-pass1/2/3.js` for complex worlds) and register the city in `worlds/manifest.js` (`name: '<CITY_NAME>'`, `country: '<COUNTRY>'`) and `tests/world-layout.test.js`.
+4. Build a richly inhabited, 100% locally authentic world (ZERO horizontal-waterfront template reuse and ZERO cloning of Seoul's or any other city's motifs): 10–15 bespoke 3/4-depth hero landmarks, varied non-repetitive street architecture, foreshortened ground perspective, organic district transitions, 50–75+ **actively moving** NPCs (no static statue crowds), and 8–12 path-accurate Zero-GC live animation systems. Opt into `shader`/`actor`/`director`/`particle` via `manifest.js` only where warranted.
+5. Run `node --test tests/*.test.js` (confirming 100% pass across loader, opt-in kits, flood-connected stories, and pixel-level NPC route clearance) and execute the **Mandatory Agent Adversarial Visual Review Loop**:
+   - Run `python tools/qa-city.py <city_slug>` to verify runtime mechanics, static hygiene, and switch regression, emitting `full.png`, `quad_nw/ne/sw/se.png` (2× zoom), and `motion_t0/t3/t6.png`.
+   - Directly inspect all 8 PNGs (and ideally spawn an independent read-only Adversarial Critic subagent) against all **8 Adversarial Rejection Criteria** in Section 4.2 (physical grounding, water/land embankments, lane-locked motion & wildlife Z-order, 3/4 ground foreshortening, organic district seams, sculpted 16-bit craft vs. flat primitives, varied street facades, prop readability).
    - Rewrite any failing routine/geometry (never sprinkle noise dots to fake detail), re-render, and re-audit until **0 adversarial defects remain**.
-6. Generate official showcase media into `assets/<city_slug>/` via `python tools/capture-media.py <city_slug>` (PNG, 20s GIF, 25s 30fps MP4).
-7. Add the city's overview GIF and 25s video link to `README.md` (overview visual only, no district close-up grids).
+6. Generate official showcase media into `assets/<city_slug>/` via `python tools/capture-media.py <city_slug> --only all+short` (PNG, 20s GIF, 25s 720p MP4, 9:16 Shorts MP4).
+7. Add a concise 1-line highlight (if featured) and a still PNG card linking to its GIF, 25s video, and 9:16 Shorts MP4 in the 2-column gallery in `README.md`.
 ```

@@ -13,13 +13,15 @@
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
   <img src="https://img.shields.io/badge/Worlds-23%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="23 panoramas">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5b7a5e?style=flat-square&labelColor=211914" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <a href="#featured-cities">Featured Cities</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#adding-a-new-city">Build a New City</a>
+  <a href="#adding-a-new-city">Build a New City</a> ·
+  <a href="#license">License</a>
 </p>
 
 ---
@@ -330,3 +332,9 @@ Follow the comprehensive guides in [`docs/agent/`](docs/agent/) to match the pro
 - [Architecture Guide](docs/agent/architecture.md)
 - [Coding Standards](docs/agent/coding-standards.md)
 - [UI / UX Guidelines](docs/agent/ui-ux-guidelines.md)
+
+---
+
+## License
+
+This project is open source and completely free to use, modify, and redistribute (including for commercial projects) under the [MIT License](LICENSE).

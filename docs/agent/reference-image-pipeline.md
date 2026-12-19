@@ -92,7 +92,7 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
 - **Round 3 (Alignment & Walkability Cleanup)**: Fix player/NPC collider overlaps, align moving vehicles onto road/bridge/rail decks, refine signage and foreground props, and converge to `layout_sim >= 93%` and `rgb_corr >= 88%`.
 
 ### Phase B (Rounds 4–5) — 3D Step-Up, Occlusion & Pixel Readability Audit
-> **Metric Trade-Off Note**: Adding crisp 3D bevels, roof shading, and architectural micro-details raises human-perceived craft, but high-frequency pixel edges can cause raw `pixel_sim` to fluctuate by `0.2–0.5%`. In Phase B, **zoomed visual inspection (`quad_*.png`) and the 6-axis visual rubric supersede raw pixel MAE**.
+> **Metric Trade-Off Note**: Adding crisp 3D bevels, roof shading, and architectural micro-details raises human-perceived craft, but high-frequency pixel edges can cause raw `pixel_sim` to fluctuate by `0.2–0.5%`. In Phase B, **zoomed visual inspection (`quad_*.png`) and the 8-Point Adversarial Rejection Rubric supersede raw pixel MAE**.
 
 1. **True 3/4 Isometric 3D Dynamic Objects**: Never simulate diagonal trains, trams, cars, or vessels with flat rotated 2D side strips. Construct explicit 3D volumes with vertical near walls, distinct sunlit roof/deck planes, sculpted fronts, and grounded contact shadows.
 2. **Occlusion & Structural Continuity Audit**: Inspect every overlap zone at `2×` nearest-neighbor zoom:
@@ -101,9 +101,9 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
    - Clip structural ribs/arches strictly inside the overhead roof/arch polygon so no stray strokes bleed onto passing entities.
 3. **Pixel-Scale Abstraction (Noise Removal)**: Omit high-frequency source details that break down at `16-bit` pixel scale (e.g., bright `+` cross-mullions inside `7×8px` windows). Prefer clean dark glass, a subtle highlight reflection, and a crisp sill.
 4. **Final Verification & Media Export**:
-   - Confirm `python tools/qa-city.py <city> --ref <reference_image_path>` passes with **0 errors**, **0 console/page errors**, and a passing **multi-city switch regression**.
-   - Confirm the **Ultra-Strict 8-Point Adversarial Rejection Rubric** and **6-Axis Visual Scorecard** in [city-generation-playbook.md](./city-generation-playbook.md) pass with **0 adversarial defects** and **average `>= 4.5 / 5.0`** (no axis below `4.0`).
-   - Generate ship-ready overview media (`assets/<city>/pixel-city-<city>.{png,gif,mp4}`) via `python tools/capture-media.py <city>` and update `README.md`.
+   - Confirm `node --test tests/*.test.js` passes 100% (including the new slug in `tests/world-layout.test.js`) and `python tools/qa-city.py <city> --ref <reference_image_path>` passes with **0 errors**, **0 warnings**, **0 console/page errors**, and a passing **multi-city switch regression**.
+   - Confirm the **Ultra-Strict 8-Point Adversarial Rejection Rubric** in [city-generation-playbook.md](./city-generation-playbook.md) passes with **0 must-fix adversarial defects (`PASS`)**.
+   - Generate ship-ready overview media (`assets/<city>/pixel-city-<city>.{png,gif}` + `-25s.mp4` + `-short.mp4`) via `python tools/capture-media.py <city> --only all+short` and update `README.md`.
 
 ---
 
@@ -115,7 +115,7 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
 - [ ] **Zero Roof/Obstacle/Water Clipping**: Player `spawn`, every `landmark`, and every `npcSpawn` + patrol waypoint stay strictly inside open `walkableZones` and outside all `colliders`.
 - [ ] **Clean Pixel Readability**: Small windows, signs, and NPCs avoid noisy internal cross-lines or harsh `#000000` outlines.
 - [ ] **Strict Zero-GC & Lifecycle Hygiene**: Zero dynamic `rgba(...)`/`hsla(...)` strings, zero per-frame object/array allocations in `effects.js`, idempotent `disposeWorld()`, and `PixelCity.activeWorld` guard on any event listeners.
-- [ ] **Full QA & Media Shipped**: `python tools/qa-city.py <city>` passes including multi-city switch regression, `assets/<city>/` media is generated via `tools/capture-media.py <city>`, and no temporary QA PNGs or raw source reference images are staged in Git.
+- [ ] **Full QA, Tests & Media Shipped**: `node --test tests/*.test.js` and `python tools/qa-city.py <city>` pass (0 errors/warnings, multi-city switch regression green), `assets/<city>/` media is generated via `tools/capture-media.py <city> --only all+short`, and no temporary QA PNGs or raw source reference images are staged in Git.
 
 ---
 
@@ -172,5 +172,20 @@ Run `python tools/qa-city.py <city> --ref <reference_image_path>` (add `--skip-s
 Inspect `<qa_dir>/compare_ref_vs_render.png`, `diff_heatmap.png`, `quad_ref_*.png`, and `quad_*.png`.
 - Rounds 1–3 (Phase A): Prioritize top-MAE regions, structural voids, color harmony (`rgb_corr >= 88%`), layout alignment (`layout_sim >= 93%`), and density.
 - Rounds 4–5 (Phase B): Audit 3/4 isometric 3D depth, overhead/column/vehicle occlusion, walkability, and 16-bit pixel readability.
-Return a `PASS` or `REVISE` verdict (with 6-axis scorecard >= 4.5/5.0 for PASS) and exact `[x, y]` directives split cleanly for Subagent A (`backdrop.js`) and Subagent B (`map-config.js`/`sprites.js`/`effects.js`).
+Return a `PASS` (0 must-fix defects across all 8 Adversarial Rejection Criteria) or `FAIL` verdict with exact `[x, y]` directives split cleanly for Subagent A (`backdrop.js`) and Subagent B (`map-config.js`/`sprites.js`/`effects.js`).
 ```
+
+### 6.4 Optional 5-Subagent `split`-Backdrop Architecture (Flagship Worlds)
+
+For complex flagship cities using the `split` preset (such as `worlds/rovaniemi/`), you may partition authoring cleanly across **5 parallel builders + 1 independent Read-Only Adversarial Critic** with zero file collisions:
+
+| Builder Role | Exclusive Ownership | Shared Coordinate Contract |
+| :--- | :--- | :--- |
+| **1. Sky & Terrain Artist** | `worlds/<city>/backdrop-pass1.js` | Exports `Pass 1` sky/horizon/ridge profile; locks exact fell/mountain horizon `Y` array shared with `effects.js` |
+| **2. Architecture Artist** | `worlds/<city>/backdrop-pass2.js` | Exports `Pass 2` staggered 3/4 hero landmarks; locks exact landmark `[x, baseY]` centers & chimney tops |
+| **3. Ground, Plaza & Lighting Artist** | `worlds/<city>/backdrop-pass3.js` | Registers `SceneComposer.defineBackdrop`, draws curved ground **before** `pass2`, aligns light pools, cables & vehicle roads to locked `[x, y]` |
+| **4. Props, Actors & Layout Engineer** | `worlds/<city>/map-config.js`<br>`worlds/<city>/sprites.js` | Builds bespoke `StreetKit` props, `ActorKit` hero entities, connected `walkableZones`, 12–16 stories & **actively moving** NPC routes clear of vehicle boulevards |
+| **5. Effects & Director Engineer** | `worlds/<city>/effects.js` | Implements `DirectorKit` 20s seamless loop, `ParticleKit` pools, live sky/water/wildlife animations strictly aligned to locked `[x, y]` & `disposeDirector()` |
+| **6. Adversarial Pixel Art Critic** | Read-only (`worlds/` untouched) | Runs `qa-city.py`, inspects all 8 PNGs (`full`, `quad_*`, `motion_t0/t3/t6`) against the **8-Point Rubric**, returns `PASS` or exact `[x, y]` fix directives |
+
+> **Critical Parallel Rule**: Always publish a single shared `[x, y]` coordinate table (building footprints, chimney tops, lamp/pillar anchors, pond/road polygons) in Stage 0 *before* dispatching parallel subagents so light pools, smoke plumes, catenary cables, and animated wildlife never drift out of alignment.

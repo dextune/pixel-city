@@ -1,12 +1,19 @@
 # AGENTS.md — Pixel City Agent Guide
 
-`Pixel City` is a web-based interactive pixel-city project that recreates major cities around the world—starting with Seoul—in 16-bit pixel art for exploration.
+`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 23 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
 
-All agents and developers working on this project must adhere to the category guides, **Strict Anti-Template Compositional Diversity Rules**, and plan document conventions below.
+All agents and developers working on this project must adhere to the category guides, **Strict Anti-Template Compositional Diversity Rules**, **Mandatory Agent Adversarial Visual Review Loop**, and verification commands below.
 
 > **MANDATORY ANTI-TEMPLATE & AGENT ADVERSARIAL VISUAL REVIEW RULE**:
 > 1. **Zero Cookie-Cutter Templates & Zero Content Cloning**: **NEVER** copy or reuse the repetitive 4-band horizontal waterfront template (full-width horizontal river `y=356..490` + far-bank skyline strip + straight bottom promenade + far-left corner building + central pier `x=584..676` + twin center stalls + circular plaza medallion at `(630, 648)`), and **NEVER** transplant Seoul's or another city's motifs (lookout tower, straight river, `"WELCOME TO <CITY>"` sky banner, hot-air balloon, airport runway, sports court, or generic green/blue buses) into unrelated cities. Before coding, inspect at least 4 existing cities' PNGs in `assets/` and lock a **100% locally authentic spatial archetype**.
 > 2. **No Programmatic Density Metric Hacking — Agent Adversarial Visual Loop Required**: Automated scripts (`tools/qa-city.py`) verify **only** runtime syntax, walkability, Zero-GC, and city-switch mechanics—they **cannot** judge art quality, spatial physics, or perspective. After rendering, the agent (and ideally an independent fresh-eyes Adversarial Critic subagent) **MUST directly inspect `full.png`, all four 2× zoomed crops (`quad_nw/ne/sw/se.png`), and `motion_t0/t3/t6.png`**, perform a ruthless **Adversarial Visual Review** against the 8 strict rejection criteria in [city-generation-playbook.md](./docs/agent/city-generation-playbook.md), and **rewrite/re-render in a loop until every single flaw is eliminated**.
+
+```bash
+# Quick Verification & Showcase Pipeline
+node --test tests/*.test.js                           # Loader, dynamic kits, and pixel-level NPC/landmark walkability tests
+python tools/qa-city.py <city_slug>                   # Syntax, Zero-GC hygiene, walkability, 8 QA PNGs & city-switch regression
+python tools/capture-media.py <city_slug> --only all+short  # Official PNG, 20s GIF, 25s 720p MP4 & 9:16 Shorts MP4
+```
 
 ---
 
@@ -16,14 +23,14 @@ Check the relevant category guide first depending on the nature of your task.
 
 | Category | Document | Key Topics |
 | --- | --- | --- |
-| Architecture | [architecture.md](./docs/agent/architecture.md) | `engine/` vs `worlds/<city>/`, per-city `assets/<city>/` & `docs/<city>/`, `tools/` QA/media scripts, manifest lazy loading |
-| Coding Standards | [coding-standards.md](./docs/agent/coding-standards.md) | Vanilla JS IIFE, Strict Zero-GC, `disposeWorld()` re-entry safety, active-world listener guard, reusability |
+| Architecture | [architecture.md](./docs/agent/architecture.md) | `engine/` vs `worlds/<city>/` (`standard`/`split`), `tests/` unit suite, `assets/<city>/` & `docs/<city>/`, `tools/` QA/media scripts, manifest lazy loading |
+| Coding Standards | [coding-standards.md](./docs/agent/coding-standards.md) | Vanilla JS IIFE, Strict Zero-GC, `disposeWorld()`/`disposeDirector()` safety, static hygiene comment rules, active-world listener guard |
 | UI / UX | [ui-ux-guidelines.md](./docs/agent/ui-ux-guidelines.md) | Fixed 720p frame, 3-column top HUD (`CITY, COUNTRY` selector + 36px pixel logo + `GUIDE`/`HIDE`), 16-bit theme tokens |
-| Documentation & Git | [documentation-and-git.md](./docs/agent/documentation-and-git.md) | `docs/plan/` conventions, per-city `assets/<city>/` & `docs/<city>/` organization, English commit & documentation policy |
-| World Pack Guide | [world-pack-guide.md](./docs/agent/world-pack-guide.md) | New city file structure, `MAP_CONFIG` schema, world-switch lifecycle contract, `manifest.js`, `tools/qa-city.py` & `capture-media.py` checklist |
-| City Generation Playbook | [city-generation-playbook.md](./docs/agent/city-generation-playbook.md) | Quality benchmark, 2D district grid, 3-round autonomous visual iteration loop + 6-axis scorecard, `createEntities` pattern, AI agent prompt template |
-| Dynamic & Shader Kits | [dynamic-kits-guide.md](./docs/agent/dynamic-kits-guide.md) | Opt-in decision matrix, `ShaderKit`, `ActorKit`, `DirectorKit`, `ParticleKit`, `z` altitude, Zero-GC & disposal rules |
-| Reference-Image Pipeline | [reference-image-pipeline.md](./docs/agent/reference-image-pipeline.md) | 80px grid preprocessing (`tools/qa-city.py --ref`), Phase A quantitative heatmap QA, Phase B 3D/occlusion/pixel-readability audit, optional multi-agent role division |
+| Documentation & Git | [documentation-and-git.md](./docs/agent/documentation-and-git.md) | `docs/plan/` conventions, per-city `assets/<city>/` & `docs/<city>/` organization, concise `README.md` showcase policy, English commit & doc policy |
+| World Pack Guide | [world-pack-guide.md](./docs/agent/world-pack-guide.md) | `standard`/`split` file layout, `MAP_CONFIG` schema, active moving NPCs, `tests/*.test.js` contract, `manifest.js`, `qa-city.py` & `capture-media.py` checklist |
+| City Generation Playbook | [city-generation-playbook.md](./docs/agent/city-generation-playbook.md) | Quality benchmark, anti-template archetypes, night/twilight lighting & active crowds, 8-Point Adversarial Visual Review Loop, `createEntities`, AI prompt template |
+| Dynamic & Shader Kits | [dynamic-kits-guide.md](./docs/agent/dynamic-kits-guide.md) | Opt-in decision matrix, `ShaderKit`, `ActorKit`, `DirectorKit`, `ParticleKit`, `z` altitude, Zero-GC, lane isolation & disposal rules |
+| Reference-Image Pipeline | [reference-image-pipeline.md](./docs/agent/reference-image-pipeline.md) | 80px grid preprocessing (`tools/qa-city.py --ref`), Phase A quantitative heatmap QA, Phase B 8-point visual/occlusion audit, 3- & 5-subagent parallel role division |
 
 ---
 
@@ -41,15 +48,14 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 
 ---
 
-## 3. Active Plans (`docs/plan/`)
+## 3. Plans Archive (`docs/plan/`)
 
-- **2026-12-13**: [World loading, Mexico City and Ibiza](./docs/plan/20261213-215858-world-loading-and-two-cities/00-index.md)
-
-- **2026-12-06**: [Universal City Generation Framework Enhancement Plan (Reference-Image Driven)](./docs/plan/20261206-120400-universal-city-generation-framework/00-index.md)
-  - Comprehensive audit of current framework memory efficiency, Zero-GC compliance, modularity, and generality
+- **2026-12-13** *(Completed)*: [World loading, Mexico City and Ibiza](./docs/plan/20261213-215858-world-loading-and-two-cities/00-index.md)
+- **2026-12-06** *(Completed)*: [Universal City Generation Framework Enhancement Plan (Reference-Image Driven)](./docs/plan/20261206-120400-universal-city-generation-framework/00-index.md)
+  - Comprehensive audit of framework memory efficiency, Zero-GC compliance, modularity, and generality
   - Design of single sprite-sheet packing, manifest lazy loading, `SceneComposer` & `RegionMask`, and universal pixel generation kits
-  - Establishment of a minimum 3-Pass+ (4-Stage) iterative drawing/detailing pipeline and agent playbook for reference-image-driven city creation
-- **2026-12-06**: [Pixel City Rebranding & Multi-City Generalization Plan](./docs/plan/20261206-114900-pixel-city-rebrand-and-generalization/00-index.md)
-  - Cleanup of `Pixel RPG` → `Pixel City` legacy references (Completed)
-  - Phase 1 generalization for multi-city expansion and runtime city switching (Completed)
-  - User-centered redesign of main frame top HUD buttons (Completed)
+  - Iterative multi-pass drawing/detailing pipeline and reference-image-driven city creation workflow
+- **2026-12-06** *(Completed)*: [Pixel City Rebranding & Multi-City Generalization Plan](./docs/plan/20261206-114900-pixel-city-rebrand-and-generalization/00-index.md)
+  - Cleanup of `Pixel RPG` → `Pixel City` legacy references
+  - Multi-city generalization and runtime city switching
+  - User-centered redesign of main frame top HUD buttons

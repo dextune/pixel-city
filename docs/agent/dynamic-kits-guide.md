@@ -29,14 +29,13 @@ const actor = ['engine/kits/actor-kit.js?v=1.0.0'];
 const director = ['engine/kits/director-kit.js?v=1.0.0'];
 const particle = ['engine/kits/particle-kit.js?v=1.0.0'];
 
-// Terrain-heavy backdrop only (Preikestolen)
+// Terrain-heavy backdrop only (Preikestolen, Salzburg)
 city('preikestolen', 'Preikestolen', 'Norway', 'Pulpit Rock & Lysefjord (604m)', split, shader),
+city('salzburg', 'Salzburg', 'Austria', 'Hohensalzburg, Salzach & Mirabell', split, [...street, ...shader]),
 
-// Special showcase combining terrain shaders, articulated wildlife, and burst spray
-city('example-alpine', 'Example Alpine', 'Switzerland', 'Glacier Ridge', standard, [...shader, ...actor, ...particle]),
-
-// Cutscene / video-reconstruction showcase with timeline & dynamic camera
-city('example-showcase', 'Example Showcase', 'Country', 'Dynamic Pan', standard, [...director, ...actor, ...particle]),
+// Full 4-kit showcases combining shaders, articulated hero actors/vehicles, timelines & burst particles
+city('rovaniemi', 'Rovaniemi', 'Finland', 'Santa Claus Village & Aurora', split, [...street, ...shader, ...actor, ...director, ...particle]),
+city('zermatt', 'Zermatt', 'Switzerland', 'Matterhorn & Alpine Village', split, [...street, ...shader, ...actor, ...director, ...particle]),
 ```
 
 When switching worlds, `world-loader.js` downloads each declared kit once in dependency order before evaluating the world pack scripts, and `index.html` stays free of optional kit tags.
@@ -126,9 +125,10 @@ world.disposeDirector = function () {
 
 ## 4. Zero-GC Checklist & Anti-Patterns
 
-- **Never add global `<script>` tags to `index.html`** for these 4 kits. Always opt in via `worlds/manifest.js` `dependencies`.
-- **Never skip `dispose()`** on custom offscreen surfaces. Use `createArticulatedEntity`'s owned `surfaceWidth` / `surfaceHeight` or dispose shared surfaces during world teardown.
-- **Avoid excessive outline surfaces**: `createOutlineSurface` calls `getImageData` / `putImageData` per `commit()`. Keep surfaces tightly sized around each hero actor (e.g., `32×32`–`96×80`) and limit usage to a handful of hero entities—never 50+ background NPCs.
+- **Never add global `<script>` tags to `index.html`** for these 4 kits. Always opt in via `worlds/manifest.js` `dependencies` (enforced by `tests/dynamic-kits.test.js`).
+- **Never skip `dispose()` or `disposeDirector()`**: Use `createArticulatedEntity`'s owned `surfaceWidth` / `surfaceHeight` (or dispose shared surfaces during teardown), and inside `world.disposeDirector()` always reset timelines, deterministic PRNG seeds, accumulators, particle pools, and any shared `world._directorState` coordinates so world switches restart cleanly at `t = 0`.
+- **Avoid excessive outline surfaces**: `createOutlineSurface` calls `getImageData` / `putImageData` per `commit()`. Keep surfaces tightly sized around each hero actor (`32×32`–`96×80` for wildlife, up to `~196×68` for articulated multi-unit hero vehicles like Rovaniemi's passenger Santa Sleigh-Bus) and limit usage to a small handful of hero entities—never 50+ background NPCs.
+- **Isolate Hero Actor & Wildlife Lanes**: Keep roaming `ActorKit` wildlife and vehicles on dedicated, unobstructed routes clear of tall streetlamp globes, pillars, benches, and NPC walking lanes; verify across `motion_t0/t3/t6.png` that no actor floats over a lamp or intersects a pillar shaft.
 - **Avoid per-frame allocations** inside `update`, `renderOnSurface`, cue callbacks, or `spawnBurst` calls: hoist constant hex color arrays (e.g., `const DUST_COLS = ['#d9be98', '#c49e6c'];`) and scratch state objects to module scope.
 - **Do not replace `EffectsKit.weather` with `ParticleKit`** for steady looping rain, snow, petals, or fireflies.
-- **No Tech-Demo Excuse (Pass Full Adversarial Visual Review)**: Opting into `shader`, `actor`, `director`, or `particle` kits **never** excuses empty plazas, floating structures, or flat box architecture—and conversely, whenever a mixed city contains prominent alpine peaks, sheer cliffs, or large natural rock formations (e.g., Zermatt, Salzburg), **do opt into `shader-kit`** rather than drawing flat 2-color MS-Paint triangles. Every world must pass the full **8-Point Agent Adversarial Visual Review Loop** in [city-generation-playbook.md](./city-generation-playbook.md).
+- **No Tech-Demo Excuse (Pass Full Adversarial Visual Review)**: Opting into `shader`, `actor`, `director`, or `particle` kits **never** excuses empty plazas, floating structures, or flat box architecture—and conversely, whenever a mixed city contains prominent alpine peaks, sheer cliffs, polar night skies, or large natural rock formations (e.g., Rovaniemi, Zermatt, Salzburg), **do opt into `shader-kit`** rather than drawing flat 2-color MS-Paint triangles. Every world must pass the full **8-Point Agent Adversarial Visual Review Loop** in [city-generation-playbook.md](./city-generation-playbook.md).

@@ -32,16 +32,20 @@ pixel-city/
 │   ├── entities.js            # EntityFactory (perspective depth scaling + pluggable NPC traits), EntityPool
 │   └── renderer.js            # MapBackdrop/Renderer singleton buffers, Game.activate, Game.step, ?dev=1 inspection mode
 ├── worlds/
-│   ├── manifest.js            # Ordered catalog with versioned pack and dependency URLs
-│   └── <city_slug>/           # Per-city world pack (e.g., worlds/seoul/, worlds/napoli/)
-│       ├── map-config.js      # palette, regions, walkableZones, colliders, landmarks, perspective, extraSkins, npcSpawns, effects
-│       ├── sprites.js         # City-specific landmark/prop offscreen sprites (world.buildSprites) & optional world.createEntities
-│       ├── backdrop.js        # SceneComposer-based Pass 1~3+ backdrop layer drawing
-│       └── effects.js         # City-specific signature live effects (Zero-GC)
+│   ├── manifest.js            # Ordered catalog (23 worlds) with versioned pack and opt-in dependency URLs
+│   └── <city_slug>/           # Per-city world pack (e.g., worlds/rovaniemi/, worlds/zermatt/, worlds/seoul/)
+│       ├── map-config.js      # palette, regions, walkableZones, colliders/placements, landmarks, perspective, extraSkins, npcSpawns, effects
+│       ├── sprites.js         # City-specific landmark/prop offscreen sprites (world.buildSprites / WorldLayout.defineProps) & optional world.createEntities
+│       ├── backdrop.js        # Single-file SceneComposer backdrop (`standard`), OR split into backdrop-pass1.js, backdrop-pass2.js, backdrop-pass3.js (`split`)
+│       └── effects.js         # City-specific signature live effects & optional DirectorKit/ParticleKit hooks (Strict Zero-GC)
+├── tests/                     # Node.js built-in test runner suite (`node --test tests/*.test.js`)
+│   ├── dynamic-kits.test.js   # ShaderKit, ActorKit, DirectorKit, ParticleKit, z-altitude & manifest opt-in isolation tests
+│   ├── world-layout.test.js   # Flood-connected landmark & pixel-by-pixel NPC route walkability checks across all street-kit worlds
+│   └── world-loader.test.js   # Script caching, failure recovery, latest-selection race safety & manifest replacement tests
 ├── tools/                     # Automated QA, zoomed visual capture & deterministic media scripts
 │   ├── _city_runner.py        # Shared localhost server, Playwright & deterministic frame stepper helpers
-│   ├── qa-city.py             # Syntax, Zero-GC, geometry, 2x zoom, motion, switch & --ref QA
-│   └── capture-media.py       # Official 1280x720 PNG, 20s 12fps GIF & deterministic 25s 30fps MP4 generator
+│   ├── qa-city.py             # Syntax, Zero-GC hygiene, geometry, 2x zoom, motion, switch regression & --ref QA
+│   └── capture-media.py       # Official 1280x720 PNG, 20s 12fps GIF, 25s 30fps 720p MP4 & 1080x1920 9:16 Shorts MP4 (`--only all+short`)
 └── docs/
     ├── agent/                 # Shared agent/developer guides and city generation playbook
     ├── <city_slug>/           # Optional city-specific documentation folder (named by city slug)
@@ -61,7 +65,8 @@ pixel-city/
 | `engine/world-layout.js` | Expand prop anchors and footprints, stories, zones and NPC circuits at pack registration | Storing live sprite canvases in a persistent layout |
 | `engine/world.js`, `entities.js`, `renderer.js` | Collision checks, camera, dialogue box, single-sheet packed `SpriteAtlas` (`baseSheet` `256×240` + optional `extraSheet`), `perspective` depth scaling, pluggable NPC traits (`EntityFactory.registerTrait`), singleton buffer reuse, `disposeWorld()`, activation and fixed-step capture, `?dev=1` isolated inspection | Exposing developer UI in the regular user HUD; leaking inactive city canvas memory |
 | `worlds/manifest.js` | Registering lightweight metadata (`id`, `name`, `country`, `title`, `scripts`) for all cities | Including heavy coordinate or sprite data |
-| `worlds/<city>/` | City-specific palettes, terrain, `regions`, `walkableZones`, landmarks, NPCs, `effects` data, custom sprites, backdrop passes, and signature effects | Direct global DOM manipulation; forcing boot via individual `window.addEventListener('load', ...)` calls |
+| `worlds/<city>/` | City-specific palettes, terrain, `regions`, `walkableZones`, landmarks, moving NPCs, `effects` data, custom sprites, `standard`/`split` backdrop passes, and signature effects | Direct global DOM manipulation; forcing boot via individual `window.addEventListener('load', ...)` calls |
+| `tests/*.test.js` | Automated regression checks for loader promises, opt-in kit isolation (`index.html` vs `manifest.js`), flood-connected stories, and pixel-level NPC patrol clearance | Mutating repository files or requiring a live browser (keep fast headless Node VM tests) |
 
 ---
 
@@ -72,11 +77,11 @@ pixel-city/
    - `getManifestEntry(id)` uses a map index. Building the selector still visits all entries. The first request for a city downloads the scripts named in its entry, including optional dependencies shared by URL.
    - `registerWorld` exposes a pack for later scripts to extend. `loadWorld` shares a pending promise until every script loads and the pack has an ID, configuration and backdrop renderer. Failed downloads leave the active scene intact. Retrying requests the missing script again.
    - `switchWorld` issues a selection token even when the user picks the current city again. Only the most recent request can activate a different world. `boot` remains synchronous for a ready world.
-   - `Game.activate` resets elapsed time, interaction state and theme. Atlas and entity initialization each release the resources they own. The animation loop and offline capture both use `Game.step(dt)`.
+   - `Game.activate` resets elapsed time, interaction state, theme, active `DirectorKit` state (`world.disposeDirector?.()`), and any loaded `ParticleKit` pools (`ParticleKit.clearAll()`). Atlas and entity initialization each release the resources they own. The animation loop and offline capture both use `Game.step(dt)`, invoking optional `world.updateDirector(dt, elapsed, Camera)` only when defined by the active world.
 2. **Single-Sheet Packed Atlas & Explicit Disposal (`PackedSpriteSheet` & `disposeWorld`)**:
    - The 9 shared character skins × 4 directions × 4 frames, shadows, and speech bubbles are packed once at startup into a single `SpriteAtlas.baseSheet` (`256×240`) and reused permanently.
    - If a city defines `cfg.extraSkins`, only one additional auxiliary sheet (`extraSheet`) is allocated.
-   - When switching worlds, `SpriteAtlas.disposeWorld()` sets `width = 0; height = 0;` on every canvas in `props`, `worldSprites`, and `extraSheet` to immediately release raster memory, while `EntityPool.dispose()` clears the entity pool.
+   - When switching worlds, `SpriteAtlas.disposeWorld()` sets `width = 0; height = 0;` on every canvas in `props`, `worldSprites`, and `extraSheet` to immediately release raster memory, while `EntityPool.dispose()` invokes `entity.dispose()` on custom `ActorKit` entities (reclaiming their outline buffers) and clears the entity pool.
    - `MapBackdrop.canvas` and `Renderer.bufferCanvas` are reused as singletons and resized only when dimensions change.
 3. **Perspective Depth Scaling (`perspective`) & Pluggable NPC Traits (`registerTrait`)**:
    - When `cfg.perspective = { minY, maxY, minScale, maxScale }` is configured, `EntityFactory.getPerspectiveScale(y)` scales character size and movement speed proportionally to `y` depth (fixed at `1.0` when omitted for full backward compatibility).
