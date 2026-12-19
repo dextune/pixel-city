@@ -27,6 +27,10 @@
     city('kyoto', 'Kyoto', 'Japan', 'Kiyomizu-dera, Yasaka Pagoda, Fushimi Inari & Kamo River', standard, street),
     city('sydney', 'Sydney', 'Australia', 'Sydney Opera House, Harbour Bridge & Circular Quay', standard, street),
     city('istanbul', 'Istanbul', 'Turkey', 'Hagia Sophia, Blue Mosque, Galata Tower & the Bosphorus', standard, street),
-    city('rio', 'Rio de Janeiro', 'Brazil', 'Christ the Redeemer, Sugarloaf Mountain & Copacabana', standard, street)
+    city('rio', 'Rio de Janeiro', 'Brazil', 'Christ the Redeemer, Sugarloaf Mountain & Copacabana', standard, street),
+    city('paris', 'Paris', 'France', 'Eiffel Tower, Louvre Pyramid, Notre-Dame & the Seine', standard, street),
+    city('london', 'London', 'United Kingdom', 'Big Ben, London Eye, Tower Bridge & the Thames', standard, street),
+    city('cairo', 'Cairo', 'Egypt', 'Great Pyramids of Giza, Sphinx, Cairo Tower & the Nile', standard, street),
+    city('singapore', 'Singapore', 'Singapore', 'Marina Bay Sands, Supertree Grove, Merlion & Singapore Flyer', standard, street)
   ]);
 })(window);

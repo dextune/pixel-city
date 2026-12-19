@@ -5,14 +5,14 @@
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore sixteen living pixel-art panoramas in your browser.</strong>
+  <strong>Explore twenty living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-16%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="16 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-20%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="20 panoramas">
 </p>
 
 <p align="center">
@@ -32,9 +32,41 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
 
 ## Featured Cities
 
-**Kyoto** drifts into cherry-blossom twilight across Kamo River toward Yasaka Pagoda, Kiyomizu-dera and Fushimi Inari. **Sydney** opens on a sunlit Circular Quay facing the Opera House, Harbour Bridge and green-and-gold ferries. **Istanbul** pairs Eminonu's spice bazaar and Bosphorus vapurs with Hagia Sophia, the Blue Mosque and Galata Tower at sunset. **Rio de Janeiro** follows Copacabana's black-and-white wave promenade beneath Christ the Redeemer, Arcos da Lapa and Sugarloaf Mountain. Each new world has 12 two-page stories.
+**Paris** glows at golden hour along the Seine past the Eiffel Tower, Louvre Pyramid, Pont Alexandre III and Notre-Dame. **London** settles into blue-hour dusk across the Thames facing Big Ben, a rotating London Eye, St. Paul's Cathedral, The Shard and Tower Bridge. **Cairo** bathes the Great Pyramids of Giza, the Sphinx, Cairo Tower, Citadel Mosque and Nile feluccas in desert sunset. **Singapore** lights up Marina Bay at tropical twilight with Marina Bay Sands, the ArtScience Lotus, glowing Supertrees, a spouting Merlion and rotating Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/paris/pixel-city-paris.gif">
+        <img src="assets/paris/pixel-city-paris.png" alt="Pixel City — Paris, France" width="100%">
+      </a><br>
+      <strong>Paris, France</strong><br>
+      <a href="assets/paris/pixel-city-paris.gif">Animated GIF</a> · <a href="assets/paris/pixel-city-paris-25s.mp4">25s 720p Video</a> · <a href="assets/paris/pixel-city-paris-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/london/pixel-city-london.gif">
+        <img src="assets/london/pixel-city-london.png" alt="Pixel City — London, United Kingdom" width="100%">
+      </a><br>
+      <strong>London, United Kingdom</strong><br>
+      <a href="assets/london/pixel-city-london.gif">Animated GIF</a> · <a href="assets/london/pixel-city-london-25s.mp4">25s 720p Video</a> · <a href="assets/london/pixel-city-london-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/cairo/pixel-city-cairo.gif">
+        <img src="assets/cairo/pixel-city-cairo.png" alt="Pixel City — Cairo, Egypt" width="100%">
+      </a><br>
+      <strong>Cairo, Egypt</strong><br>
+      <a href="assets/cairo/pixel-city-cairo.gif">Animated GIF</a> · <a href="assets/cairo/pixel-city-cairo-25s.mp4">25s 720p Video</a> · <a href="assets/cairo/pixel-city-cairo-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/singapore/pixel-city-singapore.gif">
+        <img src="assets/singapore/pixel-city-singapore.png" alt="Pixel City — Singapore" width="100%">
+      </a><br>
+      <strong>Singapore</strong><br>
+      <a href="assets/singapore/pixel-city-singapore.gif">Animated GIF</a> · <a href="assets/singapore/pixel-city-singapore-25s.mp4">25s 720p Video</a> · <a href="assets/singapore/pixel-city-singapore-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/kyoto/pixel-city-kyoto.gif">
@@ -175,7 +207,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Busan, or jump directly to [Kyoto](http://localhost:8080/?city=kyoto), [Sydney](http://localhost:8080/?city=sydney), [Istanbul](http://localhost:8080/?city=istanbul), or [Rio de Janeiro](http://localhost:8080/?city=rio). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Busan, or jump directly to [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |
@@ -230,19 +262,18 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 ## Adding a New City
 
 1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
-2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers. [Mexico City](worlds/mexico-city/), [Ibiza](worlds/ibiza/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), and [New York](worlds/new-york/) use this option.
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)).
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash
 node --test tests/*.test.js
 python3 -m pip install pillow playwright
 python3 -m playwright install chromium
-python3 tools/qa-city.py mexico-city
-python3 tools/qa-city.py ibiza
-python3 tools/capture-media.py ibiza
+python3 tools/qa-city.py paris
+python3 tools/capture-media.py paris --only all+short
 ```
 
-Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits across all street-kit worlds. Each media run writes a PNG, a 20-second GIF and a 25-second MP4 under `assets/<id>/`.
+Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits across all street-kit worlds. Each media run writes a PNG, a 20-second GIF and a 25-second 720p MP4 under `assets/<id>/` (and `--only all+short` or `--only short` also generates a 25-second `1080×1920` 9:16 vertical Shorts MP4).
 
 ### Recommended AI Workflow
 

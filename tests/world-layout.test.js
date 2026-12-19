@@ -41,7 +41,7 @@ function flood(cfg, collision) {
   return (x, y) => seen[Math.floor(y / 2) * width + Math.floor(x / 2)];
 }
 
-for (const id of ['mexico-city', 'ibiza', 'berlin', 'ho-chi-minh', 'shanghai', 'new-york', 'kyoto', 'sydney', 'istanbul', 'rio']) {
+for (const id of ['mexico-city', 'ibiza', 'berlin', 'ho-chi-minh', 'shanghai', 'new-york', 'kyoto', 'sydney', 'istanbul', 'rio', 'paris', 'london', 'cairo', 'singapore']) {
   test(id + ' has connected stories and clear NPC paths', () => {
     const pc = load(id);
     const cfg = pc.activeWorld.config;
