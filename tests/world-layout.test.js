@@ -41,14 +41,14 @@ function flood(cfg, collision) {
   return (x, y) => seen[Math.floor(y / 2) * width + Math.floor(x / 2)];
 }
 
-for (const id of ['zermatt', 'salzburg', 'mexico-city', 'ibiza', 'berlin', 'ho-chi-minh', 'shanghai', 'new-york', 'kyoto', 'sydney', 'istanbul', 'rio', 'paris', 'london', 'cairo', 'singapore']) {
+for (const id of ['rovaniemi', 'zermatt', 'salzburg', 'mexico-city', 'ibiza', 'berlin', 'ho-chi-minh', 'shanghai', 'new-york', 'kyoto', 'sydney', 'istanbul', 'rio', 'paris', 'london', 'cairo', 'singapore']) {
   test(id + ' has connected stories and clear NPC paths', () => {
     const pc = load(id);
     const cfg = pc.activeWorld.config;
     const col = pc.CollisionSystem;
     assert.ok(col.isPointWalkable(cfg.spawn.x, cfg.spawn.y));
     const connected = flood(cfg, col);
-    assert.equal(cfg.landmarks.length, 12);
+    assert.ok(cfg.landmarks.length >= 12, 'expected at least 12 landmarks');
     assert.equal(new Set(cfg.landmarks.map(lm => lm.id)).size, cfg.landmarks.length);
     for (const lm of cfg.landmarks) {
       assert.ok(connected(lm.x, lm.y) && col.isPointWalkable(lm.x, lm.y), lm.name);

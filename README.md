@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="assets/zermatt/pixel-city-zermatt.gif" alt="Pixel City — Zermatt &amp; Matterhorn Live 16-Bit Pixel Panorama" width="100%">
+  <img src="assets/rovaniemi/pixel-city-rovaniemi.gif" alt="Pixel City — Rovaniemi, Finland (Santa Claus Village &amp; Aurora) Live 16-Bit Pixel Panorama" width="100%">
 </p>
 
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore twenty-two living pixel-art panoramas in your browser.</strong>
+  <strong>Explore twenty-three living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-22%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="22 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-23%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="23 panoramas">
 </p>
 
 <p align="center">
@@ -32,10 +32,17 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
 
 ## Featured Cities
 
-**Salzburg** pairs the upper-left cliffside **Hohensalzburg Fortress** and **Festungsbahn** funicular (over `shader-kit` Dolomite cliffs, snow-veined **Untersberg** peaks, and the **Untersbergbahn** cableway) with **Salzburg Cathedral's** twin verdigris domes, the **Glockenspiel** tower, staggered 3/4 **Getreidegasse** guild shopfronts (**Mozart's Birthplace**, **Cafe Tomaselli**, **Furst**, **Hotel Sacher**), a full-height emerald **Salzach River** crossed by walkable **Mozartsteg**, love-lock **Makartsteg**, and distant **Staatsbrucke** **Obus** trolleybuses, **Mirabell Palace** and foreshortened broderie gardens, **Sphaera** golden orb, giant chessboard, **Residenzbrunnen**, and **Pegasus Fountain**. **Zermatt** showcases all four opt-in extension kits (`shader-kit`, `actor-kit`, `director-kit`, and `particle-kit`) in a dense vertical alpine panorama — **Grand Hotel Mont Cervin**, **St. Mauritius Church**, boutique chalets (`CHOCOLAT`, `WATCHES`, `SKI RENT`), **Gornergrat Bahnhof** with its SBB Mondaine clock, twinkling Christmas market plaza, timber overlook boardwalk, and a car-free **`e-BUS` & horse-drawn carriage** street sit below a diagonal five-arch stone viaduct framing a live **ski piste**, lantern-lit **ice rink**, and **Vispa glacial waterfall**. Above, **Hornli Hut**, **Kulmhotel Observatory**, the **Rothorn chairlift**, aerial **glacier cable car**, **Air Zermatt** rescue helicopter, and paragliders animate alongside a timed 20-second **Matterhorn Alpenglow** loop and an articulated **Alpine ibex** leaping across a granite chasm with snow-burst particles. **Paris** looks straight down the Champs-Elysees and Champ de Mars parterre gardens to a towering Eiffel Tower flanked by the Louvre Pyramid and Notre-Dame. **London** brings red double-decker buses through Trafalgar Square and Westminster past Big Ben toward a diagonal Thames bend with the London Eye and Tower Bridge. **Cairo** climbs from a stepped Khan el-Khalili sandstone souk across Sahara dunes to the Great Pyramids, Sphinx, Cairo Tower and Saladin Citadel. **Singapore** steps inside Gardens by the Bay beneath glowing Supertrees and lotus ponds facing Marina Bay Sands, the spouting Merlion cove and Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and the Paris–London–Cairo–Singapore set includes a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
+**Rovaniemi** brings **Santa Claus Village** in Finnish Lapland to life beneath a `shader-kit` polar night sky, curved waxing-gibbous moon, **Ounasvaara Ski Jump Tower** (with night floodlights & live ski-jumper), shooting stars, and swirling emerald-violet **Aurora Borealis** — pairing staggered 3/4 timber landmarks (**Santa Claus Main Post Office**, **Elf Toy Workshop**, **Santa Claus Office** spire & red-carpet forecourt, **Roosevelt Cottage**, octagonal **Sámi Kota**, **Salmon** smokehouse, **Ice Bar**, glowing **Glass Igloo Village**, **Skate Rental Hut**, and Falu-red **Husky Park**) with a glowing diagonal **Arctic Circle 66°32'N** fiber-optic line, snow-rimmed **octagonal** Christmas Market Terrace, 14 two-page stories, **72 actively strolling winter villagers**, grazing reindeer, and a mirror-frozen **Aurora Reflection Pond** with skaters, all synchronized to a 20-second `director-kit` loop featuring an extended bus-like `actor-kit` **Passenger Santa Sleigh-Bus** (3 tandem reindeer + Santa + 6 waving passengers cruising a groomed snow boulevard between `BUS` stops), a trotting **Arctic fox**, and four `particle-kit` bursts. **Salzburg** pairs the upper-left cliffside **Hohensalzburg Fortress** and **Festungsbahn** funicular (over `shader-kit` Dolomite cliffs, snow-veined **Untersberg** peaks, and the **Untersbergbahn** cableway) with **Salzburg Cathedral's** twin verdigris domes, the **Glockenspiel** tower, staggered 3/4 **Getreidegasse** guild shopfronts (**Mozart's Birthplace**, **Cafe Tomaselli**, **Furst**, **Hotel Sacher**), a full-height emerald **Salzach River** crossed by walkable **Mozartsteg**, love-lock **Makartsteg**, and distant **Staatsbrucke** **Obus** trolleybuses, **Mirabell Palace** and foreshortened broderie gardens, **Sphaera** golden orb, giant chessboard, **Residenzbrunnen**, and **Pegasus Fountain**. **Zermatt** showcases all four opt-in extension kits (`shader-kit`, `actor-kit`, `director-kit`, and `particle-kit`) in a dense vertical alpine panorama — **Grand Hotel Mont Cervin**, **St. Mauritius Church**, boutique chalets (`CHOCOLAT`, `WATCHES`, `SKI RENT`), **Gornergrat Bahnhof** with its SBB Mondaine clock, twinkling Christmas market plaza, timber overlook boardwalk, and a car-free **`e-BUS` & horse-drawn carriage** street sit below a diagonal five-arch stone viaduct framing a live **ski piste**, lantern-lit **ice rink**, and **Vispa glacial waterfall**. Above, **Hornli Hut**, **Kulmhotel Observatory**, the **Rothorn chairlift**, aerial **glacier cable car**, **Air Zermatt** rescue helicopter, and paragliders animate alongside a timed 20-second **Matterhorn Alpenglow** loop and an articulated **Alpine ibex** leaping across a granite chasm with snow-burst particles. **Paris** looks straight down the Champs-Elysees and Champ de Mars parterre gardens to a towering Eiffel Tower flanked by the Louvre Pyramid and Notre-Dame. **London** brings red double-decker buses through Trafalgar Square and Westminster past Big Ben toward a diagonal Thames bend with the London Eye and Tower Bridge. **Cairo** climbs from a stepped Khan el-Khalili sandstone souk across Sahara dunes to the Great Pyramids, Sphinx, Cairo Tower and Saladin Citadel. **Singapore** steps inside Gardens by the Bay beneath glowing Supertrees and lotus ponds facing Marina Bay Sands, the spouting Merlion cove and Singapore Flyer. Each new world includes 12 two-page stories, a 9:16 vertical Shorts MP4, and the Paris–London–Cairo–Singapore set includes a combined [4-City Side-by-Side Showcase MP4 (2160×1080)](assets/pixel-city-paris-london-cairo-singapore-4x.mp4).
 
 <table>
   <tr>
+    <td align="center" width="50%">
+      <a href="assets/rovaniemi/pixel-city-rovaniemi.gif">
+        <img src="assets/rovaniemi/pixel-city-rovaniemi.png" alt="Pixel City — Rovaniemi, Finland (Santa Claus Village)" width="100%">
+      </a><br>
+      <strong>Rovaniemi, Finland</strong><br>
+      <a href="assets/rovaniemi/pixel-city-rovaniemi.gif">Animated GIF</a> · <a href="assets/rovaniemi/pixel-city-rovaniemi-25s.mp4">25s 720p Video</a> · <a href="assets/rovaniemi/pixel-city-rovaniemi-short.mp4">9:16 Shorts MP4</a>
+    </td>
     <td align="center" width="50%">
       <a href="assets/zermatt/pixel-city-zermatt.gif">
         <img src="assets/zermatt/pixel-city-zermatt.png" alt="Pixel City — Zermatt, Switzerland (Matterhorn)" width="100%">
@@ -43,6 +50,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Zermatt, Switzerland</strong><br>
       <a href="assets/zermatt/pixel-city-zermatt.gif">Animated GIF</a> · <a href="assets/zermatt/pixel-city-zermatt-25s.mp4">25s 720p Video</a> · <a href="assets/zermatt/pixel-city-zermatt-short.mp4">9:16 Shorts MP4</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/salzburg/pixel-city-salzburg.gif">
         <img src="assets/salzburg/pixel-city-salzburg.png" alt="Pixel City — Salzburg, Austria" width="100%">
@@ -50,8 +59,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Salzburg, Austria</strong><br>
       <a href="assets/salzburg/pixel-city-salzburg.gif">Animated GIF</a> · <a href="assets/salzburg/pixel-city-salzburg-25s.mp4">25s 720p Video</a> · <a href="assets/salzburg/pixel-city-salzburg-short.mp4">9:16 Shorts MP4</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/paris/pixel-city-paris.gif">
         <img src="assets/paris/pixel-city-paris.png" alt="Pixel City — Paris, France" width="100%">
@@ -59,6 +66,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Paris, France</strong><br>
       <a href="assets/paris/pixel-city-paris.gif">Animated GIF</a> · <a href="assets/paris/pixel-city-paris-25s.mp4">25s 720p Video</a> · <a href="assets/paris/pixel-city-paris-short.mp4">9:16 Shorts MP4</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/london/pixel-city-london.gif">
         <img src="assets/london/pixel-city-london.png" alt="Pixel City — London, United Kingdom" width="100%">
@@ -66,8 +75,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>London, United Kingdom</strong><br>
       <a href="assets/london/pixel-city-london.gif">Animated GIF</a> · <a href="assets/london/pixel-city-london-25s.mp4">25s 720p Video</a> · <a href="assets/london/pixel-city-london-short.mp4">9:16 Shorts MP4</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/cairo/pixel-city-cairo.gif">
         <img src="assets/cairo/pixel-city-cairo.png" alt="Pixel City — Cairo, Egypt" width="100%">
@@ -75,6 +82,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Cairo, Egypt</strong><br>
       <a href="assets/cairo/pixel-city-cairo.gif">Animated GIF</a> · <a href="assets/cairo/pixel-city-cairo-25s.mp4">25s 720p Video</a> · <a href="assets/cairo/pixel-city-cairo-short.mp4">9:16 Shorts MP4</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/singapore/pixel-city-singapore.gif">
         <img src="assets/singapore/pixel-city-singapore.png" alt="Pixel City — Singapore" width="100%">
@@ -82,8 +91,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Singapore</strong><br>
       <a href="assets/singapore/pixel-city-singapore.gif">Animated GIF</a> · <a href="assets/singapore/pixel-city-singapore-25s.mp4">25s 720p Video</a> · <a href="assets/singapore/pixel-city-singapore-short.mp4">9:16 Shorts MP4</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/kyoto/pixel-city-kyoto.gif">
         <img src="assets/kyoto/pixel-city-kyoto.png" alt="Pixel City — Kyoto, Japan" width="100%">
@@ -91,6 +98,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Kyoto, Japan</strong><br>
       <a href="assets/kyoto/pixel-city-kyoto.gif">Animated GIF</a> · <a href="assets/kyoto/pixel-city-kyoto-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/sydney/pixel-city-sydney.gif">
         <img src="assets/sydney/pixel-city-sydney.png" alt="Pixel City — Sydney, Australia" width="100%">
@@ -98,8 +107,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Sydney, Australia</strong><br>
       <a href="assets/sydney/pixel-city-sydney.gif">Animated GIF</a> · <a href="assets/sydney/pixel-city-sydney-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/istanbul/pixel-city-istanbul.gif">
         <img src="assets/istanbul/pixel-city-istanbul.png" alt="Pixel City — Istanbul, Turkey" width="100%">
@@ -107,6 +114,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Istanbul, Turkey</strong><br>
       <a href="assets/istanbul/pixel-city-istanbul.gif">Animated GIF</a> · <a href="assets/istanbul/pixel-city-istanbul-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/rio/pixel-city-rio.gif">
         <img src="assets/rio/pixel-city-rio.png" alt="Pixel City — Rio de Janeiro, Brazil" width="100%">
@@ -114,8 +123,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Rio de Janeiro, Brazil</strong><br>
       <a href="assets/rio/pixel-city-rio.gif">Animated GIF</a> · <a href="assets/rio/pixel-city-rio-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/berlin/pixel-city-berlin.gif">
         <img src="assets/berlin/pixel-city-berlin.png" alt="Pixel City — Berlin, Germany" width="100%">
@@ -123,6 +130,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Berlin, Germany</strong><br>
       <a href="assets/berlin/pixel-city-berlin.gif">Animated GIF</a> · <a href="assets/berlin/pixel-city-berlin-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">
         <img src="assets/ho-chi-minh/pixel-city-ho-chi-minh.png" alt="Pixel City — Ho Chi Minh City, Vietnam" width="100%">
@@ -130,8 +139,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Ho Chi Minh City, Vietnam</strong><br>
       <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">Animated GIF</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/shanghai/pixel-city-shanghai.gif">
         <img src="assets/shanghai/pixel-city-shanghai.png" alt="Pixel City — Shanghai, China" width="100%">
@@ -139,6 +146,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Shanghai, China</strong><br>
       <a href="assets/shanghai/pixel-city-shanghai.gif">Animated GIF</a> · <a href="assets/shanghai/pixel-city-shanghai-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/new-york/pixel-city-new-york.gif">
         <img src="assets/new-york/pixel-city-new-york.png" alt="Pixel City — New York, USA" width="100%">
@@ -146,8 +155,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>New York, USA</strong><br>
       <a href="assets/new-york/pixel-city-new-york.gif">Animated GIF</a> · <a href="assets/new-york/pixel-city-new-york-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/mexico-city/pixel-city-mexico-city.gif">
         <img src="assets/mexico-city/pixel-city-mexico-city.png" alt="Pixel City — Mexico City, Mexico" width="100%">
@@ -155,6 +162,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Mexico City, Mexico</strong><br>
       <a href="assets/mexico-city/pixel-city-mexico-city.gif">Animated GIF</a> · <a href="assets/mexico-city/pixel-city-mexico-city-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/ibiza/pixel-city-ibiza.gif">
         <img src="assets/ibiza/pixel-city-ibiza.png" alt="Pixel City — Ibiza, Spain" width="100%">
@@ -162,8 +171,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Ibiza, Spain</strong><br>
       <a href="assets/ibiza/pixel-city-ibiza.gif">Animated GIF</a> · <a href="assets/ibiza/pixel-city-ibiza-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/busan/pixel-city-busan.gif">
         <img src="assets/busan/pixel-city-busan.png" alt="Pixel City — Busan, South Korea" width="100%">
@@ -171,6 +178,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Busan, South Korea</strong><br>
       <a href="assets/busan/pixel-city-busan.gif">Animated GIF</a> · <a href="assets/busan/pixel-city-busan-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/seoul/pixel-city-seoul.gif">
         <img src="assets/seoul/pixel-city-seoul.png" alt="Pixel City — Seoul, South Korea" width="100%">
@@ -178,8 +187,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Seoul, South Korea</strong><br>
       <a href="assets/seoul/pixel-city-seoul.gif">Animated GIF</a> · <a href="assets/seoul/pixel-city-seoul-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/napoli/pixel-city-napoli.gif">
         <img src="assets/napoli/pixel-city-napoli.png" alt="Pixel City — Napoli, Italy" width="100%">
@@ -187,6 +194,8 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Napoli, Italy</strong><br>
       <a href="assets/napoli/pixel-city-napoli.gif">Animated GIF</a> · <a href="assets/napoli/pixel-city-napoli-25s.mp4">25s 720p Video</a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <a href="assets/bang-bao/pixel-city-bang-bao.gif">
         <img src="assets/bang-bao/pixel-city-bang-bao.png" alt="Pixel City — Bang Bao, Koh Chang, Thailand" width="100%">
@@ -194,8 +203,6 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Bang Bao, Koh Chang, Thailand</strong><br>
       <a href="assets/bang-bao/pixel-city-bang-bao.gif">Animated GIF</a> · <a href="assets/bang-bao/pixel-city-bang-bao-25s.mp4">25s 720p Video</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="assets/preikestolen/pixel-city-preikestolen.gif">
         <img src="assets/preikestolen/pixel-city-preikestolen.png" alt="Pixel City — Preikestolen, Norway" width="100%">
@@ -203,9 +210,11 @@ The browser generates the scenery, signs, people and vehicles from code. The ima
       <strong>Preikestolen, Norway</strong><br>
       <a href="assets/preikestolen/pixel-city-preikestolen.gif">Animated GIF</a> · <a href="assets/preikestolen/pixel-city-preikestolen-25s.mp4">25s 720p Video</a>
     </td>
-    <td align="center" width="50%">
+  </tr>
+  <tr>
+    <td align="center" width="50%" colspan="2">
       <a href="assets/niagara/pixel-city-niagara.gif">
-        <img src="assets/niagara/pixel-city-niagara.png" alt="Pixel City — Niagara Falls, Canada / USA" width="100%">
+        <img src="assets/niagara/pixel-city-niagara.png" alt="Pixel City — Niagara Falls, Canada / USA" width="50%">
       </a><br>
       <strong>Niagara Falls, Canada / USA</strong><br>
       <a href="assets/niagara/pixel-city-niagara.gif">Animated GIF</a> · <a href="assets/niagara/pixel-city-niagara-25s.mp4">25s 720p Video</a>
@@ -223,7 +232,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Zermatt, or jump directly to [Salzburg](http://localhost:8080/?city=salzburg), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Rovaniemi, or jump directly to [Zermatt](http://localhost:8080/?city=zermatt), [Salzburg](http://localhost:8080/?city=salzburg), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |
@@ -279,7 +288,7 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 ## Adding a New City
 
 1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
-2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Salzburg](worlds/salzburg/), [Zermatt](worlds/zermatt/), [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)). For specialized scenes only, opt into `shader`, `actor`, `director` or `particle` presets via `dependencies` (as showcased in [Zermatt](worlds/zermatt/) and `shader` in [Preikestolen](worlds/preikestolen/) and [Salzburg](worlds/salzburg/); see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js). Use `standard` for a single backdrop script or `split` for three files. Add `street` when using the optional layout and drawing helpers (used by [Rovaniemi](worlds/rovaniemi/), [Salzburg](worlds/salzburg/), [Zermatt](worlds/zermatt/), [Paris](worlds/paris/), [London](worlds/london/), [Cairo](worlds/cairo/), [Singapore](worlds/singapore/), [Kyoto](worlds/kyoto/), [Sydney](worlds/sydney/), [Istanbul](worlds/istanbul/), [Rio de Janeiro](worlds/rio/), [Berlin](worlds/berlin/), [Ho Chi Minh City](worlds/ho-chi-minh/), [Shanghai](worlds/shanghai/), [New York](worlds/new-york/), [Mexico City](worlds/mexico-city/) and [Ibiza](worlds/ibiza/)). For specialized scenes only, opt into `shader`, `actor`, `director` or `particle` presets via `dependencies` (as showcased in [Rovaniemi](worlds/rovaniemi/) and [Zermatt](worlds/zermatt/), and `shader` in [Preikestolen](worlds/preikestolen/) and [Salzburg](worlds/salzburg/); see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash

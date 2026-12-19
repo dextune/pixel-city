@@ -443,11 +443,11 @@ test('index.html excludes optional kits and manifest.js lazy-loads kits only for
       for (const kit of ['actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
         assert.ok(scripts.every(s => !s.includes(kit)), id + ' should not load ' + kit);
       }
-    } else if (id === 'zermatt') {
-      const worldIdx = scripts.findIndex(s => s.startsWith('worlds/zermatt/'));
+    } else if (id === 'zermatt' || id === 'rovaniemi') {
+      const worldIdx = scripts.findIndex(s => s.startsWith('worlds/' + id + '/'));
       for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
         const idx = scripts.findIndex(s => s.includes(kit));
-        assert.ok(idx >= 0 && idx < worldIdx, 'zermatt must load ' + kit + ' before world scripts');
+        assert.ok(idx >= 0 && idx < worldIdx, id + ' must load ' + kit + ' before world scripts');
       }
     } else {
       for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {

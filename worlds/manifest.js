@@ -16,6 +16,7 @@
   }
 
   global.PixelCity.registerManifest([
+    city('rovaniemi', 'Rovaniemi', 'Finland', 'Santa Claus Village, Arctic Circle & Aurora Borealis', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('zermatt', 'Zermatt', 'Switzerland', 'Matterhorn Alpenglow, Alpine Chalets, Gornergrat Train & Leaping Ibex', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('salzburg', 'Salzburg', 'Austria', 'Hohensalzburg Fortress, Baroque Domes, Salzach River & Mirabell Gardens', split, [...street, ...shader], '1.1.0'),
     city('busan', 'Busan', 'Korea', 'Gwangan Bridge, Haeundae & Jagalchi Harbor'),
