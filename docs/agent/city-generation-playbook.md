@@ -1,76 +1,80 @@
-# City Generation Playbook (Seoul-Benchmark Reference-to-City SOP)
+# City Generation Playbook (Scene-Authentic 16-Bit Reference-to-City SOP)
 
-This playbook is the mandatory standard operating protocol for all agents creating a new city in **Pixel City**. Its goal is to guarantee that every new city (e.g., London, Paris, Tokyo, New York, Venice, Rome) matches the **handcrafted 16-bit density, architectural authenticity, storytelling depth, and living-world energy** established by the flagship reference worlds—**Seoul** (`worlds/seoul/`, walkable overlook panorama) and **Napoli** (`worlds/napoli/`, coastal racing & custom simulation panorama).
+This playbook is the standard operating protocol for agents creating a new world in **Pixel City**. Its goal is to guarantee that every new destination achieves **handcrafted 16-bit craft, unmistakable place authenticity, spatial originality, storytelling depth, and living-world energy**—matching the bar set by flagship worlds such as **Seoul** (`worlds/seoul/`, dense urban overlook panorama), **Napoli** (`worlds/napoli/`, coastal racing & custom simulation panorama), **Zermatt** (`worlds/zermatt/`, alpine peak & viaduct vista), and **Salzburg** (`worlds/salzburg/`, cliffside heritage citadel).
 
 
 > **Working from a Visual Reference Image?** Follow [reference-image-pipeline.md](./reference-image-pipeline.md) for `80px` coordinate grid preprocessing (`tools/qa-city.py --ref`), two-phase quantitative/visual QA, overhead occlusion rules, and optional multi-agent/subagent role division.
 
 > **Core Rule — Never Ship a 1-Shot or Cookie-Cutter Render**:
-> 1. **Zero Cookie-Cutter Templates (Hard Reject)**: **NEVER** clone another city's `map-config.js` / `backdrop.js` spatial template. Specifically, the repetitive **"horizontal river strip (`y=356..490`) + far-bank buildings + straight lower promenade + far-left corner shop + central pier (`x=584..676`) + twin flanking stalls (`x≈520/760`) + center circular medallion (`cx=630, cy=648`)"** pattern is **STRICTLY PROHIBITED** for new cities. Every city MUST invent its own unmistakable spatial geometry, horizon height, walkable-stage silhouette, and landmark arrangement—matching the genuine variety of `seoul` (elevated hillside overlook), `busan` (diagonal curved crescent bay), `napoli` (aerial coastal circuit), and `mexico-city` (grand landlocked colonial plaza & boulevard).
-> 2. **Iterative Quality**: A city delivered after a single build pass—or with only 4–5 isolated landmarks surrounded by generic boxes and flat fill—**fails Visual QA**. Every city must meet the **Quantitative Density & Content Benchmark** below, progress through **Stage 0 → Pass 1 → Pass 2 → Pass 3 → Pass 4**, and complete **at least 3 autonomous visual render-inspect-refine rounds** using `tools/qa-city.py` before declaring completion.
+> 1. **Zero Cookie-Cutter Templates (Hard Reject)**: **NEVER** clone another city's `map-config.js` / `backdrop.js` spatial template. Specifically, the repetitive **"horizontal river strip (`y=356..490`) + far-bank buildings + straight lower promenade + far-left corner shop + central pier (`x=584..676`) + twin flanking stalls (`x≈520/760`) + center circular medallion (`cx=630, cy=648`)"** pattern is **STRICTLY PROHIBITED** for new cities. Every destination MUST invent its own unmistakable camera angle, horizon height, hero silhouette, and walkable-stage geometry—faithful to the real place.
+> 2. **Iterative Quality**: A world delivered after a single build pass—or built from generic boxes and unauthored flat fill—**fails Visual QA**. Select the matching **Production Track** in Section 1, progress through **Stage 0 → Pass 1 → Pass 2 → Pass 3 → Pass 4**, and complete **iterative autonomous visual render-inspect-refine rounds** using `tools/qa-city.py` until every flaw in Section 4.2 is eliminated.
 
 ---
 
-## 1. The Seoul Quality Benchmark (Mandatory Density & Content Floor)
+## 1. Three Scene-Authentic Production Tracks
 
-Before considering any new city "complete", verify it meets or exceeds these concrete **abstract density minimums** derived from `worlds/seoul/`:
+Not every destination is a dense metropolis. Match each new world to the production track that best honors its real-world identity—**Seoul is strictly a craft-density reference for Track A**, never a universal quota for monumental or natural scenes.
 
-> **Benchmark Density Only — Never Clone Content**: Seoul is strictly a **quantitative bar** for cell fullness, architectural craft, signage legibility, and live motion. **NEVER** copy Seoul's content motifs (central lookout tower, straight Han-style river, `"WELCOME TO <CITY>"` sky banner, hot-air balloon, airport runway, tennis/badminton court, festival flag stage, or generic blue/green buses) unless they genuinely belong to the target city. Fill every cell exclusively with **locally authentic** geography, buildings, transit, shops, flora, and everyday life.
+> **Benchmark Craft Only — Never Clone Content**: Never copy another city's motifs (central lookout tower, straight Han-style river, `"WELCOME TO <CITY>"` sky banner, hot-air balloon, airport runway, sports court, festival flag stage, or generic blue/green buses) unless they genuinely belong to the target destination. Every pixel must serve the real place.
 
-| Dimension | Minimum Quality Floor | Flagship Seoul Reference (`worlds/seoul/`) |
-| :--- | :--- | :--- |
-| **Named Districts / Zones** | **8–12 distinct districts** tiling 100% of `1280×720` (zero unauthored empty voids) | 12 zones: Lotte World, Han River & Sebitseom, Yeouido, Seoul Station, Airport, DDP, Hanok Village, Expanded Myeong-dong, Namsan Summit, Namsan Park, Itaewon Festival, Haebangchon |
-| **Custom Hand-Drawn Hero Landmarks** | **10–15 bespoke architectural routines** (not generic `ArchKit` boxes) | N Seoul Tower, Palgakjeong, Bongsudae, Lotte World Tower, Lotte World (Dome/Gyro Drop/Castle/Coaster/Viking), National Assembly, 63 Building, Sebitseom, Old + KTX Seoul Station, Airport Terminal + ATC, DDP, 6 Hanoks, Myeong-dong Cathedral, Central Mosque, Namsan Library, Shinheung Market |
-| **Legible Real-World / Local Signage** | **15–25 crisp signs** via `PixelFont` / `ArchKit.MICRO_FONT` | `SEOUL`, `KTX`, `AIRPORT`, `DAISO`, `OLIVE YOUNG`, `KPOP`, `MART`, `MALL`, `CINE`, `HOTEL`, `BANK`, `CAFE`, `BAR`, `ITAEWON`, `MARKET`, `LIBRARY`, `24H`, `BAKE`, `LOCK`, `BUS` |
-| **Living Storytelling Micro-Hubs** | **4+ everyday-life cultural hubs** (festivals, markets, parks, queues, leisure) | Itaewon Global Village Festival (12 country booths + world flags + stage), Shinheung Market, Myeong-dong street-food alley, Namsan Park (brook + footbridge + badminton court), Bus Stop queue (12 passengers), Hangang Floating Concert Deck |
-| **Interactive Landmarks (`cfg.landmarks`)** | **10–16 reachable story triggers** (100% inside `walkableZones`, 0 inside `colliders`) | 14 interactive triggers with 2-page lore each |
-| **Animated NPCs (`cfg.npcSpawns`)** | **45–75+ varied NPCs** (strollers, queues, photographers, buskers, seated groups; 0 collider overlaps) | 70+ NPCs across plaza, steps, bus stop, trails, and overlooks |
-| **Concurrent Live Animation Layers** | **8–12 simultaneous animated systems** (`cfg.effects` + custom `effects.js`) | Blue & Green buses with station stops, bridge/riverfront traffic, 8+ crowd streams, 15+ watercraft, dual cable cars, live runway takeoff + cruising jet, Lotte World rides, rainbow fountain, fireworks + word fireworks, festival spotlights, flickering lamps |
-| **Custom Art vs. Kit Ratio** | Kits for infill only; **bespoke pixel routines** for every hero monument, festival, market & transit hub | `backdrop.js` (~5,000 lines), `map-config.js` (~1,150 lines), `sprites.js` (~840 lines), `effects.js` (~460 lines) |
+| Dimension | **Track A — Dense Urban / Street Panorama** | **Track B — Monumental Landmark / Heritage Citadel** | **Track C — Grand Nature / Atmospheric Vista** |
+| :--- | :--- | :--- | :--- |
+| **Representative Worlds** | `seoul`, `paris`, `london`, `rovaniemi` | `machu-picchu`, `mont-saint-michel`, `salzburg` | `preikestolen`, `zermatt`, `niagara` |
+| **Composition Focus** | Multi-block neighborhoods, varied non-repetitive 3/4 facades, transit corridors, lively street life | **Hero Landmark Dominance (60–85% of canvas)**; sweeping approach, terrain plinth, or tidal/cliff silhouette | Painterly `ShaderKit` terrain, water, and sky taking center stage; **deliberate Negative Space** (vast skies, oceans, misty gorges, snowfields) |
+| **Landmarks & Structures** | **10–15 bespoke architectural routines** across **8–12 named districts** | **1–3 colossal centerpiece structures** sculpted in high craft + authentic supporting terraces, walls, or village | **Natural monoliths/vistas as heroes**; minimal, high-craft man-made accents only where genuinely present (trails, railings, huts, viaducts) |
+| **Signage & Commercial Clutter** | **15–25 crisp local signs** via `PixelFont` / `ArchKit.MICRO_FONT` where streets naturally carry signage | **Zero mandatory tourist stalls**, zero forced `15–25` commercial signs, zero bottom shopping plaza | **None required**; use only rare, authentic directional markers or station signs if real-world accurate |
+| **Flora Strategy** | Rich urban park/hillside mix (often 4–6 species) where biome-appropriate | Biome-authentic landscaping integrated into terraces, cliffs, or surrounding woodland | Strictly biome-authentic flora (alpine conifers, tundra moss, sea grasses, bare rock—**never** force 4–6 tree species where unnatural) |
+| **Interactive Stories (`cfg.landmarks`)** | **10–16** authentic two-page stories (inside `walkableZones`, outside `colliders`) | **6–12** authentic two-page stories woven along natural trails & viewpoints | **6–10** authentic two-page stories highlighting geology, ecology, overlooks & lore |
+| **Living Scene & NPCs** | Busy strolling crowds, transit queues, street performers, vehicles & micro-hubs (45–75+ where fitting) | Calm, purposeful pilgrims, hikers, guides, sketchers & boats scaled to the site (naturalistic stationary figures allowed) | Sparse, evocative presence—hikers, photographers, wildlife, mist, cascading water, clouds, shifting light (intentional stillness allowed) |
+| **Animation Systems** | **8–12** concurrent live systems (transit, crowds, watercraft, beacons, facades, weather) | **4–8** atmospheric & kinetic layers (tides, waves, banners, birds, clouds, funiculars, flickering lanterns) | **4–8** environmental layers (waterfalls, rapids, mist, aurora, wildlife, drifting clouds, light rays) |
 
 ---
 
-## 2. Stage 0 — Reference Anatomy & Full-Canvas District Grid Blueprint
+## 2. Stage 0 — Hero-First Spatial Composition Blueprint
 
-Before writing any code, complete the 8-point blueprint below and lock it into `worlds/<city_slug>/map-config.js`.
+Instead of forcing every world into a fixed horizontal stack (`Sky → Distant Skyline → Midground → Bottom Promenade`), **lock the single most iconic real-world camera angle and hero silhouette FIRST**. Then weave compact, natural walkable circulation inside or alongside it.
+
+Complete the 8-point blueprint below before coding and lock it into `worlds/<city_slug>/map-config.js`.
 
 ### 2.1 Eight-Point City Specification
-1. **Spatial Archetype & Anti-Duplication Lock (MANDATORY — Check Existing Gallery First)**:
-   Before writing a single line of code, inspect the 4–6 most recently added city PNGs in `assets/` and pick a **completely different spatial archetype & geometry** that shares ZERO structural similarity with recent entries:
-   - **A. Elevated Hillside / Overlook Terrace**: Elevated diagonal/terraced plaza looking down over cascading rooftops and a side valley or distant bay (`seoul`, `istanbul`)
-   - **B. Converging Axial Boulevard & Formal Gardens**: One-point perspective avenue or tree-lined parterre leading straight into a colossal centered hero monument — **no horizontal river band** (`paris`)
-   - **C. Urban Street Crossroads & Canyon**: Diagonal or multi-lane city avenue cutting right through the foreground/midground with live transit, crosswalks, theatre marquees, and side squares (`london`)
-   - **D. Sweeping Curved Crescent Bay / Peninsula**: Diagonal S-curve coastline, grassy headland, or curved beach slicing obliquely from one corner to another — **never a flat horizontal water rectangle** (`busan`, `sydney`, `rio`)
-   - **E. Uphill Historic Alley / Temple Steps**: Winding stepped stone lane framed on BOTH left and right by heritage facades, lanterns, trees, and hillside shrines rising toward a central spire (`kyoto`)
-   - **F. Desert Plateau / Terraced Souk Courtyard**: Rolling dunes, cliff citadel, stepped sandstone bazaar terrace, and caravan trail (`cairo`)
-   - **G. Botanical Park / Elevated Skywalk Garden**: Organic terraced lawns, lily ponds, glass conservatories, and elevated walkways surrounding hero towers (`singapore`)
-   - **H. Grand Landlocked Civic Plaza & Avenue**: Wide cobblestone square fronted by a live multi-lane boulevard and monumental civic facades (`mexico-city`)
-   - **I. Vertical Alpine Peak & Diagonal Viaduct**: Towering shader-sculpted mountain pinnacle rising over a multi-arch railway viaduct, terraced chalet street, and cliffside wildlife (`zermatt`)
-   - **J. Polar-Night Village, Aurora & Frozen Pond**: Curved snow-bowl plaza under a shader-dithered aurora sky, diagonal latitude line, octagonal market terrace, frozen skating pond, and dedicated groomed sleigh-bus boulevard (`rovaniemi`)
-   - **K. Cliffside Fortress, River Bridges & Formal Gardens**: Cliff-perched fortress and funicular overlooking guild shopfronts, diagonal river bridges, and foreshortened baroque gardens (`salzburg`)
-   - **Banned Copy-Paste Motifs**: Do NOT reuse the exact `y=356..490` full-width horizontal river, `x=584..676` central pier, `x=-8..162` far-left corner shop, twin center stalls at `x≈520/760`, or `(630, 648)` circular mosaic medallion across cities. Vary horizon height (`y=120..260`), water placement (none, diagonal cove, corner bend, pond, or S-curve coast), and `walkableZones` shape (L-shaped, T-shaped, stepped terraces, diagonal boulevards, curved headlands, split plazas)!
-2. **Vertical Y-Band Depth Partitioning (`1280×720`)**:
-   - Assign exact Y ranges for Sky (`y0..y1`), Distant Mountains/Skyline (`y1..y2`), Waterway/Midground Districts (`y2..y3`), and Foreground Walkable Stage (`y3..720`).
+1. **Hero-First Camera Angle & Composition Lock**:
+   - Name the iconic real-world viewpoint (elevated ridge, cliff edge, tidal causeway, valley floor, axial avenue, aerial bend) and block out the **hero silhouette occupying its true visual weight** (60–85% of the frame for Track B monuments, dominant ridge/fall/fjord mass for Track C nature, interconnected urban fabric for Track A cities).
+   - **Bottom Edge Freedom (`y=580..720`)**: The bottom of the canvas does **NOT** have to be a walkable shopping plaza or straight promenade. It may be **ocean surf, wet tidal sands, rocky cliffs, misty gorge, terraced ruins, snowfields, or foreground rooftops**.
+   - **Spatial Archetype Gallery Awareness (Examples Only — Do NOT Clone)**: Before writing code, inspect 4–6 recent city PNGs in `assets/` to ensure your layout is visually distinct. The list below documents **existing compositions to stay distinct from—NOT a closed menu**. Always prefer inventing fresh geometry directly from the real place:
+     - *A. Elevated Hillside / Overlook Terrace* (`seoul`, `istanbul`)
+     - *B. Converging Axial Boulevard & Formal Gardens* (`paris`)
+     - *C. Urban Street Crossroads & Canyon* (`london`)
+     - *D. Sweeping Curved Crescent Bay / Peninsula* (`busan`, `sydney`, `rio`)
+     - *E. Uphill Historic Alley / Temple Steps* (`kyoto`)
+     - *F. Desert Plateau / Terraced Souk Courtyard* (`cairo`)
+     - *G. Botanical Park / Elevated Skywalk Garden* (`singapore`)
+     - *H. Grand Landlocked Civic Plaza & Avenue* (`mexico-city`)
+     - *I. Vertical Alpine Peak & Diagonal Viaduct* (`zermatt`)
+     - *J. Polar-Night Village, Aurora & Frozen Pond* (`rovaniemi`)
+     - *K. Cliffside Fortress, River Bridges & Formal Gardens* (`salzburg`)
+   - **Banned Copy-Paste Motifs**: Never reuse the exact `y=356..490` full-width horizontal river, `x=584..676` central pier, `x=-8..162` far-left corner shop, twin center stalls at `x≈520/760`, or `(630, 648)` circular mosaic medallion.
+2. **Depth Layering & Perspective Setup (`1280×720`)**:
+   - Define custom depth planes matching your chosen camera angle (horizon may sit high for cliff drops/aerial views or low for monumental peaks/vast skies).
    - Configure optional `cfg.perspective = { minY, maxY, minScale, maxScale }` for deep-perspective layouts.
-3. **Full-Canvas Authentic District Composition (No Unauthored Voids, No Metric Hacking)**:
-   - Plan cohesive, interconnected local districts across Horizon, Midground, and Foreground so the entire `1280×720` canvas reads as one believable 3D living world.
-   - Even when a user prompt only names 3–4 headline motifs, autonomously design locally authentic neighborhoods, transit, riverbanks/embankments, shops, gardens, and street life—**never** leave bare geometric voids, and **never** sprinkle random colored blocks/dots to fake visual complexity.
-4. **10–15 Signature Landmark Bounding Boxes**:
-   - Define exact `(cx, cy, w, h)` footprints, custom silhouette features (spires, domes, glass roofs, Gothic arches, Ferris wheels, truss bridges, terminals), and exact signage strings.
+3. **Intentional Composition & Negative Space**:
+   - Plan every region purposefully: cohesive districts for **Track A**, monumental massing with breathing room for **Track B**, and sweeping **intentional Negative Space** (open sea, fog bank, alpine sky, snowfield, canyon void) for **Track C**.
+   - Never leave accidental unfinished voids, and **never** sprinkle random colored blocks, stalls, or dots to fake visual density.
+4. **Hero Silhouette & Focal Bounding Boxes**:
+   - Define exact `(cx, cy, w, h)` footprints and custom silhouette geometry for the hero landmark(s), geological formations, or skyline districts, plus any genuinely local signage.
 5. **Key Light Direction & Mood-Harmonized 32–64 Color Palette**:
-   - Lock one consistent directional key light (e.g., upper-left golden sunset, blue-hour twilight, crisp overcast London dusk, warm Parisian evening).
-   - **Palette Harmonization Rule**: Harmonize every brand sign, rooftop, and distant skyscraper to the scene's ambient color temperature. Avoid raw unmuted `#ff0000` / `#00ff00` primaries that clash with golden-hour or twilight palettes; tint distant skylines with 5–7 gentle pastel/atmospheric tones (`ArchKit.drawDistantSkyline` `palettes`).
-6. **Walkable Circulation (`walkableZones`) & Reachable Landmarks (`landmarks`)**:
-   - Connect all foreground plazas, promenades, stairs, bridges, and viewing terraces seamlessly.
-   - Verify mathematically that `spawn` and every `landmark` center lie inside `walkableZones` and outside all `colliders`.
-7. **Local Flavor, Iconic Transit & Living Stories**:
-   - Specify signature city transit (double-decker buses, black cabs, river clippers, metro entrances, trams, gondolas, cable cars, regional rail, airport jets), street furniture (telephone boxes, kiosks, bookstalls, lamp styles), `extraSkins`, and NPC `traits` (`photographer`, `busker`, `umbrella`, or custom traits).
+   - Lock one consistent directional key light (e.g., upper-left golden sunset, blue-hour twilight, crisp overcast dusk, warm alpine alpenglow).
+   - **Palette Harmonization Rule**: Harmonize every roof, cliff face, distant layer, and sign to the scene's ambient color temperature. Avoid raw unmuted `#ff0000` / `#00ff00` primaries that clash with atmospheric palettes; tint distant skylines or ridges with 5–7 gentle atmospheric tones (`ArchKit.drawDistantSkyline` `palettes`).
+6. **Natural Walkable Circulation (`walkableZones`) & Reachable Stories (`landmarks`)**:
+   - Weave compact, believable trails, causeways, steps, overlooks, or streets naturally **through or beside** the hero—never slap an unrelated horizontal boardwalk across the bottom edge just to hold the player.
+   - Verify mathematically that `spawn` and all **6–16 `landmarks`** (`6+` for Tracks B/C, `10–16` for Track A) lie inside `walkableZones` and outside all `colliders`.
+7. **Local Flavor, Transit & Living Scene Plan**:
+   - Specify only locally authentic movement and figures (e.g., double-decker buses & cabs in London; pilgrims & tidal boats at a sea citadel; cliffside hikers, photographers & eagles in a fjord). Define `extraSkins` and NPC `traits` (`photographer`, `busker`, `umbrella`, or custom traits).
 8. **`RegionMask` Exclusion Polygons (`cfg.regions`)**:
    - Register all `water`, `road`, `plaza`, and `building` polygons upfront so `FoliageKit.scatterCluster` and `TerrainKit.scatterGroundDetails` never draw trees or boulders on streets, water, or roofs.
 
-### 2.2 Concrete Multi-City District Grid Recipes (Target Density Examples)
+### 2.2 Concrete Track A District Grid Examples (Urban Density Calibration)
 
-Use these reference blueprints to calibrate content density when creating new cities:
+Use these blueprints only when building **Track A (Dense Urban)** cities:
 
 | Band / Column | London (Thames Twilight Panorama) | Paris (Seine Golden-Hour Panorama) |
 | :--- | :--- | :--- |
@@ -93,15 +97,15 @@ Use these reference blueprints to calibrate content density when creating new ci
 2. **No Flat Boxes or Simplistic Blobs**:
    - Every building requires a **lit front facade + 3/4 shaded side face + detailed roof/coping + `1px` dark outline (`palette.outline`)**.
    - Never rely exclusively on `ArchKit.drawCommercialBuilding` for hero monuments. Write bespoke pixel drawing routines for iconic architecture (domes, trusses, Gothic spires, tiled roofs, glass domes, markets, festival stages, airports).
-3. **Tree & Foliage Diversity Rule**:
-   - Never fill a hillside or park with a single repetitive tree silhouette. Combine **4–6 distinct species** (`drawConifer`, `drawCypress`, `drawMapleTree`, `drawGinkgoTree`, `drawBroadleaf`, `drawPine`, `drawPalm`) in Y-sorted order with natural height and color variation.
+3. **Biome-Authentic Flora Rule**:
+   - Match vegetation to the real environment. In lush urban parks and hillsides (Track A), mix varied silhouettes (`drawConifer`, `drawCypress`, `drawMapleTree`, `drawGinkgoTree`, `drawBroadleaf`, `drawPine`, `drawPalm`) in Y-sorted order with natural height and color variation. In alpine, coastal, desert, or monumental landscapes (Tracks B & C), stick to biome-authentic species—never force 4–6 tree species where they look unnatural.
 4. **Crisp District Boundaries & Grounding**:
    - Separate adjacent terraced districts with `3–4px` stone retaining curbs, sidewalks, stairs, or tree buffers so rooftops never jam flush against an upper terrace.
    - Ground every prop, vehicle, building, tree, and character with subtle contact shadows or plinths.
-5. **Walkable Stage Legibility & Active Moving Crowds**:
-   - Keep `walkableZones` slightly calmer in value contrast than surrounding roofs/trees so `16×24` characters and `!` speech bubbles read instantaneously.
+5. **Walkable Stage Legibility & Living Scene Calibration**:
+   - Keep `walkableZones` slightly calmer in value contrast than surrounding focal silhouettes so `16×24` characters and `!` speech bubbles read instantaneously.
    - Keep aerial wires/cables subtle (`globalAlpha ~0.55–0.65`) when crossing over shop signage.
-   - **Active Moving NPCs (Zero Static Statues)**: When using `WorldLayout.guests`, give walking routes to NPCs rather than leaving crowds frozen at `speed: 0`. Separate pedestrian walking routes from dedicated moving vehicle/sleigh/bus boulevards and confirm zero blocked segments with `node --test tests/world-layout.test.js`.
+   - **Living Scene Calibration**: Match crowd density and movement to the real place. Naturalistic **stationary or gesturing figures** (cliffside hikers taking in the view, sketchers, photographers, seated diners, anglers) are welcome alongside actively strolling crowds—ban only lifeless standing clones packed in empty plazas. Where moving transit/vehicles share a street, separate pedestrian walking paths from vehicle lanes and confirm zero blocked segments with `node --test tests/world-layout.test.js`.
 6. **Night & Twilight Value Contrast + Accurate Light Bounce**:
    - In night or twilight scenes (`rovaniemi`, `zermatt`), avoid painting ambient ground/snow daytime-bright. Deepen ground snow or plaza values so glowing golden windows, 4-ring stepped ground light pools, glowing lanterns, and white props pop with rich 16-bit contrast.
    - Align every ground light pool to exact landmark/lamp coordinates, and anchor `flickerLights` strictly onto real lanterns or interior windows—never let translucent squares float on shop awnings.
@@ -114,29 +118,29 @@ Use these reference blueprints to calibrate content density when creating new ci
 
 Structure every city backdrop with `SceneComposer.defineBackdrop('<city_slug>', (composer, cfg, kits) => { ... })`. Do not advance past a stage until its Critique Gate passes.
 
-### Pass 1 (`layout-and-masks`) — Composition, Horizon, Roads, Waterways & `RegionMask`
-- Sky bands, Bayer dither seams, clouds/celestial glow (`SkyWaterKit`)
-- Distant mountains/horizon, water bodies, embankments (`SkyWaterKit`, `TerrainKit`)
-- Terrain hills, arterial road network (`TerrainKit.drawRoadPath`), plaza base polygons, retaining wall masses
+### Pass 1 (`layout-and-masks`) — Hero-First Composition, Horizon, Terrain, Waterways & `RegionMask`
+- Sky bands, Bayer dither seams, clouds/celestial glow (`SkyWaterKit`, or painterly `ShaderKit` skies/atmospherics)
+- Hero silhouette blockout, distant mountains/horizon, water bodies, embankments (`SkyWaterKit`, `TerrainKit`, `ShaderKit`)
+- Terrain contours, trails/roads (`TerrainKit.drawRoadPath`), plaza/terrace polygons, retaining wall masses
 - Full `RegionMask` registration (`cfg.regions` + dynamic `mask.addPoly`/`mask.addRect`)
-- **Gate 1**: Verify at `?city=<id>&dev=1&maxPass=1` with `D` overlay that sky/water/ground proportions match the blueprint, `spawn` and all `walkableZones` connect cleanly, and cyan `RegionMask` covers every road, waterway, plaza, and major building footprint.
+- **Gate 1**: Verify at `?city=<id>&dev=1&maxPass=1` with `D` overlay that the hero silhouette and camera angle match the real place, `spawn` and all `walkableZones` connect cleanly, and cyan `RegionMask` covers every road, waterway, plaza, and major building footprint.
 
 ### Pass 2 (`structures-and-foliage`) — Hero Landmarks, Districts, Foliage & `sprites.js`
-- Bespoke hand-drawn pixel routines for all **10–15 signature landmarks**
-- Multi-tone distant skyline (`ArchKit.drawDistantSkyline` with `palettes`), bridges, commercial/residential districts, markets, parks, and cultural hubs
-- Y-sorted multi-species tree clusters filtered through `RegionMask` (`FoliageKit`)
+- Bespoke hand-drawn pixel routines for all track-appropriate hero landmarks (10–15 for Track A; 1–3 dominant centerpieces + authentic support for Track B; natural monoliths & minimal real accents for Track C)
+- Multi-tone distant skyline (`ArchKit.drawDistantSkyline` with `palettes`), bridges, terraces, neighborhoods, or geological strata as fitting
+- Y-sorted biome-authentic foliage filtered through `RegionMask` (`FoliageKit`)
 - Y-sorted foreground props in `worlds/<city>/sprites.js` (`SpriteAtlas.props` / `worldSprites`)
-- **Gate 2**: Verify at `?city=<id>&dev=1&maxPass=2` that there are **0** trees/props intruding on roads, water, or roofs, all hero buildings show rich architectural silhouettes and 3/4 depth, and `foregroundProps` `yBase` matches `colliders`.
+- **Gate 2**: Verify at `?city=<id>&dev=1&maxPass=2` that there are **0** trees/props intruding on roads, water, or roofs, all hero structures/formations show rich 3/4 craft and scale, and `foregroundProps` `yBase` matches `colliders`.
 
-### Pass 3 (`micro-details-and-fixtures` + Mandatory Pass 3-2 / 3-3 Refinement Rounds)
-- Isometric/cobble plaza paving (`TerrainKit.drawPavedPlaza`), pebbles, wildflowers, and stone curbs (`TerrainKit.scatterGroundDetails`)
-- **15–25 crisp real-world/local signs** (`PixelFont` / `ArchKit.MICRO_FONT`), striped awnings, street stalls (`ArchKit.drawStreetStall`), festival garlands, string lights, fountains, benches (`ArchKit.drawBench`), lamps (`ArchKit.drawStreetlampPost`), water reflections (`SkyWaterKit.drawWaterReflection`)
-- **Dead Zone & Seam Audit (Pass 3-2 / 3-3)**: Inspect every single grid cell from Stage 0. Eliminate every sparse corner, tight rooftop seam, stray lamp, or flat grass void by adding curated micro-stories (planters, stalls, park courts, fountains, diverse trees, signage).
-- **Gate 3**: Verify at `?city=<id>&dev=1&maxPass=3` that all 8–12 districts feel densely inhabited, cohesive in color saturation, and rich in city-specific identity.
+### Pass 3 (`micro-details-and-fixtures` + Refinement Rounds)
+- Cobble/stone paving (`TerrainKit.drawPavedPlaza`), pebbles, wildflowers, snow drifts, or coastal foam (`TerrainKit.scatterGroundDetails`)
+- **Locally authentic signage & fixtures only**: crisp signs (`PixelFont` / `ArchKit.MICRO_FONT`), awnings, stalls, lanterns, benches (`ArchKit.drawBench`), lamps (`ArchKit.drawStreetlampPost`), water reflections (`SkyWaterKit.drawWaterReflection`)—add `15–25` signs only in dense Track A districts, never force commercial stalls onto Track B monuments or Track C vistas
+- **Void vs. Negative Space Audit**: Inspect every quadrant. Eliminate accidental unfinished voids, tight seams, or stray props—while **preserving deliberate Negative Space** (vast skies, oceans, misty gorges, snowfields) that gives the hero room to breathe.
+- **Gate 3**: Verify at `?city=<id>&dev=1&maxPass=3` that the scene feels cohesive, atmospheric, richly crafted, and 100% authentic to its track.
 
 ### Pass 4 (`living-world-and-zoomed-qa`) — Live Effects, NPCs & Mandatory Zoomed Browser QA
-- Configure **8–12 concurrent live animation layers** in `cfg.effects` (`EffectsKit`) + bespoke kinetic city landmarks in `worlds/<city>/effects.js` (Strict Zero-GC — zero `rgba()` string concatenation, zero per-frame object/array/closure allocations)
-- Populate **45–75+ NPCs** with queues, strolling loops, photographers, buskers, and local `extraSkins`
+- Configure track-appropriate concurrent animation layers in `cfg.effects` (`EffectsKit`) + bespoke kinetic landmarks/atmospherics in `worlds/<city>/effects.js` (Strict Zero-GC — zero `rgba()` string concatenation, zero per-frame object/array/closure allocations)
+- Populate scene-authentic NPCs and **6–16 two-page landmark stories** (`6+` for Tracks B/C, `10–16` for Track A), mixing strolling paths with naturalistic stationary figures where fitting
 - Register the city in `worlds/manifest.js` with versioned script URLs (`?v=1.0.0`)
 - **Runtime & Snapshot Generator (`tools/qa-city.py`)**:
   Run `python tools/qa-city.py <city_slug>` at every iteration. Note that `qa-city.py` verifies **only** deterministic runtime mechanics (`node --check`, Zero-GC & lifecycle hygiene across `effects.js` and `backdrop*.js`, `CollisionSystem` walkability/landmarks, multi-city switch regression) and generates **8 inspection PNGs** (`full.png`, `quad_nw/ne/sw/se.png` at 2× nearest-neighbor zoom, and `motion_t0/t3/t6.png`). **Programmatic scripts cannot judge art, spatial physics, perspective, or craft—passing `qa-city.py` NEVER means the city is visually approved.**
@@ -171,8 +175,9 @@ If an honest adversarial review finds **even one** of the following flaws in `fu
    - Repeating the same `box + 2 window rows + striped awning + yellow rectangle + sign` template 4+ times in a row with only recolored walls. Every streetfront block must vary heights, widths, roof silhouettes (stepped gables, mansards, hipped roofs, turrets), recessed `Durchhaus` arches, bay windows (`Erker`), balconies, and shopfronts.
 7. **Unreadable Micro-Props, Statues & Signage (Immediate Fail)**:
    - Abstract pixel sticks that cannot be recognized without a label (e.g., a green stick labeled `MOZART`, mystery border icons, or clipped sign text). Every statue, pergola, fountain, table, and guild sign must read unmistakably at 1× and 2× zoom.
-8. **Sparsity, Cookie-Cutter Templates, or Content Cloning (Immediate Fail)**:
-   - Large empty slabs/voids, reuse of the banned horizontal-river waterfront template, or transplanting Seoul/other-city motifs into unrelated cities. Richness must come 100% from locally authentic geography, architecture, transit, and street life.
+8. **Hero Scale, Place Authenticity & Void vs. Negative Space (Immediate Fail)**:
+   - **Accidental unfinished voids (`FAIL`) vs. intentional compositional negative space (`PASS`)**: Bare, unauthored flat slabs or forgotten corners fail immediately; sweeping, purposefully shaded oceans, skies, misty gorges, or snowfields framing a hero silhouette pass.
+   - **Hero Scale & Place Authenticity**: Monumental landmarks (Track B) must command the frame rather than shrink behind unrelated infill; **forced bottom shopping plazas, tourist stalls, or commercial signage** where they do not belong fail immediately. Reuse of the banned horizontal-river waterfront template or transplanting another city's motifs also fails immediately.
 
 ### 4.3 Official Showcase Media Generation (`tools/capture-media.py`)
 
@@ -292,7 +297,7 @@ Declared under `cfg.effects`, compiled once via `EffectsKit.prepare(cfg.effects)
 
 ## 7. Standard AI Agent Prompt Template (Copy & Paste)
 
-When instructing an AI agent in a fresh session to create a new city matching Seoul and Napoli quality, use the prompt below:
+When instructing an AI agent in a fresh session to create a new world matching Pixel City's flagship craft, use the prompt below:
 
 ```text
 Create a new Pixel City world pack for <CITY_NAME> (<COUNTRY>, slug: `<city_slug>`) following `AGENTS.md` and every guide in `docs/agent/`.
@@ -301,10 +306,14 @@ Requirements:
 1. Read `docs/agent/city-generation-playbook.md`, `docs/agent/world-pack-guide.md`, `docs/agent/coding-standards.md`, `docs/agent/dynamic-kits-guide.md`, and `docs/agent/ui-ux-guidelines.md` first.
 2. Do NOT modify `engine/` or `index.html` (except bumping `worlds/manifest.js?v=...` when updating the catalog) unless promoting a genuinely city-agnostic kit primitive.
 3. Build `worlds/<city_slug>/{map-config.js,sprites.js,backdrop.js,effects.js}` (or `split` `backdrop-pass1/2/3.js` for complex worlds) and register the city in `worlds/manifest.js` (`name: '<CITY_NAME>'`, `country: '<COUNTRY>'`) and `tests/world-layout.test.js`.
-4. Build a richly inhabited, 100% locally authentic world (ZERO horizontal-waterfront template reuse and ZERO cloning of Seoul's or any other city's motifs): 10–15 bespoke 3/4-depth hero landmarks, varied non-repetitive street architecture, foreshortened ground perspective, organic district transitions, 50–75+ **actively moving** NPCs (no static statue crowds), and 8–12 path-accurate Zero-GC live animation systems. Opt into `shader`/`actor`/`director`/`particle` via `manifest.js` only where warranted.
+4. Choose the matching **Production Track** (`Track A: Dense Urban`, `Track B: Monumental Landmark`, or `Track C: Grand Nature`) and design **Hero-First** (lock the single most iconic real-world camera angle and hero silhouette FIRST; the bottom edge does not need to be a plaza). Zero cookie-cutter waterfront templates and zero motif cloning from other cities:
+   - Sculpt authentic 3/4 craft & terrain (opt into `shader`/`actor`/`director`/`particle` via `manifest.js` wherever they elevate the scene).
+   - Preserve intentional Negative Space where natural (Track C); never force tourist stalls, `15–25` signs, or `4–6` tree species where unnatural.
+   - Include **6–16 authentic two-page landmark stories** (`6+` for Tracks B/C, `10–16` for Track A).
+   - Apply **Living Scene Calibration**: match crowd density & motion to the place (naturalistic stationary hikers/sketchers/photographers/diners allowed alongside strolling crowds; no lifeless standing clones in empty plazas) and build Zero-GC path-accurate animations.
 5. Run `node --test tests/*.test.js` (confirming 100% pass across loader, opt-in kits, flood-connected stories, and pixel-level NPC route clearance) and execute the **Mandatory Agent Adversarial Visual Review Loop**:
    - Run `python tools/qa-city.py <city_slug>` to verify runtime mechanics, static hygiene, and switch regression, emitting `full.png`, `quad_nw/ne/sw/se.png` (2× zoom), and `motion_t0/t3/t6.png`.
-   - Directly inspect all 8 PNGs (and ideally spawn an independent read-only Adversarial Critic subagent) against all **8 Adversarial Rejection Criteria** in Section 4.2 (physical grounding, water/land embankments, lane-locked motion & wildlife Z-order, 3/4 ground foreshortening, organic district seams, sculpted 16-bit craft vs. flat primitives, varied street facades, prop readability).
+   - Directly inspect all 8 PNGs (and ideally spawn an independent read-only Adversarial Critic subagent) against all **8 Adversarial Rejection Criteria** in Section 4.2 (physical grounding, lane-locked motion & wildlife Z-order, 3/4 foreshortening, organic district seams, sculpted 16-bit craft vs. flat primitives, varied facades, prop readability, and Hero Scale / Place Authenticity / intentional Negative Space vs. unfinished voids).
    - Rewrite any failing routine/geometry (never sprinkle noise dots to fake detail), re-render, and re-audit until **0 adversarial defects remain**.
 6. Generate official showcase media into `assets/<city_slug>/` via `python tools/capture-media.py <city_slug> --only all+short` (PNG, 20s GIF, 25s 720p MP4, 9:16 Shorts MP4).
 7. Add a concise 1-line highlight (if featured) and a still PNG card linking to its GIF, 25s video, and 9:16 Shorts MP4 in the 2-column gallery in `README.md`.

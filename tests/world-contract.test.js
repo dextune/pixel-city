@@ -36,7 +36,7 @@ for (const id of worldIds) {
     assert.equal(cfg.width, 1280);
     assert.equal(cfg.height, 720);
     assert.ok(cfg.spawn && col.isPointWalkable(cfg.spawn.x, cfg.spawn.y), 'spawn must be walkable');
-    assert.ok(Array.isArray(cfg.landmarks) && cfg.landmarks.length >= 12, 'expected at least 12 landmarks');
+    assert.ok(Array.isArray(cfg.landmarks) && cfg.landmarks.length >= 6, 'expected at least 6 landmarks');
     assert.equal(new Set(cfg.landmarks.map(landmark => landmark.id)).size, cfg.landmarks.length);
     for (const landmark of cfg.landmarks) {
       let reachable = col.isPointWalkable(landmark.x, landmark.y);

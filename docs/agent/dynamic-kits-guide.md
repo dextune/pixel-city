@@ -4,17 +4,17 @@
 
 ---
 
-## 1. Opt-In Decision Matrix (Read This First)
+## 1. Opt-In Decision Matrix (Creative, Purpose-Driven Enablement)
 
-Default to the standard city pipeline (`standard` or `street`). Enable an optional kit **only** when your world genuinely requires its capability:
+`Pixel City` keeps its boot footprint lean through **100% opt-in lazy loading via `worlds/manifest.js`**—never add these kits as global `<script>` tags in `index.html`. Whenever an optional kit genuinely elevates your scene's atmosphere, craft, or storytelling, **actively enable it**:
 
-| Kit / Preset | Script Path (`worlds/manifest.js`) | When to Enable | When NOT to Enable |
+| Kit / Preset | Script Path (`worlds/manifest.js`) | Enable Whenever It Elevates Your Scene | Skip Only When |
 | :--- | :--- | :--- | :--- |
-| **Default (`standard` / `street`)** | Existing kits only | Standard urban panoramas, plazas, harbors, boulevards, markets, and historic districts | Always your starting point |
-| **`shader`** (`ShaderKit`) | `engine/kits/shader-kit.js?v=1.0.0` | Nature- or terrain-dominant scenes (cliffs, fjords, glaciers, canyons, deserts, painterly clouds) needing large-area `fbm3` / `ridge3` noise and 4×4 Bayer palette quantization | Flat architectural skylines or crisp geometric facades where `StreetKit` / `ArchKit` / `DrawUtils` suffice |
-| **`actor`** (`ActorKit`) | `engine/kits/actor-kit.js?v=1.0.0` | Hero dynamic actors that cannot fit the 16×24 human sprite sheet (quadruped animals, large birds, climbers, surfers, mechanical arms/cranes) needing 1px uniform outlines | Ordinary pedestrians, queues, photographers, or buskers (use `SpriteAtlas` + `EntityFactory` traits) |
-| **`director`** (`DirectorKit`) | `engine/kits/director-kit.js?v=1.0.0` | Special showcase worlds requiring deterministic timelines, one-shot event cues, landmark cutscenes, or dynamic camera panning/zooming (including 9:16 vertical tracking) | Standard interactive exploration worlds where default `Camera.follow(player)` is enough |
-| **`particle`** (`ParticleKit`) | `engine/kits/particle-kit.js?v=1.0.0` | Gravity- and drag-driven burst particles (landing dust/gravel, waterfall spray splashes, sparks, volcanic embers, mist puffs) | Ambient looping weather (rain, snow, petals, fireflies) — use declarative `EffectsKit` `cfg.effects.weather` instead |
+| **Core (`standard` / `street`)** | Existing kits only | Strong foundation for plazas, harbors, boulevards, markets, and historic districts | Pair freely with any optional kit below |
+| **`shader`** (`ShaderKit`) | `engine/kits/shader-kit.js?v=1.0.0` | Painterly skies, water, reflections, terrain, cliffs, fjords, glaciers, canyons, deserts, or polar/twilight clouds powered by `fbm3` / `ridge3` noise and 4×4 Bayer palette quantization | Scene is strictly crisp geometric facades with no natural sky/water/terrain gradient work |
+| **`actor`** (`ActorKit`) | `engine/kits/actor-kit.js?v=1.0.0` | Iconic local wildlife, vessels, carriages, sleighs, climbers, surfers, or kinetic landmarks needing crisp 1px uniform outlines beyond the 16×24 human sprite sheet | Ordinary pedestrians, queues, photographers, or buskers (`SpriteAtlas` + `EntityFactory` traits handle those best) |
+| **`director`** (`DirectorKit`) | `engine/kits/director-kit.js?v=1.0.0` | Seamless 20s lighting/tidal/cinematic choreography, one-shot event cues, landmark cutscenes, and optional `Camera` tracks (including `zoomLevels` such as `[1, 1.5]` and 9:16 vertical tracking) | A purely static frame with default `Camera.follow(player)` already tells the full story |
+| **`particle`** (`ParticleKit`) | `engine/kits/particle-kit.js?v=1.0.0` | Gravity- and drag-driven bursts: waterfall/wave spray, chimney smoke puffs, sparks, water glints, mist, dust, gravel, or debris bursts | Steady ambient looping weather (rain, snow, petals, fireflies) — use declarative `EffectsKit` `cfg.effects.weather` |
 
 ---
 
@@ -90,7 +90,7 @@ world.createEntities = function () {
 - If multiple actors share one reusable `createOutlineSurface(w, h)`, pass it via `surface` and dispose it explicitly in your world's cleanup hook.
 
 ### 3.3 `DirectorKit` (`world.updateDirector` / `world.disposeDirector`)
-`Game.step(dt)` invokes `world.updateDirector(dt, elapsed, Camera)` **only** when defined on the active world; otherwise default `Camera.follow` runs unchanged:
+`Game.step(dt)` invokes `world.updateDirector(dt, elapsed, Camera)` **only** when defined on the active world; otherwise default `Camera.follow` runs unchanged. Configuring `zoomLevels` (e.g. `[1, 1.5]` in `MAP_CONFIG`) alongside `DirectorKit` camera/lighting arcs is encouraged whenever gentle framing shifts or seamless 20s lighting/tidal loops elevate the scene:
 
 ```js
 const DK = PixelCity.DirectorKit;

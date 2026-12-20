@@ -16,6 +16,8 @@
   }
 
   global.PixelCity.registerManifest([
+    city('mont-saint-michel', 'Mont-Saint-Michel', 'France', 'Twilight Tidal Abbey, Causeway & Salt Marshes', split, [...street, ...shader, ...actor, ...director, ...particle]),
+    city('machu-picchu', 'Machu Picchu', 'Peru', 'Lost Citadel of the Andes, Huayna Picchu & Cloud Sea', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('rovaniemi', 'Rovaniemi', 'Finland', 'Santa Claus Village, Arctic Circle & Aurora Borealis', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('zermatt', 'Zermatt', 'Switzerland', 'Matterhorn Alpenglow, Alpine Chalets, Gornergrat Train & Leaping Ibex', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('salzburg', 'Salzburg', 'Austria', 'Hohensalzburg Fortress, Baroque Domes, Salzach River & Mirabell Gardens', split, [...street, ...shader], '1.1.0'),

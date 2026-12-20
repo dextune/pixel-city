@@ -18,7 +18,7 @@ function loadManifest() {
 
 test('manifest exposes every world with existing scripts and a supported backdrop mode', () => {
   const manifest = loadManifest();
-  assert.equal(manifest.length, 23);
+  assert.equal(manifest.length, 25);
   const ids = new Set();
   for (const entry of manifest) {
     assert.match(entry.id, /^[a-z0-9-]+$/);
@@ -34,5 +34,5 @@ test('manifest exposes every world with existing scripts and a supported backdro
       assert.equal(existsSync(join(ROOT, rel)), true, `${entry.id}: missing ${rel}`);
     }
   }
-  assert.deepEqual([...ids].length, 23);
+  assert.deepEqual([...ids].length, 25);
 });

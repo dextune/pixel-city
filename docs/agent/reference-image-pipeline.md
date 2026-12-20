@@ -185,7 +185,7 @@ For complex flagship cities using the `split` preset (such as `worlds/rovaniemi/
 | :--- | :--- | :--- |
 | **1. Sky & Terrain Artist** | `worlds/<city>/backdrop-pass1.js` | Exports `Pass 1` sky/horizon/ridge profile; locks exact fell/mountain horizon `Y` array shared with `effects.js` |
 | **2. Architecture Artist** | `worlds/<city>/backdrop-pass2.js` | Exports `Pass 2` staggered 3/4 hero landmarks; locks exact landmark `[x, baseY]` centers & chimney tops |
-| **3. Ground, Plaza & Lighting Artist** | `worlds/<city>/backdrop-pass3.js` | Registers `SceneComposer.defineBackdrop`, draws curved ground **before** `pass2`, aligns light pools, cables & vehicle roads to locked `[x, y]` |
+| **3. Foreground Framing, Terrain & Lighting Artist** | `worlds/<city>/backdrop-pass3.js` | Registers `SceneComposer.defineBackdrop`, paints foreground framing and terrain (wet tidal flats, rocky cliffs, misty gorges, coastal salt-marsh, or stone plazas) **before** `pass2`, and aligns light pools, cables & vehicle roads to locked `[x, y]` |
 | **4. Props, Actors & Layout Engineer** | `worlds/<city>/map-config.js`<br>`worlds/<city>/sprites.js` | Builds bespoke `StreetKit` props, `ActorKit` hero entities, connected `walkableZones`, 12–16 stories & **actively moving** NPC routes clear of vehicle boulevards |
 | **5. Effects & Director Engineer** | `worlds/<city>/effects.js` | Implements `DirectorKit` 20s seamless loop, `ParticleKit` pools, live sky/water/wildlife animations strictly aligned to locked `[x, y]` & `disposeDirector()` |
 | **6. Adversarial Pixel Art Critic** | Read-only (`worlds/` untouched) | Runs `qa-city.py`, inspects all 8 PNGs (`full`, `quad_*`, `motion_t0/t3/t6`) against the **8-Point Rubric**, returns `PASS` or exact `[x, y]` fix directives |

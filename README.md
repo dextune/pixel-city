@@ -5,14 +5,14 @@
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore twenty-three living pixel-art panoramas in your browser.</strong>
+  <strong>Explore twenty-five living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-23%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="23 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-25%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="25 panoramas">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5b7a5e?style=flat-square&labelColor=211914" alt="MIT License"></a>
 </p>
 
@@ -34,14 +34,32 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
 
 ## Featured Cities
 
-Each recent city includes 12–14 two-page stories and a 9:16 vertical Shorts MP4:
+Each recent city includes 10–14 two-page stories and a 9:16 vertical Shorts MP4:
 
+- **Mont-Saint-Michel, France** — Monumental twilight tidal island crowned by the Gothic Abbey, *La Merveille* flying buttresses, and golden **Archangel Michael** spire reflected in a Bayer-dithered mirror bay, linked by the curved **Pont-Passerelle** causeway, horse-drawn *Maringote* carriage, tidal sandbar painter's overlook, grazing *pré-salé* sheep, and soaring Atlantic gulls.
+- **Machu Picchu, Peru** — Iconic postcard citadel framed beneath towering **Huayna Picchu**, sweeping 11-tier emerald *Andenes* terraces, **Intihuatana** sanctuary, sunlit **Sacred Plaza** & **Temple of the Three Windows**, mossy granite foreground boulders, grazing llamas, soaring **Andean condor**, and 60 strolling visitors.
 - **Rovaniemi, Finland** — Santa Claus Village under the Aurora Borealis with the Arctic Circle 66°32'N line, frozen skating pond, Ounasvaara ski jump, 72 strolling villagers, and a long passenger **Santa Sleigh-Bus**.
 - **Zermatt, Switzerland** — Vertical Matterhorn panorama with alpenglow loop, Gornergrat railway viaduct, ski piste, cable cars, and a leaping Alpine ibex.
 - **Salzburg, Austria** — Hohensalzburg Fortress, Cathedral twin domes, Getreidegasse shopfronts, the Salzach River with Obus trolleybuses, and Mirabell Gardens.
 - **Paris · London · Cairo · Singapore** — Distinct city layouts spanning the Eiffel Tower, Thames & Tower Bridge, Giza Pyramids, and Gardens by the Bay ([4-City Showcase MP4](assets/pixel-city-paris-london-cairo-singapore-4x.mp4)).
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel.gif">
+        <img src="assets/mont-saint-michel/pixel-city-mont-saint-michel.png" alt="Pixel City — Mont-Saint-Michel, France" width="100%">
+      </a><br>
+      <strong>Mont-Saint-Michel, France</strong><br>
+      <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel.gif">Animated GIF</a> · <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel-25s.mp4">25s 720p Video</a> · <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/machu-picchu/pixel-city-machu-picchu.gif">
+        <img src="assets/machu-picchu/pixel-city-machu-picchu.png" alt="Pixel City — Machu Picchu, Peru" width="100%">
+      </a><br>
+      <strong>Machu Picchu, Peru</strong><br>
+      <a href="assets/machu-picchu/pixel-city-machu-picchu.gif">Animated GIF</a> · <a href="assets/machu-picchu/pixel-city-machu-picchu-25s.mp4">25s 720p Video</a> · <a href="assets/machu-picchu/pixel-city-machu-picchu-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/rovaniemi/pixel-city-rovaniemi.gif">
@@ -219,7 +237,7 @@ Each recent city includes 12–14 two-page stories and a 9:16 vertical Shorts MP
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%" colspan="2">
+    <td align="center" colspan="2">
       <a href="assets/niagara/pixel-city-niagara.gif">
         <img src="assets/niagara/pixel-city-niagara.png" alt="Pixel City — Niagara Falls, Canada / USA" width="50%">
       </a><br>
@@ -239,7 +257,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Rovaniemi, or jump directly to [Zermatt](http://localhost:8080/?city=zermatt), [Salzburg](http://localhost:8080/?city=salzburg), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Mont-Saint-Michel, or jump directly to [Machu Picchu](http://localhost:8080/?city=machu-picchu), [Rovaniemi](http://localhost:8080/?city=rovaniemi), [Zermatt](http://localhost:8080/?city=zermatt), [Salzburg](http://localhost:8080/?city=salzburg), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |

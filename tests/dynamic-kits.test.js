@@ -443,7 +443,7 @@ test('index.html excludes optional kits and manifest.js lazy-loads kits only for
       for (const kit of ['actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
         assert.ok(scripts.every(s => !s.includes(kit)), id + ' should not load ' + kit);
       }
-    } else if (id === 'zermatt' || id === 'rovaniemi') {
+    } else if (id === 'zermatt' || id === 'rovaniemi' || id === 'machu-picchu' || id === 'mont-saint-michel') {
       const worldIdx = scripts.findIndex(s => s.startsWith('worlds/' + id + '/'));
       for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
         const idx = scripts.findIndex(s => s.includes(kit));
