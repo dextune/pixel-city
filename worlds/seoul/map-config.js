@@ -199,7 +199,7 @@
         id: 'mineral_spring',
         name: 'Namsan Mineral Spring',
         polygon: [
-          [96, 626], [190, 620], [266, 634], [260, 660],
+          [96, 626], [190, 620], [274, 620], [274, 660],
           [186, 674], [98, 668]
         ]
       },
@@ -456,45 +456,45 @@
       // Central & Compact Plaza (5 NPCs)
       {
         id: 'npc_stroller_1', skin: 2, x: 642, y: 416, dir: 'right', speed: 38,
-        waypoints: [{ x: 642, y: 416 }, { x: 754, y: 412 }, { x: 804, y: 446 }, { x: 714, y: 504 }, { x: 636, y: 486 }], pauseTime: 1.9
+        waypoints: [{ x: 642, y: 416 }, { x: 742, y: 412 }, { x: 740, y: 444 }, { x: 690, y: 444 }, { x: 690, y: 416 }], pauseTime: 1.9
       },
       {
         id: 'npc_plaza_2', skin: 7, x: 616, y: 527, dir: 'up', speed: 34,
         waypoints: [{ x: 616, y: 527 }, { x: 668, y: 542 }, { x: 675, y: 531 }, { x: 716, y: 528 }, { x: 652, y: 504 }, { x: 642, y: 529 }], pauseTime: 2.4
       },
       {
-        id: 'npc_plaza_3', skin: 3, x: 774, y: 442, dir: 'left', speed: 34,
-        waypoints: [{ x: 774, y: 442 }, { x: 834, y: 422 }, { x: 776, y: 472 }], pauseTime: 2.2
+        id: 'npc_plaza_3', skin: 3, x: 776, y: 416, dir: 'left', speed: 34,
+        waypoints: [{ x: 776, y: 416 }, { x: 808, y: 416 }, { x: 778, y: 432 }], pauseTime: 2.2
       },
       {
-        id: 'npc_plaza_4', skin: 8, x: 616, y: 404, dir: 'down', speed: 32,
-        waypoints: [{ x: 616, y: 404 }, { x: 678, y: 392 }, { x: 716, y: 418 }], pauseTime: 2.6
+        id: 'npc_plaza_4', skin: 8, x: 616, y: 412, dir: 'down', speed: 32,
+        waypoints: [{ x: 616, y: 412 }, { x: 678, y: 410 }, { x: 716, y: 418 }], pauseTime: 2.6
       },
       {
-        id: 'npc_plaza_5', skin: 4, x: 670, y: 542, dir: 'left', speed: 32,
-        waypoints: [{ x: 670, y: 542 }, { x: 712, y: 514 }, { x: 668, y: 512 }], pauseTime: 2.1
+        id: 'npc_plaza_5', skin: 4, x: 668, y: 528, dir: 'left', speed: 32,
+        waypoints: [{ x: 668, y: 528 }, { x: 712, y: 514 }, { x: 668, y: 512 }], pauseTime: 2.1
       },
       // 24H Convenience Store, Tower Courtyard & Compact NE Palgakjeong Terrace (4 NPCs)
       {
-        id: 'npc_conv_1', skin: 3, x: 634, y: 388, dir: 'up', speed: 30,
-        waypoints: [{ x: 634, y: 388 }, { x: 692, y: 404 }, { x: 676, y: 384 }], pauseTime: 2.9
+        id: 'npc_conv_1', skin: 3, x: 634, y: 378, dir: 'up', speed: 30,
+        waypoints: [{ x: 634, y: 378 }, { x: 692, y: 378 }, { x: 676, y: 380 }], pauseTime: 2.9
       },
       {
-        id: 'npc_courtyard', skin: 6, x: 768, y: 414, dir: 'down', speed: 32,
-        waypoints: [{ x: 768, y: 414 }, { x: 826, y: 418 }, { x: 794, y: 406 }], pauseTime: 2.5
+        id: 'npc_courtyard', skin: 6, x: 768, y: 412, dir: 'down', speed: 32,
+        waypoints: [{ x: 768, y: 412 }, { x: 808, y: 412 }, { x: 794, y: 404 }], pauseTime: 2.5
       },
       {
         id: 'npc_kiosk_1', skin: 7, x: 876, y: 436, dir: 'up', speed: 26,
-        waypoints: [{ x: 876, y: 436 }, { x: 924, y: 428 }, { x: 856, y: 442 }], pauseTime: 2.8
+        waypoints: [{ x: 876, y: 436 }, { x: 912, y: 436 }, { x: 856, y: 442 }], pauseTime: 2.8
       },
       {
         id: 'npc_cafe', skin: 8, x: 846, y: 422, dir: 'right', speed: 32,
-        waypoints: [{ x: 846, y: 422 }, { x: 882, y: 434 }, { x: 830, y: 442 }], pauseTime: 2.1
+        waypoints: [{ x: 846, y: 422 }, { x: 858, y: 434 }, { x: 846, y: 438 }], pauseTime: 2.1
       },
       // Compact Beacon Mounds Overlook (2 NPCs)
       {
-        id: 'npc_beacon_1', skin: 6, x: 916, y: 502, dir: 'up', speed: 26,
-        waypoints: [{ x: 916, y: 502 }, { x: 944, y: 496 }, { x: 880, y: 504 }], pauseTime: 3.0
+        id: 'npc_beacon_1', skin: 6, x: 912, y: 500, dir: 'up', speed: 26,
+        waypoints: [{ x: 912, y: 500 }, { x: 880, y: 504 }, { x: 896, y: 502 }], pauseTime: 3.0
       },
       {
         id: 'npc_beacon_2', skin: 1, x: 876, y: 504, dir: 'right', speed: 28, cameraFlash: true,
@@ -507,12 +507,12 @@
       },
       {
         id: 'npc_stairs_2', skin: 4, x: 642, y: 590, dir: 'up', speed: 30,
-        waypoints: [{ x: 642, y: 590 }, { x: 664, y: 556 }, { x: 608, y: 634 }, { x: 556, y: 584 }], pauseTime: 1.6
+        waypoints: [{ x: 642, y: 590 }, { x: 664, y: 556 }, { x: 608, y: 634 }, { x: 632, y: 594 }], pauseTime: 1.6
       },
       // Hanyangdoseong Trails & NE Overlook (2 NPCs)
       {
         id: 'npc_hiker', skin: 4, x: 274, y: 562, dir: 'up', speed: 38,
-        waypoints: [{ x: 274, y: 562 }, { x: 304, y: 468 }, { x: 368, y: 416 }, { x: 282, y: 626 }], pauseTime: 1.5
+        waypoints: [{ x: 274, y: 562 }, { x: 294, y: 486 }, { x: 356, y: 418 }, { x: 294, y: 486 }], pauseTime: 1.5
       },
       {
         id: 'npc_east_walker', skin: 5, x: 918, y: 431, dir: 'right', speed: 28,
@@ -533,23 +533,23 @@
       },
       {
         id: 'npc_pavilion_guest', skin: 3, x: 896, y: 434, dir: 'up', speed: 26,
-        waypoints: [{ x: 896, y: 434 }, { x: 924, y: 426 }, { x: 874, y: 434 }], pauseTime: 2.7
+        waypoints: [{ x: 896, y: 434 }, { x: 916, y: 434 }, { x: 874, y: 434 }], pauseTime: 2.7
       },
       {
         id: 'npc_photo_couple', skin: 7, x: 602, y: 534, dir: 'up', speed: 0, cameraFlash: true,
         waypoints: [{ x: 602, y: 534 }], pauseTime: 4.0
       },
       {
-        id: 'npc_conv_shopper2', skin: 5, x: 678, y: 396, dir: 'left', speed: 30,
-        waypoints: [{ x: 678, y: 396 }, { x: 628, y: 396 }, { x: 702, y: 408 }], pauseTime: 2.4
+        id: 'npc_conv_shopper2', skin: 5, x: 678, y: 378, dir: 'left', speed: 30,
+        waypoints: [{ x: 678, y: 378 }, { x: 628, y: 378 }, { x: 702, y: 382 }], pauseTime: 2.4
       },
       {
         id: 'npc_kiosk_guest2', skin: 2, x: 714, y: 494, dir: 'up', speed: 26,
         waypoints: [{ x: 714, y: 494 }, { x: 744, y: 494 }, { x: 690, y: 496 }], pauseTime: 2.8
       },
       {
-        id: 'npc_plaza_jogger', skin: 1, x: 688, y: 422, dir: 'right', speed: 44,
-        waypoints: [{ x: 688, y: 422 }, { x: 836, y: 416 }, { x: 804, y: 468 }, { x: 712, y: 532 }, { x: 564, y: 466 }], pauseTime: 1.0
+        id: 'npc_plaza_jogger', skin: 1, x: 688, y: 416, dir: 'right', speed: 44,
+        waypoints: [{ x: 688, y: 416 }, { x: 742, y: 416 }, { x: 740, y: 444 }, { x: 686, y: 444 }, { x: 688, y: 422 }], pauseTime: 1.0
       },
       {
         id: 'npc_spring_hiker', skin: 4, x: 162, y: 646, dir: 'left', speed: 28,
@@ -574,24 +574,24 @@
       // +20 Compact Namsan Tower, NE Palgakjeong & Summit Plaza Crowd NPCs (all strictly inside red-line plaza!)
       { id: 'npc_nt_1',  skin: 1, x: 742, y: 412, dir: 'up',    speed: 30, cameraFlash: true, waypoints: [{ x: 742, y: 412 }, { x: 786, y: 414 }, { x: 718, y: 418 }], pauseTime: 2.5 },
       { id: 'npc_nt_2',  skin: 2, x: 794, y: 408, dir: 'up',    speed: 0,  waypoints: [{ x: 794, y: 408 }], pauseTime: 4.0 },
-      { id: 'npc_nt_3',  skin: 3, x: 856, y: 382, dir: 'left',  speed: 26, waypoints: [{ x: 856, y: 382 }, { x: 866, y: 402 }, { x: 846, y: 396 }], pauseTime: 2.2 },
+      { id: 'npc_nt_3',  skin: 3, x: 856, y: 382, dir: 'left',  speed: 26, waypoints: [{ x: 856, y: 382 }, { x: 858, y: 414 }, { x: 846, y: 396 }], pauseTime: 2.2 },
       { id: 'npc_nt_4',  skin: 5, x: 874, y: 432, dir: 'down',  speed: 26, waypoints: [{ x: 874, y: 432 }, { x: 912, y: 434 }, { x: 852, y: 432 }], pauseTime: 2.8 },
-      { id: 'npc_nt_5',  skin: 7, x: 904, y: 436, dir: 'left',  speed: 26, waypoints: [{ x: 904, y: 436 }, { x: 938, y: 408 }, { x: 882, y: 444 }], pauseTime: 2.1 },
+      { id: 'npc_nt_5',  skin: 7, x: 904, y: 436, dir: 'left',  speed: 26, waypoints: [{ x: 904, y: 436 }, { x: 932, y: 432 }, { x: 882, y: 442 }], pauseTime: 2.1 },
       { id: 'npc_nt_6',  skin: 8, x: 952, y: 412, dir: 'up',    speed: 0,  cameraFlash: true, waypoints: [{ x: 952, y: 412 }], pauseTime: 4.5 },
       { id: 'npc_nt_7',  skin: 6, x: 822, y: 435, dir: 'right', speed: 30, waypoints: [{ x: 822, y: 435 }, { x: 856, y: 435 }, { x: 836, y: 439 }, { x: 788, y: 438 }], pauseTime: 1.9 },
-      { id: 'npc_nt_8',  skin: 4, x: 744, y: 488, dir: 'left',  speed: 28, waypoints: [{ x: 744, y: 488 }, { x: 722, y: 496 }, { x: 782, y: 484 }], pauseTime: 2.4 },
-      { id: 'npc_nt_9',  skin: 1, x: 712, y: 526, dir: 'up',    speed: 28, waypoints: [{ x: 712, y: 526 }, { x: 708, y: 548 }, { x: 750, y: 530 }], pauseTime: 2.3 },
+      { id: 'npc_nt_8',  skin: 4, x: 742, y: 488, dir: 'left',  speed: 28, waypoints: [{ x: 742, y: 488 }, { x: 718, y: 496 }, { x: 742, y: 508 }], pauseTime: 2.4 },
+      { id: 'npc_nt_9',  skin: 1, x: 712, y: 516, dir: 'up',    speed: 28, waypoints: [{ x: 712, y: 516 }, { x: 696, y: 506 }, { x: 742, y: 508 }], pauseTime: 2.3 },
       { id: 'npc_nt_10', skin: 2, x: 694, y: 492, dir: 'up',    speed: 0,  waypoints: [{ x: 694, y: 492 }], pauseTime: 4.0 },
-      { id: 'npc_nt_11', skin: 5, x: 714, y: 416, dir: 'down',  speed: 32, waypoints: [{ x: 714, y: 416 }, { x: 668, y: 406 }, { x: 642, y: 426 }], pauseTime: 2.0 },
+      { id: 'npc_nt_11', skin: 5, x: 714, y: 416, dir: 'down',  speed: 32, waypoints: [{ x: 714, y: 416 }, { x: 676, y: 410 }, { x: 642, y: 418 }], pauseTime: 2.0 },
       { id: 'npc_nt_12', skin: 7, x: 678, y: 454, dir: 'right', speed: 0,  waypoints: [{ x: 678, y: 454 }], pauseTime: 4.0 },
       { id: 'npc_nt_13', skin: 3, x: 608, y: 402, dir: 'right', speed: 30, waypoints: [{ x: 608, y: 402 }, { x: 638, y: 396 }, { x: 622, y: 414 }], pauseTime: 2.4 },
-      { id: 'npc_nt_14', skin: 8, x: 636, y: 402, dir: 'right', speed: 26, waypoints: [{ x: 636, y: 402 }, { x: 684, y: 398 }, { x: 624, y: 404 }], pauseTime: 2.7 },
-      { id: 'npc_nt_15', skin: 1, x: 576, y: 418, dir: 'left',  speed: 30, cameraFlash: true, waypoints: [{ x: 576, y: 418 }, { x: 518, y: 446 }, { x: 586, y: 454 }], pauseTime: 2.6 },
+      { id: 'npc_nt_14', skin: 8, x: 636, y: 406, dir: 'right', speed: 26, waypoints: [{ x: 636, y: 406 }, { x: 684, y: 406 }, { x: 624, y: 412 }], pauseTime: 2.7 },
+      { id: 'npc_nt_15', skin: 1, x: 576, y: 418, dir: 'left',  speed: 30, cameraFlash: true, waypoints: [{ x: 576, y: 418 }, { x: 534, y: 438 }, { x: 586, y: 454 }], pauseTime: 2.6 },
       { id: 'npc_nt_16', skin: 2, x: 458, y: 472, dir: 'left',  speed: 0,  waypoints: [{ x: 458, y: 472 }], pauseTime: 4.0 },
       { id: 'npc_nt_17', skin: 4, x: 526, y: 502, dir: 'up',    speed: 30, waypoints: [{ x: 526, y: 502 }, { x: 574, y: 518 }, { x: 506, y: 490 }], pauseTime: 2.5 },
-      { id: 'npc_nt_18', skin: 6, x: 654, y: 552, dir: 'right', speed: 30, waypoints: [{ x: 654, y: 552 }, { x: 696, y: 562 }, { x: 676, y: 530 }], pauseTime: 2.2 },
-      { id: 'npc_nt_19', skin: 5, x: 774, y: 546, dir: 'up',    speed: 26, waypoints: [{ x: 774, y: 546 }, { x: 816, y: 542 }, { x: 756, y: 554 }], pauseTime: 2.6 },
-      { id: 'npc_nt_20', skin: 3, x: 896, y: 503, dir: 'up',    speed: 26, waypoints: [{ x: 896, y: 503 }, { x: 934, y: 498 }, { x: 870, y: 502 }], pauseTime: 2.8 },
+      { id: 'npc_nt_18', skin: 6, x: 654, y: 552, dir: 'right', speed: 30, waypoints: [{ x: 654, y: 552 }, { x: 676, y: 560 }, { x: 670, y: 534 }], pauseTime: 2.2 },
+      { id: 'npc_nt_19', skin: 5, x: 774, y: 550, dir: 'up',    speed: 26, waypoints: [{ x: 774, y: 550 }, { x: 816, y: 550 }, { x: 756, y: 554 }], pauseTime: 2.6 },
+      { id: 'npc_nt_20', skin: 3, x: 896, y: 502, dir: 'up',    speed: 26, waypoints: [{ x: 896, y: 502 }, { x: 912, y: 500 }, { x: 870, y: 502 }], pauseTime: 2.8 },
       // 7 NPCs sitting & gathering on the Relocated Stone Steps Terrace & Lower Landing Plaza!
       { id: 'npc_step_1', skin: 2, x: 774, y: 560, dir: 'down',  speed: 0, waypoints: [{ x: 774, y: 560 }], pauseTime: 5 },
       { id: 'npc_step_2', skin: 5, x: 790, y: 556, dir: 'down',  speed: 0, waypoints: [{ x: 790, y: 556 }], pauseTime: 5 },
@@ -601,15 +601,15 @@
       { id: 'npc_step_6', skin: 3, x: 834, y: 576, dir: 'down',  speed: 24, waypoints: [{ x: 834, y: 576 }, { x: 856, y: 590 }, { x: 818, y: 594 }], pauseTime: 2.6 },
       { id: 'npc_step_7', skin: 4, x: 850, y: 562, dir: 'left',  speed: 0, waypoints: [{ x: 850, y: 562 }], pauseTime: 5 },
       // +10 Hikers & Park Strollers Walking Namsan Park Trails, Library & Stairs!
-      { id: 'npc_trail_1',  skin: 4, x: 246, y: 702, dir: 'up',    speed: 32, waypoints: [{ x: 246, y: 702 }, { x: 274, y: 644 }, { x: 292, y: 602 }, { x: 330, y: 564 }, { x: 346, y: 468 }], pauseTime: 1.4 },
-      { id: 'npc_trail_2',  skin: 1, x: 288, y: 604, dir: 'right', speed: 28, waypoints: [{ x: 288, y: 604 }, { x: 348, y: 618 }, { x: 432, y: 624 }, { x: 496, y: 638 }], pauseTime: 1.8 },
-      { id: 'npc_trail_3',  skin: 5, x: 356, y: 622, dir: 'down',  speed: 26, waypoints: [{ x: 356, y: 622 }, { x: 356, y: 692 }, { x: 332, y: 712 }, { x: 356, y: 622 }], pauseTime: 1.6 },
-      { id: 'npc_trail_4',  skin: 2, x: 332, y: 554, dir: 'up',    speed: 30, waypoints: [{ x: 332, y: 554 }, { x: 346, y: 466 }, { x: 386, y: 462 }, { x: 346, y: 466 }], pauseTime: 1.5 },
-      { id: 'npc_trail_5',  skin: 7, x: 422, y: 622, dir: 'down',  speed: 0,  waypoints: [{ x: 422, y: 622 }], pauseTime: 4.0 },
-      { id: 'npc_trail_6',  skin: 3, x: 386, y: 462, dir: 'right', speed: 28, waypoints: [{ x: 386, y: 462 }, { x: 418, y: 472 }, { x: 352, y: 462 }], pauseTime: 1.8 },
-      { id: 'npc_trail_7',  skin: 8, x: 282, y: 658, dir: 'right', speed: 26, waypoints: [{ x: 282, y: 658 }, { x: 292, y: 604 }, { x: 342, y: 616 }, { x: 274, y: 658 }], pauseTime: 2.0 },
+      { id: 'npc_trail_1',  skin: 4, x: 224, y: 702, dir: 'up',    speed: 32, waypoints: [{ x: 224, y: 702 }, { x: 234, y: 678 }, { x: 234, y: 632 }, { x: 234, y: 678 }], pauseTime: 1.4 },
+      { id: 'npc_trail_2',  skin: 1, x: 282, y: 604, dir: 'right', speed: 28, waypoints: [{ x: 282, y: 604 }, { x: 270, y: 558 }, { x: 282, y: 604 }], pauseTime: 1.8 },
+      { id: 'npc_trail_3',  skin: 5, x: 214, y: 702, dir: 'down',  speed: 26, waypoints: [{ x: 214, y: 702 }, { x: 256, y: 696 }, { x: 224, y: 708 }], pauseTime: 1.6 },
+      { id: 'npc_trail_4',  skin: 2, x: 268, y: 554, dir: 'up',    speed: 30, waypoints: [{ x: 268, y: 554 }, { x: 294, y: 486 }, { x: 344, y: 422 }, { x: 294, y: 486 }], pauseTime: 1.5 },
+      { id: 'npc_trail_5',  skin: 7, x: 404, y: 572, dir: 'down',  speed: 0,  waypoints: [{ x: 404, y: 572 }], pauseTime: 4.0 },
+      { id: 'npc_trail_6',  skin: 3, x: 356, y: 426, dir: 'right', speed: 28, waypoints: [{ x: 356, y: 426 }, { x: 416, y: 468 }, { x: 348, y: 422 }], pauseTime: 1.8 },
+      { id: 'npc_trail_7',  skin: 8, x: 220, y: 660, dir: 'right', speed: 26, waypoints: [{ x: 220, y: 660 }, { x: 220, y: 632 }, { x: 220, y: 660 }], pauseTime: 2.0 },
       { id: 'npc_trail_8',  skin: 4, x: 616, y: 626, dir: 'up', speed: 30, waypoints: [{ x: 616, y: 626 }, { x: 664, y: 560 }, { x: 604, y: 634 }, { x: 558, y: 586 }], pauseTime: 1.4 },
-      { id: 'npc_trail_9',  skin: 5, x: 652, y: 576, dir: 'down', speed: 28, waypoints: [{ x: 652, y: 576 }, { x: 608, y: 634 }, { x: 568, y: 596 }, { x: 662, y: 558 }], pauseTime: 1.5 },
+      { id: 'npc_trail_9',  skin: 5, x: 652, y: 576, dir: 'down', speed: 28, waypoints: [{ x: 652, y: 576 }, { x: 608, y: 634 }, { x: 628, y: 590 }, { x: 662, y: 558 }], pauseTime: 1.5 },
       { id: 'npc_trail_10', skin: 1, x: 904, y: 694, dir: 'up', speed: 33, waypoints: [{ x: 904, y: 694 }, { x: 852, y: 594 }, { x: 882, y: 650 }], pauseTime: 1.4 }
     ],
 

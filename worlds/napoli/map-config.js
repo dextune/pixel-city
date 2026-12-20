@@ -190,7 +190,7 @@
     {
       id: 'autostrada_promenade',
       name: 'Autostrada Seafront Promenade',
-      polygon: [[770, 548], [985, 548], [985, 574], [770, 574]]
+      polygon: [[760, 548], [985, 548], [985, 574], [760, 574]]
     }
   ];
 

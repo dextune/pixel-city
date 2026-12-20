@@ -159,7 +159,8 @@ def main() -> int:
                 install_deterministic_stepper(page, fps=MP4_FPS, warmup_frames=WARMUP_FRAMES)
 
                 if want_png and not want_gif and not want_mp4 and not want_short:
-                    out_png.write_bytes(step_and_capture_png(page, steps=1, fps=MP4_FPS))
+                    # Capture official PNG at consistent t = 5.0s (3s warmup + 60 frames at 30fps).
+                    out_png.write_bytes(step_and_capture_png(page, steps=60, fps=MP4_FPS))
                     print(f"Saved PNG: {out_png} ({out_png.stat().st_size:,} bytes)")
 
                 if want_gif:
@@ -167,9 +168,10 @@ def main() -> int:
                         tmp_dir = Path(tmp)
                         print(f"Capturing {GIF_FRAMES} deterministic {GIF_FPS}fps frames for GIF...", flush=True)
                         for i in range(GIF_FRAMES):
-                            png_bytes = step_and_capture_png(page, steps=1, fps=GIF_FPS)
+                            # 5 substeps at 60fps = exact 1/12s per frame while staying below Game.loop's 0.05s dt clamp.
+                            png_bytes = step_and_capture_png(page, steps=5, fps=60)
                             (tmp_dir / f"frame_{i:04d}.png").write_bytes(png_bytes)
-                            if want_png and i == 30:
+                            if want_png and i == 23:
                                 out_png.write_bytes(png_bytes)
                         encode_gif(tmp_dir, out_gif)
                         print(f"Saved GIF: {out_gif} ({out_gif.stat().st_size:,} bytes)")
@@ -178,6 +180,9 @@ def main() -> int:
                             want_png = False
 
                 if want_mp4 or want_short:
+                    if want_gif:
+                        # Reset loop state so MP4/Shorts always start cleanly at t = 3.0s, not t = 23.0s.
+                        install_deterministic_stepper(page, fps=MP4_FPS, warmup_frames=WARMUP_FRAMES)
                     targets = []
                     if want_mp4:
                         targets.append("25s 720p MP4")
@@ -198,7 +203,7 @@ def main() -> int:
                             png_bytes = step_and_capture_png(page, steps=1, fps=MP4_FPS)
                             for _, _, proc, _ in encoders:
                                 proc.stdin.write(png_bytes)
-                            if want_png and i == 60:
+                            if want_png and i == 59:
                                 out_png.write_bytes(png_bytes)
                                 want_png = False
                             if (i + 1) % 150 == 0:

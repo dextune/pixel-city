@@ -118,6 +118,10 @@ def open_city_page(
         "response",
         lambda res: failed_requests.append(f"HTTP {res.status}: {res.url}") if res.status >= 400 else None,
     )
+    page.on(
+        "requestfailed",
+        lambda req: failed_requests.append(f"REQUESTFAILED: {req.url} ({req.failure})"),
+    )
 
     qs = f"city={city_slug}" + (f"&{extra_query}" if extra_query else "")
     page.goto(f"{base_url}/?{qs}", wait_until="domcontentloaded")

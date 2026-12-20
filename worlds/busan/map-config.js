@@ -379,13 +379,13 @@
 
       // --- Jagalchi Market Shoppers & Vendors (14 NPCs, strictly clear of green shop & tiled roof) ---
       { id: 'npc_jag_1',  skin: 11, x: 612, y: 604, dir: 'up',    speed: 0,  pauseTime: 4.5, waypoints: [{ x: 612, y: 604 }] },
-      { id: 'npc_jag_2',  skin: 12, x: 642, y: 604, dir: 'right', speed: 28, pauseTime: 2.0, waypoints: [{ x: 642, y: 604 }, { x: 712, y: 618 }, { x: 678, y: 648 }] },
+      { id: 'npc_jag_2',  skin: 12, x: 676, y: 604, dir: 'right', speed: 28, pauseTime: 2.0, waypoints: [{ x: 676, y: 604 }, { x: 712, y: 618 }, { x: 678, y: 648 }] },
       { id: 'npc_jag_3',  skin: 13, x: 676, y: 612, dir: 'up',    speed: 0,  pauseTime: 4.0, waypoints: [{ x: 676, y: 612 }] },
       { id: 'npc_jag_4',  skin: 14, x: 696, y: 614, dir: 'left',  speed: 28, pauseTime: 2.3, waypoints: [{ x: 696, y: 614 }, { x: 676, y: 626 }, { x: 734, y: 628 }] },
       { id: 'npc_jag_5',  skin: 9,  x: 728, y: 612, dir: 'up',    speed: 0,  pauseTime: 4.0, waypoints: [{ x: 728, y: 612 }] },
       { id: 'npc_jag_6',  skin: 10, x: 760, y: 614, dir: 'right', speed: 30, pauseTime: 1.9, waypoints: [{ x: 760, y: 614 }, { x: 838, y: 616 }, { x: 786, y: 632 }] },
       { id: 'npc_jag_7',  skin: 11, x: 784, y: 620, dir: 'left',  speed: 26, pauseTime: 2.5, waypoints: [{ x: 784, y: 620 }, { x: 716, y: 640 }, { x: 774, y: 644 }] },
-      { id: 'npc_jag_8',  skin: 12, x: 676, y: 650, dir: 'right', speed: 28, pauseTime: 2.1, waypoints: [{ x: 676, y: 650 }, { x: 732, y: 642 }, { x: 678, y: 676 }] },
+      { id: 'npc_jag_8',  skin: 12, x: 676, y: 650, dir: 'right', speed: 28, pauseTime: 2.1, waypoints: [{ x: 676, y: 650 }, { x: 732, y: 642 }, { x: 678, y: 658 }] },
       { id: 'npc_jag_9',  skin: 13, x: 676, y: 636, dir: 'left',  speed: 26, pauseTime: 2.4, waypoints: [{ x: 676, y: 636 }, { x: 676, y: 662 }, { x: 728, y: 644 }] },
       { id: 'npc_jag_10', skin: 14, x: 718, y: 644, dir: 'right', speed: 26, pauseTime: 2.2, waypoints: [{ x: 718, y: 644 }, { x: 776, y: 644 }, { x: 732, y: 636 }] },
       { id: 'npc_jag_11', skin: 9,  x: 738, y: 638, dir: 'left',  speed: 24, pauseTime: 2.6, waypoints: [{ x: 738, y: 638 }, { x: 682, y: 644 }, { x: 776, y: 640 }] },

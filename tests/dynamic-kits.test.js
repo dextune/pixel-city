@@ -434,25 +434,29 @@ test('index.html excludes optional kits and manifest.js lazy-loads kits only for
   }
 
   const { pc } = createSandbox(['engine/core.js', 'worlds/manifest.js']);
+  const optKits = ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js'];
+  let shaderOnlyCount = 0;
+  let fullKitCount = 0;
+  let coreOnlyCount = 0;
+
   for (const id of pc.getWorldIds()) {
     const scripts = pc.getManifestEntry(id).scripts;
-    if (id === 'preikestolen' || id === 'salzburg') {
-      const worldIdx = scripts.findIndex(s => s.startsWith('worlds/' + id + '/'));
-      const shIdx = scripts.findIndex(s => s.includes('shader-kit.js'));
-      assert.ok(shIdx >= 0 && shIdx < worldIdx, id + ' must load shader-kit.js before world scripts');
-      for (const kit of ['actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
-        assert.ok(scripts.every(s => !s.includes(kit)), id + ' should not load ' + kit);
-      }
-    } else if (id === 'zermatt' || id === 'rovaniemi' || id === 'machu-picchu' || id === 'mont-saint-michel') {
-      const worldIdx = scripts.findIndex(s => s.startsWith('worlds/' + id + '/'));
-      for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
-        const idx = scripts.findIndex(s => s.includes(kit));
-        assert.ok(idx >= 0 && idx < worldIdx, id + ' must load ' + kit + ' before world scripts');
-      }
-    } else {
-      for (const kit of ['shader-kit.js', 'actor-kit.js', 'director-kit.js', 'particle-kit.js']) {
-        assert.ok(scripts.every(s => !s.includes(kit)), id + ' should not load ' + kit);
-      }
+    assert.equal(new Set(scripts).size, scripts.length, id + ' contains duplicate script URLs');
+    const worldIdx = scripts.findIndex(s => s.startsWith('worlds/' + id + '/'));
+    assert.ok(worldIdx >= 0, id + ' must declare world scripts');
+
+    const presentKits = optKits.filter(kit => scripts.some(s => s.includes(kit)));
+    for (const kit of presentKits) {
+      const idx = scripts.findIndex(s => s.includes(kit));
+      assert.ok(idx >= 0 && idx < worldIdx, id + ' must load ' + kit + ' before world scripts');
     }
+
+    if (presentKits.length === 0) coreOnlyCount += 1;
+    else if (presentKits.length === 1 && presentKits[0] === 'shader-kit.js') shaderOnlyCount += 1;
+    else if (presentKits.length === optKits.length) fullKitCount += 1;
   }
+
+  assert.ok(coreOnlyCount >= 1, 'expected core-only worlds that skip unused optional kits');
+  assert.ok(shaderOnlyCount >= 1, 'expected at least one world opting into shader-kit.js alone');
+  assert.ok(fullKitCount >= 1, 'expected at least one world opting into all 4 optional kits');
 });

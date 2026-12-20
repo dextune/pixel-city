@@ -134,7 +134,7 @@
         polygon: [
           [730, 716], [730, 696], [818, 658], [886, 628], [946, 598],
           [1006, 564], [1050, 534], [1082, 498], [1144, 476], [1192, 468],
-          [1192, 550], [1052, 550], [1052, 608], [908, 608], [908, 652], [790, 716]
+          [1192, 550], [1052, 550], [1052, 600], [956, 636], [908, 654], [790, 716]
         ]
       },
       {
@@ -154,7 +154,7 @@
       { id: 'floral_roundabout',   label: 'Niagara Parks Flowerbed',     x: 1193, y: 545, w: 73,  h: 70  },
       { id: 'se_tree_canopy',      label: 'Hero Promenade Maple Tree',   x: 1054, y: 552, w: 124, h: 168 },
       { id: 'sw_fg_shrub',         label: 'Lower Promenade Shrub',       x: 660,  y: 668, w: 68,  h: 52  },
-      { id: 'south_bush_cluster',  label: 'Promenade Bush Cluster',      x: 910,  y: 610, w: 144, h: 110 },
+      { id: 'south_bush_cluster',  label: 'Promenade Bush Cluster',      x: 916,  y: 644, w: 138, h: 76  },
       { id: 'park_bench_west',     label: 'Promenade Bench',             x: 1020, y: 614, w: 55,  h: 30  },
       { id: 'park_bench_east',     label: 'Parkway Bench',               x: 1185, y: 630, w: 55,  h: 35  },
       { id: 'se_lawn_east',        label: 'Parkway Lawn & Trees',        x: 1180, y: 618, w: 100, h: 102 },

@@ -5,11 +5,14 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const vm = require('node:vm');
 
+const ROOT = join(__dirname, '..');
+function readRepo(rel) { return readFileSync(join(ROOT, rel), 'utf8'); }
+
 function load(id) {
-  const context = vm.createContext({ window: {} });
+  const context = vm.createContext({ window: {}, console });
   function run(src) {
     const file = src.split('?')[0];
-    vm.runInContext(readFileSync(join(__dirname, '..', file), 'utf8'), context, { filename: file });
+    vm.runInContext(readRepo(file), context, { filename: file });
   }
   ['engine/core.js', 'engine/world.js', 'engine/composer.js', 'worlds/manifest.js'].forEach(run);
   const pc = context.window.PixelCity;
@@ -18,59 +21,105 @@ function load(id) {
   return pc;
 }
 
-// Check connected paths, not just isolated walkable landmark coordinates.
-// The 2px grid is finer than the player's 8x6 foot box.
+// Check connected paths from spawn on a 2px grid (finer than the 8x6 foot box).
 function flood(cfg, collision) {
   const width = cfg.width / 2;
-  const seen = new Uint8Array(width * cfg.height / 2);
+  const height = cfg.height / 2;
+  const seen = new Uint8Array(width * height);
   const queue = [];
   function visit(x, y) {
-    const index = y / 2 * width + x / 2;
+    if (x < 0 || y < 0 || x >= cfg.width || y >= cfg.height) return;
+    const index = (y / 2) * width + (x / 2);
     if (seen[index] || !collision.isPointWalkable(x, y)) return;
     seen[index] = 1;
     queue.push(index);
   }
   visit(cfg.spawn.x & ~1, cfg.spawn.y & ~1);
   for (let head = 0; head < queue.length; head++) {
-    const x = 2 * (queue[head] % width), y = 2 * Math.floor(queue[head] / width);
+    const x = 2 * (queue[head] % width);
+    const y = 2 * Math.floor(queue[head] / width);
     visit(x + 2, y);
     visit(x - 2, y);
     visit(x, y + 2);
     visit(x, y - 2);
   }
-  return (x, y) => seen[Math.floor(y / 2) * width + Math.floor(x / 2)];
+  return (x, y) => {
+    const gx = Math.floor(x / 2);
+    const gy = Math.floor(y / 2);
+    if (gx < 0 || gy < 0 || gx >= width || gy >= height) return false;
+    return seen[gy * width + gx] === 1;
+  };
 }
 
-for (const id of ['mont-saint-michel', 'machu-picchu', 'rovaniemi', 'zermatt', 'salzburg', 'mexico-city', 'ibiza', 'berlin', 'ho-chi-minh', 'shanghai', 'new-york', 'kyoto', 'sydney', 'istanbul', 'rio', 'paris', 'london', 'cairo', 'singapore']) {
-  test(id + ' has connected stories and clear NPC paths', () => {
+const manifestContext = vm.createContext({ window: {}, console });
+vm.runInContext(readRepo('engine/core.js'), manifestContext, { filename: 'engine/core.js' });
+vm.runInContext(readRepo('worlds/manifest.js'), manifestContext, { filename: 'worlds/manifest.js' });
+const worldIds = manifestContext.window.PixelCity.Manifest.map(entry => entry.id);
+
+for (const id of worldIds) {
+  test(`${id} has connected stories, valid skins/colliders, and clear looping NPC paths`, () => {
     const pc = load(id);
     const cfg = pc.activeWorld.config;
     const col = pc.CollisionSystem;
-    assert.ok(col.isPointWalkable(cfg.spawn.x, cfg.spawn.y));
-    const connected = flood(cfg, col);
-    assert.ok(cfg.landmarks.length >= 6, 'expected at least 6 landmarks');
-    assert.equal(new Set(cfg.landmarks.map(lm => lm.id)).size, cfg.landmarks.length);
-    for (const lm of cfg.landmarks) {
-      assert.ok(connected(lm.x, lm.y) && col.isPointWalkable(lm.x, lm.y), lm.name);
-      assert.equal(lm.pages.length, 2);
+    assert.ok(cfg.spawn && col.isPointWalkable(cfg.spawn.x, cfg.spawn.y), `${id}: spawn must be walkable`);
+
+    for (const c of cfg.colliders || []) {
+      assert.ok(
+        Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.w) && Number.isFinite(c.h) && c.w > 0 && c.h > 0,
+        `${id}: invalid collider ${c.id || c.label || 'unnamed'}`
+      );
     }
+
+    const connected = flood(cfg, col);
+    assert.ok(Array.isArray(cfg.landmarks) && cfg.landmarks.length >= 6, `${id}: expected at least 6 landmarks`);
+    assert.equal(new Set(cfg.landmarks.map(lm => lm.id)).size, cfg.landmarks.length, `${id}: duplicate landmark id`);
+    for (const lm of cfg.landmarks) {
+      let reachable = connected(lm.x, lm.y) && col.isPointWalkable(lm.x, lm.y);
+      if (!reachable && lm.radius > 0) {
+        const radius = Math.max(4, lm.radius - 4);
+        for (let a = 0; a < 16 && !reachable; a++) {
+          const angle = (a / 16) * Math.PI * 2;
+          const px = lm.x + Math.cos(angle) * radius;
+          const py = lm.y + Math.sin(angle) * radius;
+          if (connected(px, py) && col.isPointWalkable(px, py)) reachable = true;
+        }
+      }
+      assert.equal(reachable, true, `${id}: unreachable landmark ${lm.id} (${lm.x},${lm.y})`);
+      assert.ok(Array.isArray(lm.pages) && lm.pages.length === 2, `${id}: landmark ${lm.id} must have 2 pages`);
+      for (const page of lm.pages) {
+        assert.ok(typeof page === 'string' && page.trim().length > 0, `${id}: empty page in ${lm.id}`);
+      }
+    }
+
+    const maxSkin = 9 + (Array.isArray(cfg.extraSkins) ? cfg.extraSkins.length : 0);
     const blocked = [];
-    for (const npc of cfg.npcSpawns) {
-      let prev = npc;
-      for (const pt of [npc, ...npc.waypoints]) {
-        const dx = pt.x - prev.x, dy = pt.y - prev.y;
+    for (const npc of cfg.npcSpawns || []) {
+      assert.ok(
+        Number.isInteger(npc.skin) && npc.skin >= 0 && npc.skin < maxSkin,
+        `${id}: NPC ${npc.id} skin ${npc.skin} out of bounds [0..${maxSkin - 1}]`
+      );
+      assert.ok(col.isPointWalkable(npc.x, npc.y), `${id}: NPC ${npc.id} spawns outside walkable area (${npc.x},${npc.y})`);
+
+      const wps = Array.isArray(npc.waypoints) ? npc.waypoints : [];
+      if (wps.length < 2 || (typeof npc.speed === 'number' && npc.speed <= 0)) continue;
+      // Include wrap-around return segment from last waypoint back to first waypoint.
+      const loop = [npc, ...wps, wps[0]];
+      for (let seg = 0; seg < loop.length - 1; seg++) {
+        const a = loop[seg];
+        const b = loop[seg + 1];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
         const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy)));
         for (let i = 0; i <= steps; i++) {
-          const x = Math.round(prev.x + dx * i / steps);
-          const y = Math.round(prev.y + dy * i / steps);
+          const x = Math.round(a.x + (dx * i) / steps);
+          const y = Math.round(a.y + (dy * i) / steps);
           if (!col.isPointWalkable(x, y)) {
-            blocked.push([npc.id, x, y]);
+            blocked.push([npc.id, seg, x, y]);
             break;
           }
         }
-        prev = pt;
       }
     }
-    assert.deepEqual(blocked, []);
+    assert.deepEqual(blocked, [], `${id}: blocked NPC patrol segments`);
   });
 }

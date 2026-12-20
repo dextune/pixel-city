@@ -36,6 +36,21 @@ for (const id of worldIds) {
     assert.equal(cfg.width, 1280);
     assert.equal(cfg.height, 720);
     assert.ok(cfg.spawn && col.isPointWalkable(cfg.spawn.x, cfg.spawn.y), 'spawn must be walkable');
+
+    if (cfg.perspective) {
+      const p = cfg.perspective;
+      assert.ok(Number.isFinite(p.minY) && Number.isFinite(p.maxY) && p.maxY > p.minY, 'invalid perspective Y bounds');
+      assert.ok(Number.isFinite(p.minScale) && p.minScale > 0, 'invalid perspective minScale');
+      assert.ok(Number.isFinite(p.maxScale) && p.maxScale > 0, 'invalid perspective maxScale');
+    }
+
+    for (const c of cfg.colliders || []) {
+      assert.ok(
+        Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.w) && Number.isFinite(c.h) && c.w > 0 && c.h > 0,
+        `invalid collider ${c.id || c.label || 'unnamed'}`
+      );
+    }
+
     assert.ok(Array.isArray(cfg.landmarks) && cfg.landmarks.length >= 6, 'expected at least 6 landmarks');
     assert.equal(new Set(cfg.landmarks.map(landmark => landmark.id)).size, cfg.landmarks.length);
     for (const landmark of cfg.landmarks) {
@@ -51,11 +66,21 @@ for (const id of worldIds) {
         }
       }
       assert.equal(reachable, true, `unreachable landmark ${landmark.id}`);
+      assert.ok(Array.isArray(landmark.pages) && landmark.pages.length === 2, `landmark ${landmark.id} must have 2 pages`);
+      for (const page of landmark.pages) {
+        assert.ok(typeof page === 'string' && page.trim().length > 0, `empty page in ${landmark.id}`);
+      }
     }
+
+    const maxSkin = 9 + (Array.isArray(cfg.extraSkins) ? cfg.extraSkins.length : 0);
     assert.ok(Array.isArray(cfg.npcSpawns) && cfg.npcSpawns.length > 0, 'expected NPC spawns');
     for (const npc of cfg.npcSpawns) {
       assert.ok(Number.isFinite(npc.x) && Number.isFinite(npc.y), `invalid NPC coordinates ${npc.id}`);
       assert.ok(npc.x >= 0 && npc.x <= cfg.width && npc.y >= 0 && npc.y <= cfg.height, `NPC outside map ${npc.id}`);
+      assert.ok(
+        Number.isInteger(npc.skin) && npc.skin >= 0 && npc.skin < maxSkin,
+        `NPC ${npc.id} skin ${npc.skin} out of bounds [0..${maxSkin - 1}]`
+      );
       for (const collider of cfg.colliders || []) {
         assert.equal(
           mu.aabbOverlap(npc.x - 4, npc.y - 3, 8, 6, collider.x, collider.y, collider.w, collider.h),
