@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageOps
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 from _city_runner import (
     REPO_ROOT,
@@ -247,6 +247,7 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
             try:
                 # 1. Inspect target city + geometry/contract checks + visual captures
                 page, page_errors, failed_reqs = open_city_page(browser, server.base_url, city_slug)
+                initial_metrics = page.evaluate("() => ({ ...window.__pixelCityMetrics })")
 
                 geo = page.evaluate(
                     """(slug) => {
@@ -350,6 +351,7 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                 delta_0_3 = compute_mean_diff(png_t0, png_t3)
                 delta_3_6 = compute_mean_diff(png_t3, png_t6)
                 report["motion_delta"] = {"t0_to_t3": round(delta_0_3, 4), "t3_to_t6": round(delta_3_6, 4)}
+                report["resource_metrics_initial"] = initial_metrics
                 if delta_0_3 < 0.02 and delta_3_6 < 0.02:
                     warnings.append(
                         f"Scene appears static between t=0s, t=3s, t=6s (mean diff {delta_0_3:.4f}, {delta_3_6:.4f})."
@@ -364,16 +366,19 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                 other_ids = [cid for cid in manifest_ids if cid != city_slug]
                 if run_switch_test and other_ids:
                     sw_page, sw_errors, sw_failed = open_city_page(browser, server.base_url, other_ids[0])
-                    sequence = [city_slug, other_ids[0], city_slug, other_ids[0], city_slug]
+                    switch_initial_metrics = sw_page.evaluate("() => ({ ...window.__pixelCityMetrics })")
+                    sw_page.evaluate("() => { window.__pixelCityShared = { backdrop: PixelCity.MapBackdrop.canvas, buffer: PixelCity.Renderer.bufferCanvas }; }")
+                    sequence = [city_slug] + other_ids + list(reversed(other_ids)) + [city_slug]
                     for target in sequence:
                         sw_page.select_option("#hud-city-select", target)
                         sw_page.wait_for_function(
                             f"() => window.PixelCity.activeWorld && window.PixelCity.activeWorld.id === '{target}'",
                             timeout=15000,
                         )
-                        time.sleep(0.35)
-                    # Rapid toggle stress test
-                    for target in [other_ids[0], city_slug, other_ids[0], city_slug]:
+                        time.sleep(0.12)
+                    # Rapid toggle stress test across the two most recently loaded packs.
+                    rapid = [other_ids[0], city_slug, other_ids[-1], city_slug, other_ids[0], city_slug]
+                    for target in rapid:
                         sw_page.select_option("#hud-city-select", target)
                         time.sleep(0.08)
                     sw_page.wait_for_function(
@@ -382,9 +387,25 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                         arg=city_slug,
                         timeout=15000,
                     )
+                    final_metrics = sw_page.evaluate("() => ({ ...window.__pixelCityMetrics })")
+                    metric_delta = {
+                        key: final_metrics.get(key, 0) - switch_initial_metrics.get(key, 0)
+                        for key in ('canvasCreates', 'listenerAdds', 'listenerRemoves')
+                    }
+                    report["resource_metrics_final"] = final_metrics
+                    report["resource_metrics_delta"] = metric_delta
+                    shared_stable = sw_page.evaluate("() => PixelCity.MapBackdrop.canvas === window.__pixelCityShared.backdrop && PixelCity.Renderer.bufferCanvas === window.__pixelCityShared.buffer")
+                    report["shared_canvas_identity_stable"] = shared_stable
+                    if not shared_stable:
+                        errors.append("Shared MapBackdrop or Renderer canvas identity changed during world switching.")
+                    if metric_delta["listenerAdds"] > metric_delta["listenerRemoves"]:
+                        errors.append(
+                            "Listener count increased during full world switch sequence "
+                            f"({metric_delta['listenerAdds']} adds vs {metric_delta['listenerRemoves']} removes)."
+                        )
                     errors.extend(sw_errors)
                     errors.extend(sw_failed)
-                    report["switch_regression"] = f"Tested {len(sequence) + 4} switches with {other_ids[0]}"
+                    report["switch_regression"] = f"Tested {len(sequence) + len(rapid)} switches across {len(manifest_ids)} manifest worlds"
                     sw_page.close()
             finally:
                 browser.close()
@@ -398,6 +419,9 @@ def main() -> int:
     parser.add_argument("--out", help="Output directory for QA snapshots (defaults to system temp dir)")
     parser.add_argument("--skip-switch", action="store_true", help="Skip multi-city switch regression test")
     parser.add_argument("--ref", help="Optional path to a visual reference image for Stage 0 grid & quantitative QA")
+    parser.add_argument("--min-layout-sim", type=float, help="Fail when reference layout similarity is below this percentage")
+    parser.add_argument("--max-mae", type=float, help="Fail when reference mean absolute error exceeds this value")
+    parser.add_argument("--static-only", action="store_true", help="Run syntax and static hygiene checks without launching a browser")
     parser.add_argument(
         "--prep-only",
         action="store_true",
@@ -441,13 +465,28 @@ def main() -> int:
     hygiene_errors, all_warnings = run_static_hygiene_audit(city_slug)
     all_errors.extend(hygiene_errors)
 
-    if not all_errors:
-        b_errors, b_warnings, report = run_browser_qa(city_slug, out_dir, not args.skip_switch)
-        all_errors.extend(b_errors)
-        all_warnings.extend(b_warnings)
+    browser_qa_blocked = False
+    if not all_errors and not args.static_only:
+        try:
+            b_errors, b_warnings, report = run_browser_qa(city_slug, out_dir, not args.skip_switch)
+            all_errors.extend(b_errors)
+            all_warnings.extend(b_warnings)
+        except (RuntimeError, PlaywrightError) as exc:
+            browser_qa_blocked = True
+            report = {"browser_qa_status": "blocked", "browser_qa_error": str(exc)}
+            all_warnings.append(f"BROWSER_QA_BLOCKED: {exc}")
         full_png_path = out_dir / "full.png"
         if ref_img is not None and full_png_path.is_file():
             report["ref_metrics"] = generate_reference_comparison(ref_img, full_png_path.read_bytes(), out_dir)
+            ref_metrics = report["ref_metrics"]
+            if args.min_layout_sim is not None and ref_metrics["layout_sim"] < args.min_layout_sim:
+                all_errors.append(
+                    f"Reference layout similarity {ref_metrics['layout_sim']}% is below --min-layout-sim {args.min_layout_sim}%"
+                )
+            if args.max_mae is not None and ref_metrics["mae"] > args.max_mae:
+                all_errors.append(
+                    f"Reference MAE {ref_metrics['mae']} exceeds --max-mae {args.max_mae}"
+                )
     else:
         report = {}
 
@@ -469,13 +508,20 @@ def main() -> int:
         )
     if "switch_regression" in report:
         print(f"Switch Regression: {report['switch_regression']}")
+    if "resource_metrics_delta" in report:
+        print(f"Resource Metrics Delta: {report['resource_metrics_delta']}")
+    if report.get("browser_qa_status") == "blocked":
+        print("Browser QA: BLOCKED (browser executable unavailable)")
+    elif args.static_only:
+        print("Browser QA: SKIPPED (--static-only)")
 
-    print(f"Visual QA Artifacts: {out_dir}")
-    print("  - full.png, quad_nw.png, quad_ne.png, quad_sw.png, quad_se.png")
-    print("  - motion_t0.png, motion_t3.png, motion_t6.png")
-    if ref_img is not None:
-        print("  - ref_1280x720.png, ref_grid.png, compare_ref_vs_render.png, diff_heatmap.png")
-        print("  - quad_ref_nw.png, quad_ref_ne.png, quad_ref_sw.png, quad_ref_se.png")
+    if not args.static_only and (out_dir / "full.png").is_file():
+        print(f"Visual QA Artifacts: {out_dir}")
+        print("  - full.png, quad_nw.png, quad_ne.png, quad_sw.png, quad_se.png")
+        print("  - motion_t0.png, motion_t3.png, motion_t6.png")
+        if ref_img is not None:
+            print("  - ref_1280x720.png, ref_grid.png, compare_ref_vs_render.png, diff_heatmap.png")
+            print("  - quad_ref_nw.png, quad_ref_ne.png, quad_ref_sw.png, quad_ref_se.png")
 
     if all_warnings:
         print(f"\nWARNINGS ({len(all_warnings)}):")
@@ -487,13 +533,19 @@ def main() -> int:
         for e in all_errors:
             print(f"  [FAIL] {e}")
         return 1
+    if browser_qa_blocked:
+        print("\nBROWSER QA BLOCKED — static checks completed, browser checks remain unresolved.")
+        return 2
 
-    print(
-        "\nRUNTIME & GEOMETRY CHECKS PASSED — ART NOT YET APPROVED:\n"
-        "  Agent MUST now visually inspect full.png, quad_nw/ne/sw/se.png, and motion_t0/t3/t6.png\n"
-        "  and run the Ultra-Strict Adversarial Visual Review Loop until 0 physical, perspective,\n"
-        "  seam, or 16-bit craft defects remain."
-    )
+    if args.static_only:
+        print("\nSTATIC SYNTAX & HYGIENE CHECKS PASSED — browser and visual checks were skipped.")
+    else:
+        print(
+            "\nRUNTIME & GEOMETRY CHECKS PASSED — ART NOT YET APPROVED:\n"
+            "  Agent MUST now visually inspect full.png, quad_nw/ne/sw/se.png, and motion_t0/t3/t6.png\n"
+            "  and run the Ultra-Strict Adversarial Visual Review Loop until 0 physical, perspective,\n"
+            "  seam, or 16-bit craft defects remain."
+        )
     return 0
 
 

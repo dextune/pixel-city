@@ -50,6 +50,7 @@ PixelCity.registerWorld('<city_slug>', {
 | Field | Format & Description |
 | :--- | :--- |
 | `regions` | Spatial exclusion regions auto-registered into `RegionMask`: `[{ tag: 'water'\|'road'\|'plaza'\|'building', polygon: [[x,y], ...] }]` or `{ tag, rect: [x, y, w, h] }`. Automatically respected by `FoliageKit.scatterCluster` and `TerrainKit.scatterGroundDetails`. |
+| `regionMaskMode` | Optional `'compiled'` mode builds a pixel-center bitset for high-volume scatter and QA queries. The source polygon list remains authoritative and the compiled table is disposed on world switches. |
 | `effects` | Declarative Zero-GC effects config compiled once via `EffectsKit.prepare(cfg.effects)` (`trafficLanes`, `pathVehicles`, `crowdStreams`, `watercraft`, `flickerLights`, `beacons`, `mediaFacades`, `fireworks`, `wordFireworks`, `plane`, `driftingSprites`, `weather`). Avoid duplicating legacy top-level keys outside `effects`. |
 | `perspective` | Optional vertical depth scaling: `{ minY: 320, maxY: 700, minScale: 0.78, maxScale: 1.08 }`. Defaults to `1.0` when omitted. |
 | `extraSkins` | Array of city-specific NPC skin palettes extending the 9 shared skins (`0..8`). Packed into a single `SpriteAtlas.extraSheet` and referenced from index `9`. |
@@ -69,6 +70,7 @@ const MAP_CONFIG = {
   palette: { outline: '#16110e', lampGlow: '#ffe08f', /* city mood tokens */ },
   spawn: { x: 640, y: 520, dir: 'down' },
   perspective: { minY: 340, maxY: 700, minScale: 0.80, maxScale: 1.06 },
+  regionMaskMode: 'compiled',
   regions: [
     { tag: 'water', polygon: [[0, 220], [1280, 220], [1280, 310], [0, 310]] },
     { tag: 'plaza', rect: [420, 400, 440, 200] }

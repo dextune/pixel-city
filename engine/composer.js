@@ -21,10 +21,16 @@
   const RegionMask = {
     create() {
       const _regions = [];
+      let _compiled = null;
+
+      function invalidate() {
+        _compiled = null;
+      }
 
       return {
         clear() {
           _regions.length = 0;
+          invalidate();
           return this;
         },
 
@@ -51,6 +57,7 @@
             maxX: maxX,
             maxY: maxY
           });
+          invalidate();
           return this;
         },
 
@@ -68,6 +75,7 @@
             maxX: x + w,
             maxY: y + h
           });
+          invalidate();
           return this;
         },
 
@@ -101,6 +109,84 @@
             }
           }
           return false;
+        },
+
+        // Compile an optional pixel-center lookup table for high-volume
+        // scatter and QA queries. The polygon list remains the source of truth.
+        compile(width, height, tagRegistry) {
+          const w = Math.max(0, width | 0);
+          const h = Math.max(0, height | 0);
+          const tags = Array.isArray(tagRegistry) ? tagRegistry.slice() : [];
+          const tagIndex = Object.create(null);
+          for (let i = 0; i < tags.length; i++) {
+            if (typeof tags[i] === 'string' && tagIndex[tags[i]] === undefined) {
+              tagIndex[tags[i]] = i;
+            }
+          }
+          for (let i = 0; i < _regions.length; i++) {
+            const tag = _regions[i].tag;
+            if (tagIndex[tag] === undefined) {
+              tagIndex[tag] = tags.length;
+              tags.push(tag);
+            }
+          }
+          const wordCount = Math.max(1, Math.ceil(tags.length / 32));
+          const data = new Uint32Array(Math.max(0, w * h * wordCount));
+          for (let ri = 0; ri < _regions.length; ri++) {
+            const region = _regions[ri];
+            const tagNo = tagIndex[region.tag];
+            if (tagNo === undefined) continue;
+            const word = tagNo >>> 5;
+            const bit = 1 << (tagNo & 31);
+            const x0 = Math.max(0, Math.floor(region.minX));
+            const x1 = Math.min(w, Math.ceil(region.maxX));
+            const y0 = Math.max(0, Math.floor(region.minY));
+            const y1 = Math.min(h, Math.ceil(region.maxY));
+            for (let y = y0; y < y1; y++) {
+              for (let x = x0; x < x1; x++) {
+                if (region.type !== 'rect' && !_hitRegion(region, x + 0.5, y + 0.5)) continue;
+                const base = (y * w + x) * wordCount;
+                data[base + word] |= bit;
+              }
+            }
+          }
+          _compiled = { width: w, height: h, tags: tags, tagIndex: tagIndex, wordCount: wordCount, data: data };
+          return this;
+        },
+
+        compiledIsBlocked(x, y, tags) {
+          if (!_compiled) return this.isBlocked(x, y, tags);
+          const ix = Math.floor(x);
+          const iy = Math.floor(y);
+          if (ix < 0 || iy < 0 || ix >= _compiled.width || iy >= _compiled.height) return false;
+          const base = (iy * _compiled.width + ix) * _compiled.wordCount;
+          if (!tags) {
+            for (let i = 0; i < _compiled.wordCount; i++) {
+              if (_compiled.data[base + i] !== 0) return true;
+            }
+            return false;
+          }
+          if (typeof tags === 'string') {
+            const tagNo = _compiled.tagIndex[tags];
+            return tagNo !== undefined && (_compiled.data[base + (tagNo >>> 5)] & (1 << (tagNo & 31))) !== 0;
+          }
+          if (Array.isArray(tags)) {
+            for (let i = 0; i < tags.length; i++) {
+              const tagNo = _compiled.tagIndex[tags[i]];
+              if (tagNo !== undefined && (_compiled.data[base + (tagNo >>> 5)] & (1 << (tagNo & 31))) !== 0) return true;
+            }
+          }
+          return false;
+        },
+
+        getCompiled() {
+          return _compiled;
+        },
+
+        dispose() {
+          _regions.length = 0;
+          invalidate();
+          return this;
         },
 
         getRegions() {
@@ -179,7 +265,8 @@
         TerrainKit: PixelCity.TerrainKit || null,
         ArchKit: PixelCity.ArchKit || null,
         FoliageKit: PixelCity.FoliageKit || null,
-        ShaderKit: PixelCity.ShaderKit || null
+        ShaderKit: PixelCity.ShaderKit || null,
+        RasterKit: PixelCity.RasterKit || null
       };
 
       const steps = [];
@@ -225,6 +312,10 @@
 
       for (let i = 0; i < setups.length; i++) {
         setups[i](composer, cfg, kits);
+      }
+
+      if (cfg.regionMaskMode === 'compiled') {
+        mask.compile(cfg.width || 1280, cfg.height || 720, cfg.regionMaskTags);
       }
 
       const maxPass = (opts && typeof opts.maxPass === 'number' && opts.maxPass > 0)

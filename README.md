@@ -30,6 +30,8 @@
 
 **Pixel City** renders 1280 × 720 living pixel-art panoramas procedurally on HTML5 Canvas—no image assets, frameworks, or build steps required. Explore each scene, follow animated vehicles and wildlife, and stop at landmarks to read their stories.
 
+The engine now includes deterministic integer raster primitives, an endian-safe RGBA raster buffer, optional compiled `RegionMask` lookups, and explicit prepared-effect disposal during world switches. These paths are covered by the Node test suite and remain compatible with the existing standard and split world packs.
+
 ## Featured Cities
 
 Each recent city includes 12–14 two-page stories and a 9:16 vertical Shorts MP4:
@@ -298,6 +300,7 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 
 ```bash
 node --test tests/*.test.js
+python tools/qa-city.py seoul --static-only                 # Syntax and static hygiene without Chromium
 python3 -m pip install pillow playwright
 python3 -m playwright install chromium
 python3 tools/qa-city.py paris

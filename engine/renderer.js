@@ -341,6 +341,13 @@
       if (PixelCity.activeWorld && typeof PixelCity.activeWorld.disposeDirector === 'function') {
         PixelCity.activeWorld.disposeDirector();
       }
+      if (PixelCity.activeWorld && PixelCity.activeWorld._lastRegionMask &&
+          typeof PixelCity.activeWorld._lastRegionMask.dispose === 'function') {
+        PixelCity.activeWorld._lastRegionMask.dispose();
+      }
+      if (PixelCity.EffectsKit && typeof PixelCity.EffectsKit.dispose === 'function') {
+        PixelCity.EffectsKit.dispose(this._preparedEffects);
+      }
       if (PixelCity.ParticleKit && typeof PixelCity.ParticleKit.clearAll === 'function') {
         PixelCity.ParticleKit.clearAll();
       }

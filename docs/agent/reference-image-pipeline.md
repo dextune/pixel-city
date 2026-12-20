@@ -59,10 +59,10 @@ When a reference image depicts prominent moving subjects (trains, trams, ferries
 After each build or refinement round, run the standard repository QA tool with `--ref`:
 
 ```bash
-python tools/qa-city.py <city> --ref <reference_image_path>
+python tools/qa-city.py <city> --ref <reference_image_path> --min-layout-sim 93 --max-mae 24
 ```
 
-Use `--skip-switch` during rapid intermediate rounds if desired, and run the **full command without `--skip-switch`** before shipping.
+Use `--skip-switch` during rapid intermediate rounds if desired, and run the **full command without `--skip-switch`** before shipping. Use `--static-only` when Chromium is unavailable. Static-only output is never a browser QA pass.
 
 ### Generated QA Artifacts (`<qa_dir>`)
 - **Standard QA Outputs**:
@@ -78,7 +78,9 @@ Use `--skip-switch` during rapid intermediate rounds if desired, and run the **f
 ### Interpreting Quantitative Metrics
 - **`layout_sim`** (downsampled structural similarity): Measures macro geometry and district proportions (**Phase A target `>= 93%`**).
 - **`rgb_corr`** (global RGB correlation): Measures tonal and chromatic harmony against the reference (**Phase A target `>= 88%`**).
-- **`pixel_sim` / `MAE`**: Pixel-level absolute channel error — useful for catching missing masses, unintended voids, and large brightness mismatches in early rounds.
+- **`pixel_sim` / `MAE`**: Pixel-level absolute channel error — useful for catching missing masses, unintended voids, and large brightness mismatches in early rounds. `--max-mae` can turn the metric into an explicit failure gate.
+- **Threshold behavior**: `--min-layout-sim` and `--max-mae` are optional. Without them, metrics are reported only. With them, the command returns failure when a threshold is missed.
+- **Resource metrics**: Full browser runs report canvas creation counts, listener add/remove deltas, and shared `MapBackdrop` / `Renderer` canvas identity across all manifest-world switches.
 
 ---
 

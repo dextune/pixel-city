@@ -657,6 +657,8 @@
   };
 
   var MAP_CONFIG = {
+    // Phase 2 pilot: compile pixel-center RegionMask for spatial queries.
+    regionMaskMode: 'compiled',
     id: 'napoli',
     name: 'Napoli',
     title: 'Mediterranean Racing Championship',

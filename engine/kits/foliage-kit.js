@@ -520,7 +520,7 @@
         const cx = Math.round(rx + Math.floor(MathUtils.hash2D(i * 3 + seedOff, rx + ry) * rw));
         const cy = Math.round(ry + Math.floor(MathUtils.hash2D(i * 7 + seedOff, ry + rw) * rh));
 
-        if (regionMask && regionMask.isBlocked(cx, cy, blockedTags)) continue;
+        if (regionMask && (regionMask.getCompiled && regionMask.getCompiled() ? regionMask.compiledIsBlocked(cx, cy, blockedTags) : regionMask.isBlocked(cx, cy, blockedTags))) continue;
         if (guardFn && !guardFn(cx, cy)) continue;
 
         const rad = minR + Math.floor(MathUtils.hash2D(i * 11 + seedOff, cx) * spanR);

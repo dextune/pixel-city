@@ -132,3 +132,10 @@ world.disposeDirector = function () {
 - **Avoid per-frame allocations** inside `update`, `renderOnSurface`, cue callbacks, or `spawnBurst` calls: hoist constant hex color arrays (e.g., `const DUST_COLS = ['#d9be98', '#c49e6c'];`) and scratch state objects to module scope.
 - **Do not replace `EffectsKit.weather` with `ParticleKit`** for steady looping rain, snow, petals, or fireflies.
 - **No Tech-Demo Excuse (Pass Full Adversarial Visual Review)**: Opting into `shader`, `actor`, `director`, or `particle` kits **never** excuses empty plazas, floating structures, or flat box architecture—and conversely, whenever a mixed city contains prominent alpine peaks, sheer cliffs, polar night skies, or large natural rock formations (e.g., Rovaniemi, Zermatt, Salzburg), **do opt into `shader-kit`** rather than drawing flat 2-color MS-Paint triangles. Every world must pass the full **8-Point Agent Adversarial Visual Review Loop** in [city-generation-playbook.md](./city-generation-playbook.md).
+
+
+## 7. RasterKit and Compiled RegionMask
+
+`RasterKit` is loaded by the shared entry point and provides an endian-safe RGBA byte buffer with an optional `Uint32Array` view. Use it for offline or explicitly opt-in pixel operations. Do not put buffer creation inside a render loop.
+
+A world can set `regionMaskMode: 'compiled'` when many scatter queries use the same static regions. Call `compiledIsBlocked()` for those pixel-center queries. The previous world mask is disposed during activation to prevent compiled tables from accumulating across the manifest registry.

@@ -88,6 +88,27 @@ def open_city_page(
     errors: list[str] = []
     failed_requests: list[str] = []
     page = browser.new_page(viewport={"width": viewport[0], "height": viewport[1]})
+    page.add_init_script("""
+        (() => {
+          const metrics = { canvasCreates: 0, listenerAdds: 0, listenerRemoves: 0 };
+          window.__pixelCityMetrics = metrics;
+          const createElement = Document.prototype.createElement;
+          Document.prototype.createElement = function(tagName, ...args) {
+            if (String(tagName).toLowerCase() === 'canvas') metrics.canvasCreates++;
+            return createElement.call(this, tagName, ...args);
+          };
+          const add = EventTarget.prototype.addEventListener;
+          const remove = EventTarget.prototype.removeEventListener;
+          EventTarget.prototype.addEventListener = function(type, listener, options) {
+            metrics.listenerAdds++;
+            return add.call(this, type, listener, options);
+          };
+          EventTarget.prototype.removeEventListener = function(type, listener, options) {
+            metrics.listenerRemoves++;
+            return remove.call(this, type, listener, options);
+          };
+        })();
+    """)
     page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
     page.on(
         "console",

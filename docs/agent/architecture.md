@@ -59,11 +59,11 @@ pixel-city/
 | Layer / Module | Allowed Responsibilities | Prohibited Actions |
 | --- | --- | --- |
 | `engine/core.js`, `draw-utils.js` | Namespace, manifest registry, Zero-GC math/color LUT/path interpolation, timeline audio, input handling, pixel geometry primitives | Hardcoding city-specific coordinates, colors, or names |
-| `engine/composer.js` | `RegionMask` (spatial masking for water/roads/plazas/buildings), `SceneComposer` (ordered execution across `L0_SKY`~`L7_MICRO_DETAIL` × `Pass 1..N` with `maxPass` support) | City-specific layer logic |
+| `engine/composer.js` | `RegionMask` polygon/rect source data, optional compiled pixel-center bitsets, `SceneComposer` (ordered execution across `L0_SKY`~`L7_MICRO_DETAIL` × `Pass 1..N` with `maxPass` support) | City-specific layer logic |
 | `engine/kits/*`, `engine/effects-kit.js` | Parameterized 16-bit pixel generation kits, declarative Zero-GC live effects (traffic, path vehicles, crowds, watercraft, lighting, weather, fireworks), and opt-in extension kits (`shader-kit`, `actor-kit`, `director-kit`, `particle-kit` loaded strictly via `manifest.js`) | Hardcoding city-specific names/coordinates; GC-inducing allocations inside the render loop; globally loading optional kits in `index.html` |
 | `engine/world-loader.js` | Script and pack promises, selection order, URL bootstrap | Drawing a scene or treating early registration as readiness |
 | `engine/world-layout.js` | Expand prop anchors and footprints, stories, zones and NPC circuits at pack registration | Storing live sprite canvases in a persistent layout |
-| `engine/world.js`, `entities.js`, `renderer.js` | Collision checks, camera, dialogue box, single-sheet packed `SpriteAtlas` (`baseSheet` `256×240` + optional `extraSheet`), `perspective` depth scaling, pluggable NPC traits (`EntityFactory.registerTrait`), singleton buffer reuse, `disposeWorld()`, activation and fixed-step capture, `?dev=1` isolated inspection | Exposing developer UI in the regular user HUD; leaking inactive city canvas memory |
+| `engine/world.js`, `entities.js`, `renderer.js` | Collision checks, camera, dialogue box, single-sheet packed `SpriteAtlas` (`baseSheet` `256×240` + optional `extraSheet`), `perspective` depth scaling, pluggable NPC traits (`EntityFactory.registerTrait`), singleton buffer reuse, effect and compiled-mask disposal on activation, `disposeWorld()`, activation and fixed-step capture, `?dev=1` isolated inspection | Exposing developer UI in the regular user HUD; leaking inactive city canvas memory |
 | `worlds/manifest.js` | Registering lightweight metadata (`id`, `name`, `country`, `title`, `scripts`) for all cities | Including heavy coordinate or sprite data |
 | `worlds/<city>/` | City-specific palettes, terrain, `regions`, `walkableZones`, landmarks, moving NPCs, `effects` data, custom sprites, `standard`/`split` backdrop passes, and signature effects | Direct global DOM manipulation; forcing boot via individual `window.addEventListener('load', ...)` calls |
 | `tests/*.test.js` | Automated regression checks for loader promises, opt-in kit isolation (`index.html` vs `manifest.js`), flood-connected stories, and pixel-level NPC patrol clearance | Mutating repository files or requiring a live browser (keep fast headless Node VM tests) |
@@ -88,3 +88,9 @@ pixel-city/
    - Beyond built-in traits (`photographer`, `busker`, `umbrella`), world packs can inject city-specific NPC behaviors via `EntityFactory.registerTrait(name, { init, update, render })`.
 4. **Shared Promotion Rule**:
    - Any pixel drawing or effect logic reusable across two or more cities must be promoted into `engine/kits/` or `engine/effects-kit.js` rather than duplicated inside world packs.
+
+### Compiled RegionMask and Raster Contracts
+
+`RegionMask` keeps polygon and rectangle definitions as the source of truth. A world may set `config.regionMaskMode = 'compiled'` to build an optional pixel-center bitset after its regions are registered. Consumers that need the fast path call `compiledIsBlocked(x, y, tags)`. The compiled coordinate represents the pixel containing the sample point. The compiled table is disposed when the world is deactivated and rebuilt on re-entry.
+
+`RasterKit` stores RGBA bytes canonically and uses an endian probe before writing its `Uint32Array` view. Code must not assume that a numeric word named ABGR has the same byte order on every host.

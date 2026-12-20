@@ -51,6 +51,8 @@
   ];
 
   const config = {
+    // Phase 2 pilot: compile pixel-center RegionMask for spatial queries.
+    regionMaskMode: 'compiled',
     width: 1280,
     height: 720,
     zoomLevels: [1],

@@ -567,6 +567,24 @@
       };
     },
 
+    dispose(prepared) {
+      if (!prepared || typeof prepared !== 'object') return;
+      // Clear only the prepared object so world configuration arrays remain intact.
+      prepared.outline = null;
+      prepared.pathVehicles = null;
+      prepared.crowdStreams = null;
+      prepared.watercraft = null;
+      prepared.trafficLanes = null;
+      prepared.flickerLights = null;
+      prepared.beacons = null;
+      prepared.mediaFacades = null;
+      prepared.fireworks = null;
+      prepared.wordFireworks = null;
+      prepared.plane = null;
+      prepared.weather = null;
+      prepared.driftingSprites = null;
+    },
+
     renderBehind(ctx, elapsed, prepared, cfg, atlas) {
       if (!ctx || !prepared) return;
       const outCol = (cfg && cfg.palette && cfg.palette.outline) ? cfg.palette.outline : prepared.outline;

@@ -11,7 +11,8 @@ All agents and developers working on this project must adhere to the category gu
 ```bash
 # Quick Verification & Showcase Pipeline
 node --test tests/*.test.js                           # Loader, dynamic kits, and pixel-level NPC/landmark walkability tests
-python tools/qa-city.py <city_slug>                   # Syntax, Zero-GC hygiene, walkability, 8 QA PNGs & city-switch regression
+python tools/qa-city.py <city_slug>                   # Syntax, Zero-GC hygiene, walkability, visual captures & full switch regression
+python tools/qa-city.py <city_slug> --static-only      # Syntax and static hygiene when Chromium is unavailable
 python tools/capture-media.py <city_slug> --only all+short  # Official PNG, 20s GIF, 25s 720p MP4 & 9:16 Shorts MP4
 ```
 
@@ -48,7 +49,12 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 
 ---
 
-## 3. Plans Archive (`docs/plan/`)
+## 3. Active Plans
+
+- **2026-12-20** *(Implementation complete, remote browser QA pending)*: [Pixel City Engine Evolution](./docs/plan/20261220-090000-pixel-city-engine-evolution/00-index.md)
+  - Integer raster primitives, endian-safe raster buffers, compiled RegionMask, effect disposal, manifest coverage, and full switch QA instrumentation
+
+## 4. Plans Archive (`docs/plan/`)
 
 - **2026-12-13** *(Completed)*: [World loading, Mexico City and Ibiza](./docs/plan/20261213-215858-world-loading-and-two-cities/00-index.md)
 - **2026-12-06** *(Completed)*: [Universal City Generation Framework Enhancement Plan (Reference-Image Driven)](./docs/plan/20261206-120400-universal-city-generation-framework/00-index.md)

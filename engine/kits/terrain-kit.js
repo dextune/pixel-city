@@ -496,7 +496,7 @@
         const gx = bx + Math.floor(MathUtils.hash2D(i * 5 + 1, seedA) * bw);
         const gy = by + Math.floor(MathUtils.hash2D(i * 9 + 3, seedB) * bh);
 
-        if (regionMask && regionMask.isBlocked(gx, gy, blockedTags)) continue;
+        if (regionMask && (regionMask.getCompiled && regionMask.getCompiled() ? regionMask.compiledIsBlocked(gx, gy, blockedTags) : regionMask.isBlocked(gx, gy, blockedTags))) continue;
         if (guardFn && !guardFn(gx, gy)) continue;
 
         if (i % boulderEvery === 0) {
