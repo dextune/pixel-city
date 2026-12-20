@@ -421,7 +421,7 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                         )
                     errors.extend(sw_errors)
                     errors.extend(sw_failed)
-                    report["switch_regression"] = f"Tested {len(sequence) + len(rapid)} switches across {len(manifest_ids)} manifest worlds"
+                    report["switch_regression"] = f"Tested {len(forward) + len(reentry) + len(rapid)} switches across {len(manifest_ids)} manifest worlds"
                     sw_page.close()
             finally:
                 browser.close()
