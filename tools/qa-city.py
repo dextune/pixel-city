@@ -368,8 +368,19 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                     sw_page, sw_errors, sw_failed = open_city_page(browser, server.base_url, other_ids[0])
                     switch_initial_metrics = sw_page.evaluate("() => ({ ...window.__pixelCityMetrics })")
                     sw_page.evaluate("() => { window.__pixelCityShared = { backdrop: PixelCity.MapBackdrop.canvas, buffer: PixelCity.Renderer.bufferCanvas }; }")
-                    sequence = [city_slug] + other_ids + list(reversed(other_ids)) + [city_slug]
-                    for target in sequence:
+                    forward = [city_slug] + other_ids
+                    for target in forward:
+                        sw_page.select_option("#hud-city-select", target)
+                        sw_page.wait_for_function(
+                            f"() => window.PixelCity.activeWorld && window.PixelCity.activeWorld.id === '{target}'",
+                            timeout=15000,
+                        )
+                        time.sleep(0.12)
+                    # First activation of a world may install one guarded, world-owned listener.
+                    # Establish the baseline after every manifest world has been activated once.
+                    warm_metrics = sw_page.evaluate("() => ({ ...window.__pixelCityMetrics })")
+                    reentry = list(reversed(other_ids)) + [city_slug]
+                    for target in reentry:
                         sw_page.select_option("#hud-city-select", target)
                         sw_page.wait_for_function(
                             f"() => window.PixelCity.activeWorld && window.PixelCity.activeWorld.id === '{target}'",
@@ -392,16 +403,21 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                         key: final_metrics.get(key, 0) - switch_initial_metrics.get(key, 0)
                         for key in ('canvasCreates', 'listenerAdds', 'listenerRemoves')
                     }
+                    reentry_delta = {
+                        key: final_metrics.get(key, 0) - warm_metrics.get(key, 0)
+                        for key in ('canvasCreates', 'listenerAdds', 'listenerRemoves')
+                    }
                     report["resource_metrics_final"] = final_metrics
                     report["resource_metrics_delta"] = metric_delta
+                    report["resource_metrics_reentry_delta"] = reentry_delta
                     shared_stable = sw_page.evaluate("() => PixelCity.MapBackdrop.canvas === window.__pixelCityShared.backdrop && PixelCity.Renderer.bufferCanvas === window.__pixelCityShared.buffer")
                     report["shared_canvas_identity_stable"] = shared_stable
                     if not shared_stable:
                         errors.append("Shared MapBackdrop or Renderer canvas identity changed during world switching.")
-                    if metric_delta["listenerAdds"] > metric_delta["listenerRemoves"]:
+                    if reentry_delta["listenerAdds"] > reentry_delta["listenerRemoves"]:
                         errors.append(
-                            "Listener count increased during full world switch sequence "
-                            f"({metric_delta['listenerAdds']} adds vs {metric_delta['listenerRemoves']} removes)."
+                            "Listener count increased during world re-entry and rapid switch sequence "
+                            f"({reentry_delta['listenerAdds']} adds vs {reentry_delta['listenerRemoves']} removes)."
                         )
                     errors.extend(sw_errors)
                     errors.extend(sw_failed)
