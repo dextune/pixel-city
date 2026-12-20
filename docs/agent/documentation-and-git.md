@@ -25,7 +25,7 @@ As new cities are added to `Pixel City`, all city-specific files MUST be isolate
 
 - **Assets (`assets/<city_slug>/`)**: Store city-specific overview media (`pixel-city-<city_slug>.png`, `pixel-city-<city_slug>.gif`, `pixel-city-<city_slug>-25s.mp4`, and optional `pixel-city-<city_slug>-short.mp4` generated via `capture-media.py <city_slug> --only all+short`) inside `assets/<city_slug>/` (e.g., `assets/rovaniemi/`, `assets/zermatt/`, `assets/seoul/`). Reserve the `assets/` root exclusively for shared repository assets (`favicon.svg`, `social-preview.png`, multi-city compilation videos).
 - **City-Specific Docs (`docs/<city_slug>/`)**: Place any city-specific documentation inside `docs/<city_slug>/` so shared guides in `docs/agent/` remain city-agnostic.
-- **README Showcase Policy**: Keep `README.md` crisp and scannable—feature **one** animated hero GIF at the top, concise 1-line highlight bullets under `Featured Cities` (no multi-paragraph walls of text), and a **2-column gallery of still PNGs** (`pixel-city-<city_slug>.png`) linking to each city's `Animated GIF`, `25s 720p Video`, and `9:16 Shorts MP4` (no district close-up grids, and never embed multiple auto-playing GIFs in the gallery).
+- **README Showcase Policy**: Keep `README.md` crisp and scannable—feature **one** animated hero GIF at the top and a **2-column gallery of still PNGs** (`pixel-city-<city_slug>.png`) directly under `Featured Cities` linking to each city's `Animated GIF`, `25s 720p Video`, and `9:16 Shorts MP4` (no bulleted text summaries, no district close-up grids, and never embed multiple auto-playing GIFs in the gallery).
 
 ## 4. Git Commit & Documentation Language Policy
 

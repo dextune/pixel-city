@@ -34,19 +34,6 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
 
 ## Featured Cities
 
-Each recent city includes 8–14 two-page stories and a 9:16 vertical Shorts MP4:
-
-- **Kilimanjaro, Tanzania** — Snow-capped **Kibo** (5,895 m) and jagged **Mawenzi** rising over a golden acacia savanna, reflected in a watering hole where a wading bull elephant sprays morning mist while **Masai giraffes** browse, gliding eagles and cranes orbit, and travelers stroll the timber **KIBO 5895M** overlook deck and red-earth trail.
-- **Angkor Wat, Cambodia** — Five-lotus **Khmer** sanctuary silhouetted at dawn along the central **Naga causeway** through the Western Gopura, mirrored across the lotus moat alongside strangler-fig **Ta Prohm** ruins, drifting incense smoke, egrets, and a gliding wooden skiff.
-- **Santorini, Greece** — Stepped **Oia** cliffside town of whitewashed Cycladic domes, bell towers, bougainvillea alleys, and a rotating cliffside windmill above the glowing **Aegean caldera** sunset, complete with bobbing sailboats, festoon lamps, and a cobblestone donkey path.
-- **Petra, Jordan** — Towering rose-red sandstone walls of **the Siq** canyon opening onto the rock-cut classical facade of **Al-Khazneh (The Treasury)**, framed by Nabataean lanterns, caravan camels, drifting desert dust, and explorers crossing the shaded gorge floor.
-- **Mont-Saint-Michel, France** — Monumental twilight tidal island crowned by the Gothic Abbey, *La Merveille* flying buttresses, and golden **Archangel Michael** spire reflected in a Bayer-dithered mirror bay, linked by the curved **Pont-Passerelle** causeway, horse-drawn *Maringote* carriage, tidal sandbar painter's overlook, grazing *pré-salé* sheep, and soaring Atlantic gulls.
-- **Machu Picchu, Peru** — Iconic postcard citadel framed beneath towering **Huayna Picchu**, sweeping 11-tier emerald *Andenes* terraces, **Intihuatana** sanctuary, sunlit **Sacred Plaza** & **Temple of the Three Windows**, mossy granite foreground boulders, grazing llamas, soaring **Andean condor**, and 60 strolling visitors.
-- **Rovaniemi, Finland** — Santa Claus Village under the Aurora Borealis with the Arctic Circle 66°32'N line, frozen skating pond, Ounasvaara ski jump, 72 strolling villagers, and a long passenger **Santa Sleigh-Bus**.
-- **Zermatt, Switzerland** — Vertical Matterhorn panorama with alpenglow loop, Gornergrat railway viaduct, ski piste, cable cars, and a leaping Alpine ibex.
-- **Salzburg, Austria** — Hohensalzburg Fortress, Cathedral twin domes, Getreidegasse shopfronts, the Salzach River with Obus trolleybuses, and Mirabell Gardens.
-- **Paris · London · Cairo · Singapore** — Distinct city layouts spanning the Eiffel Tower, Thames & Tower Bridge, Giza Pyramids, and Gardens by the Bay ([4-City Showcase MP4](assets/pixel-city-paris-london-cairo-singapore-4x.mp4)).
-
 <table>
   <tr>
     <td align="center" width="50%">
