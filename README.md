@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="assets/rovaniemi/pixel-city-rovaniemi.gif" alt="Pixel City — Rovaniemi, Finland (Santa Claus Village &amp; Aurora) Live 16-Bit Pixel Panorama" width="100%">
+  <img src="assets/kilimanjaro/pixel-city-kilimanjaro.gif" alt="Pixel City — Kilimanjaro, Tanzania (Snow-Capped Kibo Massif, Golden Acacia Savanna &amp; Watering Hole) Live 16-Bit Pixel Panorama" width="100%">
 </p>
 
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore twenty-five living pixel-art panoramas in your browser.</strong>
+  <strong>Explore twenty-nine living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-25%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="25 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-29%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="29 panoramas">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5b7a5e?style=flat-square&labelColor=211914" alt="MIT License"></a>
 </p>
 
@@ -34,8 +34,12 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
 
 ## Featured Cities
 
-Each recent city includes 10–14 two-page stories and a 9:16 vertical Shorts MP4:
+Each recent city includes 8–14 two-page stories and a 9:16 vertical Shorts MP4:
 
+- **Kilimanjaro, Tanzania** — Snow-capped **Kibo** (5,895 m) and jagged **Mawenzi** rising over a golden acacia savanna, reflected in a watering hole where a wading bull elephant sprays morning mist while **Masai giraffes** browse, gliding eagles and cranes orbit, and travelers stroll the timber **KIBO 5895M** overlook deck and red-earth trail.
+- **Angkor Wat, Cambodia** — Five-lotus **Khmer** sanctuary silhouetted at dawn along the central **Naga causeway** through the Western Gopura, mirrored across the lotus moat alongside strangler-fig **Ta Prohm** ruins, drifting incense smoke, egrets, and a gliding wooden skiff.
+- **Santorini, Greece** — Stepped **Oia** cliffside town of whitewashed Cycladic domes, bell towers, bougainvillea alleys, and a rotating cliffside windmill above the glowing **Aegean caldera** sunset, complete with bobbing sailboats, festoon lamps, and a cobblestone donkey path.
+- **Petra, Jordan** — Towering rose-red sandstone walls of **the Siq** canyon opening onto the rock-cut classical facade of **Al-Khazneh (The Treasury)**, framed by Nabataean lanterns, caravan camels, drifting desert dust, and explorers crossing the shaded gorge floor.
 - **Mont-Saint-Michel, France** — Monumental twilight tidal island crowned by the Gothic Abbey, *La Merveille* flying buttresses, and golden **Archangel Michael** spire reflected in a Bayer-dithered mirror bay, linked by the curved **Pont-Passerelle** causeway, horse-drawn *Maringote* carriage, tidal sandbar painter's overlook, grazing *pré-salé* sheep, and soaring Atlantic gulls.
 - **Machu Picchu, Peru** — Iconic postcard citadel framed beneath towering **Huayna Picchu**, sweeping 11-tier emerald *Andenes* terraces, **Intihuatana** sanctuary, sunlit **Sacred Plaza** & **Temple of the Three Windows**, mossy granite foreground boulders, grazing llamas, soaring **Andean condor**, and 60 strolling visitors.
 - **Rovaniemi, Finland** — Santa Claus Village under the Aurora Borealis with the Arctic Circle 66°32'N line, frozen skating pond, Ounasvaara ski jump, 72 strolling villagers, and a long passenger **Santa Sleigh-Bus**.
@@ -44,6 +48,38 @@ Each recent city includes 10–14 two-page stories and a 9:16 vertical Shorts MP
 - **Paris · London · Cairo · Singapore** — Distinct city layouts spanning the Eiffel Tower, Thames & Tower Bridge, Giza Pyramids, and Gardens by the Bay ([4-City Showcase MP4](assets/pixel-city-paris-london-cairo-singapore-4x.mp4)).
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/kilimanjaro/pixel-city-kilimanjaro.gif">
+        <img src="assets/kilimanjaro/pixel-city-kilimanjaro.png" alt="Pixel City — Kilimanjaro, Tanzania" width="100%">
+      </a><br>
+      <strong>Kilimanjaro, Tanzania</strong><br>
+      <a href="assets/kilimanjaro/pixel-city-kilimanjaro.gif">Animated GIF</a> · <a href="assets/kilimanjaro/pixel-city-kilimanjaro-25s.mp4">25s 720p Video</a> · <a href="assets/kilimanjaro/pixel-city-kilimanjaro-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/angkor-wat/pixel-city-angkor-wat.gif">
+        <img src="assets/angkor-wat/pixel-city-angkor-wat.png" alt="Pixel City — Angkor Wat, Cambodia" width="100%">
+      </a><br>
+      <strong>Angkor Wat, Cambodia</strong><br>
+      <a href="assets/angkor-wat/pixel-city-angkor-wat.gif">Animated GIF</a> · <a href="assets/angkor-wat/pixel-city-angkor-wat-25s.mp4">25s 720p Video</a> · <a href="assets/angkor-wat/pixel-city-angkor-wat-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/santorini/pixel-city-santorini.gif">
+        <img src="assets/santorini/pixel-city-santorini.png" alt="Pixel City — Santorini, Greece" width="100%">
+      </a><br>
+      <strong>Santorini, Greece</strong><br>
+      <a href="assets/santorini/pixel-city-santorini.gif">Animated GIF</a> · <a href="assets/santorini/pixel-city-santorini-25s.mp4">25s 720p Video</a> · <a href="assets/santorini/pixel-city-santorini-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/petra/pixel-city-petra.gif">
+        <img src="assets/petra/pixel-city-petra.png" alt="Pixel City — Petra, Jordan" width="100%">
+      </a><br>
+      <strong>Petra, Jordan</strong><br>
+      <a href="assets/petra/pixel-city-petra.gif">Animated GIF</a> · <a href="assets/petra/pixel-city-petra-25s.mp4">25s 720p Video</a> · <a href="assets/petra/pixel-city-petra-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel.gif">
@@ -257,7 +293,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Mont-Saint-Michel, or jump directly to [Machu Picchu](http://localhost:8080/?city=machu-picchu), [Rovaniemi](http://localhost:8080/?city=rovaniemi), [Zermatt](http://localhost:8080/?city=zermatt), [Salzburg](http://localhost:8080/?city=salzburg), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo), or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Kilimanjaro, or jump directly to [Angkor Wat](http://localhost:8080/?city=angkor-wat), [Santorini](http://localhost:8080/?city=santorini), [Petra](http://localhost:8080/?city=petra), [Mont-Saint-Michel](http://localhost:8080/?city=mont-saint-michel), [Machu Picchu](http://localhost:8080/?city=machu-picchu), [Rovaniemi](http://localhost:8080/?city=rovaniemi), [Zermatt](http://localhost:8080/?city=zermatt), or [Salzburg](http://localhost:8080/?city=salzburg). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |

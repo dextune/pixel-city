@@ -1,6 +1,6 @@
 # AGENTS.md — Pixel City Agent Guide
 
-`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 23 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
+`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 29 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
 
 All agents and developers working on this project must adhere to the category guides, **Hero-First 3-Track Composition Policy**, **Strict Anti-Template Compositional Diversity Rules**, **Mandatory Agent Adversarial Visual Review Loop**, and verification commands below.
 
@@ -61,6 +61,8 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 
 ## 4. Plans Archive (`docs/plan/`)
 
+- **2026-12-21** *(Completed)*: [Pipeline Hardening & Four New Flagship Cities](./docs/plan/20261221-010500-pipeline-hardening-and-four-new-cities/00-index.md)
+  - Existing world bug fixes, hardened automated verification pipeline (Node/QA/media/CI), and multi-agent creation of `petra`, `santorini`, `angkor-wat`, and `kilimanjaro`
 - **2026-12-13** *(Completed)*: [World loading, Mexico City and Ibiza](./docs/plan/20261213-215858-world-loading-and-two-cities/00-index.md)
 - **2026-12-06** *(Completed)*: [Universal City Generation Framework Enhancement Plan (Reference-Image Driven)](./docs/plan/20261206-120400-universal-city-generation-framework/00-index.md)
   - Comprehensive audit of framework memory efficiency, Zero-GC compliance, modularity, and generality

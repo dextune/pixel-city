@@ -16,6 +16,10 @@
   }
 
   global.PixelCity.registerManifest([
+    city('kilimanjaro', 'Kilimanjaro', 'Tanzania', 'Snow-Capped Kibo Massif, Golden Acacia Savanna & Watering Hole', split, [...street, ...shader, ...actor, ...director, ...particle]),
+    city('angkor-wat', 'Angkor Wat', 'Cambodia', 'Five-Lotus Temple, Naga Causeway, Lotus Moat & Banyan Ruins at Dawn', split, [...street, ...shader, ...actor, ...director, ...particle]),
+    city('santorini', 'Santorini', 'Greece', 'Oia Blue Domes, Cycladic Windmill & Aegean Caldera Sunset', split, [...street, ...shader, ...actor, ...director, ...particle]),
+    city('petra', 'Petra', 'Jordan', 'The Siq Gorge & Al-Khazneh Rose-Red Treasury', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('mont-saint-michel', 'Mont-Saint-Michel', 'France', 'Twilight Tidal Abbey, Causeway & Salt Marshes', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('machu-picchu', 'Machu Picchu', 'Peru', 'Lost Citadel of the Andes, Huayna Picchu & Cloud Sea', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('rovaniemi', 'Rovaniemi', 'Finland', 'Santa Claus Village, Arctic Circle & Aurora Borealis', split, [...street, ...shader, ...actor, ...director, ...particle]),

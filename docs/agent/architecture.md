@@ -32,7 +32,7 @@ pixel-city/
 │   ├── entities.js            # EntityFactory (perspective depth scaling + pluggable NPC traits), EntityPool
 │   └── renderer.js            # MapBackdrop/Renderer singleton buffers, Game.activate, Game.step, ?dev=1 inspection mode
 ├── worlds/
-│   ├── manifest.js            # Ordered catalog (23 worlds) with versioned pack and opt-in dependency URLs
+│   ├── manifest.js            # Ordered catalog (29 worlds) with versioned pack and opt-in dependency URLs
 │   └── <city_slug>/           # Per-city world pack (e.g., worlds/rovaniemi/, worlds/zermatt/, worlds/seoul/)
 │       ├── map-config.js      # palette, regions, walkableZones, colliders/placements, landmarks, perspective, extraSkins, npcSpawns, effects
 │       ├── sprites.js         # City-specific landmark/prop offscreen sprites (world.buildSprites / WorldLayout.defineProps) & optional world.createEntities
@@ -40,8 +40,10 @@ pixel-city/
 │       └── effects.js         # City-specific signature live effects & optional DirectorKit/ParticleKit hooks (Strict Zero-GC)
 ├── tests/                     # Node.js built-in test runner suite (`node --test tests/*.test.js`)
 │   ├── dynamic-kits.test.js   # ShaderKit, ActorKit, DirectorKit, ParticleKit, z-altitude & manifest opt-in isolation tests
+│   ├── world-contract.test.js # Per-world schema, static Zero-GC hygiene, listener guard & disposal contract checks
 │   ├── world-layout.test.js   # Flood-connected landmark & pixel-by-pixel NPC route walkability checks across all street-kit worlds
-│   └── world-loader.test.js   # Script caching, failure recovery, latest-selection race safety & manifest replacement tests
+│   ├── world-loader.test.js   # Script caching, failure recovery, latest-selection race safety & manifest replacement tests
+│   └── world-manifest.test.js # 1:1 synchronization across worlds/manifest.js, worlds/, assets/, and README.md
 ├── tools/                     # Automated QA, zoomed visual capture & deterministic media scripts
 │   ├── _city_runner.py        # Shared localhost server, Playwright & deterministic frame stepper helpers
 │   ├── qa-city.py             # Syntax, Zero-GC hygiene, geometry, 2x zoom, motion, switch regression & --ref QA
