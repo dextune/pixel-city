@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation completed for the runtime foundation milestone. Local browser QA remains blocked in the current environment because no usable Chromium binary is available. GitHub Actions is configured to run the browser matrix after push.
+Implementation completed for the runtime foundation milestone. Local browser QA remains blocked in the current environment because no usable Chromium binary is available. GitHub Actions is configured to run the browser matrix on the pushed main-branch commit.
 
 ## Scope
 
@@ -31,8 +31,8 @@ This plan applies the approved Pixel City engine evolution plan to the existing 
 | Python tool compilation | Passed |
 | Static QA for Seoul, Rovaniemi, Busan and Napoli | Passed |
 | Browser QA | Blocked by missing Chromium binary and Playwright CDN 403 |
-| GitHub Actions browser QA | Added in `.github/workflows/ci.yml`, pending remote run after push |
-| GitHub push | Pending final review and commit |
+| GitHub Actions browser QA | Added in `.github/workflows/ci.yml`, remote run pending |
+| GitHub push | Completed on `main` as `a9a1de8` |
 
 ## Follow-up Before Browser Approval
 
