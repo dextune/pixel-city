@@ -1,0 +1,23 @@
+{
+  "city": "goreme",
+  "source": "c8820892ca8a13b1e6169c8db69fde2b135b694cad82ea6c39a8bba3ea608f51",
+  "author": "root",
+  "reviewer": "final_critic",
+  "track": "C",
+  "notes": {
+    "layout": "The rock-cut hill on the left and the capped spires on the right frame the launch terrace. Hazy ridges leave space for the ascent, with stairs connecting the lower gardens and upper courts.",
+    "structures": "Cave openings follow the rock faces. Timber overhangs and carved arcades break up the compact hillside houses. Some distant rooflines still repeat, but the dome, stable and rock dwellings have distinct profiles.",
+    "details": "The carpet loom, clay vessels, vineyard press and blue charms give the paths different destinations. Two saddled horses stand on the raised eastern terrace.",
+    "movement": "The striped balloon starts at the terrace, lifts above the roofs at 3 and 6 seconds, reaches the ridgeline by 12 and exits through the top between 18 and 25. The baskets stay level. The minibuses follow the undulating road below the vineyards.",
+    "seoul_comparison": "Seoul offers more busy intersections. Here the stair choices and detour to the stable reward exploration while the less crowded skyline keeps the rock formations legible.",
+    "rework": "The new stable and its short stair give the east path a destination. Carved bays and timber upper floors reduce repetition in the village. The corrected road traffic keeps consistent body proportions on the grades."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

@@ -32,7 +32,7 @@ pixel-city/
 │   ├── entities.js            # EntityFactory (perspective depth scaling + pluggable NPC traits), EntityPool
 │   └── renderer.js            # MapBackdrop/Renderer singleton buffers, Game.activate, Game.step, ?dev=1 inspection mode
 ├── worlds/
-│   ├── manifest.js            # Ordered catalog (29 worlds) with versioned pack and opt-in dependency URLs
+│   ├── manifest.js            # Ordered catalog (33 worlds) with versioned pack and opt-in dependency URLs
 │   └── <city_slug>/           # Per-city world pack (e.g., worlds/rovaniemi/, worlds/zermatt/, worlds/seoul/)
 │       ├── map-config.js      # palette, regions, walkableZones, colliders/placements, landmarks, perspective, extraSkins, npcSpawns, effects
 │       ├── sprites.js         # City-specific landmark/prop offscreen sprites (world.buildSprites / WorldLayout.defineProps) & optional world.createEntities
@@ -46,11 +46,14 @@ pixel-city/
 │   └── world-manifest.test.js # 1:1 synchronization across worlds/manifest.js, worlds/, assets/, and README.md
 ├── tools/                     # Automated QA, zoomed visual capture & deterministic media scripts
 │   ├── _city_runner.py        # Shared localhost server, Playwright & deterministic frame stepper helpers
+│   ├── _review.py             # Source-bound review record shared by QA and media export
+│   ├── review-motion.js       # Browser-only sprite transforms and route monitoring
+│   ├── legacy-worlds.json     # Frozen fingerprints of unchanged pre-review releases
 │   ├── qa-city.py             # Syntax, Zero-GC hygiene, geometry, 2x zoom, motion, switch regression & --ref QA
 │   └── capture-media.py       # Official 1280x720 PNG, 20s 12fps GIF, 25s 30fps 720p MP4 & 1080x1920 9:16 Shorts MP4 (`--only all+short`)
 └── docs/
     ├── agent/                 # Shared agent/developer guides and city generation playbook
-    ├── <city_slug>/           # Optional city-specific documentation folder (named by city slug)
+    ├── <city_slug>/           # Review record for each new or changed world and any city notes
     └── plan/                  # Timestamped plan document sets
 ```
 

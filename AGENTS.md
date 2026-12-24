@@ -1,6 +1,6 @@
 # AGENTS.md — Pixel City Agent Guide
 
-`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 29 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
+`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 33 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
 
 All agents and developers working on this project must adhere to the category guides, **Hero-First 3-Track Composition Policy**, **Strict Anti-Template Compositional Diversity Rules**, **Mandatory Agent Adversarial Visual Review Loop**, and verification commands below.
 
@@ -11,14 +11,17 @@ All agents and developers working on this project must adhere to the category gu
 >    - **Track C — Grand Nature / Atmospheric Vista**: Landscapes, peaks, coastlines, canyons, or polar skies where scale and atmosphere lead.
 >    Monumental and Nature worlds (Tracks B/C) do **NOT** need forced bottom shopping plazas, tourist stalls, or urban sign quotas. Intentional negative space (vast skies, open water, cliffs, mist) is valued when it frames the hero.
 > 2. **Zero Cookie-Cutter Templates & Zero Content Cloning**: **NEVER** copy or reuse the repetitive 4-band horizontal waterfront template (full-width horizontal river `y=356..490` + far-bank skyline strip + straight bottom promenade + far-left corner building + central pier `x=584..676` + twin center stalls + circular plaza medallion at `(630, 648)`), and **NEVER** transplant Seoul's or another city's motifs (lookout tower, straight river, `"WELCOME TO <CITY>"` sky banner, hot-air balloon, airport runway, sports court, or generic green/blue buses) into unrelated cities. Before coding, inspect at least 4 existing cities' PNGs in `assets/` and lock a **100% locally authentic spatial archetype**.
-> 3. **No Programmatic Density Metric Hacking — Agent Adversarial Visual Loop Required**: Automated scripts (`tools/qa-city.py`) verify **only** runtime syntax, walkability, Zero-GC, and city-switch mechanics—they **cannot** judge art quality, spatial physics, or perspective. After rendering, the agent (and ideally an independent fresh-eyes Adversarial Critic subagent) **MUST directly inspect `full.png`, all four 2× zoomed crops (`quad_nw/ne/sw/se.png`), and `motion_t0/t3/t6.png`**, perform a ruthless **Adversarial Visual Review** against the 8 strict rejection criteria in [city-generation-playbook.md](./docs/agent/city-generation-playbook.md), and **rewrite/re-render in a loop until every single flaw is eliminated**.
+> 3. **Independent review is required.** Before coding, include Seoul among the four references and define the hero, routes, local activities and depth layers. Inspect each pass before adding detail. Follow [the release procedure](./docs/agent/city-generation-playbook.md#41-independent-release-review). A separate reviewer must inspect all passes, crops and motion frames, document defects and compare with Seoul. Rework and repeat for any hard failure or a score below 95/100. Without an independent reviewer, keep the work in draft.
 
 ```bash
 # Quick Verification & Showcase Pipeline
-node --test tests/*.test.js                           # Loader, dynamic kits, and pixel-level NPC/landmark walkability tests
-python tools/qa-city.py <city_slug>                   # Syntax, Zero-GC hygiene, walkability, visual captures & full switch regression
+node --test tests/world-layout.test.js                # Before media exists
+python tools/qa-city.py <city_slug> --review          # Full QA and evidence for an independent reviewer
+python tools/qa-city.py <city_slug> --check-review    # Check docs/<city_slug>/review.json
 python tools/qa-city.py <city_slug> --static-only      # Syntax and static hygiene when Chromium is unavailable
 python tools/capture-media.py <city_slug> --only all+short  # Official PNG, 20s GIF, 25s 720p MP4 & 9:16 Shorts MP4
+node --test tests/*.test.js                           # After gallery registration
+python tools/qa-city.py --all-worlds-smoke            # CI release checks
 ```
 
 ---
@@ -55,6 +58,8 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 ---
 
 ## 3. Active Plans
+
+- **2026-12-24** [Four cities and independent review](./docs/plan/20261224-110500-four-cities-and-independent-review/00-index.md)
 
 - **2026-12-20** *(Implementation complete, remote browser QA pending)*: [Pixel City Engine Evolution](./docs/plan/20261220-090000-pixel-city-engine-evolution/00-index.md)
   - Integer raster primitives, endian-safe raster buffers, compiled RegionMask, effect disposal, manifest coverage, and full switch QA instrumentation

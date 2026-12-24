@@ -1,18 +1,20 @@
 <p align="center">
-  <img src="assets/kilimanjaro/pixel-city-kilimanjaro.gif" alt="Pixel City — Kilimanjaro, Tanzania (Snow-Capped Kibo Massif, Golden Acacia Savanna &amp; Watering Hole) Live 16-Bit Pixel Panorama" width="100%">
+  <a href="assets/pixel-city-venice-jaipur-goreme-osaka-4x.mp4">
+    <img src="assets/pixel-city-venice-jaipur-goreme-osaka-4x.gif" alt="Pixel City — Venice, Jaipur, Göreme and Osaka in motion" width="100%">
+  </a>
 </p>
 
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore twenty-nine living pixel-art panoramas in your browser.</strong>
+  <strong>Explore thirty-three living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-29%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="29 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-33%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="33 panoramas">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5b7a5e?style=flat-square&labelColor=211914" alt="MIT License"></a>
 </p>
 
@@ -35,6 +37,38 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
 ## Featured Cities
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/venice/pixel-city-venice.gif">
+        <img src="assets/venice/pixel-city-venice.png" alt="Pixel City — Venice, Italy" width="100%">
+      </a><br>
+      <strong>Venice, Italy</strong><br>
+      <a href="assets/venice/pixel-city-venice.gif">Animated GIF</a> · <a href="assets/venice/pixel-city-venice-25s.mp4">25s 720p Video</a> · <a href="assets/venice/pixel-city-venice-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/jaipur/pixel-city-jaipur.gif">
+        <img src="assets/jaipur/pixel-city-jaipur.png" alt="Pixel City — Jaipur, India" width="100%">
+      </a><br>
+      <strong>Jaipur, India</strong><br>
+      <a href="assets/jaipur/pixel-city-jaipur.gif">Animated GIF</a> · <a href="assets/jaipur/pixel-city-jaipur-25s.mp4">25s 720p Video</a> · <a href="assets/jaipur/pixel-city-jaipur-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/goreme/pixel-city-goreme.gif">
+        <img src="assets/goreme/pixel-city-goreme.png" alt="Pixel City — Göreme, Türkiye" width="100%">
+      </a><br>
+      <strong>Göreme, Türkiye</strong><br>
+      <a href="assets/goreme/pixel-city-goreme.gif">Animated GIF</a> · <a href="assets/goreme/pixel-city-goreme-25s.mp4">25s 720p Video</a> · <a href="assets/goreme/pixel-city-goreme-short.mp4">9:16 Shorts MP4</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/osaka/pixel-city-osaka.gif">
+        <img src="assets/osaka/pixel-city-osaka.png" alt="Pixel City — Osaka, Japan" width="100%">
+      </a><br>
+      <strong>Osaka, Japan</strong><br>
+      <a href="assets/osaka/pixel-city-osaka.gif">Animated GIF</a> · <a href="assets/osaka/pixel-city-osaka-25s.mp4">25s 720p Video</a> · <a href="assets/osaka/pixel-city-osaka-short.mp4">9:16 Shorts MP4</a>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="assets/kilimanjaro/pixel-city-kilimanjaro.gif">
@@ -280,13 +314,14 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Kilimanjaro, or jump directly to [Angkor Wat](http://localhost:8080/?city=angkor-wat), [Santorini](http://localhost:8080/?city=santorini), [Petra](http://localhost:8080/?city=petra), [Mont-Saint-Michel](http://localhost:8080/?city=mont-saint-michel), [Machu Picchu](http://localhost:8080/?city=machu-picchu), [Rovaniemi](http://localhost:8080/?city=rovaniemi), [Zermatt](http://localhost:8080/?city=zermatt), or [Salzburg](http://localhost:8080/?city=salzburg). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Venice, or jump directly to [Jaipur](http://localhost:8080/?city=jaipur), [Göreme](http://localhost:8080/?city=goreme), [Osaka](http://localhost:8080/?city=osaka), [Kilimanjaro](http://localhost:8080/?city=kilimanjaro), [Angkor Wat](http://localhost:8080/?city=angkor-wat), [Santorini](http://localhost:8080/?city=santorini), [Petra](http://localhost:8080/?city=petra), [Mont-Saint-Michel](http://localhost:8080/?city=mont-saint-michel), [Machu Picchu](http://localhost:8080/?city=machu-picchu), [Rovaniemi](http://localhost:8080/?city=rovaniemi), [Zermatt](http://localhost:8080/?city=zermatt), or [Salzburg](http://localhost:8080/?city=salzburg). To host the project, publish this directory as a static site.
 
 | Action | Controls |
 | --- | --- |
 | Change scenery | Choose a city in the top left or open `?city=<id>` |
 | Walk or run | WASD or arrow keys, hold Shift to run |
 | Read a story | Press E or Space when `!` appears, then press again to advance |
+| Cycle zoom where supported | Z |
 | Hide or restore the interface | H or HIDE / SHOW |
 | Move on a touchscreen | Use the direction pad, RUN and ACT |
 
@@ -335,17 +370,22 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 
 ## Adding a New City
 
-1. Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
+1. Choose a composition track and compare Seoul plus three other worlds using the [city playbook](docs/agent/city-generation-playbook.md). Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
 2. Add one entry in [worlds/manifest.js](worlds/manifest.js) using `standard` (single backdrop) or `split` (three passes). Add `street` for shared layout/drawing helpers, and opt into `shader`, `actor`, `director`, or `particle` only for specialized scenes (see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash
-node --test tests/*.test.js
-python tools/qa-city.py seoul --static-only                 # Syntax and static hygiene without Chromium
 python3 -m pip install pillow playwright
 python3 -m playwright install chromium
-python3 tools/qa-city.py paris
-python3 tools/capture-media.py paris --only all+short
+node --test tests/world-layout.test.js
+python3 tools/qa-city.py venice --review
+# An independent reviewer fills review-template.json and saves docs/venice/review.json
+python3 tools/qa-city.py venice --check-review
+python3 tools/capture-media.py venice --only all+short
+# After adding the gallery card
+node --test tests/*.test.js
+python3 -m unittest discover -s tests
+python3 tools/qa-city.py --all-worlds-smoke
 ```
 
 Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits across all street-kit worlds. Each media run writes a PNG, a 20-second GIF and a 25-second 720p MP4 under `assets/<id>/` (and `--only all+short` or `--only short` also generates a 25-second `1080×1920` 9:16 vertical Shorts MP4).
@@ -363,7 +403,7 @@ python tools/qa-city.py <city> --ref <reference_image_path> --prep-only
 python tools/qa-city.py <city> --ref <reference_image_path>
 ```
 
-> The pipeline runs seamlessly with a single agent by default and also includes an optional multi-agent / subagent role-division guide when parallel execution is requested.
+> New and changed worlds need independent review against Seoul, at least 95/100 and zero blocking defects. CI and media export check the record against the current world scripts. See the [review procedure](docs/agent/city-generation-playbook.md#41-independent-release-review).
 
 ### Authoring Guides
 

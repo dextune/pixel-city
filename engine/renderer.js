@@ -201,8 +201,8 @@
       dctx.imageSmoothingEnabled = false;
       const sx = Math.round(Camera.x);
       const sy = Math.round(Camera.y);
-      const sw = Math.round(Camera.viewW);
-      const sh = Math.round(Camera.viewH);
+      const sw = Camera.viewW;
+      const sh = Camera.viewH;
       dctx.drawImage(
         this.bufferCanvas,
         sx, sy, sw, sh,
@@ -453,6 +453,12 @@
         SoundEngine.click();
       };
 
+      InputManager.onZoomToggle = () => {
+        const player = EntityPool.player;
+        if (!player || (getConfig().zoomLevels || []).length < 2) return;
+        Camera.cycleZoom();
+        Camera.snapTo(player.x, player.y);
+      };
       InputManager.onInteract = handleInteract;
       InputManager.onHideUIToggle = handleHideUI;
 

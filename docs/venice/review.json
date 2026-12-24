@@ -1,0 +1,23 @@
+{
+  "city": "venice",
+  "source": "b272e720964b4baa050c9e16154c167a25d88e936eb81959f1d8fb7172567fcc",
+  "author": "venice_new",
+  "reviewer": "final_critic",
+  "track": "A",
+  "notes": {
+    "layout": "The Grand Canal narrows toward the lagoon behind the Rialto arch. Two smaller crossings link the fish market to the west bank, while the opposite quay opens into a square.",
+    "structures": "The bell tower and ribbed dome balance the two banks. Tiled roof planes, deep window arches and the shadow beneath the bridge establish depth. The small bridge shops have less variation than the palazzi.",
+    "details": "The striped poles, fish counter, mask display and gondola on trestles identify separate trades. The well rim and cafe tables read as horizontal surfaces.",
+    "movement": "At 0 and 3 seconds the gondolas separate in the lower canal. At 6 and 12 seconds a hull passes below the arch. The vaporetto lies beside the pier at 18 seconds and has left the frame by 25. Pedestrians follow both slopes of the bridge.",
+    "seoul_comparison": "Seoul distributes activity across the tower plaza and road network. Venice sustains comparable foot traffic with several choices of crossing and a quieter central stretch of water.",
+    "rework": "The earlier tree crown beneath the boatwright has been replaced by low planting. His feet and the nearby bench now meet the paving. The revised gondoliers stay upright on the angled hulls."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 15
+  },
+  "blockers": []
+}

@@ -1,0 +1,23 @@
+{
+  "city": "jaipur",
+  "source": "7c2c98441d5763b00e6a57b4aa2d5bf170388c03cb8c0ab92abeac6a8d3e8392",
+  "author": "jaipur_new",
+  "reviewer": "final_critic",
+  "track": "B",
+  "notes": {
+    "layout": "The stepped Hawa Mahal dominates the approach from the bazaar. The curving road separates the puppet theatre from the formal court, and the open gap on the right preserves the lake view.",
+    "structures": "Projecting window bays, narrow lattice screens and a darker return wall give the palace depth. The foreshortened fountain and beds lead across the terrace toward the sundial.",
+    "details": "Painted puppets, blue pottery, cloth, kites and bangles distinguish the stalls. The small dancers are easiest to read in the southwest crop.",
+    "movement": "The dancers change places at the palace steps between 0, 3 and 6 seconds. At 12, 18 and 25 seconds the traffic occupies different parts of the bend. The rickshaw canopies keep their width and their wheels follow the road. The train remains on the viaduct.",
+    "seoul_comparison": "The palace takes more of the view than Seoul's tower. The market steps give several ways into the court, although the farther landmarks are primarily scenic.",
+    "rework": "The bench by Tripolia now rests on bare paving. Reworking the turning vehicles removed the diagonal stretch in the earlier side views. The dance adds movement to the previously quiet palace frontage."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

@@ -16,6 +16,10 @@
   }
 
   global.PixelCity.registerManifest([
+    city('venice', 'Venice', 'Italy', 'Rialto and the Grand Canal', standard, street),
+    city('jaipur', 'Jaipur', 'India', 'Hawa Mahal and the Pink City', standard, street),
+    city('goreme', 'Göreme', 'Türkiye', 'Cappadocia at Sunrise', standard, street),
+    city('osaka', 'Osaka', 'Japan', 'Dotonbori at Night', standard, street),
     city('kilimanjaro', 'Kilimanjaro', 'Tanzania', 'Snow-Capped Kibo Massif, Golden Acacia Savanna & Watering Hole', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('angkor-wat', 'Angkor Wat', 'Cambodia', 'Five-Lotus Temple, Naga Causeway, Lotus Moat & Banyan Ruins at Dawn', split, [...street, ...shader, ...actor, ...director, ...particle]),
     city('santorini', 'Santorini', 'Greece', 'Oia Blue Domes, Cycladic Windmill & Aegean Caldera Sunset', split, [...street, ...shader, ...actor, ...director, ...particle]),

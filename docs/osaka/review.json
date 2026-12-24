@@ -1,0 +1,23 @@
+{
+  "city": "osaka",
+  "source": "b174dcb41108c989b38580b3aa034bf0636a19f0429aa73a9e23494562c8047a",
+  "author": "osaka_new",
+  "reviewer": "final_critic",
+  "track": "A",
+  "notes": {
+    "layout": "The canal bends around a broad diagonal crossing. The station passage and opposite food stalls lead into different walking routes, with the taxi road confined to the near corner.",
+    "structures": "The castle eaves, cross-braced towers and oval wheel distinguish the skyline. Deep signs and illuminated awnings project over the shopfronts, though several small ground floors share a similar rhythm.",
+    "details": "The octopus, crab and pufferfish have recognizable outlines. The drum stage, takoyaki cart and vending machines mark distinct stops. The wet paving picks up the lantern colors.",
+    "movement": "The launches advance from opposite sides at 0, 3 and 6 seconds and appear on opposite reaches by 12 and 18. At 25 seconds the yellow boat is leaving on the right. Pedestrians stay between the bridge rails and taxis change angle through the near bend.",
+    "seoul_comparison": "The connected banks and side passages provide as many reasons to move around as Seoul's central plaza. Neon reflections separate the busy shop signs from the quieter canal.",
+    "rework": "Moving trees and utility poles clear of the lettering restored the small edge signs. Taxis that previously stayed level on the grade now turn with the road while keeping their roof and wheel proportions."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 15,
+    "exploration": 15
+  },
+  "blockers": []
+}
