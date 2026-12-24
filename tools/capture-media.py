@@ -22,6 +22,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from _review import motion_check, needs_review, require_review
 from _city_runner import (
     REPO_ROOT,
     LocalStaticServer,
@@ -42,11 +43,10 @@ MP4_DURATION_SEC = 25
 MP4_FRAMES = MP4_FPS * MP4_DURATION_SEC  # 750 frames
 WARMUP_FRAMES = MP4_FPS * 3              # 3s deterministic warmup
 
-# Scale 1280x720 -> 3414x1920 with crisp nearest-neighbor pixel art and pan
-# smoothly across the full horizontal width (x: 0 -> 2334) over 25 seconds.
+# Pan an exact 9:16 window over the native RGB frame before uniform scaling.
 SHORT_VF = (
-    "scale=3414:1920:flags=neighbor,"
-    "crop=1080:1920:x='round(2334*(0.5-0.5*cos(PI*min(1,max(0,(t-1.5)/22)))))':y=0"
+    "crop=405:720:x='round(875*(0.5-0.5*cos(PI*min(1,max(0,(t-1.5)/22)))))':y=0:exact=1,"
+    "scale=1080:1920:flags=neighbor,setsar=1"
 )
 
 
@@ -132,6 +132,9 @@ def main() -> int:
 
     try:
         city_slug = validate_city_slug(args.city_slug)
+        reviewed = needs_review(city_slug)
+        if reviewed:
+            require_review(city_slug)
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
@@ -156,6 +159,11 @@ def main() -> int:
             browser = launch_browser(p)
             try:
                 page, errors, failed_reqs = open_city_page(browser, server.base_url, city_slug)
+                if reviewed:
+                    errors.extend(motion_check(page))
+                    if errors or failed_reqs:
+                        print("Release QA failed:", *(errors + failed_reqs), file=sys.stderr)
+                        return 1
                 install_deterministic_stepper(page, fps=MP4_FPS, warmup_frames=WARMUP_FRAMES)
 
                 if want_png and not want_gif and not want_mp4 and not want_short:

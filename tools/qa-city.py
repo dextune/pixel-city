@@ -4,6 +4,8 @@
 Usage:
     python tools/qa-city.py <city_slug> [--out <dir>] [--skip-switch]
     python tools/qa-city.py <city_slug> --ref <image_path> [--prep-only] [--out <dir>]
+    python tools/qa-city.py <city_slug> --review
+    python tools/qa-city.py <city_slug> --check-review
     python tools/qa-city.py --all-worlds-smoke
 
 Performs:
@@ -25,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import math
 import re
 import subprocess
@@ -36,6 +39,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageOps, ImageStat
 from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
+from _review import motion_check, needs_review, require_review, template
 from _city_runner import (
     REPO_ROOT,
     LocalStaticServer,
@@ -387,7 +391,7 @@ def generate_reference_comparison(ref_img: Image.Image, render_png: bytes, out_d
     }
 
 
-_GEOMETRY_CHECK_JS = """(slug) => {
+_GEOMETRY_CHECK_JS = """([slug, review]) => {
     const PC = window.PixelCity;
     const world = PC.activeWorld;
     const cfg = world && world.config;
@@ -467,16 +471,34 @@ _GEOMETRY_CHECK_JS = """(slug) => {
     const landmarks = (cfg && cfg.landmarks) || [];
     for (let i = 0; i < landmarks.length; i++) {
         const lm = landmarks[i];
-        let reachable = isConnected(lm.x, lm.y);
-        if (!reachable && lm.radius > 0) {
-            const r = Math.max(4, lm.radius - 4);
-            for (let a = 0; a < 16 && !reachable; a++) {
-                const ang = (a / 16) * Math.PI * 2;
-                if (isConnected(lm.x + Math.cos(ang) * r, lm.y + Math.sin(ang) * r)) {
+        // Use the live nearest-landmark rule. Overlapping radii can hide a story.
+        const player = PC.EntityPool.player;
+        const ox = player.x, oy = player.y;
+        let reachable = false;
+        const radius = Math.ceil(lm.radius || 0);
+        for (let dy = -radius; dy <= radius && !reachable; dy++) {
+            for (let dx = -radius; dx <= radius; dx++) {
+                if (!isConnected(lm.x + dx, lm.y + dy)) continue;
+                player.x = lm.x + dx;
+                player.y = lm.y + dy;
+                if (PC.Game._findNearbyLandmark() === lm) {
                     reachable = true;
+                    break;
                 }
             }
         }
+        if (review && reachable) {
+            const dialogue = PC.DialogueSystem;
+            dialogue.open(lm);
+            if (!dialogue.active) throw Error('Cannot open ' + lm.id);
+            for (let n = 0; n < 4 && dialogue.active; n++) {
+                PC.Game.step(1/30);
+                dialogue.advance();
+            }
+            if (dialogue.active) throw Error('Cannot close ' + lm.id);
+        }
+        player.x = ox;
+        player.y = oy;
         if (!reachable) {
             res.unreachableLandmarks.push(`${lm.id || lm.name} (${lm.x},${lm.y})`);
         }
@@ -565,7 +587,7 @@ def _evaluate_geometry_errors(city_slug: str, geo: dict) -> list[str]:
     return errs
 
 
-def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tuple[list[str], list[str], dict]:
+def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool, review=False) -> tuple[list[str], list[str], dict]:
     errors: list[str] = []
     warnings: list[str] = []
     report: dict = {}
@@ -579,8 +601,8 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                 initial_metrics = page.evaluate("() => ({ ...window.__pixelCityMetrics })")
 
                 # Deterministic warmup + multi-frame visual capture
-                install_deterministic_stepper(page, fps=30, warmup_frames=60)
-                png_t0 = step_and_capture_png(page, steps=1, fps=30)
+                install_deterministic_stepper(page, fps=30, warmup_frames=90)
+                png_t0 = step_and_capture_png(page, steps=0, fps=30)
                 png_t3 = step_and_capture_png(page, steps=90, fps=30)
                 png_t6 = step_and_capture_png(page, steps=90, fps=30)
 
@@ -591,7 +613,7 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
 
                 display_png = base64.b64decode(display_png_data.split(",", 1)[1])
 
-                geo = page.evaluate(_GEOMETRY_CHECK_JS, city_slug)
+                geo = page.evaluate(_GEOMETRY_CHECK_JS, [city_slug, review])
                 report["geometry"] = geo
                 errors.extend(_evaluate_geometry_errors(city_slug, geo))
 
@@ -662,6 +684,8 @@ def run_browser_qa(city_slug: str, out_dir: Path, run_switch_test: bool) -> tupl
                 if not (interaction["dialogueOpened"] and interaction["dialogueClosed"]):
                     errors.append(f"Landmark dialogue open/advance/close smoke test failed: {interaction}")
 
+                if review:
+                    errors.extend(motion_check(page, out_dir))
                 errors.extend(page_errors)
                 errors.extend(failed_reqs)
                 page.close()
@@ -745,7 +769,13 @@ def run_all_worlds_smoke() -> int:
     ids = get_manifest_world_ids()
     all_errors = run_syntax_checks(None)
     all_warnings: list[str] = []
+    reviewed = {cid for cid in ids if needs_review(cid)}
     for cid in ids:
+        if cid in reviewed:
+            try:
+                require_review(cid)
+            except ValueError as exc:
+                all_errors.append(f"[{cid}] {exc}")
         herrs, hwarns = run_static_hygiene_audit(cid)
         all_errors.extend(herrs)
         all_warnings.extend(hwarns)
@@ -769,7 +799,7 @@ def run_all_worlds_smoke() -> int:
                             install_deterministic_stepper(page, fps=30, warmup_frames=10)
                             png_a = step_and_capture_png(page, steps=1, fps=30)
                             png_b = step_and_capture_png(page, steps=90, fps=30)
-                            geo = page.evaluate(_GEOMETRY_CHECK_JS, cid)
+                            geo = page.evaluate(_GEOMETRY_CHECK_JS, [cid, cid in reviewed and phase == "first-entry"])
                             g_errs = _evaluate_geometry_errors(cid, geo)
                             for err in g_errs:
                                 all_errors.append(f"[{phase}/{cid}] {err}")
@@ -779,6 +809,8 @@ def run_all_worlds_smoke() -> int:
                             delta = compute_mean_diff(png_a, png_b)
                             if delta < 0.02:
                                 all_errors.append(f"[{phase}/{cid}] Static scene (t0->t3 delta={delta:.4f}).")
+                            if phase == "first-entry" and cid in reviewed:
+                                all_errors.extend(f"[{cid}] {e}" for e in motion_check(page))
                             for err in page_errors + failed_reqs:
                                 all_errors.append(f"[{phase}/{cid}] {err}")
                             if phase == "first-entry":
@@ -819,7 +851,12 @@ def main() -> int:
         action="store_true",
         help="Only generate ref_1280x720.png and ref_grid.png (requires --ref; usable before worlds/<city>/ exists)",
     )
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--review", action="store_true", help="Run release QA and prepare independent review evidence")
+    group.add_argument("--check-review", action="store_true", help="Validate the saved review against the current city source")
     args = parser.parse_args()
+    if (args.review or args.check_review) and (args.static_only or args.skip_switch or args.prep_only or args.all_worlds_smoke):
+        parser.error("Review commands require a single city without shortcuts.")
 
     if args.all_worlds_smoke:
         return run_all_worlds_smoke()
@@ -838,12 +875,16 @@ def main() -> int:
                 raise ValueError(f"Invalid city slug '{args.city_slug}': use lowercase letters, digits, and hyphens.")
         else:
             city_slug = validate_city_slug(args.city_slug)
+            if args.check_review:
+                print(f"{city_slug} review passed: {require_review(city_slug)}/100")
+                return 0
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
 
     out_dir = Path(args.out) if args.out else Path(tempfile.gettempdir()) / "pixel-city-qa" / city_slug
     ensure_clean_dir(out_dir)
+    (out_dir / "review-template.json").unlink(missing_ok=True)
 
     ref_img: Image.Image | None = None
     if args.ref:
@@ -866,7 +907,7 @@ def main() -> int:
     browser_qa_blocked = False
     if not all_errors and not args.static_only:
         try:
-            b_errors, b_warnings, report = run_browser_qa(city_slug, out_dir, not args.skip_switch)
+            b_errors, b_warnings, report = run_browser_qa(city_slug, out_dir, not args.skip_switch, args.review)
             all_errors.extend(b_errors)
             all_warnings.extend(b_warnings)
         except (RuntimeError, PlaywrightError) as exc:
@@ -920,6 +961,8 @@ def main() -> int:
         print(f"Visual QA Artifacts: {out_dir}")
         print("  - full.png, quad_nw.png, quad_ne.png, quad_sw.png, quad_se.png")
         print("  - motion_t0.png, motion_t3.png, motion_t6.png")
+        if args.review:
+            print("  - pass1.png, pass2.png, pass3.png, motion_t12.png, motion_t18.png, motion_t25.png")
         if ref_img is not None:
             print("  - ref_1280x720.png, ref_grid.png, compare_ref_vs_render.png, diff_heatmap.png")
             print("  - quad_ref_nw.png, quad_ref_ne.png, quad_ref_sw.png, quad_ref_se.png")
@@ -938,14 +981,16 @@ def main() -> int:
         print("\nBROWSER QA BLOCKED — static checks completed, browser checks remain unresolved.")
         return 2
 
-    if args.static_only:
+    if args.review:
+        target = out_dir / "review-template.json"
+        target.write_text(json.dumps(template(city_slug), indent=2) + "\n", encoding="utf-8")
+        print(f"QA passed. Independent inspection required. See {target} and the city generation playbook.")
+    elif args.static_only:
         print("\nSTATIC SYNTAX & HYGIENE CHECKS PASSED — browser and visual checks were skipped.")
     else:
         print(
             "\nRUNTIME & GEOMETRY CHECKS PASSED — ART NOT YET APPROVED:\n"
-            "  Agent MUST now visually inspect full.png, quad_nw/ne/sw/se.png, and motion_t0/t3/t6.png\n"
-            "  and run the Ultra-Strict Adversarial Visual Review Loop until 0 physical, perspective,\n"
-            "  seam, or 16-bit craft defects remain."
+            "  Run --review for the full evidence and obtain an independent visual review before export."
         )
     return 0
 

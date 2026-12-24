@@ -4,8 +4,7 @@ This guide defines the standard, environment-agnostic operating protocol for bui
 
 Pair this workflow with the core architectural, lifecycle, and visual quality standards in [city-generation-playbook.md](./city-generation-playbook.md), [world-pack-guide.md](./world-pack-guide.md), and [coding-standards.md](./coding-standards.md).
 
-> **Execution Mode (Single-Agent Default, Multi-Agent Optional)**:
-> A single agent can execute this entire pipeline sequentially from Stage 0 through final shipping. When the user **explicitly requests multi-agent or subagent execution**, follow **Section 6 (Optional Multi-Agent / Subagent Role Division)** to partition work cleanly without file conflicts.
+> One author can implement the scene. Release requires a separate reviewer following [the independent review procedure](./city-generation-playbook.md#41-independent-release-review). Section 6 describes optional division of the build work.
 
 ---
 
@@ -50,7 +49,7 @@ Decompose the flat reference image into the engine's exact 4-layer render order 
 | **4. Above Entities** | `worlds/<city>/effects.js` (`renderAboveEntities`) | **Foreground occlusion overlays** (overhead roofs/canopies, clipped structural ribs, near-side support columns/arches), aircraft/banners, soaring birds, weather particles |
 
 ### 2.3 Reference-Frame Phase Synchronization
-When a reference image depicts prominent moving subjects (trains, trams, ferries, cars, aircraft), set their initial phase/offset so that at the deterministic QA capture frame (`t0` in `tools/qa-city.py`, captured after the standard 60-frame warmup at `30fps`), each moving subject sits near its reference coordinates while animating smoothly across `t0 → t3 → t6`.
+When a reference image depicts prominent moving subjects (trains, trams, ferries, cars, aircraft), set their initial phase/offset so that at the deterministic QA capture frame (`t0` in `tools/qa-city.py`, captured after the standard 90-frame warmup at `30fps`), each moving subject sits near its reference coordinates while animating smoothly through the full 25-second shot.
 
 ---
 
@@ -103,8 +102,8 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
    - Clip structural ribs/arches strictly inside the overhead roof/arch polygon so no stray strokes bleed onto passing entities.
 3. **Pixel-Scale Abstraction (Noise Removal)**: Omit high-frequency source details that break down at `16-bit` pixel scale (e.g., bright `+` cross-mullions inside `7×8px` windows). Prefer clean dark glass, a subtle highlight reflection, and a crisp sill.
 4. **Final Verification & Media Export**:
-   - Confirm `node --test tests/*.test.js` passes 100% (including the new slug in `tests/world-layout.test.js`) and `python tools/qa-city.py <city> --ref <reference_image_path>` passes with **0 errors**, **0 warnings**, **0 console/page errors**, and a passing **multi-city switch regression**.
-   - Confirm the **Ultra-Strict 8-Point Adversarial Rejection Rubric** in [city-generation-playbook.md](./city-generation-playbook.md) passes with **0 must-fix adversarial defects (`PASS`)**.
+   - Confirm `node --test tests/world-layout.test.js` passes 100% (including the new slug in `tests/world-layout.test.js`) and `python tools/qa-city.py <city> --ref <reference_image_path>` passes with **0 errors**, **0 warnings**, **0 console/page errors**, and a passing **multi-city switch regression**.
+   - Confirm the **Ultra-Strict 8-Point Adversarial Rejection Rubric** in [city-generation-playbook.md](./city-generation-playbook.md) passes with zero blockers. Run `--review` with the reference and complete the independent 95/100 approval before exporting.
    - Generate ship-ready overview media (`assets/<city>/pixel-city-<city>.{png,gif}` + `-25s.mp4` + `-short.mp4`) via `python tools/capture-media.py <city> --only all+short` and update `README.md`.
 
 ---
@@ -123,7 +122,7 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
 
 ## 6. Optional Multi-Agent / Subagent Role Division
 
-> **When to Use This Section**: Apply this orchestration layout **only when the user explicitly asks to use multi-agent or subagent workflows** (or when coordinating multiple parallel contributors). Otherwise, execute Sections 2–5 sequentially in a single session.
+> **When to Use This Section**: Apply this orchestration layout **only when the user explicitly asks to use multi-agent or subagent workflows** (or when coordinating multiple parallel contributors). A solo author still needs a separate reviewer before release.
 
 ### 6.1 Orchestrator + 3-Role Ownership Table
 
@@ -170,11 +169,11 @@ Inspect `<qa_dir>/ref_grid.png` and `<qa_dir>/ref_1280x720.png`.
 #### Subagent C — QA Director
 ```text
 Role: QA Director & Visual Reviewer. Do NOT modify any file under `worlds/` or `engine/`.
-Run `python tools/qa-city.py <city> --ref <reference_image_path>` (add `--skip-switch` only on intermediate rounds).
+Run `python tools/qa-city.py <city> --review --ref <reference_image_path>` for release. Use `--skip-switch` without `--review` only on intermediate rounds.
 Inspect `<qa_dir>/compare_ref_vs_render.png`, `diff_heatmap.png`, `quad_ref_*.png`, and `quad_*.png`.
 - Rounds 1–3 (Phase A): Prioritize top-MAE regions, structural voids, color harmony (`rgb_corr >= 88%`), layout alignment (`layout_sim >= 93%`), and density.
 - Rounds 4–5 (Phase B): Audit 3/4 isometric 3D depth, overhead/column/vehicle occlusion, walkability, and 16-bit pixel readability.
-Return a `PASS` (0 must-fix defects across all 8 Adversarial Rejection Criteria) or `FAIL` verdict with exact `[x, y]` directives split cleanly for Subagent A (`backdrop.js`) and Subagent B (`map-config.js`/`sprites.js`/`effects.js`).
+Return a `PASS` (independent score of at least 95/100, zero blockers, complete review.json) or `FAIL` verdict with exact `[x, y]` directives split cleanly for Subagent A (`backdrop.js`) and Subagent B (`map-config.js`/`sprites.js`/`effects.js`).
 ```
 
 ### 6.4 Optional 5-Subagent `split`-Backdrop Architecture (Flagship Worlds)
@@ -188,6 +187,6 @@ For complex flagship cities using the `split` preset (such as `worlds/rovaniemi/
 | **3. Foreground Framing, Terrain & Lighting Artist** | `worlds/<city>/backdrop-pass3.js` | Registers `SceneComposer.defineBackdrop`, paints foreground framing and terrain (wet tidal flats, rocky cliffs, misty gorges, coastal salt-marsh, or stone plazas) **before** `pass2`, and aligns light pools, cables & vehicle roads to locked `[x, y]` |
 | **4. Props, Actors & Layout Engineer** | `worlds/<city>/map-config.js`<br>`worlds/<city>/sprites.js` | Builds bespoke `StreetKit` props, `ActorKit` hero entities, connected `walkableZones`, 12–16 stories & **actively moving** NPC routes clear of vehicle boulevards |
 | **5. Effects & Director Engineer** | `worlds/<city>/effects.js` | Implements `DirectorKit` 20s seamless loop, `ParticleKit` pools, live sky/water/wildlife animations strictly aligned to locked `[x, y]` & `disposeDirector()` |
-| **6. Adversarial Pixel Art Critic** | Read-only (`worlds/` untouched) | Runs `qa-city.py`, inspects all 8 PNGs (`full`, `quad_*`, `motion_t0/t3/t6`) against the **8-Point Rubric**, returns `PASS` or exact `[x, y]` fix directives |
+| **6. Adversarial Pixel Art Critic** | Read-only (`worlds/` untouched) | Runs `qa-city.py`, inspects all stage, full, quadrant and motion PNGs (`full`, `quad_*`, `motion_t0/t3/t6`) against the **8-Point Rubric**, returns `PASS` or exact `[x, y]` fix directives |
 
 > **Critical Parallel Rule**: Always publish a single shared `[x, y]` coordinate table (building footprints, chimney tops, lamp/pillar anchors, pond/road polygons) in Stage 0 *before* dispatching parallel subagents so light pools, smoke plumes, catenary cables, and animated wildlife never drift out of alignment.

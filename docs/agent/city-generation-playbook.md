@@ -110,7 +110,7 @@ Use these blueprints only when building **Track A (Dense Urban)** cities:
    - In night or twilight scenes (`rovaniemi`, `zermatt`), avoid painting ambient ground/snow daytime-bright. Deepen ground snow or plaza values so glowing golden windows, 4-ring stepped ground light pools, glowing lanterns, and white props pop with rich 16-bit contrast.
    - Align every ground light pool to exact landmark/lamp coordinates, and anchor `flickerLights` strictly onto real lanterns or interior windows—never let translucent squares float on shop awnings.
 7. **Hero Wildlife & Vehicle Z-Order Isolation**:
-   - Keep roaming `ActorKit` animals and vehicles strictly on clear lanes away from tall streetlamp globes, pillars, and props—verify across `motion_t0/t3/t6.png` that no creature or vehicle clips a lamp globe or pillar shaft.
+   - Keep roaming `ActorKit` animals and vehicles strictly on clear lanes away from tall streetlamp globes, pillars, and props—verify at any point on their route that no creature or vehicle clips a lamp globe or pillar shaft.
 
 ---
 
@@ -142,14 +142,28 @@ Structure every city backdrop with `SceneComposer.defineBackdrop('<city_slug>', 
 - Configure track-appropriate concurrent animation layers in `cfg.effects` (`EffectsKit`) + bespoke kinetic landmarks/atmospherics in `worlds/<city>/effects.js` (Strict Zero-GC — zero `rgba()` string concatenation, zero per-frame object/array/closure allocations)
 - Populate scene-authentic NPCs and **6–16 two-page landmark stories** (`6+` for Tracks B/C, `10–16` for Track A), mixing strolling paths with naturalistic stationary figures where fitting
 - Register the city in `worlds/manifest.js` with versioned script URLs (`?v=1.0.0`)
-- **Runtime & Snapshot Generator (`tools/qa-city.py`)**:
-  Run `python tools/qa-city.py <city_slug>` at every iteration. Note that `qa-city.py` verifies **only** deterministic runtime mechanics (`node --check`, Zero-GC & lifecycle hygiene across `effects.js` and `backdrop*.js`, `CollisionSystem` walkability/landmarks, multi-city switch regression) and generates **8 inspection PNGs** (`full.png`, `quad_nw/ne/sw/se.png` at 2× nearest-neighbor zoom, and `motion_t0/t3/t6.png`). **Programmatic scripts cannot judge art, spatial physics, perspective, or craft—passing `qa-city.py` NEVER means the city is visually approved.**
+- Use `python tools/qa-city.py <city_slug>` for quick iterations. Static checks, a reference similarity score or a successful render alone cannot approve a release.
 
-### 4.1 Mandatory Agent Adversarial Visual Review Loop (Iterate Until Zero Defects)
+### 4.1 Independent release review
 
-> **Never ship based on automated script output, and never patch weak art by sprinkling noise/dots.** After every render, the agent (and strongly recommended: an independent read-only **Adversarial Critic subagent** viewing the PNGs with fresh eyes and zero author bias) MUST open **all 8 screenshots** (`full.png`, `quad_nw/ne/sw/se.png`, `motion_t0/t3/t6.png`) and attack the image ruthlessly.
->
-> **Loop Contract**: `Render (qa-city.py) → Read All 8 PNGs → Write Explicit Adversarial Defect List → Rewrite Underlying Routines/Geometry → Re-Render & Re-Inspect`. Repeat as many rounds as necessary until **every single criterion in Section 4.2 passes with zero excuses**.
+**Before drawing**, compare the Seoul still and three other shipped cities at the same size. Choose a track. Sketch the hero silhouette, foreground, middle distance, backdrop, walkable connections and moving lanes. Define what a visitor can discover or trigger in each district. An outline that still works unchanged for an unrelated city needs redesign.
+
+Stop at each pass and inspect the cumulative render in developer mode. Fix the earliest failing pass before continuing.
+
+| Checkpoint | Evidence the reviewer must record |
+| --- | --- |
+| Layout | Trace a complete route through the scene. Check the focal point at thumbnail size and explain any large open area. |
+| Structures | Inspect silhouettes, side returns, roofs, stairs, contact shadows and occlusion. Rebuild flat or repeated facades before dressing them. |
+| Details | Identify local activities, materials and accessible stories. Describe at least one visible response to interaction. Check all four corners for unfinished areas and repetitive filler. |
+| Movement | Inspect at 1× and 2×. Compare the same actor on straight sections, the sharpest turn, a crossing and a route wrap. Record which positions or times you checked. |
+
+1. Run `node --test tests/world-layout.test.js` and `python tools/qa-city.py <city_slug> --review`. Keep the output folder outside Git. The latter runs full switch QA, checks each story can be selected, opened and closed, observes live canvas transforms for 750 frames after a three-second warmup and tracks NPC walkability and stalls for 120 simulated seconds. A skipped or failed run cannot produce a new review template.
+2. A reviewer who did **not** author the world must open `pass1.png` through `pass3.png`, `full.png`, all four `quad_*.png` and `motion_t*.png` at 0, 3, 6, 12, 18 and 25 seconds. Compare [Seoul](../../assets/seoul/pixel-city-seoul.png) side by side. Play the live scene for turns and occlusions between samples. Check the actual interactions and routes. Offscreen sprite construction and custom drawing can hide distortions from the canvas probe.
+3. Use Seoul as **100 for craft** across all tracks. Score composition and spatial depth (25), architecture or natural forms (25), local content and activity (20), believable movement (15), and accessible exploration (15). Preserve deliberate negative space. Counts of windows, people or props earn no points on their own.
+4. **Reject any Section 4.2 defect or total below 95.** Record location or time, cause and correction. Rebuild from the failing pass, regenerate the evidence and repeat independent inspection. Never average failures across cities. If review is unavailable, leave the city in draft.
+5. The reviewer completes `review-template.json` with actual names or agent IDs, track, observations, comparison, rework history, scores and remaining blockers. Save the approved record as `docs/<city_slug>/review.json` and run `python tools/qa-city.py <city_slug> --check-review`. Keep the generated source digest intact. Re-run review after editing a world script.
+
+CI and the media exporter validate the record, including distinct names, all six notes, category ranges, total and empty blockers. Both repeat motion checks. These checks cannot authenticate a reviewer or judge taste. The fixed `tools/legacy-worlds.json` list covers only the original unchanged packs. Never add new entries or refresh those hashes.
 
 ### 4.2 Ultra-Strict 8-Point Adversarial Rejection Rubric (ANY 1 Violation = HARD FAIL)
 
@@ -160,8 +174,10 @@ If an honest adversarial review finds **even one** of the following flaws in `fu
    - Any road, track, or bridge deck floating without supporting embankments, retaining walls, or properly aligned piers.
    - Any staircase, ramp, or gate leading directly into open water, a sheer drop, or a dead wall/road barrier.
 2. **Dynamic Lane & Motion Misalignment (Immediate Fail)**:
-   - Any `crowdStreams` or pedestrians walking horizontally off an angled bridge onto open water or mid-air across `motion_t0/t3/t6.png`.
+   - Any `crowdStreams` or pedestrians walking horizontally off an angled bridge onto open water or mid-air at any point on their route.
    - Any boat clipping onto land/buildings, or any train/bus/carriage/skier straying outside its track, road lane, or slope.
+   - Any squeezed, sheared or stretched moving subject. Rotate or mirror a rigid sprite, use uniform scale for depth, or pre-draw directional views for steep curves. Keep wheels on the road, the hull on the water and passengers upright. Check overlaps and spacing at lane merges.
+   - In vertical exports, crop an exact 9:16 window, resize both axes equally and use square pixels. Compare original and encoded frames at the same time.
 3. **Broken Perspective & Flat "Wall-Mounted" Ground Objects (Immediate Fail)**:
    - Ground-plane features (outdoor chessboards, plaza inlays, formal garden parterres, fountains, pools) drawn as 1:1 front-facing vertical rectangles/grids (looking like upright walls, QR codes, or PCB boards) instead of **foreshortened 3/4 ground perspective** (~2:1 width-to-depth compression).
    - Hero buildings lacking 3/4 architectural depth (lit front facade + shaded side return wall + roof overhang + contact shadow).
@@ -181,11 +197,13 @@ If an honest adversarial review finds **even one** of the following flaws in `fu
 
 ### 4.3 Official Showcase Media Generation (`tools/capture-media.py`)
 
-Once the **8-Point Adversarial Visual Review** passes with **0 must-fix defects** and `node --test tests/*.test.js` passes 100%, generate the city's official media bundle inside `assets/<city_slug>/` with one command:
+After Section 4.1 passes, generate the official media bundle inside `assets/<city_slug>/`.
 
 ```bash
 python tools/capture-media.py <city_slug> --only all+short
 ```
+
+Verify the encoded dimensions, duration and pixel aspect. After registering the gallery links, run `node --test tests/*.test.js` and `python tools/qa-city.py --all-worlds-smoke`.
 
 This produces `pixel-city-<city_slug>.png` (`1280×720`), `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), `pixel-city-<city_slug>-25s.mp4` (`1280×720`, deterministic 30 fps, 25s / 750 frames, zero startup stutter), and `pixel-city-<city_slug>-short.mp4` (`1080×1920`, 9:16 vertical Shorts pan, 30 fps, 25s).
 
@@ -311,10 +329,7 @@ Requirements:
    - Preserve intentional Negative Space where natural (Track C); never force tourist stalls, `15–25` signs, or `4–6` tree species where unnatural.
    - Include **6–16 authentic two-page landmark stories** (`6+` for Tracks B/C, `10–16` for Track A).
    - Apply **Living Scene Calibration**: match crowd density & motion to the place (naturalistic stationary hikers/sketchers/photographers/diners allowed alongside strolling crowds; no lifeless standing clones in empty plazas) and build Zero-GC path-accurate animations.
-5. Run `node --test tests/*.test.js` (confirming 100% pass across loader, opt-in kits, flood-connected stories, and pixel-level NPC route clearance) and execute the **Mandatory Agent Adversarial Visual Review Loop**:
-   - Run `python tools/qa-city.py <city_slug>` to verify runtime mechanics, static hygiene, and switch regression, emitting `full.png`, `quad_nw/ne/sw/se.png` (2× zoom), and `motion_t0/t3/t6.png`.
-   - Directly inspect all 8 PNGs (and ideally spawn an independent read-only Adversarial Critic subagent) against all **8 Adversarial Rejection Criteria** in Section 4.2 (physical grounding, lane-locked motion & wildlife Z-order, 3/4 foreshortening, organic district seams, sculpted 16-bit craft vs. flat primitives, varied facades, prop readability, and Hero Scale / Place Authenticity / intentional Negative Space vs. unfinished voids).
-   - Rewrite any failing routine/geometry (never sprinkle noise dots to fake detail), re-render, and re-audit until **0 adversarial defects remain**.
+5. Follow Section 4.1. Run layout tests and `python tools/qa-city.py <city_slug> --review`. Obtain an independent, source-matched review with all eight criteria passing and at least 95/100 relative to Seoul. Rework any failure and repeat. Validate with `--check-review`.
 6. Generate official showcase media into `assets/<city_slug>/` via `python tools/capture-media.py <city_slug> --only all+short` (PNG, 20s GIF, 25s 720p MP4, 9:16 Shorts MP4).
-7. Add a concise 1-line highlight (if featured) and a still PNG card linking to its GIF, 25s video, and 9:16 Shorts MP4 in the 2-column gallery in `README.md`.
+7. Add a still PNG card linking to its GIF, 25s video, and 9:16 Shorts MP4 in the 2-column gallery in `README.md`. Run all Node tests and all-worlds smoke QA.
 ```
