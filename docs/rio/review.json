@@ -1,20 +1,20 @@
 {
   "city": "rio",
-  "source": "19090769c5a26bf3054cb5df6bf224e7efb9280f2c393b587d973edd28c09b96",
-  "author": "/root/terrain",
-  "reviewer": "/root/europe",
+  "source": "ed475507bb5a9ec5e60cf649236dceec965b4d58adf1d23e387398343ab48ad9",
+  "author": "/root",
+  "reviewer": "/root/statues_review",
   "track": "C",
   "notes": {
-    "layout": "Trace the wave pavement west into Lapa, climb the colored stair to the ceramic studio, then return east onto the sand at Posto Six. The forested hill and granite summit bookend the open bay and make the shore easy to read.",
-    "structures": "Compared all three passes, full frame and four corners. Pale aqueduct spans rise behind the block of tiled houses. The stair returns sit on a run of recessed arches. Buildings on the far shore have less relief than the foreground hillside.",
-    "details": "Opened Tile studio at (176,431). Bright squares drift across the ascent. The wave mosaic, surfboards, beach court, parasols, cable car and tiled steps give the two ends of the route distinct activities.",
-    "movement": "Compared 0, 3, 6, 12, 18 and 25 seconds, then stepped live frames at intermediate times. At 1x and 2x the uphill walkers clear the stalls and turn between the posts. Shore walkers keep to the beach path. Small boats remain offshore.",
-    "seoul_comparison": "Compared beside Seoul the angled shoreline and inhabited slope give an equally clear sense of distance. The upper ridge is a vista, so exploration concentrates on the connected town and beach.",
-    "rework": "Stall fronts overlapped the walking line and clipped the Selaron sign. Moving them exposed a black gap at the left edge near y500. Rechecked the revised terraced backing, planted masonry, readable sign and clear bends after the last rebuild."
+    "layout": "From the colored steps in Lapa, cross the stone terrace to the wave pavement and turn onto the Posto 6 boardwalk. At thumbnail scale Corcovado balances Sugarloaf across the sweep of blue water.",
+    "structures": "Inspected all three passes, the full scene and all four quadrants. The ridge meets the chapel base. The face, wrist breaks, sleeve shadows and diagonal robe fold survive the reduction. The aqueduct arches and stair supports separate the hillside from the plaza.",
+    "details": "At 2x, the viewpoint at (306,588) selected Christ the Redeemer (Corcovado). I saw its title and advanced through the story until the panel closed. The tile stair, tram, surfboards and beach game give the shore and hillside distinct activities.",
+    "movement": "Checked 0, 3, 6, 12, 18 and 25 seconds at 1x. At 2x the tram passed the midspan at 5.75s, followed the falling deck at 8.25s, left at 11.75s and re-entered at 13s. A stair walker climbed from (153,444) to (209,405) between 1 and 5.75s. The gliders clear both hands.",
+    "seoul_comparison": "Seoul has denser back streets and more branching routes. Rio makes the long view equally legible through the ridge silhouette, the staggered aqueduct and terrace, and the curved strip of shore.",
+    "rework": "The earlier block figure had no readable wrists or face. In the first revision the hands touched light clouds. After the clouds moved apart, I verified blue sky around both palms and an uninterrupted robe above the darker chapel."
   },
   "scores": {
     "composition": 25,
-    "architecture": 23,
+    "architecture": 24,
     "local_content": 20,
     "motion": 14,
     "exploration": 14

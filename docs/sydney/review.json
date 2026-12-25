@@ -1,16 +1,16 @@
 {
   "city": "sydney",
-  "source": "196e7705ae4c92b38421ddf164eb7a26cabd233970c6de216f6a6157e8ba9e03",
-  "author": "/root/terrain",
-  "reviewer": "/root/europe",
+  "source": "4f9887caeb9f1822bc4cdd2f04525ef5ccffaab8cd51c7d572467eb2b58e5090",
+  "author": "/root",
+  "reviewer": "/root/architecture_review",
   "track": "A",
   "notes": {
-    "layout": "Follow the sloping park walk out of the west lawn, take the timber pier beyond the coffee stand, then turn left on the headland toward the Opera House stairs. The open harbour keeps the bridge arch and shell roofs distinct at thumbnail size.",
-    "structures": "Across the three passes the arched steel span rests on deep piers. Shaded facets separate each sail. The sloped apron and retaining edge connect the opera forecourt to the taller city blocks. The eastern offices repeat more than the harbour details.",
-    "details": "Opened the forecourt story at (715,375) and checked the traveling band of amber lights along the steps. The picnic blanket, rescue rings, board racks and ferry stop give different functions to the four corners.",
-    "movement": "At 0, 3, 6, 12, 18 and 25 seconds, checked the ferries against the headland and the timber bend. At 1x and 2x the foreground walkers remain upright around the pier's sharp turn and reverse in front of the sails. Shorter live intervals confirmed the landing turn.",
-    "seoul_comparison": "The harbour is more open than Seoul's river. The route across the water is easy to follow and the changes of level are equally legible. The ferries are simpler than Seoul's transport sprites.",
-    "rework": "The first pass placed walkers over planters and a miniature crowd over the Opera House sign. Checked the moved planters, varied trees and removal of the extra crowd in the new quadrants and full frame. The label is clear."
+    "layout": "Followed the lawn path past the kiosk, crossed the sandstone terrace to the timber pontoon, then turned west from the landing along the forecourt. The harbour between the steel arch and the steps keeps the white shell profile legible even in the small comparison.",
+    "structures": "The first pass leaves open water for the ferry lanes. The second shows separate vaults, radiating tile courses and deep bronze glazing above the stepped podium. The third ties the headland into the eastern quay and stairs. Highlights now fall on tile courses rather than in the bay.",
+    "details": "At 2x I opened and closed the steps story at (715,375) and watched amber bulbs run across the forecourt. Checked all quadrants, especially the surf racks, ferry timetable, shaded picnic spot and tower beacon. Moving the lower-right fig tree cleared the entire FERRY label.",
+    "movement": "Compared the six 1x frames at 0, 3, 6, 12, 18 and 25 seconds. Checked the commuter train passing behind the pylons and wrapping at 16.1 to 16.3. At 2x the revised yacht clears the railing at 16.3, 19.9, 22 and 24 seconds. Checked both ferries near their turns, including the western one at 69 and 71 seconds.",
+    "seoul_comparison": "The peninsula and bridge provide as distinct a silhouette as Seoul's tower and hill. Sydney has fewer street-level destinations clustered together, but the visual connection from the park to the concert hall is particularly strong.",
+    "rework": "The first revised roofs left two old glints offshore. The western ferry touched the quay, another boat overlapped the foreground trees and a fig hid part of a sign. Verified smaller highlights, shorter ferry tracks, a separate yacht lane and the moved tree in the final renders."
   },
   "scores": {
     "composition": 24,

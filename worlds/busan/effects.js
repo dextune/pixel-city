@@ -21,10 +21,6 @@
   // Hoisted Module-Scope Constants (ZERO per-frame allocations!)
   // --------------------------------------------------------------------------
 
-  // Gwangan Bridge upper roadway deck polyline
-  const BRIDGE_DECK_X = [120, 260, 440, 640, 740, 840, 930];
-  const BRIDGE_DECK_Y = [233, 219, 200, 180, 169, 162, 158];
-
   const BRIDGE_CAR_T0 = [
     0.04, 0.11, 0.17, 0.24, 0.31, 0.38, 0.46, 0.54,
     0.61, 0.68, 0.75, 0.82, 0.89, 0.95, 0.27, 0.65
@@ -191,11 +187,10 @@
         const dir = lane === 0 ? 1 : -1;
         const speed = lane === 0 ? 0.030 : 0.026;
         const u = wrapUnit(BRIDGE_CAR_T0[i] + dt * speed * dir);
-        const pt = samplePolyline(BRIDGE_DECK_X, BRIDGE_DECK_Y, u);
-        const x = Math.round(pt.x);
-        const y = Math.round(pt.y + (lane === 0 ? -3 : 0));
+        const x = Math.round(120 + 810 * u);
         const isBus = BRIDGE_CAR_IS_BUS[i] === 1;
         const w = isBus ? 12 : 7;
+        const y = Math.round(world.gwanganDeckY(x + w / 2)) + (lane === 0 ? -1 : 2);
         const h = isBus ? 5 : 3;
 
         // Road contact shadow

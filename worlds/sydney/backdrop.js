@@ -325,39 +325,55 @@
     sign(296, 226, 'HARBOUR BRIDGE', '#233b56', '#ffe594', 1);
   }
 
-  // Sculpted glazed-ceramic Opera House shell sail helper
-  function drawOperaShell(g, baseX, baseY, tipX, tipY, width, leanDir) {
-    const { poly, line, ink } = g;
-    const leftX = baseX - round(width * 0.5);
-    const rightX = baseX + round(width * 0.5);
-    // Fan out ceramic ribs across a curved, double-skinned shell.
-    const h=baseY-tipY;
-    for(let row=0;row<h;row++){
-      const f=row/h;
-      const left=round(tipX+(leftX-tipX)*f-Math.sin(f*Math.PI)*(leanDir>0?11:3));
-      const right=round(tipX+(rightX-tipX)*f+Math.sin(f*Math.PI)*(leanDir<0?11:3));
-      const span=right-left;
-      g.rect(left-1,tipY+row,span+2,1,ink);
-      for(let k=0;k<span;k++){
-        const u=leanDir>0?k/span:1-k/span;
-        let col=u<.12?'#f9f2d9':u<.56?'#fffdf0':u<.71?'#e7dfcf':u<.86?'#c6c4c6':'#7e879e';
-        if(row>12&&Math.floor(u*span)%3===0&&row%5===1)col=u>.6?'#8f96a9':'#ede4d0';
-        for(let n=1;n<8;n++){
-          if(k===round(span*n/8))col=u>.75?'#7f869a':'#dccfbf';
-        }
-        g.rect(left+k,tipY+row,1,1,col);
+  // Three-quarter view from the harbour. Trace the tile ribs from a
+  // common spring point to the curved ridge, then turn into the glass face.
+  function operaVault(g, foot, peak, end, top, base) {
+    const { rect, line, poly, ink } = g;
+    const h = base - top;
+    const shoulder = round(peak - h * 0.23);
+    const white = '#fffae8';
+    const curve = (a, control, b, t) =>
+      round((1-t)*(1-t)*a + 2*t*(1-t)*control + t*t*b);
+    // Spherical shell, with a recessed blue-grey return on the far lip.
+    for (let i=0; i<=h; i++) {
+      const t = i / h;
+      const left = curve(foot, foot + 0.02*(peak-foot), peak, t);
+      const right = curve(shoulder, peak + h * 0.03, peak, t);
+      const y = base-i;
+      rect(left-1,y,right-left+3,1,ink);
+      const tint = t < 0.13 ? '#b9b9bf' : t < 0.33 ? '#e5dccd' : white;
+      rect(left,y,right-left+1,1,tint);
+      for (let j=1; j<=10; j++) {
+        const x = round(left+(right-left)*(j/11));
+        if (right-left>21) rect(x,y,1,1,j>8?'#c4bec0':'#eadfcd');
+        if (right-left>48 && i%6===0) rect(x+2,y,1,1,'#e9dfcf');
       }
     }
-
-    // Recessed bronze-glass atrium mouth tucked beneath open sail rim
-    const mouthX1 = leanDir > 0 ? baseX + 2 : leftX + 4;
-    const mouthX2 = leanDir > 0 ? rightX - 3 : baseX - 2;
-    const mouthTipX = round((mouthX1 + mouthX2) * 0.5 + leanDir * 4);
-    const mouthTipY = round(baseY - (baseY - tipY) * 0.48);
-    poly([[mouthX1, baseY], [mouthTipX, mouthTipY], [mouthX2, baseY]], '#23384f', ink);
-    line(mouthTipX, mouthTipY + 4, mouthX1 + 4, baseY - 1, '#cc9d5c', 1);
-    line(mouthTipX, mouthTipY + 4, mouthX2 - 4, baseY - 1, '#cc9d5c', 1);
-    line(mouthTipX, mouthTipY + 5, mouthTipX, baseY - 1, '#ffe594', 1);
+    // Suspended bronze curtain wall between the two parabolic edges.
+    for (let i=0; i<=h; i++) {
+      const t = i / h;
+      const y = top+i;
+      const l = curve(peak,peak+h*0.04,shoulder,t);
+      const r = curve(peak,end-h*0.03,end,t);
+      const band = round(h*(0.03 + (1-t)*0.075));
+      const center = round((l+r)/2);
+      rect(l,y,r-l+2,1,ink);
+      rect(l+1,y,r-l,1,'#b0a6a3');
+      rect(l+1,y,Math.min(band,r-l),1,white);
+      rect(Math.max(l,r-band+1),y,Math.min(band,r-l+1),1,'#efe4d1');
+      if (r-l < 2*band+3) continue;
+      const inner = l+band+1, width = r-l-2*band-1;
+      rect(inner,y,width,1,t<0.55?'#302e41':'#56404a');
+      rect(inner,y,center-inner,1,t<0.64?'#494253':'#86564a');
+      for (let j=1; j<9; j++) {
+        const x = inner + round(j*width/9);
+        rect(x,y,1,1,j%2?'#b88557':'#e2b979');
+      }
+      if (i%11===0) rect(inner,y,width,1,'#211f30');
+    }
+    line(foot,base,shoulder,base,'#756765',2);
+    poly([[shoulder,base],[end,base],[end-6,base-6],[shoulder+6,base-6]],'#392e3a',ink);
+    for (let x=shoulder+9; x<end-6; x+=6) rect(x,base-5,3,4,'#eba45f');
   }
 
   function sydneyOperaHouse(g) {
@@ -393,21 +409,22 @@
     rect(554,338,321,11,'#ba866d');
     rect(554,338,321,2,'#f8d7b1');
     for(let x=558;x<875;x+=8)rect(x,341,4,7,'#714b4a');
-    // Cluster 3 (Far Right): Bennelong Restaurant smaller twin sails
-    drawOperaShell(g, 858, 332, 878, 272, 50, 1);
-    drawOperaShell(g, 836, 332, 852, 256, 54, 1);
-
-    // Cluster 2 (Center-Right): Joan Sutherland Theatre sails
-    drawOperaShell(g, 742, 332, 720, 242, 64, -1);
-    drawOperaShell(g, 774, 332, 796, 200, 78, 1);
-    drawOperaShell(g, 804, 332, 826, 228, 66, 1);
-
-    // Cluster 1 (Hero Center-Left): Tall Concert Hall billowing sails
-    drawOperaShell(g, 594, 332, 572, 238, 66, -1);
-    drawOperaShell(g, 642, 332, 666, 180, 86, 1);
-    drawOperaShell(g, 680, 332, 706, 208, 76, 1);
-    drawOperaShell(g, 712, 332, 734, 246, 56, 1);
-
+    // The two halls rise behind the smaller restaurant. Stagger the
+    // podiums so the front roofs cut into the shadows of the rear ones.
+    rect(560,309,307,21,'#71483f');
+    operaVault(g, 568, 618, 655, 242, 312);
+    operaVault(g, 588, 660, 704, 207, 315);
+    operaVault(g, 678, 752, 820, 218, 312);
+    operaVault(g, 702, 792, 849, 240, 322);
+    operaVault(g, 606, 704, 774, 182, 322);
+    operaVault(g, 795, 844, 878, 275, 326);
+    for (const [x,y,w] of [[557,313,48],[600,322,176],[773,322,29],[800,326,78]]) {
+      rect(x,y,w,330-y,'#996853');
+      rect(x,y,w,2,'#ffe0b2');
+      for (let k=x+4; k<x+w-2; k+=6) rect(k,y+3,3,330-y-3,'#392835');
+    }
+    line(558,314,646,314,'#ffe2bb',2);
+    line(646,314,683,330,'#f3cda7',3);
     // Crisp horizontal podium terrace step in front of the sails
     rect(554, 330, 320, 5, '#ebd0b7');
     rect(554, 330, 320, 2, '#fff8e8');

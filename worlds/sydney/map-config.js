@@ -109,7 +109,7 @@
       ['ferrySign', 1222, 608],
       ['sandstoneLamp', 1044, 688],
       ['bench', 1152, 688],
-      ['figTree', 1244, 694]
+      ['figTree', 1266, 711]
     ],
     landmarks: [
       story('mrs_macquaries_chair', "Mrs Macquarie's Chair", 86, 492,

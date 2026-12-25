@@ -297,30 +297,47 @@
     // Recessed dark glass waist
     poly([[lcx - 28, baseY - 2], [lcx - 36, 362], [lcx + 36, 362], [lcx + 28, baseY - 2]], '#1c2f47', ink);
     rect(lcx - 20, 366, 40, 8, '#3de0c8');
-    // Back row outer petals
-    const backPetals = [
-      [[lcx - 30, 364], [lcx - 74, 318], [lcx - 54, 310], [lcx - 16, 358]],
-      [[lcx - 20, 362], [lcx - 48, 294], [lcx - 28, 290], [lcx - 6, 356]],
-      [[lcx + 20, 362], [lcx + 48, 296], [lcx + 28, 292], [lcx + 6, 356]],
-      [[lcx + 30, 364], [lcx + 74, 320], [lcx + 54, 312], [lcx + 16, 358]]
-    ];
-    for (let i = 0; i < backPetals.length; i++) {
-      poly(backPetals[i], '#c8d6e3', ink);
+    // Ten asymmetric galleries turn outwards from a common rounded bowl.
+    // Each course runs between two curved edges. A dark return beneath
+    // the skylight separates neighbouring galleries at thumbnail size.
+    function gallery(dx, top, width, tilt, rear) {
+      const height = 361 - top;
+      const root = lcx + round(dx * 0.21);
+      const colors = rear
+        ? ['#c0d2e4','#91a5c5','#7589aa','#586483']
+        : ['#fffef5','#edf0f7','#c7d1e5','#8b96b8'];
+      for (let y = 0; y <= height; y++) {
+        const v = y / height;
+        const bend = Math.sqrt(1 - v * v);
+        const center = root + (lcx + dx - root) * bend;
+        const half = width * (0.38 + 0.24 * v) * (1 - v ** 5 * 0.45);
+        const x0 = round(center - half), x1 = round(center + half);
+        for (let x = x0; x <= x1; x++) {
+          const u = (x-x0) / (x1-x0);
+          const py = top + y + round(tilt * (u-0.5) * (1-v));
+          const tone = v * v * 2.8 + u * 0.95;
+          let color = colors[Math.min(3, Math.floor(tone + 0.27))];
+          if (y === 0 || x === x1) color = '#3b4262';
+          else if (y < 4) color = rear ? '#8099be' : '#9ae6fa';
+          else if (x === x0 || y === 4) color = '#fffef7';
+          rect(x, py, 1, 2, color);
+        }
+      }
     }
-    // Front hero gleaming white lotus petals
-    const frontPetals = [
-      [[lcx - 28, 366], [lcx - 64, 328], [lcx - 44, 320], [lcx - 12, 364]],
-      [[lcx - 16, 366], [lcx - 30, 298], [lcx - 10, 294], [lcx, 364]],
-      [[lcx - 4, 366], [lcx - 8, 286], [lcx + 12, 286], [lcx + 12, 364]],
-      [[lcx + 8, 366], [lcx + 20, 300], [lcx + 40, 304], [lcx + 22, 364]],
-      [[lcx + 20, 366], [lcx + 48, 324], [lcx + 66, 332], [lcx + 30, 366]]
-    ];
-    for (let i = 0; i < frontPetals.length; i++) {
-      const pts = frontPetals[i];
-      poly(pts, '#eef2f5', ink);
-      rect(pts[1][0] + 3, pts[1][1] + 2, 5, 2, i % 2 ? '#8ef7eb' : '#ffd1eb');
+    for (const [x,y,w,a] of [[-39,289,30,-8],[-11,264,33,-3],[22,249,35,5],[51,269,34,8]]) {
+      gallery(x,y,w,a,true);
     }
-    rect(lcx - 34, 362, 68, 3, '#ffffff');
+    oval(lcx,333,58,29,'#838eb2');
+    for (const [x,y,w,a] of [[-73,288,31,-10],[75,281,30,9],[-52,303,44,-5],
+      [53,297,44,6],[22,278,49,5],[-17,286,51,-3]]) {
+      gallery(x,y,w,a,false);
+    }
+    // Suspended lobby glazing, flared supports and reflected entrance lights.
+    for (let x = 938; x <= 992; x += 6) {
+      line(x,360,x + round((x-lcx)*0.26),374,'#7de1e2');
+    }
+    rect(918,375,95,3,'#a9d5eb');
+    rect(927,378,76,2,'#61799c');
     sign(lcx, 366, 'ARTSCIENCE', '#101624', '#eef2f5', 1);
 
     // 2) Far-Right Singapore Flyer Terminal & Angled Steel A-Frame Struts (cx=1140, cy=215, r=76 in effects.js!)

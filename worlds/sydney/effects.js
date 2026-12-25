@@ -44,7 +44,8 @@
   const BOAT_COUNT = 5;
   const boats = new Float32Array([
     350, 316, 115, 18, 0.09, 0.4, 8,
-    682, 464, 100, 22, 0.08, 2.1, 10,
+    // Stay west of the southern ferry throughout the entire cycle.
+    692, 450, 84, 10, 0.072, 2.4, 10,
     1200, 508, 52, 14, 0.075, 4.3, 10,
     206, 269, 53, 8, 0.065, 1.2, 6,
     240, 386, 120, 16, 0.085, 3.6, 9
@@ -214,8 +215,8 @@
     const a1 = t * 0.085 + 0.4;
     const cos1 = Math.cos(a1);
     const sin1 = Math.sin(a1);
-    const x1 = 352 + round(172 * cos1);
-    const y1 = 342 + round(34 * cos1 + 1.2 * Math.sin(t * 2.1));
+    const x1 = 352 + round(148 * cos1);
+    const y1 = 342 + round(30 * cos1 + 1.2 * Math.sin(t * 2.1));
     const dir1 = sin1 < 0 ? 1 : -1;
     drawSydneyFerry(ctx, x1, y1, dir1, dir1 * 0.2, Math.abs(sin1), t);
 
@@ -223,8 +224,8 @@
     const a2 = t * 0.072 + 2.4;
     const cos2 = Math.cos(a2);
     const sin2 = Math.sin(a2);
-    const x2 = 762 + round(142 * cos2);
-    const y2 = 449 + round(16 * cos2 + 1.1 * Math.sin(t * 2.3 + 1.4));
+    const x2 = 762 + round(92 * cos2);
+    const y2 = 440 + round(16 * cos2 + 1.1 * Math.sin(t * 2.3 + 1.4));
     const dir2 = sin2 < 0 ? 1 : -1;
     drawSydneyFerry(ctx, x2, y2, dir2, dir2 * 0.16, Math.abs(sin2), t);
   }
@@ -290,9 +291,9 @@
     const sailPulse = 0.5 + 0.5 * Math.sin(t * 1.45);
     ctx.globalAlpha = 0.14 + sailPulse * 0.16;
     ctx.fillStyle = '#ffe89c';
-    ctx.fillRect(658, 188, 11, 18);
-    ctx.fillRect(696, 214, 9, 14);
-    ctx.fillRect(788, 206, 10, 15);
+    ctx.fillRect(652, 258, 3, 2);
+    ctx.fillRect(679, 227, 2, 3);
+    ctx.fillRect(786, 273, 2, 2);
     ctx.globalAlpha = 1;
 
     // Rotating golden-white sun glint on Sydney Tower Eye turret (1086, 106)

@@ -157,33 +157,45 @@
     minaret(g, 756, 304, 156, '#697487', '#e6d2b5');
     minaret(g, 802, 310, 160, '#5c6678', '#e6d2b5');
 
-    // Monumental terracotta-rose & warm ochre basilica body
-    block(572, 244, 206, 72, '#d9956e', '#7d4a3a', '#f2c69c', 12);
-    rect(573, 272, 204, 4, '#b86248');
-    rect(573, 294, 204, 4, '#b86248');
-    // Four stepped Byzantine stone buttresses
-    for (const bx of [584, 626, 712, 754]) {
-      block(bx, 266, 15, 50, '#dfc8a4', '#856e5c', '#f5e7ce', 5);
+    // Broad lead cap above the brick tympanum. Recess the great arch
+    // between paired buttresses, behind the lower tombs and half domes.
+    block(563,239,220,48,'#d58965','#833f42','#f6bd86',10);
+    for (const x of [605,745]) {
+      block(x-36,223,72,50,'#c67758','#8d433d','#edac80',7);
+      dome(g,x,224,36,27,'#776272','#b78d88','#493e56',null);
+      for (let j=-2; j<=2; j++) arch(x+j*12,249,8,18,'#442f40','#fbc384');
     }
-    // Flanking cascading terracotta-rose semi-domes
-    dome(g, 624, 244, 36, 25, '#bd644a', '#e08967', '#7d3a2c', null);
-    dome(g, 726, 244, 36, 25, '#bd644a', '#e08967', '#7d3a2c', null);
-    // Central arched tympanum wall with rows of glowing windows
-    block(630, 212, 90, 42, '#e3a882', '#8a5240', '#f7d5b0', 7);
-    for (let wx = 638; wx <= 712; wx += 10) {
-      arch(wx, 246, 7, 16, '#283044', '#f7d5b0');
-      rect(wx - 1, 234, 3, 9, '#ffd77a');
+    block(608,182,134,95,'#e09369','#924a46','#fbc693',7);
+    for (let x=615; x<740; x+=7) arch(x,194,4,10,'#653b41','#ffe1a8');
+    dome(g,675,182,69,30,'#736276','#b79996','#493d56','#ffd77a');
+    rect(607,182,137,2,'#ffcb82');
+    // Concentric voussoirs and three tiers of recessed windows.
+    for (const [r,color] of [[57,'#89423d'],[54,'#ffc489'],[51,'#ac503b'],[48,'#743345']]) {
+      oval(675,254,r,r,color);
+      rect(675-r,254,r*2,28,color);
     }
-    // Glowing 40-window clerestory drum + monumental terracotta-rose dome
-    block(633, 194, 84, 20, '#d9956e', '#7d4a3a', '#f5cba0', 5);
-    for (let wx = 637; wx <= 711; wx += 6) {
-      rect(wx, 200, 3, 9, '#ffd77a');
+    for (let j=-4; j<=4; j++) {
+      const x = 675+j*10;
+      for (const y of [229,249,269]) {
+        if (Math.hypot(x-675,y-266)>46) continue;
+        arch(x,y,7,16,'#262740','#cc7358');
+        rect(x-1,y-10,2,8,'#e49958');
+      }
     }
-    dome(g, 675, 194, 52, 42, '#c4684b', '#e69470', '#853c2b', '#ffd77a');
-    // Ground-level Byzantine arcade windows
-    for (let wx = 606; wx <= 744; wx += 18) {
-      arch(wx, 312, 12, 20, '#283044', '#f2d9b6');
-      rect(wx - 2, 298, 4, 10, '#f2b866');
+    for (const side of [-1,1]) {
+      for (let i=0; i<2; i++) {
+        const x = 675+side*(57+i*22), y = 191+i*29;
+        block(x-10,y,18,282-y,'#e49c70','#8f4945','#ffcb91',6);
+        rect(x-8,y+4,4,274-y,'#ffc490');
+        rect(x-10,y+19,18,2,'#964d43');
+        dome(g,x,y,11,8,'#827589','#a2949b','#56455b',null);
+        arch(x, y+42,6,17,'#784043','#f7d59e');
+      }
+    }
+    for (const [x,w,y] of [[588,25,262],[762,26,260],[636,22,270],[716,21,266],[675,34,259]]) {
+      block(x-w,y,2*w,289-y,'#eebb87','#94504b','#ffe5ac',5);
+      dome(g,x,y,w,round(w*0.65),'#806777','#b8978e','#52445e','#ffd77a');
+      for (let j=-1;j<=1;j++) arch(x+j*11,y+18,7,13,'#523242','#fff1c1');
     }
 
     // === BLUE MOSQUE — SULTANAHMET CAMII (x=865..1235, y=125..310) ===
@@ -219,9 +231,12 @@
       arch(wx, 300, 10, 16, '#2a6f73', '#dfc8a4');
     }
 
-    for (const x of [591,617,642,667,692,717,743,768]) {
-      arch(x,273,11,13,'#833d31','#f7d5b0');
-      rect(x-2,266,4,5,'#ffd77a');
+    // A lower colonnade with small lead cupolas wraps the prayer hall.
+    for (let x=915; x<1190; x+=24) {
+      dome(g,x,261,12,9,'#707f92','#c6cdd2','#394761',null);
+      rect(x-12,262,24,3,'#fff4d5');
+      arch(x,281,16,16,'#414058','#bc936d');
+      rect(x-2,272,4,8,'#ffd77a');
     }
     for(let i=0;i<12;i++){
       const x=985+i*11;
@@ -238,11 +253,29 @@
       oval(cx, by - (ch >> 1), 5, ch >> 1, '#1a2e25');
       oval(cx + 1, by - (ch >> 1), 2, (ch >> 1) - 3, '#2f523e');
     }
-    // Warm glowing Eminonu / Sirkeci waterfront stone wall & dock lights along far shore
-    for (let x = 450; x < 1278; x += 14) {
-      const sy = waterTopY(x);
-      rect(x, sy - 4, 13, 5, '#473c4a');
-      if (hash(x, 41) > 0.42) rect(x + 4, sy - 3, 3, 2, '#ffd77a');
+    // A slope of cypresses, tiled houses and a continuous quay lift both
+    // complexes above the water. Follow the same grade as the ferry lane.
+    for (let x=448; x<1280; x++) {
+      const y=waterTopY(x);
+      rect(x,y-24,1,24,'#374039');
+      rect(x,y-10,1,11,'#725153');
+      rect(x,y-10,1,2,'#efaf7e');
+      rect(x,y-3,1,3,'#302835');
+    }
+    for (let x=458; x<1280; x+=13) {
+      const y=waterTopY(x);
+      oval(x,y-22,13,6+round(hash(x,51)*7),'#294139');
+      if (hash(x,8)>0.65) hillCypress(g,x,y-15,24+round(hash(x,7)*22));
+      rect(x,y-8,1,5,'#432f42');
+      if (hash(x,4)>0.45) rect(x+3,y-6,3,2,'#ffca78');
+    }
+    for (const start of [505,617,737,876,996,1137,1235]) {
+      for (let i=0; i<3; i++) {
+        const x=start+i*19, y=waterTopY(x)-10, h=9+round(hash(x,5)*10);
+        block(x,y-h,18,h,i===1?'#be7552':'#de9e76','#593443','#daa16d',3);
+        poly([[x-1,y-h],[x+5,y-h-5],[x+15,y-h-5],[x+20,y-h]],'#984144','#462e3e');
+        for(let a=3;a<17;a+=5) rect(x+a,y-h+3,3,5,a===8?'#ffd57a':'#4d3546');
+      }
     }
   }
 

@@ -1,23 +1,23 @@
 {
   "city": "cairo",
-  "source": "a6d137a07ddb7c836bcb5e5e4e93e38227dfa0574a56aa03ebe582759e94c514",
-  "author": "/root/terrain",
-  "reviewer": "/root/europe",
+  "source": "4ae8a3dd679c3ea2ff02faf1692928dee5f958284375cd279a2165ed32786656",
+  "author": "/root",
+  "reviewer": "/root/harbor_review",
   "track": "B",
   "notes": {
-    "layout": "Across passes 1 to 3 the triangular skyline remains visible from the shaded market. Cross the spice stalls to the limestone causeway, or follow the eastern steps into the citadel gate. Open sand gives the sun and the Sphinx room.",
-    "structures": "At native size the pyramid courses carry from the sunlit blocks to the shaded faces. The gate has a deep arch, raised stairs and flanking masonry. The dome wings have simpler profiles than the central drum.",
-    "details": "Opened the Mokattam gate story at (1087,345) and saw the lamps chase across the arch. Checked both market corners for distinct carpets, tea tables, pierced screens and pots.",
-    "movement": "Followed the walkers on the causeway, the turn at (1038,383) and the gate landing at 0, 3, 6, 12, 18 and 25 seconds. Intermediate live steps and 2x crops showed feet clearing the gate jambs on both legs. Foreground traffic is quieter than at the steps.",
-    "seoul_comparison": "Compared side by side with Seoul, the narrower choice of color and fewer moving vehicles keep attention on the two separate climbs. The masonry carries scale, although the side domes could use more relief.",
-    "rework": "First review showed an approaching walker crossing the left gate post. Shorter posts set higher on the stair now leave the turn clear. Rechecked the new passes, four quadrants and motion sequence."
+    "layout": "The sun in the notch between the two largest pyramids and the reclining Sphinx carry the thumbnail. A terrace runs west from the courtyard fountain through the spice market toward the obelisk, with an uphill route on the right to the citadel.",
+    "structures": "The headdress now frames a stepped limestone face. Shoulder, chest, receding paw and near toes sit on a continuous rock shelf. The westernmost citadel tower has a battered masonry base, with no strip of sky below it.",
+    "details": "At 2x I opened and closed the Sphinx interaction at (392,576), then the gate story at (1087,345). The gate lights flashed around the arch. The palms, papyrus display, spice awning and lit tea counter give the lower corners distinct uses.",
+    "movement": "Inspected 0, 3, 6, 12, 18 and 25 seconds at 1x and checked the lead camel and guide at 2x, including the western rise, causeway crossing and turn below the paws at 13, 44 and 59 seconds of scene time. Compared 91.7 and 91.8 with 100, 107.2 and 107.4 seconds. The tail clears the clip before the new wrap.",
+    "seoul_comparison": "Cairo has fewer intersecting routes than Seoul, but its sandstone terrain, opposing landmark silhouettes, rounded bazaar arch and local caravan carry the same care for scale and spatial layering.",
+    "rework": "Compared the blocky old Sphinx with the remodeled profile, forelegs and base. A second inspection found an unsupported left bastion at the citadel and an early reset of the caravan. Rechecked the stone footing at 2x and the new offscreen wrap."
   },
   "scores": {
     "composition": 24,
-    "architecture": 23,
+    "architecture": 24,
     "local_content": 19,
     "motion": 14,
-    "exploration": 15
+    "exploration": 14
   },
   "blockers": []
 }

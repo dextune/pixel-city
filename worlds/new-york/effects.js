@@ -109,6 +109,15 @@
 
   // Iconic bright-yellow NYC Taxi Cabs cruising continuously across Brooklyn Bridge & DUMBO viaduct
   function yellowCabs(ctx, t) {
+    // Mask the park canopy and granite piers even when a cab straddles
+    // the edge. Keep the wrap beyond both ends of the visible roadway.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(247, 397, 27, 15);
+    ctx.rect(328, 397, 86, 15);
+    ctx.rect(448, 397, 284, 15);
+    ctx.rect(766, 397, 181, 15);
+    ctx.clip();
     const span = 1068;
     for (let i = 0; i < 8; i++) {
       const dir = i % 2 === 0 ? 1 : -1;
@@ -116,9 +125,6 @@
       const raw = (t * speed + i * 134) % span;
       const x = dir === 1 ? 228 + round(raw) : 1296 - round(raw);
       const y = dir === 1 ? 401 : 405;
-
-      // Skip cab while passing behind the two solid granite tower piers or left brownstone edge
-      if (x < 247 || (x > 261 && x < 328) || x > 1278 || (x > 400 && x < 448) || (x > 718 && x < 766)) continue;
 
       // Dark outline & wheels
       ctx.fillStyle = '#1b2130';
@@ -151,6 +157,7 @@
         ctx.fillRect(x + 14, y + 1, 1, 2);
       }
     }
+    ctx.restore();
   }
 
   // Pulsing Times Square LED billboards using hoisted hex LUTs (Zero-GC)
@@ -194,12 +201,12 @@
     const flicker = 0.65 + 0.35 * Math.sin(t * 9.5);
     ctx.globalAlpha = 0.22 * flicker;
     ctx.fillStyle = '#ffe382';
-    ctx.fillRect(295, 220, 11, 11);
+    ctx.fillRect(269, 135, 14, 14);
     ctx.globalAlpha = 0.85;
     ctx.fillStyle = '#f5c42e';
-    ctx.fillRect(299, 224 - round(flicker), 3, 4);
+    ctx.fillRect(274, 143 - round(flicker), 3, 4);
     ctx.fillStyle = '#fffdf0';
-    ctx.fillRect(300, 223 - round(flicker), 1, 2);
+    ctx.fillRect(275, 141 - round(flicker), 1, 2);
     ctx.globalAlpha = 1;
   }
 

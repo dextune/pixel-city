@@ -144,7 +144,7 @@ function chhatri(g,x,b,n,white=false){
 
 function panel(g,x,b,w,h,tier,k){
  const {rect:r,poly:p,line:l,frame:f,arch,oval:o}=g;
- const y=b-h,base=b-8,d=m(w*.16),bay=Math.abs(k)%3===0,center=k===0;
+ const y=b-h,base=b-(tier===4?4:8),d=m(w*.16),bay=Math.abs(k)%3===0,center=k===0;
  const face=bay?'#f09069':'#e67559',shadow='#77273e';
  // Stone brackets under the bay, cornice cast shadows, chamfered edges.
  p([[x-w/2+3,y+12],[x+w/2,y+4],[x+w/2+4,base-4],[x+w/2-1,b+2],[x-w/2+3,b-2]],shadow);
@@ -159,7 +159,7 @@ function panel(g,x,b,w,h,tier,k){
  for(let i=0;i<2;i++){
   r(a+i*2,top+4,1,base-top-8,i?ivory:brick);r(z-d+2+i*2,top+4,1,base-top-8,i?red:plum)
  }
- const sill=base-9,fill=center?'#13535a':hash(k,tier)<.15?'#3b5157':'#63203a';
+ const sill=base-(tier===4?7:9),fill=center?'#13535a':hash(k,tier)<.15?'#3b5157':'#63203a';
  for(let i=-1;i<=1;i++){
   const u=x+i*m((w-3*d)/3),ht=sill-top-3-Math.abs(i)*4,ww=Math.floor((w-3*d)/3);
   arch(u,sill,ww,ht,fill,ivory);
@@ -169,7 +169,7 @@ function panel(g,x,b,w,h,tier,k){
  }
  l(a-1,base-4,a+d,base,plum,3);l(a+d,base,z-d,base,plum,3);l(z-d,base,z+2,base-4,plum,3);
  l(a-1,base-5,a+d,base-1,ivory,2);l(a+d,base-1,z-d,base-1,ivory,2);l(z-d,base-1,z+2,base-5,sun,2);
- if(tier===0||tier===1){
+ if(tier<=2){
   for(let i=-2;i<=2;i++){
    const u=x+i*4;
    r(u,sill+1,1,7,wine);
@@ -184,10 +184,10 @@ function panel(g,x,b,w,h,tier,k){
    }
   }
  }
- if(bay||tier>2){
+ if(bay||tier>0){
   const n=m(w*.43);
   for(let i=-n;i<=n;i++){
-   const v=m((1-Math.abs(i)/n)*9);
+   const v=m(9*Math.sqrt(1-(i/n)**2));
    r(x+i,top-v,1,v+3,plum);r(x+i,top-v,1,1+v,i%4===0?ivory:i>0?brick:sun);
   }
   o(x,top-10,2,2,gold);
@@ -201,14 +201,13 @@ function panel(g,x,b,w,h,tier,k){
 function palace(g){
  const {rect:r,line:l,poly:p,arch,frame:f,oval:o}=g;
  const base=x=>m(356+(x-280)*.089);
- // Elevated stone dais under the southwest chhatris.
- // Elevation is swept along a receding street alignment. Recessed terraces,
- // shortened top storeys and polygonal jharokhas break the regular facade.
- const tiers=[[280,920,0,85,13],[280,920,85,158,15],[343,850,158,220,13],[424,777,220,275,9],[508,695,275,316,5]];
+ // The two lower floors have rooms behind them. The upper screen
+ // is only a bay deep, with a scalloped crown over the central axis.
+ const tiers=PC.Worlds.jaipur.config.palaceBays;
  p([[278,351],[930,411],[995,365],[1068,382],[958,433],[300,384]],'#54234570');
  for(let j=0;j<5;j++){
   const [x0,x1,down,up,n]=tiers[j];
-  const h=up-down,y0=base(x0)-up,y1=base(x1)-up,dx=78-j*4,dy=m(dx*.56);
+  const h=up-down,y0=base(x0)-up,y1=base(x1)-up,dx=j<2?78:14,dy=m(dx*.56);
   // Return, including fully recessed arches and deep projecting slabs.
   p([[x1,y1],[x1+dx,y1-dy],[x1+dx,y1-dy+h],[x1,y1+h]],wine,ink);
   for(let x=0;x<dx;x++){
@@ -222,20 +221,9 @@ function palace(g){
    arch(x1+x,y-10,10,h-24,plum,pink,ink);r(x1+x,y-h+20,1,h-30,red);
    l(x1+x-7,y-5,x1+x+6,y-12,plum,3);l(x1+x-7,y-6,x1+x+6,y-13,sun)
   }
-  p([[x0,y0],[x0+dx,y0-dy],[x1+dx,y1-dy],[x1,y1]],'#ef9466',ink);
-  for(let a=0;a<dy;a+=5){
-   l(x0+a*1.8,y0-a,x1+a*1.8,y1-a,'#c86a4e');
-   for(let xx=x0+6;xx<x1-12;xx+=21){
-    const u=xx+a*1.8+((a%2)*9),v=y0-a+(xx-x0)*.089;
-    l(u,v,u+7,v-4,'#dd754c');r(u+4,v-3,9,1,'#ffbc79')
-   }
-  }
-  for(let xx=x0+dx+4;xx<x1+dx-7;xx+=8){
-   const v=y0-dy+(xx-x0-dx)*.089;
-   r(xx,v-8,4,6,wine);r(xx,v-8,3,4,sun)
-  }
-  for(let a=0;a<dx;a+=6)l(x0+a,y0-a*.56,x0+a,y0-a*.56-7,brick,4);
-  l(x0+dx,y0-dy-6,x1+dx,y1-dy-6,plum,7);l(x0+dx,y0-dy-6,x1+dx,y1-dy-6,sun,3);
+  // A narrow coping follows the street. Only the right return exposes the roof.
+  p([[x0,y0],[x0+9,y0-5],[x1+dx,y1-dy],[x1,y1]],sun,plum);
+  l(x0,y0,x1,y1,ivory,2);
   p([[x0,y0],[x1,y1],[x1,y1+h],[x0,y0+h]],brick,ink);
   for(let a=0;a<11;a+=3)l(x0,y0+a,x1,y1+a,a===0?ivory:a===3?red:plum,3);
   const width=(x1-x0)/n;
@@ -251,26 +239,35 @@ function palace(g){
      const y=b-62+m(8*Math.cos(a*.09));
      r(x+a,y,2,3,a%4?'#ff961a':gold);if(a%6===0)r(x+a,y+3,2,4,'#d83228')
     }
-   } else panel(g,x,b,Math.floor(width)-1,h-4,j,k);
+   } else {
+    const fall=j===4?m(6*Math.pow(Math.abs(k)/5,1.4)):0;
+    panel(g,x,b,Math.floor(width)-1,h-4-fall,j,k);
+    if(j===4){
+     const top=b-h+fall;
+     // Recessed, cusped roof crest. The higher central pavilions read
+     // as a single crown, leaving no large terrace between rows.
+     f(x-21,top-4,43,10,brick,wine);
+     for(let u=-18;u<=18;u+=6)arch(x+u,top+4,4,7,wine,ivory);
+     chhatri(g,x,top-5,Math.abs(k)===0?21:Math.abs(k)<3?17:14,k===0);
+    }
+   }
   }
-  // Turned stone brackets carry a darker eave beneath each projecting arcade.
-  for(let a=x0+2;a<x1-2;a+=6){
-   const y=base(a)-up;
-   r(a,y+1,3,4,wine);r(a+1,y+1,2,2,sun)
+  // Turned sandstone brackets, cornice and the small corner pavilions.
+  if(j<4){
+   for(let a=x0+2;a<x1-2;a+=6){
+    const y=base(a)-up;
+    r(a,y+1,3,4,wine);r(a+1,y+1,2,2,sun)
+   }
   }
-  if(j===0)continue;
-  for(let i=0;i<n;i++){
-   const x=m(x0+(i+.5)*width),next=tiers[j+1];
-   if(next&&x>next[0]-5&&x<next[1]+5)continue;
-   chhatri(g,x,base(x)-up-2,(j===4&&i===2)?25:14+(i%2)*3);
+  if(j===2||j===3){
+   for(const x of [x0+21,x1-21]) chhatri(g,x,base(x)-up-2,18);
   }
-  if(j>1)chhatri(g,x1+dx-15,y1-dy+7,12);
-  if(j===1||j===2){
-   const u=x1+dx-31,v=y1-dy+14;
-   r(u-7,v-11,14,14,plum);r(u-5,v-14,12,4,sun);
-   for(let i=-6;i<=6;i+=4)r(u+i,v-11,2,12,brick);
-   o(u,v-16,7,4,wine);o(u-1,v-17,6,3,sun);
-   for(let j=0;j<3;j++)g.cluster(u-29+8*j,v+5,5,grove,j)
+  if(j===1){
+   // Small enclosed stair pavilion above the metro portal.
+   for(let k=0;k<3;k++){
+    const x=x1+23+20*k;
+    chhatri(g,x,y1-m((x-x1)*.56),10);
+   }
   }
  }
  // Footing and the flight of steps, in raking sunlight.

@@ -325,11 +325,11 @@
   }
 
   function gizaPyramidsAndSphinx(g) {
-    const { rect, frame, poly, line, sign, ink } = g;
-    // 1. Great Pyramid of Khufu (monumental center-left peak at y=114, drawn behind Khafre's shoulder)
-    drawPyramid(g, 482, 398, 190, 284, false);
-    // 2. Soaring Pyramid of Khafre (iconic white limestone casing cap peak at y=96!)
-    drawPyramid(g, 226, 390, 176, 294, true);
+    const { rect, frame, poly, ink } = g;
+    // 1. Great Pyramid of Khufu (monumental center-left peak at y=121, drawn behind Khafre's shoulder)
+    drawPyramid(g, 482, 398, 215, 277, false);
+    // 2. Soaring Pyramid of Khafre (iconic white limestone casing cap peak at y=104!)
+    drawPyramid(g, 226, 390, 214, 286, true);
     // 3. Pyramid of Menkaure (far-left pyramid peak at y=236)
     drawPyramid(g, 52, 380, 92, 144, false);
 
@@ -360,69 +360,78 @@
     poly([[282, 404], [298, 376], [314, 404]], '#c99050', ink);
     poly([[298, 404], [298, 376], [314, 404]], '#7d4a34');
 
-    // Monumental Great Sphinx crouching prominently in the center-midground basin (x=340..570, y=310..425)
-    // Shadow anchor beneath the Sphinx & paws
-    rect(344, 416, 224, 5, '#6e3f28');
+  }
 
-    // Muscular sculpted lion haunches & layered limestone body (x=346..482, y=354..418)
-    poly([
-      [346, 416], [352, 380], [374, 362], [434, 356], [482, 364], [486, 416]
-    ], '#d99f58', ink);
-    // Sunlit golden upper back & shoulder contour
-    poly([
-      [356, 384], [376, 364], [434, 358], [474, 368], [462, 386], [362, 388]
-    ], '#f5cb82');
-    // Horizontal eroded limestone bedrock strata lines along lion flank
-    for (let sy = 374; sy <= 410; sy += 6) {
-      line(354, sy, 480, sy, (sy % 12 === 2) ? '#b87d40' : '#8f5834');
+  function greatSphinx(g) {
+    const { rect, poly, line, frame, sign, ink } = g;
+    const sun = '#ffe1a1', ochre = '#e7a958', shadow = '#a65c36', cut = '#6b3931';
+    // The near ridge overlaps the quarter. Leave the far paw visible in
+    // the gap above the nearer foreleg, with the Dream Stele in between.
+    poly([[309,414],[383,389],[576,386],[610,403],[594,423],[385,426]],shadow);
+    poly([[434,366],[506,371],[524,380],[574,377],[594,381],[603,393],[600,401],[446,406]],'#bd7740',cut);
+    poly([[489,376],[570,378],[592,383],[582,387],[519,389]],'#f3bb6c');
+    for (let x=580; x<601; x+=6) line(x-4,385,x,399,cut);
+    // Hindquarters, saddle and the projecting chest.
+    poly([[315,413],[323,388],[332,366],[346,353],[364,348],[389,350],
+      [415,350],[434,343],[460,338],[484,345],[500,362],[508,390],[497,412]],ochre,ink);
+    poly([[321,403],[337,370],[353,358],[391,362],[418,364],[443,350],
+      [465,346],[483,350],[456,338],[428,346],[389,350],[350,352],[333,366]],sun);
+    poly([[320,411],[341,391],[364,385],[369,367],[382,375],[385,390],
+      [428,385],[468,394],[458,413]],'#c27a42');
+    poly([[454,353],[488,348],[501,366],[507,388],[486,401],[467,391]],shadow);
+    for (let i=0; i<90; i++) {
+      const x = 342 + round(hash(i,54)*91), y = 364 + round(hash(i,72)*41);
+      rect(x,y,2+i%13,1,i%4 ? '#c58447' : '#f4c477');
     }
-    // Shaded haunch contour & curled carved lion tail
-    poly([[348, 414], [352, 390], [378, 392], [386, 414]], '#b87d40');
-    line(356, 404, 374, 398, '#f5cb82', 2);
+    line(327,406,348,399,cut,3);
+    line(348,399,382,400,cut,3);
+    line(329,404,348,397,sun,2);
+    line(348,397,382,398,sun,2);
+    frame(500,372,15,24,'#ae5740');
+    rect(502,370,11,4,'#d57e53');
+    for (let y=376; y<391; y+=3) rect(503,y,9,1,'#f2c780');
 
-    // Monumental outstretched front limestone paws stretching eastward (x=466..568, y=392..422)
-    // Far left paw behind
-    poly([[482, 408], [554, 404], [562, 416], [482, 418]], '#b87d40', ink);
-    // Near sunlit right paw foreground
-    poly([[466, 398], [558, 396], [568, 410], [564, 421], [466, 421]], '#e3b068', ink);
-    rect(474, 399, 84, 4, '#fae0a5');
-    rect(472, 411, 90, 8, '#c28848');
-    // Sculpted lion toe ridges at front of paw
-    for (const tx of [548, 554, 560]) rect(tx, 411, 2, 9, '#7d4a34');
-
-    // Ancient Rose-Granite Dream Stele nestled between the Sphinx's front paws
-    frame(502, 382, 18, 28, '#965c4a');
-    rect(504, 384, 14, 24, '#b87761');
-    for (let hy = 388; hy <= 402; hy += 4) rect(506, hy, 10, 1, '#f2cf88');
-
-    // Carved chest & flaring royal Pharaonic Nemes headdress (x=428..504, y=310..380)
-    poly([
-      [428, 376], [442, 326], [456, 310], [486, 312], [502, 336], [504, 378]
-    ], '#d99f58', ink);
-    // Sunlit left flare of Nemes headdress
-    poly([
-      [432, 374], [444, 328], [458, 312], [472, 314], [466, 374]
-    ], '#f5cb82');
-    // Crisp royal Nemes horizontal headdress stripes
-    for (let sy = 318; sy <= 370; sy += 6) {
-      line(438, sy, 496, sy, '#8f5632');
-      line(440, sy + 2, 470, sy + 2, '#fce1a6');
+    // Weathered shoulder flowing down into four separately carved toes.
+    poly([[426,407],[424,381],[431,360],[447,351],[468,359],[477,382],
+      [490,391],[555,392],[576,397],[581,410],[577,419],[452,419]],'#d99249',cut);
+    poly([[426,393],[433,366],[449,357],[459,363],[454,379],[465,396],
+      [553,395],[569,400],[543,406],[459,403],[438,397]],'#f6c571');
+    line(440,399,460,408,shadow,2);
+    line(460,408,541,410,shadow,2);
+    for (let i=0; i<4; i++) {
+      const x = 545+i*9, y = 398+Math.abs(i-2)*2;
+      poly([[x-5,416],[x-4,y+4],[x,y],[x+5,y+1],[x+8,410],[x+7,417]],ochre,shadow);
+      line(x-3,y+5,x+3,y+2,sun,2);
     }
-    // Royal Cobra Uraeus brow emblem
-    rect(478, 312, 4, 8, '#f5c768');
-    rect(479, 311, 2, 3, '#c93832');
-
-    // Calm monumental Pharaoh face profile gazing eastward (x=462..494, y=322..358)
-    poly([[462, 324], [488, 322], [494, 336], [490, 356], [466, 358]], '#e8b974', ink);
-    rect(468, 325, 18, 28, '#f5cb82');
-    rect(482, 326, 8, 16, '#fae0a5'); // sunlit cheek & brow
-    rect(478, 332, 4, 3, '#4f2c22');  // carved pharaonic eye
-    rect(486, 336, 5, 5, '#c28848');  // weathered nose bridge
-    rect(480, 346, 8, 2, '#7d4a34');  // serene mouth
-    rect(474, 354, 10, 4, '#c28848'); // strong chin
-
-    // Golden windblown sand drift lapping gently against the Sphinx's base
-    poly([[336, 424], [398, 412], [478, 420], [574, 412], [588, 426], [332, 426]], '#e6b263');
+    // Nemes silhouette, narrow neck and splayed lappets.
+    poly([[411,356],[425,333],[418,314],[419,305],[438,288],[471,284],
+      [492,291],[502,311],[496,339],[501,359],[483,356],[469,351],[448,367]],ochre,cut);
+    poly([[419,312],[438,290],[469,286],[490,292],[495,300],[455,301],[435,309]],sun);
+    poly([[420,314],[445,306],[450,332],[448,362],[422,355],[433,337]],'#e4a253');
+    for (let j=0; j<9; j++) {
+      const y=312+j*5, x=423+Math.min(j,8-j)*3;
+      line(x,y,448,y-3,'#ad6336');
+      line(x,y+1,445,y-2,'#ffd184');
+    }
+    poly([[446,312],[472,300],[497,304],[494,326],[488,350],[472,358],[451,346]],shadow);
+    poly([[452,305],[488,301],[496,307],[494,317],[498,325],[493,330],
+      [492,341],[484,349],[473,348],[461,339],[455,325]],'#efb666',cut);
+    poly([[452,306],[465,306],[463,319],[469,330],[474,345],[461,338],[455,326]],'#c6793e');
+    poly([[466,321],[480,318],[485,325],[475,330]],sun);
+    line(456,309,490,305,sun,2);
+    line(464,314,475,313,cut,2);
+    line(487,312,494,313,cut,2);
+    rect(468,315,7,2,shadow);
+    rect(471,315,3,2,ink);
+    rect(489,315,4,2,cut);
+    poly([[485,312],[489,323],[491,325],[481,327]],'#b86d40');
+    line(482,325,486,320,sun);
+    line(476,335,490,334,cut,2);
+    line(479,337,488,337,sun);
+    line(476,344,485,345,sun,2);
+    poly([[447,319],[449,314],[454,316],[455,328],[451,331]],ochre,cut);
+    line(451,318,452,324,shadow,2);
+    poly([[308,423],[349,411],[430,416],[455,422],[575,421],[612,412],[623,428],[306,428]],'#e6b263');
     sign(226, 398, 'GIZA PLATEAU', '#5c3424', '#ffd275', 1);
   }
 
@@ -782,13 +791,21 @@
     }
     // Bonded limestone courses and projecting, shadowed bastions.
     for(let row=0;row<18;row++){
-      const y=294+row*7,start=994-round(row*3.1);
+      const y=294+row*7,start=962-round(row*1.3);
       for(let x=start;x<1280;x+=17){
         const col=PC.Craft.shade(x>1100&&x<1200?'#a06541':'#c2834e',hash(x,row)*33-21);
         rect(x,y,17,7,col);
         rect(x,y,17,1,'#6a3e32'); rect(x+row%2*8,y,1,7,'#8c4a31');
         if(hash(row,x)>.75) rect(x+3,y+1,11,1,'#efaa68');
       }
+    }
+    // A battered masonry footing ties the western bastion into the cliff.
+    rect(962,293,34,4,'#734233');
+    poly([[963,296],[985,296],[978,339],[953,351]],'#c98d55',ink);
+    for (let y=298; y<342; y+=6) {
+      const x = 963 - round((y-296)*0.18);
+      rect(x,y,21,1,'#945137');
+      rect(x,y+1,6,1,'#efb873');
     }
     for(const [x,y,h] of [[1003,331,57],[1185,310,86],[1108,381,47],[1241,370,64]]){
       block(x,y-h,41,h,'#d0945b','#83412d','#eab675',9);
@@ -868,6 +885,7 @@
       cairoTowerAndValley(g);
       mokattamCitadelAndMosque(g);
       desertQuarter(g);
+      greatSphinx(g);
       khanElKhaliliBazaarGate(g);
     });
     composer.pass(3, 'Sahara oasis palm groves, sandstone overlook parapet, courtyard wall, bazaar pennants and bougainvillea', ctx => {

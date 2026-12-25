@@ -1,22 +1,22 @@
 {
   "city": "singapore",
-  "source": "38dadc9a4bfb62388c03853a0b1d6316daf3af7e6d17f32116b4d31e170b63c6",
-  "author": "/root/terrain",
-  "reviewer": "/root/europe",
+  "source": "5883949070a8f81803d8c9894f81dd49e73303e15bd74a932dc6d35ae69a755c",
+  "author": "/root",
+  "reviewer": "/root/architecture_review",
   "track": "A",
   "notes": {
-    "layout": "From Bayfront climb past the orchid beds, double back at the west lookout, cross the suspended canopy and descend to the cove. The open bay on the right gives the Merlion its own profile. Both ends of the route are visible at small scale.",
-    "structures": "Reviewed all three passes. The glass domes, open frames of the Supertrees and suspended cables read separately from the towers. Supports under the turning platforms follow the timber decking. Each quadrant carries a different landmark or activity.",
-    "details": "Opened the canopy story at (414,286). Lights ran along the span and lower walk. Checked the hawker stalls, lily beds, conservatory name, wheel and fountain in the full view and four crops.",
-    "movement": "Compared 0, 3, 6, 12, 18 and 25 seconds to extra live frames. At 1x and 2x, walkers follow the bowed span onto the central platform and return down the twisting wood ramp. The ferry and fountain spray stay in the cove.",
-    "seoul_comparison": "Seoul offers a wider spread of street activities. Here the treetop loop, ground path and water retain distinct layers at the same scale. The ascent offers a particularly clear alternative to the lower walkway.",
-    "rework": "Two labels were clipped by foliage in the first inspection. The final version shifts Cloud Forest left and removes the obscured background sign. Verified on the revised full render, passes and zoomed crops."
+    "layout": "From the southern Bayfront entrance I followed the orchid steps past the pond to the western platform, crossed the suspended span and descended toward the cove. The gap between the Flyer and the eastern Supertree frames the museum at thumbnail size.",
+    "structures": "In pass one the upper galleries rise to different heights above a rounded bowl. The darker rear faces and narrow glazed support separate them from the city lights. The canopy and foreground ramps in passes two and three leave that silhouette clear. Examined the seams above the lobby at close range.",
+    "details": "At 2x I opened and closed OCBC Skyway at (456,516). A line of pink, turquoise and white lights appeared along the lower walk. Checked all four quadrants for the conservatory sign, museum glazing, satay counter and chilli crab terrace.",
+    "movement": "Inspected the 0, 3, 6, 12, 18 and 25 second frames and stepped the live cove through 54 seconds. The bumboat turns beside the fountain at 21.3 seconds, remains behind the spray and clears the promontory. The 2x view shows the orchid stair railing separating walkers from the pond at the bend.",
+    "seoul_comparison": "Seoul offers more varied ground-level traffic. At the same size Singapore's raised route is equally easy to trace, and the new pale museum provides a distinct second focus beyond the illuminated gardens.",
+    "rework": "The old straight-sided wedges read as a fan. Rechecked the curved gallery profiles, contrasting skylights and overlap after the author closed small gaps along the sloping petal edges. The museum name remains readable below the narrower base."
   },
   "scores": {
-    "composition": 25,
+    "composition": 24,
     "architecture": 24,
     "local_content": 19,
-    "motion": 15,
+    "motion": 14,
     "exploration": 15
   },
   "blockers": []

@@ -179,34 +179,64 @@
     poly([[252, 326], [268, 314], [326, 314], [342, 326]], '#3a6e47', ink);
     cluster(268, 314, 8, PARK_GREEN, 13);
     cluster(324, 314, 8, PARK_GREEN, 27);
-    // Star-shaped Fort Wood stone base & tiered granite pedestal
-    frame(274, 304, 46, 18, '#a69a88');
-    rect(276, 306, 42, 4, '#dfd4c3');
-    frame(281, 284, 32, 21, '#c9bda8');
-    rect(283, 286, 28, 3, '#fff6de');
-    for (let px = 285; px < 310; px += 5) rect(px, 291, 2, 11, '#786e63');
-    frame(286, 276, 22, 9, '#dfd4c3');
+    // Fort Wood, sloping granite socle and observation colonnade.
+    poly([[255,321],[262,310],[282,306],[314,306],[335,312],[339,322],[301,319],[281,324]],'#8c776a',ink);
+    poly([[268,313],[274,289],[278,288],[282,259],[312,259],[318,288],[322,290],[326,313]],'#b59c87',ink);
+    poly([[269,311],[276,290],[280,288],[283,260],[300,260],[301,311]],'#ebcfac');
+    for (let y = 272; y < 311; y += 4) line(281-(y-272)/4,y,314+(y-272)/4,y,'#c7ac96');
+    for (const [x,y,w] of [[272,289,50],[276,269,42],[275,257,44],[281,251,32]]) {
+      frame(x,y,w,5,'#bd9980');
+      rect(x+1,y+1,w-2,2,'#ffe8c2');
+    }
+    for (let x=281; x<315; x+=5) {
+      rect(x,262,3,7,'#51474b');
+      rect(x-1,262,1,7,'#fff3cd');
+    }
+    frame(292,298,9,13,'#65514e');
+    rect(293,296,7,3,'#65514e');
 
-    // Lady Liberty verdigris copper statue (x: 296, y: 226..276)
-    // Flowing copper-green robes
-    poly([[289, 276], [292, 250], [301, 250], [305, 276]], '#459e84', ink);
-    poly([[292, 252], [296, 252], [294, 275], [290, 275]], '#6ec7aa');
-    poly([[298, 252], [301, 252], [304, 275], [299, 275]], '#286658');
-    // Left arm holding tablet
-    rect(289, 253, 5, 7, '#6ec7aa');
-    rect(287, 254, 4, 6, '#347d67');
-    // Head & 7-ray crown
-    oval(296, 245, 4, 4, '#459e84');
-    rect(294, 243, 3, 2, '#6ec7aa');
-    line(291, 241, 294, 243, '#6ec7aa');
-    line(296, 238, 296, 241, '#6ec7aa');
-    line(301, 241, 298, 243, '#6ec7aa');
-    // Raised right arm & golden torch
-    line(299, 250, 300, 233, '#459e84', 3);
-    line(299, 250, 299, 233, '#6ec7aa', 1);
-    rect(298, 229, 5, 5, '#459e84');
-    rect(299, 225, 3, 5, '#f5c42e');
-    rect(300, 224, 2, 3, '#fff6de');
+    // Liberty, facing the harbour. Leave sky between the torch and diadem.
+    const patina = '#459989', shade = '#215a5b', sun = '#96d9ac', rim = '#d5efb3';
+    poly([[282,251],[286,231],[285,216],[288,204],[285,193],[293,189],[302,190],[311,196],[310,232],[315,248],[306,251]],patina,ink);
+    poly([[285,248],[289,217],[287,207],[301,195],[295,218],[294,241]],sun);
+    poly([[287,250],[304,213],[300,232],[302,250]],shade);
+    poly([[303,246],[306,221],[310,240],[313,248]],shade);
+    for (let i=0; i<3; i++) {
+      line(293+i*6,228,287+i*7,248,i===1?patina:rim);
+      line(288,216+i*4,304,198+i*5,shade);
+      line(288,215+i*4,304,197+i*5,sun);
+    }
+    // Tablet, hand and mantle crossing the chest.
+    poly([[305,195],[315,191],[318,208],[308,214]],shade,ink);
+    line(307,196,314,193,sun);
+    poly([[298,192],[308,202],[315,203],[313,214],[303,208],[295,198]],patina,shade);
+    line(298,193,307,203,rim,2);
+    rect(312,202,5,5,sun);
+    // Crown with seven distinct rays.
+    for (const [x,y] of [[280,182],[282,175],[289,170],[296,166],[303,170],[310,175],[312,182]]) {
+      poly([[294,180],[x,y],[299,181]],sun,shade);
+    }
+    oval(296,183,7,8,shade);
+    poly([[292,180],[300,180],[300,187],[296,191],[292,188]],sun,shade);
+    rect(298,182,2,5,patina);
+    rect(293,183,2,1,shade);
+    rect(297,183,2,1,shade);
+    rect(295,187,3,1,shade);
+    line(289,181,296,178,rim);
+    line(296,178,303,181,sun);
+    // Raised right arm, rolled sleeve, gallery and flame.
+    poly([[288,203],[280,198],[281,191],[276,181],[273,164],[279,163],[284,180],[292,192]],patina,shade);
+    line(275,166,279,180,rim,2);
+    line(279,180,285,190,sun,2);
+    line(281,192,288,187,shade,2);
+    line(282,194,288,189,rim);
+    frame(273,156,6,16,shade);
+    rect(272,164,7,5,sun);
+    poly([[268,153],[284,153],[279,160],[273,160]],patina,shade);
+    rect(268,151,16,2,shade);
+    for(let x=270;x<284;x+=3) rect(x,153,1,3,rim);
+    poly([[272,150],[270,145],[275,139],[276,133],[281,143],[280,149]],'#ffc044','#af6228');
+    line(274,148,277,140,'#fff7b8',2);
     // Harbor wake line around Liberty Island
     rect(246, 326, 102, 2, '#9ed0f0');
   }

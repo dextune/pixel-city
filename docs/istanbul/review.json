@@ -1,16 +1,16 @@
 {
   "city": "istanbul",
-  "source": "d41f24ab7feedd34653358410c80429950e629efe3b58f4dd002657dd2f93296",
-  "author": "/root/terrain",
-  "reviewer": "/root/europe",
+  "source": "ca06135df1c23f5bed1ef80e49fc0742832164e3df7c9f23e8f9baa66d68adb8",
+  "author": "/root",
+  "reviewer": "/root/architecture_review",
   "track": "A",
   "notes": {
-    "layout": "The sloping carpet leads from the bazaar to the tram crossing. Climb above the rails and choose either the hillside terraces beside Galata Tower or the diagonal bridge toward the mosques. The open water frames the dome silhouettes.",
-    "structures": "Checked all construction passes and four corners. Stone courses on the tower, stepped shop roofs, overlap of domes and the pier heads below the diagonal deck establish the change of level. The bazaar entrance recess is comparatively plain.",
-    "details": "Opened Galata anglers at (734,344) and watched the line of jumping fish under the walkway. The simit cart, carpet display and tram shelter stay distinguishable at the market corners.",
-    "movement": "Reviewed 0, 3, 6, 12, 18 and 25 seconds plus live intermediate steps. The tram crosses behind the footway at x535 and the bridge walkers turn within the railings. Compared the carriage emerging from behind the steps to its straight run at 1x and 2x.",
-    "seoul_comparison": "The crossing binds the two shores as clearly as in Seoul. The tram and bazaar share a tighter street than Seoul's broad avenues, leaving slightly less space for the vehicle at the shelter.",
-    "rework": "The original stair and tram overlapped at (535,500). The revised stair occludes the carriage between its rails. Confirmed the occlusion on the regenerated sequence and in a live close view."
+    "layout": "From the stalls west of the Grand Bazaar, I crossed the tramline on the steps at x535, then turned onto the Galata crossing. The open water keeps the diagonal line of the bridge distinct from the new shore. At thumbnail size Galata Tower balances the basilica and mosque.",
+    "structures": "Checked the three passes and the upper quadrants. Hagia Sophia has a shallow lead cap, a deeply recessed central arch, projecting buttresses and staggered half-domes. The Blue Mosque has a taller blue profile with a low row of cupolas. The cypress ridge, waterfront houses and graded masonry quay carry their bases above the ferries.",
+    "details": "Opened and closed the tram story at (576,578) at 2x. The red car appeared beside the stop. The carpet awning, simit cart and lamps inside the bazaar entrance read separately in the lower quadrants. The busiest area is the shoulder of the hill beside the crossing.",
+    "movement": "Compared 0, 3, 6, 12, 18 and 25 second frames with live 1x and 2x samples. At 7 seconds the car travels behind the stair, then waits at the striped shelter from 9 to 12 seconds. Checked the change of direction at 17.9 and 18.2 and the wrap at 35.9 and 36.3. Its wheels stay on the rails.",
+    "seoul_comparison": "The sloped market crossing connects distinct levels as clearly as Seoul's elevated plaza. The number of vehicles is lower, but the bridge angle and profiles of the two complexes give this view an unmistakable local identity.",
+    "rework": "The old distant domes rose straight from the water and shared a rectangular facade pattern. Verified separate roof silhouettes and a continuous dry shoreline below both complexes. The water remains open around the ferry wakes and bridge piers."
   },
   "scores": {
     "composition": 25,

@@ -451,6 +451,10 @@
     title: 'Gwangan Bridge, Haeundae & Jagalchi Harbor',
     defaultZoneName: 'Jagalchi Waterfront',
     theme: { '--ui-accent': '#3b8db8' },
+    // Both the cached bridge and the animated wheel contacts follow this profile.
+    gwanganDeckY(x) {
+      return x <= 722 ? 244 - (x - 116) * 74 / 606 : 170 - (x - 722) * 12 / 252;
+    },
     config: MAP_CONFIG,
     buildSprites: null,
     renderBackdrop: null,

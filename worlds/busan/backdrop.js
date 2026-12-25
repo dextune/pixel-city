@@ -1067,12 +1067,7 @@
   }
 
   function drawGwanganBridge(ctx, du) {
-    function deckY(x) {
-      if (x <= 722) {
-        return 244 - ((x - 116) / (722 - 116)) * 74;
-      }
-      return 170 - ((x - 722) / (974 - 722)) * 12;
-    }
+    const deckY = PixelCity.Worlds.busan.gwanganDeckY;
 
     function drawSlenderArchedPier(px, w, waterY, isRightSpan) {
       const topY = Math.round(deckY(px)) + (isRightSpan ? 7 : 12);

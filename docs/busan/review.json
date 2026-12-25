@@ -1,0 +1,23 @@
+{
+  "city": "busan",
+  "source": "ef5627f21b867c984430f5e7ea6f6e38ce6a8236eebd195ebba83e03a6574f41",
+  "author": "/root",
+  "reviewer": "/root/harbor_review",
+  "track": "A",
+  "notes": {
+    "layout": "From Jagalchi at (715,618), follow the open bend northwest between the blue stalls and the hillside, then turn east toward the lighthouse. At thumbnail size the sloping bridge and Haeundae arc frame open shipping water.",
+    "structures": "Checked terrain, buildings, dressing and all four enlarged quadrants. Tapered supports carry the deck across the bay. The paired suspension towers, stepped village roofs, curved capsule line and KTX canopy read on separate planes.",
+    "details": "At 2x I opened both pages of the Gwangan Bridge story from (706,486), advanced and verified dialogue closure. Loading piers, striped food carts and fish stalls distinguish the harbor from the beach.",
+    "movement": "Checked 0, 3, 6, 12, 18 and 25 seconds at native scale plus 2x samples around the tower crossings. The rightbound green bus moved from x306 through x452, x598 and x744. Probed the change of gradient at 16.9s and the route wrap from x928 to x121 at 25.6–25.7s. Across ten sampled times the 320 wheel contacts stayed within 3 px of the center of the 7 px roadway.",
+    "seoul_comparison": "Busan trades some of Seoul's street density for the depth of a curved beach, industrial pier and diagonal rail and bridge traffic. The shoreline and village roofs keep the view legible at reduced size.",
+    "rework": "The old westbound and eastbound vehicles could float above the western approach. Rechecked the shared deck profile and separate lane offsets against the native bridge and zoomed traffic after the fix."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

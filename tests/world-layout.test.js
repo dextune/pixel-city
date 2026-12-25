@@ -150,3 +150,26 @@ test('a bent terrace route stays connected and its outer corner is painted', () 
     }
   }
 });
+
+test('Busan wheels stay on the upper deck through both lane wraps', () => {
+  const world = load('busan').activeWorld;
+  // Record actual wheel stamps, including the outer axle of each long bus.
+  const noop = () => {};
+  let contacts = 0;
+  const ctx = {
+    beginPath: noop, closePath: noop, moveTo: noop, lineTo: noop, fill: noop,
+    stroke: noop, strokeRect: noop, save: noop, restore: noop, clip: noop,
+    quadraticCurveTo: noop,
+    fillRect(x, y, w, h) {
+      if (this.fillStyle !== '#1f2830' || w !== 2 || h !== 1) return;
+      const deck = world.gwanganDeckY(x + 1);
+      assert.ok(Math.abs(y + h - deck) <= 3.5, `wheel at ${x},${y} missed deck at ${deck}`);
+      contacts++;
+    }
+  };
+  for (let second = 0; second <= 40; second++) {
+    contacts = 0;
+    world.renderBehindEntities(ctx, second, world.config);
+    assert.equal(contacts, 32);
+  }
+});

@@ -210,7 +210,6 @@
     effects: {
       outline: palette.outline,
       beacons: [
-        { x: 210, y: 102, speed: 1.5, phase: 0.0, coreSize: 2, glowSize: 7 },
         { x: 1156, y: 108, speed: 2.1, phase: 1.1, coreSize: 2, glowSize: 7 },
         { x: 955, y: 174, speed: 1.8, phase: 2.0, coreSize: 2, glowSize: 6 }
       ],

@@ -175,7 +175,7 @@
   // 3. LIVE Animated Desert Camel Caravan trekking slowly across the Giza Sahara dune ridge
   function camelCaravan(ctx, t) {
     const minX = -30;
-    const span = 780;
+    const span = 912;  // Let the fifth camel and its dust clear the east edge.
     const leadX = minX + round((t * 8.5) % span);
 
     ctx.save();

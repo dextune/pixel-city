@@ -71,7 +71,7 @@
     // Warm sunlit tropical cumulus clouds
     const tropCloud = ['#e69d75', '#ffd899', '#fff7db'];
     const placements = [
-      [88, 48, 72], [326, 40, 82], [564, 62, 88],
+      [53, 48, 72], [370, 40, 82], [564, 62, 88],
       [742, 46, 68], [1004, 52, 74], [1222, 42, 58]
     ];
     for (let i = 0; i < placements.length; i++) {
@@ -90,7 +90,7 @@
   }
 
   function corcovadoAndChrist(g) {
-    const { rect, poly, cluster, line, ink } = g;
+    const { frame, rect, poly, cluster, line, ink } = g;
     const ridgeLeaves = ['#113627', '#1a5237', '#2b7a4b', '#54a356', '#99c95e'];
 
     // Secondary western Tijuca jungle ridge framing far-left (x=0..165)
@@ -131,33 +131,53 @@
       if (y < 306) cluster(x, y, 10 + (i % 9), ridgeLeaves, i + 11);
     }
 
-    // Art Deco stone pedestal on Corcovado summit (cx=210, y=102..118)
-    rect(196, 102, 29, 16, ink);
-    rect(197, 103, 27, 14, '#d6cab6');
-    rect(210, 103, 14, 14, '#f5ebd8');
-    rect(197, 103, 9, 14, '#8d9699');
-    rect(195, 101, 31, 3, '#fff9e6');
+    // The dark chapel cuts a clear plinth into the ridge.
+    poly([[190,119],[193,99],[227,99],[230,119]], '#484956', ink);
+    poly([[194,101],[205,101],[205,117],[192,117]], '#68666a');
+    rect(206,101,19,16,'#97867a');
+    frame(207,108,7,10,'#403e47');
+    rect(208,106,5,2,'#403e47');
+    rect(191,99,39,3,'#d7cab5');
+    rect(187,117,47,2,'#e2d3b2');
+    rect(190,119,41,2,'#524f55');
 
-    // Iconic Art Deco Christ the Redeemer (Cristo Redentor) — cx=210, top y=56
-    // Wide outstretched arms (x=176..244, y=65..73)
-    rect(176, 65, 69, 8, ink);
-    rect(177, 66, 67, 6, '#ebe1ce');
-    rect(177, 66, 67, 2, '#fffbe8');
-    rect(177, 70, 67, 2, '#99a1a3');
-    // Draped sleeve folds beneath outstretched arms
-    poly([[184, 72], [202, 72], [202, 79]], '#b8b2a6', ink);
-    poly([[218, 72], [236, 72], [218, 79]], '#e3d9c5', ink);
-    // Flowing pleated soapstone robe (y=66..102)
-    poly([[201, 66], [219, 66], [221, 102], [199, 102]], '#ebe1ce', ink);
-    rect(200, 67, 8, 34, '#9ea6a8');
-    rect(211, 67, 9, 34, '#fffbe8');
-    line(208, 73, 208, 100, '#b5afa2');
-    line(213, 73, 213, 100, '#d1c7b4');
-    // Sculpted Art Deco head (cx=210, top y=56)
-    rect(205, 56, 11, 10, ink);
-    rect(206, 57, 9, 8, '#f5ebd8');
-    rect(206, 57, 4, 8, '#a6adb0');
-    rect(211, 57, 4, 8, '#fffbe8');
+    // Corcovado, frontal view. The underside of each sleeve breaks at
+    // the wrist, leaving the upturned hands clear of the drapery.
+    const stone = '#e4e1cf', lit = '#fff9df', cool = '#97a6ab', dark = '#586571';
+    for (const side of [-1, 1]) {
+      const arm = (pts, color, edge) => poly(pts.map(([u,y]) => [210 + side * u,y]), color, edge);
+      arm([[34,33],[39,33],[42,31],[43,32],[48,31],[48,33],[43,36],[34,37]],stone,dark);
+      arm([[5,29],[18,31],[37,32],[35,36],[32,37],[29,43],[22,42],[10,46]],stone,dark);
+      arm([[6,30],[25,32],[36,33],[30,35],[16,34]],lit);
+      arm([[15,34],[30,41],[23,41],[11,45]],cool);
+      arm([[34,35],[29,42],[26,39]],cool);
+      line(210+side*14,33,210+side*22,40,'#b3bab6');
+      line(210+side*10,34,210+side*15,41,dark);
+    }
+    poly([[204,29],[216,29],[222,38],[220,59],[222,97],[198,97],[200,63],[198,38]],stone,dark);
+    for (let i = 0; i < 6; i++) {
+      const x = 201 + i * 3;
+      line(x,58,x+i-3,96,i < 3 ? cool : '#b3bcb9',1);
+      line(x+1,59,x+i-2,96,lit,1);
+    }
+    poly([[199,37],[206,33],[219,48],[220,72],[203,62],[199,63]],cool);
+    poly([[207,31],[216,30],[221,38],[219,54],[220,69],[205,59],[199,60],[201,43]],stone,dark);
+    poly([[211,34],[216,31],[219,38],[218,65],[214,55]],lit);
+    poly([[200,58],[203,43],[209,34],[205,55],[215,63]],'#bcc4be');
+    line(202,39,207,33,lit);
+    line(207,58,217,64,lit);
+    rect(209,38,3,2,'#a89e84');
+    rect(210,40,1,1,dark);
+    // Hair, recessed brow, nose and short beard.
+    poly([[204,30],[205,20],[207,17],[213,17],[215,20],[216,30],[210,33]],cool,dark);
+    poly([[207,20],[213,20],[214,25],[211,30],[208,29],[206,25]],stone);
+    rect(207,21,2,5,'#a2aba9');
+    rect(210,21,1,5,lit);
+    rect(207,23,2,1,dark);
+    rect(211,23,2,1,dark);
+    rect(209,27,3,1,dark);
+    line(198,97,222,97,dark);
+    rect(195,98,31,2,lit);
   }
 
   function sugarloafAndUrca(g) {

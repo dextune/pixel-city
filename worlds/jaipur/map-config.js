@@ -53,6 +53,9 @@ const placements=[['pottery',419,687],['kites',710,686],['spices',958,698],['cha
  ['bench',884,461],['bench',1052,395],['bench',287,444],['bench',1128,701],
  ['neem',361,624],['neem',889,592],['neem',1270,705]];
 PC.registerWorld('jaipur',{config:{
+ // [left, right, sill, cornice, bay count] for the facade and its live lights.
+ palaceBays:[[280,920,0,85,13],[280,920,85,158,15],[280,920,158,220,15],
+  [322,878,220,275,13],[365,835,275,320,11]],
  width:1280,height:720,defaultZoneName:'Hawa Mahal',zoomLevels:[1,1.5,2,3],defaultZoomIndex:0,
  palette,spawn:{x:532,y:511,dir:'right'},perspective:{minY:380,maxY:710,minScale:.84,maxScale:1.15},
  regions:walkableZones.map(z=>({tag:'plaza',polygon:z.polygon})),walkableZones,colliders:[

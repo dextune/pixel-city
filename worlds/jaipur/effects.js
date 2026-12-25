@@ -116,11 +116,12 @@ function fountain(c,t,show){
  }
 }
 function ribbons(c,t,show){
- for(let j=0;j<4;j++){
-  const n=j===0?13:j===1?15:j===2?13:9;
+ const tiers=PC.Worlds.jaipur.config.palaceBays;
+ for(let j=0;j<tiers.length;j++){
+  const row=tiers[j],n=row[4];
   for(let k=0;k<n;k++){
-   const x=Math.round((j<2?280:j===2?343:424)+(k+.5)*(j<2?640:j===2?507:353)/n);
-   const y=356+Math.round((x-280)*.089)-(j===0?43:j===1?119:j===2?187:242);
+   const x=Math.round(row[0]+(k+.5)*(row[1]-row[0])/n);
+   const y=356+Math.round((x-280)*.089)-Math.round((row[2]+row[3])/2)+(j===4?5:2);
    if(j===0&&(k===1||k===11||k===6))continue;
    if(show){
     const bright=Math.sin(3*t-k*.6+j*.4)>.1;
