@@ -1,6 +1,6 @@
 # AGENTS.md — Pixel City Agent Guide
 
-`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 33 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
+`Pixel City` is a zero-dependency web-based interactive pixel-city project recreating 34 cities and landmarks around the world in living 16-bit HTML5 Canvas pixel art.
 
 All agents and developers working on this project must adhere to the category guides, **Hero-First 3-Track Composition Policy**, **Strict Anti-Template Compositional Diversity Rules**, **Mandatory Agent Adversarial Visual Review Loop**, and verification commands below.
 
@@ -61,6 +61,8 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 ---
 
 ## 3. Active Plans
+
+- **2026-12-25** [Tokyo After Dark](./docs/plan/20261225-221930-tokyo/00-index.md)
 
 - **2026-12-25** [23-world refresh and gallery verification](./docs/plan/20261225-101143-world-refresh/00-index.md)
 

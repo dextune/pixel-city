@@ -1,0 +1,23 @@
+{
+  "city": "tokyo",
+  "source": "b0737ebff6fca9b1aac06e67884d6fd96bb1e75306ec910a34148224353114fe",
+  "author": "/root",
+  "reviewer": "/root/tokyo_reviewer",
+  "track": "A",
+  "notes": {
+    "layout": "At thumbnail size the red lantern anchors the view. The diagonal bank leads up to the striped Tokyo Tower and the blue Skytree. Open paving carries two streams into the scramble crossing. I walked from spawn to Shibuya (388,680), west to Hachiko, up the west alley to the incense court, down Nakamise, past Tokyo Station and the drummers to the lookout at (1144,584).",
+    "structures": "I inspected the three build passes, the full frame and all four enlarged corners. The pagoda eaves and temple steps in the northwest, the two distinct tower silhouettes in the northeast and the truss and red bridge all resolve cleanly. The station has ribbed domes, recessed arches, shaded returns, an apron and entrance shadows. Its illuminated facade separates from the quay behind it.",
+    "details": "At the southwest corner the Akita silhouette, curled tail and raised ears read above the stone plinth. Opposite it, the southeast drum stage gives way to a vending machine and the sloping road. I opened and closed eleven stories including all four new stops. A light appears at the dog’s nose, the slips stir by the fortune rack and the drum stand fades when it would obscure the walker.",
+    "movement": "I reviewed 0, 3, 6, 12, 18 and 25 seconds and sampled the live scene at 1x and 2x. The red taxi runs downhill at 1.92 s after warmup, crosses the stripes at 3.23 s, clears them by 4.9 s and repeats its 0.2 s position at 20.2 s. The incline is straight. I turned east at (187,338) and south at (551,338) without clipping. Crossing pedestrians remain upright, the train runs behind the truss and the boat turns clear of the bank.",
+    "seoul_comparison": "Compared side by side with Seoul, Tokyo has a clear gate silhouette, a more readable waterfront than the earlier market layout and distinctive pedestrian activity. Seoul still has a wider range of oblique building faces and more walkable changes of elevation. I deducted one point each for architectural depth and exploration.",
+    "rework": "The original foreground stalls and distant shop signs competed with the gate. Replacing those rows with the crossing, station, statue and planted riverside made the routes easier to read. The first revision drew visitors over the tree crowns near (677,647) and (943,511). After the tree and planter depth correction I repeated the route and inspected the new captures. The foliage now masks people walking behind it."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 20,
+    "motion": 15,
+    "exploration": 14
+  },
+  "blockers": []
+}

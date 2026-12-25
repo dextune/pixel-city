@@ -35,7 +35,7 @@ pixel-city/
 │   ├── entities.js            # EntityFactory (perspective depth scaling + pluggable NPC traits), EntityPool
 │   └── renderer.js            # MapBackdrop/Renderer singleton buffers, Game.activate, Game.step, ?dev=1 inspection mode
 ├── worlds/
-│   ├── manifest.js            # Ordered catalog (33 worlds) with versioned pack and opt-in dependency URLs
+│   ├── manifest.js            # Ordered catalog (34 worlds) with versioned pack and opt-in dependency URLs
 │   └── <city_slug>/           # Per-city world pack (e.g., worlds/rovaniemi/, worlds/zermatt/, worlds/seoul/)
 │       ├── map-config.js      # palette, regions, walkableZones, colliders/placements, landmarks, perspective, extraSkins, npcSpawns, effects
 │       ├── sprites.js         # City-specific landmark/prop offscreen sprites (world.buildSprites / WorldLayout.defineProps) & optional world.createEntities

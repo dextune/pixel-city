@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="assets/pixel-city-paris-london-cairo-singapore-4x.mp4">
-    <img src="assets/pixel-city-paris-london-cairo-singapore-4x.gif" alt="Pixel City — Paris, London, Cairo and Singapore in motion" width="100%">
+  <a href="assets/tokyo/pixel-city-tokyo-25s.mp4">
+    <img src="assets/tokyo/pixel-city-tokyo.gif" alt="Tokyo, Japan — fireworks over Senso-ji, Tokyo Station, Tokyo Skytree and Tokyo Tower" width="100%">
   </a>
 </p>
 
 <h1 align="center">Pixel City</h1>
 
 <p align="center">
-  <strong>Explore thirty-three living pixel-art panoramas in your browser.</strong>
+  <strong>Explore thirty-four living pixel-art panoramas in your browser.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Canvas-1280%C3%97720%2016--Bit-df9a57?style=flat-square&labelColor=211914" alt="1280x720 16-Bit Canvas">
   <img src="https://img.shields.io/badge/Engine-Zero%20Dependencies-688044?style=flat-square&labelColor=211914" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Runtime-Vanilla%20JS-3f6a70?style=flat-square&labelColor=211914" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/Worlds-33%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="33 panoramas">
+  <img src="https://img.shields.io/badge/Worlds-34%20Panoramas-b95343?style=flat-square&labelColor=211914" alt="34 panoramas">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5b7a5e?style=flat-square&labelColor=211914" alt="MIT License"></a>
 </p>
 
@@ -32,9 +32,12 @@
 
 **Pixel City** renders 1280 × 720 living pixel-art panoramas procedurally on HTML5 Canvas—no image assets, frameworks, or build steps required. Explore each scene, follow animated vehicles and wildlife, and stop at landmarks to read their stories.
 
-Climb from Salzburg’s market to the fortress, cross the gorge in Zermatt or take the lookout walk above Niagara Falls. Press **Z** to inspect the scene and **E** to read a nearby story. The 23 refreshed worlds support 1×, 1.5×, 2× and 3× views.
+**[Tokyo After Dark](docs/tokyo/README.md)** brings several districts together in one night scene. Walk from the giant lantern at Kaminarimon to the brick arches of Tokyo Station, then join the crowd at Shibuya Crossing. Press **Z** to zoom and **E** to read one of 18 stories. [Full-size still](assets/tokyo/pixel-city-tokyo.png) · [25-second film](assets/tokyo/pixel-city-tokyo-25s.mp4) · [Vertical video](assets/tokyo/pixel-city-tokyo-short.mp4)
 
-**[Explore the 23 updated worlds](docs/plan/20261225-101143-world-refresh/00-index.md)** · [Venice, Jaipur, Göreme and Osaka video](assets/pixel-city-venice-jaipur-goreme-osaka-4x.mp4) · [GIF](assets/pixel-city-venice-jaipur-goreme-osaka-4x.gif)
+[Explore the 23 refreshed worlds](docs/plan/20261225-101143-world-refresh/00-index.md) or watch the earlier four-city showcases.
+
+- Paris, London, Cairo and Singapore · [Video](assets/pixel-city-paris-london-cairo-singapore-4x.mp4) · [GIF](assets/pixel-city-paris-london-cairo-singapore-4x.gif)
+- Venice, Jaipur, Göreme and Osaka · [Video](assets/pixel-city-venice-jaipur-goreme-osaka-4x.mp4) · [GIF](assets/pixel-city-venice-jaipur-goreme-osaka-4x.gif)
 
 ## Featured Cities
 
@@ -114,7 +117,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Venice. Pick any of the 33 worlds in the selector or follow a direct link to [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo) or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish the repository root as a static site.
+Open [Pixel City](http://localhost:8080/) for Venice. Pick any of the 34 worlds in the selector or follow a direct link to [Tokyo](http://localhost:8080/?city=tokyo), [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo) or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish the repository root as a static site.
 
 | Action | Controls |
 | --- | --- |
@@ -185,7 +188,7 @@ python3 tools/qa-city.py venice --review
 # An independent reviewer fills review-template.json and saves docs/venice/review.json
 python3 tools/qa-city.py venice --check-review
 python3 tools/capture-media.py venice --only all+short
-# After adding the gallery card
+# After registering the world and checking the gallery
 node --test tests/*.test.js
 python3 -m unittest discover -s tests
 python3 tools/qa-city.py --all-worlds-smoke

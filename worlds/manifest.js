@@ -20,6 +20,7 @@
 
   global.PixelCity.registerManifest([
     city('venice', 'Venice', 'Italy', 'Rialto and the Grand Canal', standard, street),
+    city('tokyo', 'Tokyo', 'Japan', 'Tokyo After Dark', standard, street, '1.1.0'),
     city('jaipur', 'Jaipur', 'India', 'Hawa Mahal and the Pink City', standard, street),
     city('goreme', 'Göreme', 'Türkiye', 'Cappadocia at Sunrise', standard, street),
     city('osaka', 'Osaka', 'Japan', 'Dotonbori at Night', standard, street),
