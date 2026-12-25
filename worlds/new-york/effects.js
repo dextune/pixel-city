@@ -38,7 +38,7 @@
       const x = glints[i * 2];
       const y = glints[i * 2 + 1];
       if (y > 386 && y < 440 && x > 204 && x < 1280) continue;
-      if (y > 442 && x > 602 && x < 692) continue;
+      if (x < 426 || y > 475 || (x>866 && y>435)) continue;
       const phase = Math.sin(t * 2.6 + i * 1.13);
       if (phase < 0.42) continue;
       ctx.globalAlpha = phase * 0.78;
@@ -50,7 +50,7 @@
   // Iconic bright-orange Staten Island Ferry crossing New York Harbor with foam wake
   function statenIslandFerry(ctx, t) {
     const a = t * 0.11 + 0.65;
-    const x = 448 + round(142 * Math.cos(a));
+    const x = 662 + round(129 * Math.cos(a));
     const y = 456 + round(1.2 * Math.sin(t * 2.4));
     const dir = Math.sin(a) > 0 ? 1 : -1;
 
@@ -112,13 +112,13 @@
     const span = 1068;
     for (let i = 0; i < 8; i++) {
       const dir = i % 2 === 0 ? 1 : -1;
-      const speed = 36 + (i % 3) * 9;
+      const speed = dir === 1 ? 45 : 54;
       const raw = (t * speed + i * 134) % span;
       const x = dir === 1 ? 228 + round(raw) : 1296 - round(raw);
       const y = dir === 1 ? 401 : 405;
 
       // Skip cab while passing behind the two solid granite tower piers or left brownstone edge
-      if (x < 236 || x > 1278 || (x > 400 && x < 448) || (x > 718 && x < 766)) continue;
+      if (x < 247 || (x > 261 && x < 328) || x > 1278 || (x > 400 && x < 448) || (x > 718 && x < 766)) continue;
 
       // Dark outline & wheels
       ctx.fillStyle = '#1b2130';
@@ -233,9 +233,31 @@
     const pulse = 0.16 + 0.10 * Math.sin(t * 3.4);
     ctx.globalAlpha = pulse;
     ctx.fillStyle = '#69f0a4';
-    ctx.fillRect(323, 526, 12, 12);
-    ctx.fillRect(390, 526, 12, 12);
+    ctx.fillRect(453, 502, 12, 12);
+    ctx.fillRect(520, 502, 12, 12);
     ctx.globalAlpha = 1;
+  }
+
+  // Two traffic lanes follow the curb. Vehicles use rigid pixel sprites.
+  function avenue(ctx,t) {
+    for(let i=0;i<6;i++){
+      const dir=i%2?1:-1;
+      const x=dir===1?-92+round((t*56+i*139)%842):755-round((t*57+i*139)%842);
+      const y=(dir===1?704:671)+round(Math.max(0,x-402)**2*.00063);
+      const taxi=i%3!==1;
+      ctx.fillStyle='#242433';ctx.fillRect(x-33,y-14,66,15);
+      ctx.fillRect(x-20,y-24,38,12);
+      ctx.fillStyle=taxi?'#f8b32e':'#49879f';ctx.fillRect(x-32,y-13,64,10);
+      ctx.fillRect(x-19,y-23,36,13);
+      ctx.fillStyle='#243a52';ctx.fillRect(x-16,y-21,30,8);
+      ctx.fillStyle='#a2d9ea';ctx.fillRect(x-15,y-20,26,4);
+      ctx.fillStyle='#f6e9bb';ctx.fillRect(x-2,y-22,2,10);ctx.fillRect(x+28*dir-2,y-11,5,4);
+      if(taxi)ctx.fillRect(x-5,y-27,11,4);
+      ctx.fillStyle='#281e31';ctx.fillRect(x-25,y-7,10,10);ctx.fillRect(x+16,y-7,10,10);
+      if(taxi)for(let j=0;j<8;j++)ctx.fillRect(x-14+j*4,y-10+(j%2)*2,3,2);
+      ctx.fillStyle='#bdc9c6';ctx.fillRect(x-22,y-4,4,4);ctx.fillRect(x+19,y-4,4,4);
+      ctx.fillStyle='#ff6642';ctx.fillRect(x-29*dir-2,y-12,5,4);
+    }
   }
 
   world.renderBehindEntities = function (ctx, t) {
@@ -243,6 +265,7 @@
     timesSquareNeon(ctx, t);
     libertyTorch(ctx, t);
     yellowCabs(ctx, t);
+    avenue(ctx,t);
     statenIslandFerry(ctx, t);
   };
 
@@ -250,5 +273,15 @@
     if (custom) return;
     autumnLeaves(ctx, t);
     subwayGlobeGlow(ctx, t);
+    const d=PC.DialogueSystem;
+    if(d.active && d.landmark){
+      const sign=d.landmark.id==='bodega';
+      ctx.fillStyle='#ffeb85';
+      for(let j=0;j<9;j++){
+        const y=round(27*Math.sin(t*3+j));
+        if(sign)ctx.fillRect(114+j*7,456+round(y*.09),3,2);
+        else ctx.fillRect(464+j*8,503+round(y*.06),3,2);
+      }
+    }
   };
 })(window);

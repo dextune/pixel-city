@@ -36,10 +36,14 @@
     zone('gion_street', 'Gion Machiya & Inari Lane', 18, 576, 1244, 132)
   ];
 
+  // Lanes beneath the bell tower and through the shrine's east gate.
+  const pilgrimSteps = [[632, 465], [632, 379]];
+  const inariSteps = [[900, 568], [900, 514], [889, 455], [876, 385]];
+
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Ninenzaka & Higashiyama, Kyoto',
     palette,
@@ -71,7 +75,7 @@
         accent: '#ffd87d', pack: '#ffe3ec', pants: '#4f2c5c', boots: '#ece2d4', hat: null
       }
     ],
-    walkableZones,
+    walkableZones, inariSteps,
     colliders: [],
     foregroundProps: [],
     regions: [
@@ -97,7 +101,7 @@
       // Right Fushimi Inari torii approach & Higashiyama tea terrace
       ['wagasa', 794, 586],
       ['kitsune', 834, 548],
-      ['torii', 884, 542],
+      ['torii', 897, 542],
       ['kitsune', 934, 548],
       ['ramen', 1040, 616],
       ['maikoPost', 1132, 598],
@@ -252,6 +256,16 @@
     }
   };
 
+  PC.Craft.route(config, 'Bell tower stairs', pilgrimSteps, 106, 4);
+  PC.Craft.route(config, 'Shrine steps', inariSteps, 32, 3);
+  config.landmarks.push(
+    story('bell', 'Hokan-ji bronze bell', 632, 376,
+      'Watch the suspended wooden striker meet the lip of the bronze bell.',
+      'A small flock leaves the roof as the vibration carries over Higashiyama.', 26),
+    story('votive', 'Inari votive plaques', 878, 391,
+      'Lanterns flicker in succession along the fox path.',
+      'Pilgrims leave small wooden plaques with their wishes at the shrine.', 28)
+  );
   PC.registerWorld('kyoto', {
     config,
     theme: { '--ui-accent': '#f2b8c6' }

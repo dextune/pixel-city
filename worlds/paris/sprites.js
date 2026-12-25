@@ -135,6 +135,19 @@
     rect(16, 70, 50, 9, '#252638');
     rect(18, 72, 46, 2, '#4a586e');
     rect(20, 75, 42, 2, '#353e52');
+    // Recess under the iron canopy. Stone treads narrow toward the train.
+    frame(16,40,51,39,'#192132');
+    for(let i=0;i<8;i++){
+      const x=24-i, y=44+4*i;
+      rect(x,y,34+i*2,4,i<4?'#384052':'#61606a');
+      rect(x,y,34+i*2,2,i<4?'#838494':'#c9b59b');
+      rect(x,y,34+i*2,1,i<4?'#a69687':'#ead5a7');
+    }
+    for(const x of [17,56]){
+      frame(x,37,8,23,'#235445');
+      rect(x+1,39,2,19,'#63af94');
+      rect(x+2,42,4,7,'#ffbc61');
+    }
     // Art Nouveau green cast-iron balustrade rails on left and right
     frame(8, 52, 14, 18, '#285c4e');
     frame(60, 52, 14, 18, '#285c4e');

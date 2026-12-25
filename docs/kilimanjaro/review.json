@@ -1,0 +1,23 @@
+{
+  "city": "kilimanjaro",
+  "source": "9d71c808a2b0b9a038477fcd359cd6a33cffb9006c650f32ee907f55a0d71637",
+  "author": "/root",
+  "reviewer": "/root/coast",
+  "track": "C",
+  "notes": {
+    "layout": "Kibo and the jagged eastern summit remain clear at thumbnail size. The open plain between mountain and camp separates the distant herd from the tents. The footpath forks at the survey hide and returns to the timber deck.",
+    "structures": "The upper crops show different erosion patterns on each peak. The last two passes add a reflected skyline, canvas seams and shadows beneath the acacias. The slatted end of the hide is visually heavier than its approach.",
+    "details": "At the deck the telescope and elevation board give scale. The east bank has reeds and a pair of giraffes, the west side two lit tents. Opening Wildlife Survey Hide lifts the white flock from the shore.",
+    "movement": "Followed the elephant in the water and the herd beyond it at 0, 3, 6, 12, 18 and 25 seconds. Live 1x and 2x checks covered the walkers at the camp fork and the hide turnaround. The animals keep their proportions. Movement on the lower trail is quieter than the camp.",
+    "seoul_comparison": "The paired summits and water reflection are as carefully lit as Seoul. The shorter network of trails has fewer detours, with enough space to show the herd and wading elephant clearly.",
+    "rework": "An earlier path ended beside the deck. The west branch now reaches x153 y583 on the planks. Inspected all three stages, all four crops, full frame and motion after this change."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 13
+  },
+  "blockers": []
+}

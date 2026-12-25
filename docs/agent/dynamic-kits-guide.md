@@ -13,7 +13,7 @@
 | **Core (`standard` / `street`)** | Existing kits only | Strong foundation for plazas, harbors, boulevards, markets, and historic districts | Pair freely with any optional kit below |
 | **`shader`** (`ShaderKit`) | `engine/kits/shader-kit.js?v=1.0.0` | Painterly skies, water, reflections, terrain, cliffs, fjords, glaciers, canyons, deserts, or polar/twilight clouds powered by `fbm3` / `ridge3` noise and 4×4 Bayer palette quantization | Scene is strictly crisp geometric facades with no natural sky/water/terrain gradient work |
 | **`actor`** (`ActorKit`) | `engine/kits/actor-kit.js?v=1.0.0` | Iconic local wildlife, vessels, carriages, sleighs, climbers, surfers, or kinetic landmarks needing crisp 1px uniform outlines beyond the 16×24 human sprite sheet | Ordinary pedestrians, queues, photographers, or buskers (`SpriteAtlas` + `EntityFactory` traits handle those best) |
-| **`director`** (`DirectorKit`) | `engine/kits/director-kit.js?v=1.0.0` | Seamless 20s lighting/tidal/cinematic choreography, one-shot event cues, landmark cutscenes, and optional `Camera` tracks (including `zoomLevels` such as `[1, 1.5]` and 9:16 vertical tracking) | A purely static frame with default `Camera.follow(player)` already tells the full story |
+| **`director`** (`DirectorKit`) | `engine/kits/director-kit.js?v=1.0.1` | Seamless 20s lighting/tidal/cinematic choreography, one-shot event cues, landmark cutscenes, and optional `Camera` tracks (including `zoomLevels` such as `[1, 1.5]` and 9:16 vertical tracking) | A purely static frame with default `Camera.follow(player)` already tells the full story |
 | **`particle`** (`ParticleKit`) | `engine/kits/particle-kit.js?v=1.0.0` | Gravity- and drag-driven bursts: waterfall/wave spray, chimney smoke puffs, sparks, water glints, mist, dust, gravel, or debris bursts | Steady ambient looping weather (rain, snow, petals, fireflies) — use declarative `EffectsKit` `cfg.effects.weather` |
 
 ---
@@ -23,20 +23,24 @@
 Combine only the constants your world needs inside the `dependencies` argument of `city(...)`:
 
 ```js
-// Defined in worlds/manifest.js
+// In worlds/manifest.js, alongside the street group
+const craft = ['engine/kits/craft-kit.js?v=1.0.0'];
+const quay = [...craft, 'engine/kits/quay-kit.js?v=1.0.0'];
 const shader = ['engine/kits/shader-kit.js?v=1.0.0'];
 const actor = ['engine/kits/actor-kit.js?v=1.0.0'];
-const director = ['engine/kits/director-kit.js?v=1.0.0'];
+const director = ['engine/kits/director-kit.js?v=1.0.1'];
 const particle = ['engine/kits/particle-kit.js?v=1.0.0'];
 
-// Terrain-heavy backdrop only (Preikestolen, Salzburg)
+// Terrain with different layout requirements
 city('preikestolen', 'Preikestolen', 'Norway', 'Pulpit Rock & Lysefjord (604m)', split, shader),
-city('salzburg', 'Salzburg', 'Austria', 'Hohensalzburg, Salzach & Mirabell', split, [...street, ...shader]),
+city('salzburg', 'Salzburg', 'Austria', 'Hohensalzburg, Salzach & Mirabell', split, [...street, ...craft, ...shader]),
 
 // Full 4-kit showcases combining shaders, articulated hero actors/vehicles, timelines & burst particles
-city('rovaniemi', 'Rovaniemi', 'Finland', 'Santa Claus Village & Aurora', split, [...street, ...shader, ...actor, ...director, ...particle]),
-city('zermatt', 'Zermatt', 'Switzerland', 'Matterhorn & Alpine Village', split, [...street, ...shader, ...actor, ...director, ...particle]),
+city('rovaniemi', 'Rovaniemi', 'Finland', 'Santa Claus Village & Aurora', split, [...street, ...craft, ...shader, ...actor, ...director, ...particle]),
+city('zermatt', 'Zermatt', 'Switzerland', 'Matterhorn & Alpine Village', split, [...street, ...craft, ...shader, ...actor, ...director, ...particle]),
 ```
+
+For static paths and waterfront scenes, see the [cached painting dependencies](architecture.md#routes-and-cached-paint). The four dynamic and shader kits work independently of those dependencies.
 
 When switching worlds, `world-loader.js` downloads each declared kit once in dependency order before evaluating the world pack scripts, and `index.html` stays free of optional kit tags.
 
@@ -90,7 +94,7 @@ world.createEntities = function () {
 - If multiple actors share one reusable `createOutlineSurface(w, h)`, pass it via `surface` and dispose it explicitly in your world's cleanup hook.
 
 ### 3.3 `DirectorKit` (`world.updateDirector` / `world.disposeDirector`)
-`Game.step(dt)` invokes `world.updateDirector(dt, elapsed, Camera)` **only** when defined on the active world; otherwise default `Camera.follow` runs unchanged. Configuring `zoomLevels` (e.g. `[1, 1.5]` in `MAP_CONFIG`) alongside `DirectorKit` camera/lighting arcs is encouraged whenever gentle framing shifts or seamless 20s lighting/tidal loops elevate the scene:
+`Game.step(dt)` calls the active world's `updateDirector(dt, elapsed, Camera)` when provided. Other worlds use `Camera.follow`. During manual zoom the live camera follows the player and `cameraTrack.apply` returns false. Continue stepping the timeline for lighting and cues. At zoom index zero, the track resumes at the current time. Avoid resetting the camera from a render hook while the player is zoomed in.
 
 ```js
 const DK = PixelCity.DirectorKit;

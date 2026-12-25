@@ -392,7 +392,7 @@
     reflectingFountainBasin(g);
 
     // Two Lush Emerald Trimmed French Parterre Garden Lawns (Left & Right)
-    drawParterreGarden(g, 175, 542, 270, 72);
+
     drawParterreGarden(g, 835, 542, 270, 72);
 
     // Scattered warm autumn plane-tree leaves on the gravel & sandstone paths
@@ -683,6 +683,15 @@
       rect(hx, 386 - hh, 22, hh, '#615070');
       rect(hx + 2, 386 - hh, 18, 3, '#7d698c');
     }
+    // Rooftop silhouettes continue through the distant arches.
+    for (let x=438;x<836;x+=18) {
+      const y = 221+round(hash(x,5)*54);
+      rect(x,y,17,354-y,'#695575');
+      rect(x,y,17,4,'#a87c84');
+      for(let v=y+7;v<350;v+=8)
+        for(let u=x+3;u<x+16;u+=5)
+          rect(u,v,2,4,hash(u,v)>.82?'#f9c881':'#473c62');
+    }
     rect(438, 386, 404, 38, '#365e3b');
     rect(438, 386, 404, 4, '#5a8f4e');
     // Converging perspective gravel avenue leading directly beneath the Eiffel Tower arch
@@ -890,6 +899,145 @@
     }
   }
 
+  function localDetails(g) {
+    const { ctx, rect, line, frame, block, oval, poly, arch, shadow, sign, awning, cluster, ink, p } = g;
+    const { path, lamp, tree } = PC.Craft;
+
+    // Recessed road below the sloping stone fan at the feet of the tower.
+    poly([[454,492],[576,409],[707,409],[806,491],[814,496],[442,496]],'#302736',ink);
+    for (let i=0;i<17;i++) {
+      const y=408+i*5,x=563-i*6;
+      rect(x,y,152+i*12,5,'#796271');
+      rect(x,y,151+i*12,3,i%2?'#eec28e':'#dec092');
+      rect(x+1,y,149+i*12,1,'#ffe5b9');
+      for(let u=x+9+i%2*8;u<1270-x;u+=18) rect(u,y+1,1,2,'#946e6e');
+    }
+    for(const dir of [-1,1]){
+      for(let i=0;i<17;i++){
+        const x=640+dir*(80+i*6), y=402+i*5;
+        rect(x-4,y,9,12,'#442f3b');
+        rect(x-3,y+1,6,10,'#906768');
+        rect(x-4,y+2,8,2,'#efd4a1');
+        if(i%4===0) lamp(ctx,x,y+2,36);
+      }
+      for(let i=0;i<4;i++)tree(ctx,640+dir*(209+i*42),432,51+i%3*10,i%2?'green':'gold');
+    }
+    path(ctx,[[637,413],[644,378],[653,341]],24,'stone');
+    for(let j=0;j<5;j++)for(const d of [-1,1])
+      tree(ctx,649+d*(22+j*7),348+j*12,17+j*5,'green');
+    // Splendid Second Empire cornices, red pelargoniums and open shutters.
+    for(const [x,y,w] of [[0,309,157],[164,271,140],[311,302,123]]){
+      for(let yy=y;yy<380;yy+=31){
+        rect(x,yy,w,3,'#a68778');rect(x,yy-1,w,2,'#fff6cf');
+        for(let xx=x+3;xx<x+w-10;xx+=20){
+          rect(xx,yy+2,4,5,'#ac8b79');rect(xx+1,yy+2,2,4,'#ffeecc');
+          if((xx+yy)%4<2){
+            rect(xx+3,yy-5,12,3,'#61343b');
+            for(let a=0;a<10;a++)rect(xx+4+a,yy-7+(a%3),1,2,a%3?'#85343f':'#e86852');
+          }
+        }
+      }
+    }
+
+    // Notre-Dame's stonework gallery and narrow vertical buttresses.
+    for (const x of [1086,1131,1189,1235]) {
+      block(x-2,165,5,233,'#c6a689','#876474','#ffe3b2',4);
+      for(const y of [165,214,241,303,333,383,398]){
+        rect(x-4,y,11,4,'#715564');rect(x-4,y,11,2,'#fff0c5');
+      }
+      poly([[x-5,166],[x,140],[x+6,166]],'#e7caa6',ink);
+      rect(x,150,2,13,'#ad8177');
+    }
+    for(const x of [1112,1162,1212]){
+      for(let i=0;i<3;i++){
+        const h=316+i*6;
+        line(x-22+i*2,357,x,h,'#926b65',2);line(x,h,x+22-i*2,357,'#87687a',2);
+        line(x-22+i*2,354,x,h-2,'#fff1cf');line(x,h-2,x+22-i*2,354,'#fff1cf');
+      }
+    }
+    for(let x=1091;x<1234;x+=9){
+      arch(x+2,241,6,19,'#554457','#b19181');
+      rect(x+2,233,1,7,'#fcda9f');
+    }
+    for(const y of [218,243,306,323]) {
+      rect(1081,y,164,3,'#966d63');rect(1081,y-1,164,2,'#ffeac0');
+    }
+    for(let j=0;j<18;j++){
+      const a=j*Math.PI/9;
+      oval(1162+Math.cos(a)*23,274+Math.sin(a)*23,4,4,'#8e6675');
+      oval(1162+Math.cos(a)*23,274+Math.sin(a)*23,2,2,j%2?'#fcbb74':'#6072a6');
+    }
+    for(let k=0;k<2;k++)for(const x of [1085,1229]){
+      tree(ctx,x+k*16,416,52+k*14,'gold');
+    }
+    for(const d of [-1,1])for(let j=0;j<3;j++){
+      const x=640+d*(92+j*19),y=464+j*8;
+      cluster(x,y,15,p.leaves,65+j);cluster(x-5,y-6,10,p.leaves,63+j);
+      for(let t=0;t<16;t++)oval(x-10+t*1.3,y-9+(t*59)%22,2,1,t%3?'#ed5363':'#fbc978');
+    }
+    // Autumn arboretum and the painters' walk descend towards the left-bank cafe.
+    poly([[142,539],[376,532],[451,544],[448,622],[275,622],[170,599]],'#635242',ink);
+    poly([[142,536],[376,529],[450,541],[446,618],[275,618],[170,595]],'#838248','#fbe8bd');
+    for(let i=0;i<75;i++){
+      const x=196+((i*19)%225),y=539+(i*31)%63;
+      oval(x,y,4+i%5,2,i%2?'#979453':'#626645');
+    }
+    path(ctx,[[140,538],[239,561],[348,601],[442,653]],42,'sand');
+    for(const [x,y,h] of [[216,548,37],[310,563,42],[355,570,55],[398,583,64],[428,602,59],[184,596,55],[20,430,67],[1270,541,65],[891,612,72],[1083,595,85],[1265,718,68]])tree(ctx,x,y,h,x%3?'gold':'green');
+    for(const [x,y] of [[228,599],[258,609],[293,620]]){
+      shadow(x,y,14,3);
+      line(x,y-40,x-9,y,'#493039',2);line(x,y-40,x+9,y,'#62413c',2);
+      frame(x-11,y-34,23,25,'#fff1d0');rect(x-9,y-31,19,9,'#ddb58b');
+      rect(x-9,y-22,19,9,'#91a5a5');
+      line(x,y-30,x-4,y-17,'#58414b',2);line(x,y-30,x+4,y-17,'#58414b',2);
+      rect(x-8,y-15,17,2,'#966041');
+    }
+    // Berets, palettes, easel braces and a paintbox by the orchard path.
+    for(const [x,y,coat] of [[213,602,'#234d52'],[244,612,'#9f3d32'],[278,622,'#33537c']]){
+      shadow(x,y,8,2);
+      rect(x-4,y-7,3,8,ink);
+      rect(x+1,y-7,3,8,ink);
+      frame(x-5,y-18,11,12,coat);
+      rect(x-4,y-14,8,1,'#ffe3ad');
+      rect(x-4,y-11,8,1,'#ffe3ad');
+      frame(x-4,y-26,9,9,'#e89b6b');
+      rect(x+2,y-23,1,2,ink);
+      oval(x-1,y-26,6,3,ink);
+      rect(x-5,y-30,3,2,ink);
+      oval(x-6,y-11,5,3,'#fcc071');
+      rect(x-6,y-12,2,2,'#db4332');
+      rect(x-9,y-11,2,2,'#264675');
+      line(x+3,y-15,x+8,y-16,coat,3);
+      line(x+7,y-17,x+14,y-24,'#593634');
+      rect(x+12,y-25,3,2,'#ae4531');
+    }
+    for(const [x,y] of [[456,680],[702,691],[569,663],[1110,683],[164,678],[942,697],[752,701]]){
+      shadow(x+15,y+3,22,3);
+      block(x,y-9,31,10,'#ad6645','#824434','#eda773',4);
+      for(let j=0;j<4;j++){
+        cluster(x+4+j*8,y-11,7,p.leaves,x+j);
+        cluster(x+5+j*8,y-14,5,['#83343e','#bb3445','#df4551','#ec6552','#ffd078'],x+j);
+      }
+    }
+    // East end, a compact glass conservatory with curved ribs and wrought-iron finials.
+    block(933,553,116,44,'#476663','#234445','#afc5a3',9);
+    for(let x=936;x<1045;x+=14){
+      arch(x+6,592,12,35,'#f6c384','#a6c0a0');
+      rect(x+6,565,1,26,'#36494a');rect(x+1,576,11,1,'#495356');
+      cluster(x+5,586,5,p.leaves,x);
+    }
+    for(let i=-65;i<=65;i++){
+      const h=Math.round(34*Math.sqrt(1-i*i/4225));
+      rect(991+i,552-h,1,h,i%12?'#648487':'#2b4847');
+      rect(991+i,550-h,1,2,'#efdaab');
+      if(i%12)rect(991+i,552-h,1,h/3,'#95b7ac');
+    }
+    for(let j=0;j<=3;j++)rect(927,551+j*2,130,2,j%2?'#2b4748':'#a3b999');
+    sign(991,550,'ORANGERIE','#223937','#ffe3a2');
+    for(let j=0;j<3;j++)oval(991,515-j*4,4-j,3,'#df9d42');
+
+  }
+
   PC.SceneComposer.defineBackdrop('paris', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'golden-hour sky, Montmartre & Invalides, Champs-Elysees boulevard, and Champ de Mars gardens & reflecting basin', ctx => {
@@ -906,6 +1054,11 @@
     });
     composer.pass(3, 'Champs-Elysees boulevard streetlamps, Champ de Mars plaque, and corner floral accents', ctx => {
       boulevardAndGardenDetails(draw(ctx));
+      localDetails(PC.StreetKit.painter(ctx, cfg.palette));
+      PC.Craft.masonry(ctx, 1, 281, 437, 109);
+      PC.Craft.masonry(ctx, 165, 250, 144, 31);
+      PC.Craft.masonry(ctx, 848, 277, 229, 112);
+      PC.Craft.masonry(ctx, 1082, 218, 163, 164);
     });
   });
 })(window);

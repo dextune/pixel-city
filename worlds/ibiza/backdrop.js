@@ -99,7 +99,7 @@
   }
 
   function beach(g) {
-    const { rect, poly, line, p, ink, paving, medallion, frame, shadow } = g;
+    const { rect, poly, line, p, ink, paving, frame, shadow } = g;
     paving(509);
     rect(0, 498, 905, 12, '#a0735e');
     rect(0, 498, 905, 3, p.light);
@@ -108,7 +108,6 @@
       rect(0, 564 + j * 3, 902, 2, j % 2 ? '#edcf9e' : '#b98c6d');
       rect(0, 654 + j * 3, 902, 2, j % 2 ? '#edcf9e' : '#b98c6d');
     }
-    medallion(645, 612, 118, ['#36628a', '#ffebbc', '#cf774d', '#efd3a1'], 8);
     // Dry sand, high water mark and a curved lip of foam.
     for (let x = 882; x < 1280; x++) {
       const y = shoreline(x);
@@ -130,6 +129,8 @@
     g.ctx.globalAlpha = 0.20;
     poly([[0, 528], [239, 528], [303, 569], [0, 597]], p.glass);
     g.ctx.globalAlpha = 1;
+    g.ctx.save();
+    g.ctx.translate(164,0);
     // Jetty runs from the walkable terrace into the channel.
     shadow(662, 465, 48, 17);
     frame(621, 435, 75, 76, '#754e40');
@@ -144,6 +145,7 @@
         rect(x - 4, y - 4, 9, 3, '#ffdd9a');
       }
     }
+    g.ctx.restore();
   }
 
   function shoreline(x) {
@@ -393,6 +395,20 @@
       const w = i < 5 ? 50 : 44;
       const col = ['#1e6e8c', '#b84948', '#297467'][i % 3];
       house(g, x, 352, w, 47 + i * 21 % 28, i + 4);
+      if (i===0 || i===3 || i===6 || i===8) {
+        const shade=i%2?'#e99b56':'#e3d3ad';
+        block(x,319,w,34,shade,p.shade,p.light,3);
+        for(let j=0;j<2;j++){
+          const cx=x+13+20*j;
+          g.arch(cx,352,17,26,p.glass,p.light);
+          rect(cx-5,335,10,14,j?'#62afaf':'#fdb566');rect(cx,335,1,15,p.glass);
+        }
+        if(i===3||i===6){
+          frame(x-2,315,w+4,5,p.light);
+          for(let j=0;j<5;j++)cluster(x+4+10*j,314,5,p.flowers,j);
+        } else sign(x+round(w/2),312,names[i],col);
+        continue;
+      }
       frame(x + 3, 332, w - 6, 21, p.glass);
       rect(x + 5, 341, w - 12, 10, '#547892');
       rect(x + 15, 337, 2, 15, p.light);
@@ -445,8 +461,8 @@
 
   function moorings(g) {
     const { line, rect, poly, p, ink, ctx } = g;
-    for (let i = 0; i < 7; i++) {
-      const x = 287 + i * 63, y = 393 + round(Math.sin(i * 11) * 8);
+    for (let i = 0; i < 4; i++) {
+      const x = 507 + i * 57, y = 393 + round(Math.sin(i * 11) * 8);
       const color = i % 2 ? p.roof : '#295d84', h = 31 + i * 11 % 23;
       for (let j = 0; j < 14; j++) {
         ctx.globalAlpha = 0.53 - j * 0.028;
@@ -519,38 +535,62 @@
 
   function quay(g) {
     const { line, frame, rect, sign, cluster, p, ink, ctx } = g;
-    for (const [left, right] of [[255, 616], [700, 880]]) {
-      rect(left, 481, right - left, 3, ink);
-      rect(left, 481, right - left, 1, '#f2cf96');
-      for (let x = left; x < right; x += 30) {
-        frame(x, 478, 6, 24, '#b5764d');
-        rect(x, 478, 6, 2, '#ffdb98');
-        line(x + 4, 485, x + 16, 492, ink);
-        line(x + 16, 492, x + 30, 485, ink);
+    const {steps,bricks,bloom,bunting,fence}=PC.QuayKit.detail(g);
+    const flags=['#d65042',p.light,'#21839f','#efaa27'];
+    // Sandstone ramp over the moat, with casemates under the landing.
+    g.poly([[210,365],[379,365],[550,500],[548,524],[271,524],[226,436]],'#ae7358',ink);
+    for(let i=0;i<33;i++){
+      const x=264+round(i*.45),y=378+i*4;
+      bricks(x,y,73+round(i*3),5,'#c48b68','#955e46',i);
+    }
+    g.poly([[260,369],[284,369],[332,501],[272,501]],'#885240',ink);
+    g.poly([[260,369],[272,369],[292,501],[271,501]],'#dea074',ink);
+    for(let i=0;i<18;i++){
+      const a=371+i*9,b=376+i*7;
+      bricks(a-25,b,33,129-i*7,'#dca279','#905a4d',i);
+    }
+    for(let a=339;a<490;a+=47){
+      g.arch(a,501,36,39,'#654344','#fad997');
+      for(let j=-11;j<=11;j+=4) rect(a+j,479,2,21,ink);
+    }
+    g.poly([[248,366],[378,366],[544,491],[414,491]],'#f1bc83',ink);
+    steps(292,368,84,26,6,'#e8ac71','#fff4c6','#98604c');
+    for(let i=0;i<6;i++){
+      const a=283+i*26,b=372+i*22;
+      bloom(a-17,b+4,29);bloom(a+100,b+3,22);
+    }
+    fence(553,505,778,505,8,16);
+    for(const a of [560,766,872])frame(a,434,4,69,'#bd794b');
+    bunting(562,435,768,435,15,19,flags);
+    bunting(768,435,874,435,7,14,flags);
+    sign(754,469,'LA SAVINA','#216b77');
+    // A diagonal line of vendor stalls, crates of oranges, herbs and sardines.
+    for(const [x,y,name,col] of [[326,581,'FISH','#137795'],[426,612,'FRUIT','#d85e39'],[526,643,'HERBS','#208163']]){
+      g.shadow(x+30,y,56,9);
+      g.block(x-2,y-63,82,58,'#fff1cb','#bd7851','#fff9d8',6);
+      frame(x+4,y-52,70,43,'#30415a');
+      for(let i=0;i<7;i++){
+        const a=x+8+i*9;
+        rect(a,y-43,2,14,'#f8d595');
+        g.oval(a,y-30,3,5,flags[i%4]);
       }
+      g.awning(x-7,y-60,94,13,col);
+      sign(x+38,y-74,name,col);
+      g.block(x,y-17,77,17,'#bb7240','#874635','#ffe0a4',5);
+      for(let k=0;k<3;k++){
+        frame(x+k*25,y-20,25,12,'#5e3b32');
+        for(let j=0;j<9;j++){
+          const a=x+4+k*25+(j%4)*5,b=y-12-Math.floor(j/4)*5;
+          g.oval(a,b,name==='FISH'?4:3,2,(name==='FISH'?['#78b7ca','#c4f7f4']:name==='FRUIT'?['#ffb32a','#ed5728']:['#b3d945','#4e9352'])[j%2]);
+          rect(a,b-1,2,1,p.light);
+        }
+      }
+      bloom(x-26,y,24);
     }
-    for (const [x, y] of [[276, 502], [438, 502], [864, 501]]) {
-      g.block(x - 22, y - 8, 43, 12, '#b87754', p.shade, p.light, 4);
-      for (let i = -2; i <= 2; i++) cluster(x + i * 8, y - 14, 7, p.leaves, i + x);
-      for (let i = -2; i <= 2; i++) cluster(x - 3 + i * 8, y - 15, 4, p.flowers, i + x);
-    }
-    for (const x of [321, 484, 608, 704, 820]) {
-      frame(x, 478, 9, 26, '#79675f');
-      rect(x, 479, 8, 3, p.light);
-    }
-    sign(539, 476, 'PORT', '#256487');
-    for (const x of [342, 415, 775]) {
-      for (let j = -2; j < 3; j++) cluster(x + j * 10, 714 + j * j, 8, p.leaves, x + j);
-      cluster(x, 716, 8, p.flowers, x);
-    }
-    sign(756, 476, 'LA SAVINA', '#216b77');
-    for (const x of [486, 783]) {
-      g.oval(x, 490, 9, 9, p.outline);
-      g.oval(x, 490, 8, 8, p.roof);
-      rect(x - 2, 482, 4, 17, p.light);
-      rect(x - 8, 488, 17, 4, p.light);
-      g.oval(x, 490, 4, 4, '#42acc0');
-    }
+    // Bougainvillea terrace steps and the boardwalk to the surf.
+    PC.Craft.path(ctx,[[897,641],[989,611],[1110,595],[1288,617]],34,'wood');
+    steps(45,687,101,8,-3);
+    for(const x of [165,302,451,675,801])bloom(x,719,112);
     // A pair of kayaks on the sand and splashes of beach grass.
     for (const [x, y, color] of [[1052, 579, '#e57542'], [1190, 561, '#298eaa']]) {
       g.shadow(x + 3, y, 28, 4);
@@ -566,13 +606,6 @@
       PC.FoliageKit.drawPine(ctx, x, 713, 13, x, p);
       for (let j = -3; j < 4; j++) cluster(x + j * 11, 714 + j % 3, 12, p.leaves, j);
       for (let j = -4; j < 5; j++) cluster(x + 8 * j, 714 + j % 5, 7, p.flowers, j);
-    }
-    // Mooring flags above the ticket line.
-    for (const [x, label, color] of [[339, 'TOURS', '#197985'], [794, 'BEACH', '#ce4b43']]) {
-      rect(x, 438, 3, 65, ink);
-      rect(x, 439, 1, 63, p.light);
-      sign(x + 13, 440, label, color);
-      g.poly([[x + 2, 452], [x + 24, 457], [x + 2, 462]], color, ink);
     }
     for (const x of [1073, 1140]) {
       const color = x === 1073 ? '#4587ae' : '#ef7357';

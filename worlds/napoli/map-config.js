@@ -665,7 +665,7 @@
     country: 'Italy',
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Racing Service Park',
     spawn: { x: 640, y: 632, dir: 'up' },
@@ -702,3 +702,34 @@
     PixelCity.registerWorld('napoli', WORLD_DEF);
   }
 })(typeof window !== 'undefined' ? window : globalThis);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['napoli'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  // Each person patrols only a segment that fits their own public space.
+  const clear=(x,y)=>cfg.walkableZones.some(z=>PC.MathUtils.pointInPolygon(x,y,z.polygon))&&
+    !cfg.colliders.some(b=>PC.MathUtils.aabbOverlap(x-4,y-3,8,6,b.x,b.y,b.w,b.h));
+  cfg.npcSpawns.forEach((n,i)=>{
+    if(!n.roam)return;
+    let best=0,end;
+    for(let k=0;k<8;k++){
+      const angle=(k+i)*Math.PI/4;
+      for(let d=1;d<=n.roam*2;d++){
+        const x=Math.round(n.x+Math.cos(angle)*d),y=Math.round(n.y+Math.sin(angle)*d);
+        if(!clear(x,y)||y>574&&y<609&&x>510&&x<765)break;
+        if(best<d){best=d;end={x,y};}
+      }
+    }
+    if(best>5){
+      n.waypoints=[end,{x:n.x,y:n.y}];
+      n.speed=11+i%12;n.pauseTime=.85+i%4*.45;
+    }
+  });
+  cfg.spacca=[[593,383],[544,390],[485,403],[444,399],[387,408],[320,400],[291,381]];
+  route(cfg,'Spaccanapoli',cfg.spacca,22,7);
+  cfg.basilica=[[637,504],[579,498],[530,488],[526,442],[487,404]];
+  route(cfg,'Quartieri Spagnoli',cfg.basilica,20,4);
+  cfg.landmarks.push({id:'vicolo',name:'Spaccanapoli',x:381,y:408,radius:26,pages:['A line of shutters, balconies and drying laundry follows the narrow old street.','Watch for the blue and white pennants above the bakery when the racing crews return.']});
+
+})(window.PixelCity);

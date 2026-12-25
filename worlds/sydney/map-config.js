@@ -32,10 +32,11 @@
     zone('quay', 'Bennelong & Quay Terrace', 945, 576, 318, 130)
   ];
 
+
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: "Mrs Macquarie's Point, Sydney",
     palette,
@@ -232,10 +233,6 @@
     effects: {
       outline: palette.outline,
       plane: { x: 880, y: 32, speed: 30, dir: -1, tailCol: '#d42a2a', stripeCol: '#f4ecdc' },
-      crowdStreams: [
-        { minX: 544, maxX: 884, baseY: 344, spreadY: 3, count: 20, scale: 'small', layer: 'behind' },
-        { minX: 1020, maxX: 1260, baseY: 424, spreadY: 3, count: 14, scale: 'small', layer: 'behind' }
-      ],
       beacons: [
         { x: 1086, y: 38, speed: 2.0, phase: 0.0, coreSize: 3, glowSize: 9 },
         { x: 1086, y: 92, speed: 2.0, phase: 1.3, coreSize: 2, glowSize: 7 },
@@ -249,6 +246,18 @@
     }
   };
 
+  config.foreshore=[[1041,590],[1041,508],[1082,451],[1082,422],[969,400],[845,375],[715,375],[621,375]];
+  config.botanic=[[155,563],[159,505],[278,515],[285,568],[319,604],[414,610],[518,625],[614,611],[678,611]];
+  PC.Craft.route(config,'Bennelong promenade',config.foreshore,30,12);
+
+  config.landmarks.push(
+    story('steps','Forecourt steps',715,375,
+      'A trail of amber lights runs along the foot of the concert hall.',
+      'The tiles on the sails reflect both the sun and the changing sea.',27),
+    story('landing','Ferry landing',1082,440,
+      'Walk along the wooden pontoon as the ferries tie up at Circular Quay.',
+      'The green hulls sit low in the water behind a bright white wake.',25)
+  );
   PC.registerWorld('sydney', {
     config,
     theme: { '--ui-accent': '#3fa9c4' }

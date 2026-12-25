@@ -293,6 +293,22 @@
     ctx.globalAlpha = 1;
   }
 
+  function beachLife(ctx,t){
+    const d=PC.DialogueSystem, id=d.active&&d.landmark.id;
+    const p=t*(id==='beach_match'||id==='footvolley'?4:2);
+    const x=round(1002+Math.cos(p)*28);
+    const y=round(calcShoreY(x)+36-Math.abs(Math.sin(p))*36);
+    ctx.fillStyle='#473a2f';ctx.fillRect(x-3,y-3,7,7);
+    ctx.fillStyle='#ffdd34';ctx.fillRect(x-2,y-2,5,5);
+    ctx.fillStyle='#3879ba';ctx.fillRect(x-2,y-1,4,2);
+    if(id==='lapa_samba'||id==='ceramic'||id==='selaron_steps'){
+      for(let i=0;i<50;i++) {
+        const q=(i*17+t*40)%106;
+        ctx.fillStyle=i%2?'#fad134':'#f16568';
+        ctx.fillRect(round(80+i*5+Math.sin(t+i)*12),round(397+q),3,3);
+      }
+    }
+  }
   world.renderBehindEntities = function (ctx, t) {
     hangGliders(ctx, t);
     bondinhoCableCars(ctx, t);
@@ -300,6 +316,7 @@
     diagonalSurfAndGlints(ctx, t);
     sailingCatamarans(ctx, t);
     lapaAndCorcovadoGlow(ctx, t);
+    beachLife(ctx,t);
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

@@ -1,6 +1,6 @@
 # World Pack Authoring Guide
 
-This guide defines the standard directory layout, `WorldPack` contract, manifest registration, 3-Pass composition pattern, and verification checklist for adding a new city (e.g., `london`, `paris`, `tokyo`, `venice`, `newyork`).
+This guide defines the standard directory layout, `WorldPack` contract, manifest registration, 3-Pass composition pattern, and verification checklist for adding a new city (e.g., `london`, `paris`, `kyoto`, `venice`, `new-york`).
 
 Always pair this technical reference with the **Seoul Quantitative Density Benchmark, 2D District Grid Planning, and Multi-Round Zoomed QA workflow** in [city-generation-playbook.md](./city-generation-playbook.md). When recreating a city from a visual reference image, also follow [reference-image-pipeline.md](./reference-image-pipeline.md).
 
@@ -21,8 +21,8 @@ Create a `worlds/<city_slug>/` directory containing the 4 modular files below (f
 
 Every city-specific asset or document MUST be isolated inside a folder named after its lowercase `<city_slug>` (never placed directly in `assets/` or `docs/`):
 
-- **Media (`assets/<city_slug>/`)**: Store full-panorama showcase media generated via `python tools/capture-media.py <city_slug> --only all+short`: `pixel-city-<city_slug>.png` (`1280×720`), `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), `pixel-city-<city_slug>-25s.mp4` (`1280×720`, 30 fps, 25s), and `pixel-city-<city_slug>-short.mp4` (`1080×1920`, 9:16 vertical Shorts pan, 25s). Keep `assets/` root strictly for shared project-wide assets (`favicon.svg`, `social-preview.png`). Do not create district close-up crop folders.
-- **Documentation (`docs/<city_slug>/`)**: Whenever a city requires dedicated reference docs, lore notes, or design sheets, place them inside `docs/<city_slug>/`.
+- **Media (`assets/<city_slug>/`)**: Store full-panorama showcase media generated via `python tools/capture-media.py <city_slug> --only all+short`: `pixel-city-<city_slug>.png` (`1280×720`), `pixel-city-<city_slug>.gif` (`1280×720`, 12 fps, 20s), `pixel-city-<city_slug>-25s.mp4` (`1280×720`, 30 fps, 25s), and `pixel-city-<city_slug>-short.mp4` (`1080×1920`, 9:16 vertical Shorts pan, 25s). Keep `assets/` root strictly for shared project-wide assets (`favicon.svg`, `social-preview.png` and multi-city compilations). Do not create district close-up crop folders.
+- **Documentation (`docs/<city_slug>/`)**: Keep independent approvals in `docs/<city_slug>/review.json` alongside any reference notes and design sheets.
 
 ---
 
@@ -65,7 +65,7 @@ Every `worlds/<city_slug>/map-config.js` follows this exact field structure (val
 const MAP_CONFIG = {
   width: 1280,
   height: 720,
-  zoomLevels: [1],
+  zoomLevels: [1, 1.5, 2, 3],
   defaultZoomIndex: 0,
   defaultZoneName: 'Central Plaza',
   palette: { outline: '#16110e', lampGlow: '#ffe08f', /* city mood tokens */ },
@@ -144,7 +144,18 @@ The bench's bottom edge and `yBase` are both 562. A type's `[width, depth]` foot
 
 `WorldLayout.guests(groups, skins)` accepts named groups of `[x, y, trait, route, direction]` entries. The last three fields are optional. A route is an array of destination pairs and automatically returns to the spawn point. **Naturalistic Mixed Crowd Rule**: Match crowd size and activity to the scene track (Track A/B/C). Combine actively strolling/patrolling NPCs with purposeful stationary or gesturing figures (e.g., seated diners, cliffside hikers, sketchers, anglers, or photographers). Entries without a `route` receive `speed: 0`—avoid lifeless standing clones in empty plazas, and keep pedestrian waypoints clear of dedicated vehicle/sleigh/bus boulevards. `WorldLayout.zone` and `WorldLayout.story` construct rectangular walkable polygons and two-page triggers. Existing packs can continue using raw objects.
 
-Run `node --test tests/*.test.js` from the repository root for loader, opt-in kit, and path regression tests. Add the new city slug to the list in [tests/world-layout.test.js](../../tests/world-layout.test.js) (which verifies `spawn` walkability, `landmarks.length >= 6` with flood-connectivity from `spawn`, and **pixel-by-pixel clearance along every NPC patrol segment**). When opting into all 4 dynamic kits, also consider covering the new slug in [tests/dynamic-kits.test.js](../../tests/dynamic-kits.test.js).
+[World layout tests](../../tests/world-layout.test.js) discover every pack through the manifest. Run `node --test tests/world-layout.test.js` to check spawn, story reachability, skin indices and every patrol segment, including the return from the last waypoint to the first.
+
+#### Connect an elevated district
+
+Register the centerline once while constructing the world. The following example assumes a manifest dependency of `craft` and an existing lower plaza at the first point.
+
+```js
+config.steps = [[415, 570], [410, 514], [476, 484], [501, 432]];
+PixelCity.Craft.route(config, 'Upper terrace', config.steps, 18, 3);
+```
+
+In the cached backdrop pass, draw `PixelCity.Craft.path(ctx, cfg.steps, 24, 'steps')`. Keep lamp bases and other colliders outside the walking corridor. Set the count to zero to create a player-only connection. Use explicit `waypoints` for a custom patrol. A `roam` field alone does not cause the entity system to move a character. Verify that a crossing reaches its destination and that both the traffic and the pedestrians respect the same signal.
 
 ### 3.2 Opt-In Dynamic & Shader Kits (Special Cases Only)
 

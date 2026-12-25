@@ -1,0 +1,23 @@
+{
+  "city": "machu-picchu",
+  "source": "57bf6a921e0bd65910e427a2d087a52f13f7f4f2a3a875c227959a7ecf8d05de",
+  "author": "/root",
+  "reviewer": "/root/coast",
+  "track": "B",
+  "notes": {
+    "layout": "The path from the lower terrace doubles back past the canal and crosses the upper switchbacks to the thatched guardhouse. The long western stair and the round eastern temple stand apart against the ridges. The llama meadow opens the view to the east.",
+    "structures": "The staggered stones and dark wall returns give the plaza real depth. The narrow capstones, doorway taper and irregular ruin edges read in both upper and lower crops, although a few retaining courses are too regular.",
+    "details": "Canal water runs faster while its dialogue is open. The thatched roofs, masonry, grazing llamas and high condor replace the need for signage. The lower right corner uses low grass and scattered stones to frame the ruined plaza.",
+    "movement": "Checked the condor and the two grazing animals at 0, 3, 6, 12, 18 and 25 seconds. Watched the west trail crossings at 1x and the courtyard at 2x. Walkers turn on the upper slope and pass the west stair without shape changes.",
+    "seoul_comparison": "The steep continuous trail is as involved as the stair connections in Seoul. The masonry is more restrained in color, with excellent relief in sunlight and clear foreground and background separation.",
+    "rework": "Earlier evidence showed bands of flat color in the grazing field. Grass marks now break up the plain. Checked revised patrols, three stages, full image, all corners and the motion sequence again after the change."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 15
+  },
+  "blockers": []
+}

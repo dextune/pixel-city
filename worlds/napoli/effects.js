@@ -2471,7 +2471,7 @@
     world.timeScale = 1.0;
 
     var cam = PixelCity.Camera;
-    if (cam) {
+    if (cam && !cam.zoomIndex) {
       cam.zoomIndex = 0;
       cam.zoom = 1;
       cam.x = 0;
@@ -2482,7 +2482,7 @@
   }
 
   function updateCameraDirector(dt, cars) {
-    // Strictly keep 1:1 full 1280x720 view at all times (zero zoom-in effects)
+    // Leave manual inspection zoom intact while disabling automatic broadcast cuts.
     lockCamera1To1();
   }
 
@@ -3553,3 +3553,34 @@
 
   world.renderScreenOverlay = null;
 })();
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['napoli'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const behind=world.renderBehindEntities;
+  world.renderBehindEntities=function(c,t,config,math,atlas){
+    if(behind)behind.call(world,c,t,config,math,atlas);
+    const spot=PC.DialogueSystem.active?PC.DialogueSystem.landmark.id:'';
+
+    if(spot==='vicolo'){
+      for(let j=0;j<12;j++){
+        const x=309+j*17,y=Math.round(304+Math.sin(t*3+j)*6);
+        r(c,x,y,3,3,j%2?'#41c9ee':'#fffadc');
+      }
+    }
+  };
+  // Draw the bridge deck over the cars, then the person on the bridge.
+  const above=world.renderAboveEntities;
+  world.renderAboveEntities=function(c,t,config,math,custom){
+    for(let j=0;j<35;j++)r(c,612,573+j,27,1,j%5?'#958477':'#574d46');
+    for(let i=0;i<=1;i++){
+      const x=611+i*27;
+      r(c,x,569,3,39,'#37343c');r(c,x,570,1,38,'#fbdeac');
+      for(let j=0;j<5;j++)r(c,x-1,570+j*8,5,3,'#d7452d');
+    }
+    const p=PC.EntityPool.player;
+    if(p&&p.x>=611&&p.x<=639&&p.y>=573&&p.y<=621)p.render(c);
+    above.call(world,c,t,config,math,custom);
+  };
+})(window.PixelCity);

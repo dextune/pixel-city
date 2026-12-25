@@ -1,0 +1,23 @@
+{
+  "city": "cairo",
+  "source": "a6d137a07ddb7c836bcb5e5e4e93e38227dfa0574a56aa03ebe582759e94c514",
+  "author": "/root/terrain",
+  "reviewer": "/root/europe",
+  "track": "B",
+  "notes": {
+    "layout": "Across passes 1 to 3 the triangular skyline remains visible from the shaded market. Cross the spice stalls to the limestone causeway, or follow the eastern steps into the citadel gate. Open sand gives the sun and the Sphinx room.",
+    "structures": "At native size the pyramid courses carry from the sunlit blocks to the shaded faces. The gate has a deep arch, raised stairs and flanking masonry. The dome wings have simpler profiles than the central drum.",
+    "details": "Opened the Mokattam gate story at (1087,345) and saw the lamps chase across the arch. Checked both market corners for distinct carpets, tea tables, pierced screens and pots.",
+    "movement": "Followed the walkers on the causeway, the turn at (1038,383) and the gate landing at 0, 3, 6, 12, 18 and 25 seconds. Intermediate live steps and 2x crops showed feet clearing the gate jambs on both legs. Foreground traffic is quieter than at the steps.",
+    "seoul_comparison": "Compared side by side with Seoul, the narrower choice of color and fewer moving vehicles keep attention on the two separate climbs. The masonry carries scale, although the side domes could use more relief.",
+    "rework": "First review showed an approaching walker crossing the left gate post. Shorter posts set higher on the stair now leave the turn clear. Rechecked the new passes, four quadrants and motion sequence."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 23,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 15
+  },
+  "blockers": []
+}

@@ -330,31 +330,24 @@
     const { poly, line, ink } = g;
     const leftX = baseX - round(width * 0.5);
     const rightX = baseX + round(width * 0.5);
-    const midOuterX = round((leanDir > 0 ? leftX : rightX) * 0.44 + tipX * 0.56 - leanDir * 8);
-    const midOuterY = round(baseY * 0.42 + tipY * 0.58);
-    const midInnerX = round((leanDir > 0 ? rightX : leftX) * 0.56 + tipX * 0.44 - leanDir * 4);
-    const midInnerY = round(baseY * 0.55 + tipY * 0.45);
-
-    const pts = leanDir > 0
-      ? [[leftX, baseY], [midOuterX, midOuterY], [tipX, tipY], [midInnerX, midInnerY], [rightX, baseY]]
-      : [[leftX, baseY], [midInnerX, midInnerY], [tipX, tipY], [midOuterX, midOuterY], [rightX, baseY]];
-    poly(pts, '#f5eee0', ink);
-
-    // Sunlit warm apricot-cream western ridge highlight
-    poly([
-      [leftX + 2, baseY - 1],
-      [midOuterX + 1, midOuterY + 1],
-      [tipX, tipY + 2],
-      [baseX - 2, baseY - 1]
-    ], '#fffcf5');
-
-    // Cool pearlescent shadow facet on eastern curve
-    poly([
-      [baseX + 3, baseY - 1],
-      [tipX, tipY + 4],
-      [midInnerX - 1, midInnerY + 1],
-      [rightX - 2, baseY - 1]
-    ], '#d8d2c7');
+    // Fan out ceramic ribs across a curved, double-skinned shell.
+    const h=baseY-tipY;
+    for(let row=0;row<h;row++){
+      const f=row/h;
+      const left=round(tipX+(leftX-tipX)*f-Math.sin(f*Math.PI)*(leanDir>0?11:3));
+      const right=round(tipX+(rightX-tipX)*f+Math.sin(f*Math.PI)*(leanDir<0?11:3));
+      const span=right-left;
+      g.rect(left-1,tipY+row,span+2,1,ink);
+      for(let k=0;k<span;k++){
+        const u=leanDir>0?k/span:1-k/span;
+        let col=u<.12?'#f9f2d9':u<.56?'#fffdf0':u<.71?'#e7dfcf':u<.86?'#c6c4c6':'#7e879e';
+        if(row>12&&Math.floor(u*span)%3===0&&row%5===1)col=u>.6?'#8f96a9':'#ede4d0';
+        for(let n=1;n<8;n++){
+          if(k===round(span*n/8))col=u>.75?'#7f869a':'#dccfbf';
+        }
+        g.rect(left+k,tipY+row,1,1,col);
+      }
+    }
 
     // Recessed bronze-glass atrium mouth tucked beneath open sail rim
     const mouthX1 = leanDir > 0 ? baseX + 2 : leftX + 4;
@@ -397,6 +390,9 @@
       rect(x - 3, 358, 6, 8, '#f5c75d');
     }
 
+    rect(554,338,321,11,'#ba866d');
+    rect(554,338,321,2,'#f8d7b1');
+    for(let x=558;x<875;x+=8)rect(x,341,4,7,'#714b4a');
     // Cluster 3 (Far Right): Bennelong Restaurant smaller twin sails
     drawOperaShell(g, 858, 332, 878, 272, 50, 1);
     drawOperaShell(g, 836, 332, 852, 256, 54, 1);
@@ -439,6 +435,10 @@
     for (let i = 0; i < towers.length; i++) {
       const [x, y, w, h, face, side] = towers[i];
       block(x, y, w, h, face, side, '#bdd7eb', 9);
+      if(i%2) {
+        block(x+6,y-14,w-13,12,face,side,'#d8ebff',6);
+        rect(x+11,y-30,2,15,'#475270');
+      }
       for (let wy = y + 8; wy < y + h - 22; wy += 10) {
         for (let wx = x + 5; wx < x + w - 6; wx += 8) {
           const lit = hash(wx, wy) > 0.34;
@@ -447,6 +447,16 @@
       }
     }
 
+    for(const [x,y,w,h,face,side] of towers) {
+      if(x%3===0) {
+        for(let j=3;j<w;j+=8) rect(x+j,y+1,2,h-7,'#a6c5d2');
+      } else {
+        for(let j=14;j<h-5;j+=30) {
+          rect(x-1,y+j,w+2,4,side);
+          rect(x-1,y+j,w+2,1,'#d8f3f5');
+        }
+      }
+    }
     // Iconic Golden Sydney Tower Eye at x=1086 (spire reaches y=38!)
     const tx = 1086;
     poly([[tx - 7, 130], [tx + 7, 130], [tx + 12, 392], [tx - 12, 392]], '#9fb0c4', ink);
@@ -726,6 +736,80 @@
     }
   }
 
+  function pointAndPier(g){
+    const {ctx,poly,rect,line,block,arch,oval,frame,ink}=g,c=PC.Worlds.sydney.config;
+    // Push the ribbon of pink granite quay inland, fusing point and wharf.
+    poly([[539,363],[890,347],[965,369],[1028,384],[1116,411],[1121,465],[1003,446],[863,410],[571,403]],'#634948',ink);
+    poly([[539,363],[884,354],[951,373],[1088,404],[1104,452],[1004,435],[866,399],[568,389]],'#c48e72',ink);
+    for(let k=0;k<48;k++){
+      const x=577+k*6;
+      const y=390+round(k*.2);
+      rect(x,y,4,13,'#97705c');
+      rect(x,y,4,2,'#ffe9cc');
+      if(k%5===0)rect(x,y+3,3,11,'#332d39');
+    }
+    line(572,404,862,412,'#c0e8e9',2);
+    line(863,412,999,448,'#95cbe0',2);
+    PC.Craft.path(ctx,c.foreshore.slice(3),40,'stone');
+    for(let k=0;k<8;k++){
+      rect(641-k*3,351+k*4,155+k*6,3,'#946755');
+      rect(641-k*3,351+k*4,155+k*6,1,'#ffe2bb');
+    }
+    rect(653,336,119,16,'#233b56');
+    g.sign(714,339,'OPERA HOUSE','#233b56','#ffe594',1);
+    for(const x of [561,609,825,860,888,914,938,964,998]){
+      const y=(x<700?385:398)+round(Math.max(0,x-853)*.24);
+      if(x===860||x===938||x===609) PC.Craft.lamp(ctx,x,y,31);
+      else {
+        block(x-12,y-8,24,9,'#b88969','#785047','#ffddb4',5);
+        PC.Craft.tree(ctx,x,y-5,x===825?28:31+x%19,x%3?'green':'pine');
+      }
+    }
+    // Floating pontoon crossing with mooring posts, lower braces and handrails.
+    const deck=c.foreshore.slice(0,4);
+    PC.Craft.path(ctx,deck,52,'wood');
+    for(const side of [-1,1]){
+      for(let k=0;k<deck.length-1;k++){
+        const [x,y]=deck[k],[X,Y]=deck[k+1],off=side*25;
+        line(x+off,y-10,X+off,Y-10,'#433842',3);
+        line(x+off,y-11,X+off,Y-11,'#ffc47f');
+        const n=Math.ceil(Math.hypot(x-X,y-Y)/18);
+        for(let j=0;j<n;j++) {
+          const xx=round(x+off+(X-x)*j/n),yy=round(y+(Y-y)*j/n);
+          frame(xx-2,yy-14,5,21,'#64463b');
+          rect(xx-2,yy-14,5,4,'#ffe6b5');
+        }
+      }
+    }
+    for(const x of [1016,1066,1057,1107])PC.Craft.lamp(ctx,x,x<1050||x===1066?562:440,35);
+    for(let i=0;i<10;i++){
+      const x=1092+i*20,y=410+round(i*1.2);
+      g.cluster(x,y-7,13,g.p.leaves,i+12);
+      if(i%2===0)g.cluster(x+6,y-9,7,g.p.flowers,42+i);
+    }
+  }
+
+  function nativeGarden(g){
+    const {ctx,p,rect,cluster,oval}=g;
+    PC.Craft.path(ctx,PC.Worlds.sydney.config.botanic,36,'stone');
+    for(const [x,y,w,r] of [[102,477,37,9],[342,506,45,12],[519,562,52,14],[640,659,42,11],[219,699,34,9]]){
+      oval(x,y,w,r,'#423739');oval(x,y-3,w,r,'#fad49e');
+      oval(x,y-5,w-3,r-2,'#423b3a');
+      for(let j=-w+11;j<w-2;j+=10){
+        cluster(x+j,y-6,10,p.leaves,x+j);
+        cluster(x+j,y-10,6,p.flowers,x+j);
+      }
+    }
+    for (const [x,y,h] of [[1,491,77],[112,469,62],[323,473,59],[373,498,91],[477,501,58],[573,541,86],[608,563,55],[540,710,64],[9,697,81]]){
+      PC.Craft.tree(ctx,x,y,h,x%2?'green':'pine');
+    }
+    for(const x of [526,554,580,608]){
+      g.shadow(x,582,10,4);
+      g.frame(x-3,571,7,10,'#825036');
+      g.rect(x-4,571,9,4,'#fddca4');
+    }
+  }
+
   PC.SceneComposer.defineBackdrop('sydney', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'golden-afternoon Pacific sky, North Shore headlands and sweeping open diagonal Sydney Harbour', ctx => {
@@ -742,6 +826,8 @@
     });
     composer.pass(3, "sweeping diagonal Mrs Macquarie's Point seawall, Royal Botanic Garden lawn, coastal footpath and harbour promenade", ctx => {
       diagonalSeawallAndPeninsula(draw(ctx));
+      pointAndPier(draw(ctx));
+      nativeGarden(draw(ctx));
     });
   });
 })(window);

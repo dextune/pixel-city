@@ -76,108 +76,6 @@
     line(0, 324, 1280, 324, '#e8c499');
   }
 
-  function promenadeBase(g) {
-    const { rect, frame, poly, line, p, ink, paving, medallion, shadow } = g;
-    paving(514);
-    // Waterfront granite seawall & coping
-    rect(0, 498, 1280, 16, '#6e6a66');
-    rect(0, 498, 1280, 3, p.light);
-    for (let x = 0; x < 1280; x += 22) {
-      rect(x, 502, 20, 9, x % 44 === 0 ? '#a8a095' : '#968f84');
-      rect(x, 502, 20, 1, '#d6cfc3');
-    }
-    // Decorative bluestone promenade bands
-    for (let j = 0; j < 2; j++) {
-      rect(258, 566 + j * 94, 658, 3, '#7d7873');
-      rect(258, 569 + j * 94, 658, 2, '#e3dcd0');
-    }
-    // Bespoke NYC Art Deco / Bethesda-style Stone Star Medallion & DUMBO Granite Frame
-    {
-      const mx = 644, my = 620;
-      // Subtle DUMBO granite & bluestone plaza border frame with brass corner rivets
-      rect(536, 574, 216, 92, '#7d7873');
-      rect(539, 577, 210, 86, '#bdb4a6');
-      for (let gx = 544; gx < 744; gx += 12) {
-        rect(gx, 575, 8, 2, '#dfd4c3');
-        rect(gx, 663, 8, 2, '#dfd4c3');
-      }
-      for (const [rx, ry] of [[542, 580], [742, 580], [542, 656], [742, 656]]) {
-        rect(rx, ry, 4, 4, '#2b3342');
-        rect(rx + 1, ry + 1, 2, 2, '#e6b84c');
-      }
-      // Stepped elliptical charcoal slate, limestone & brushed brass Art Deco rings
-      g.oval(mx, my, 92, 38, '#2b3342');
-      g.oval(mx, my, 88, 36, '#d4a23c');
-      g.oval(mx, my, 85, 34, '#dfd4c3');
-      g.oval(mx, my, 76, 30, '#364052');
-      g.oval(mx, my, 72, 28, '#efe6d5');
-      // 8-point Art Deco sunburst star in charcoal slate, warm limestone & brass
-      const pt = (ang, r) => [mx + round(Math.cos(ang) * r), my + round(Math.sin(ang) * r * 0.39)];
-      for (let i = 0; i < 8; i++) {
-        const a = Math.PI * 2 * i / 8;
-        const rTip = i % 2 === 0 ? 70 : 50;
-        const tip = pt(a, rTip);
-        poly([[mx, my], pt(a - Math.PI / 8, 22), tip], i % 2 === 0 ? '#2b3342' : '#525f73');
-        poly([[mx, my], pt(a + Math.PI / 8, 22), tip], i % 2 === 0 ? '#d4a23c' : '#cfc2ae');
-        // Brass Art Deco tick inlay on outer ring
-        const tick = pt(a, 80);
-        rect(tick[0] - 2, tick[1] - 1, 4, 2, '#ffe082');
-      }
-      // Central stepped Bethesda brass & slate medallion seal
-      g.oval(mx, my, 21, 9, '#2b3342');
-      g.oval(mx, my, 18, 7, '#d4a23c');
-      g.oval(mx, my, 14, 5, '#364052');
-      g.oval(mx, my, 8, 3, '#ffe082');
-    }
-
-    // Central Park Autumn Terrace warm sandstone flagstone zone (right)
-    rect(916, 514, 364, 206, '#cbb89d');
-    for (let y = 514, row = 0; y < 720; row++) {
-      const h = 11 + Math.floor(row * 0.5);
-      const w = h * 2;
-      for (let x = 916 - ((row & 1) ? (w >> 1) : 0); x < 1280; x += w) {
-        const k = hash(x, y + 31);
-        rect(Math.max(916, x), y, w, h, '#99846c');
-        rect(Math.max(916, x) + 1, y + 1, w - 2, h - 2, k > 0.62 ? '#dfd0b8' : '#cbb89d');
-      }
-      y += h;
-    }
-    // Stone edge border separating Promenade from Central Park Terrace
-    rect(912, 514, 7, 206, '#7a7269');
-    rect(913, 514, 3, 206, '#efe6d5');
-
-    // Fallen autumn leaves scattered on Central Park Terrace
-    const leafCols = ['#c94a38', '#e68a2e', '#f2c94c', '#a83328'];
-    for (let i = 0; i < 160; i++) {
-      const lx = 922 + round(hash(i, 51) * 350);
-      const ly = 530 + round(hash(i, 53) * 184);
-      rect(lx, ly, 2 + (i % 3), 2, leafCols[i % 4]);
-    }
-
-    // East River Wooden Ferry Pier jutting out from promenade (x: 608..688, y: 446..518)
-    shadow(648, 480, 48, 16);
-    frame(608, 444, 80, 74, '#4a352b');
-    for (let i = 0; i < 11; i++) {
-      const py = 446 + i * 6;
-      rect(610, py, 76, 5, i % 2 ? '#9c6e4e' : '#b3825d');
-      rect(610, py, 76, 1, '#dbb288');
-      rect(613, py + 2, 2, 2, '#3b2b24');
-      rect(681, py + 2, 2, 2, '#3b2b24');
-    }
-    // Pier timber pilings
-    for (const px of [608, 684]) {
-      for (const py of [442, 472, 502]) {
-        frame(px - 3, py - 5, 9, 17, '#5c3c2e');
-        rect(px - 2, py - 4, 7, 3, '#c99b72');
-      }
-    }
-    // Shade cast by left corner brownstone
-    g.ctx.globalAlpha = 0.22;
-    poly([[0, 534], [248, 534], [290, 578], [0, 600]], ink);
-    g.ctx.globalAlpha = 1;
-    line(0, 514, 1280, 514, '#807970');
-  }
-
   function waterTower(g, x, y) {
     const { rect, poly, line, ink } = g;
     line(x + 2, y + 10, x, y + 18, ink);
@@ -743,65 +641,111 @@
     rect(0, 550, 242, 3, p.light);
   }
 
-  function promenadeAndTerrace(g) {
-    const { rect, frame, line, oval, sign, cluster, p, ink } = g;
-    // Brooklyn Heights wrought-iron harbor railing (x: 256..604 and x: 690..912)
-    const railSpans = [[256, 604], [690, 912]];
-    for (let s = 0; s < railSpans.length; s++) {
-      const left = railSpans[s][0];
-      const right = railSpans[s][1];
-      rect(left, 484, right - left, 4, ink);
-      rect(left, 484, right - left, 1, '#8b99ab');
-      rect(left, 502, right - left, 3, ink);
-      for (let rx = left; rx < right; rx += 8) {
-        rect(rx, 487, 2, 16, ink);
-      }
-      for (let px = left; px <= right; px += 44) {
-        frame(px - 2, 480, 6, 26, '#394659');
-        rect(px - 1, 481, 2, 24, '#7d8fa6');
-      }
+  function bowBridge(g) {
+    const {ctx,rect,poly,oval,line,tree,cluster,p,ink,sign}=g;
+    const {fence,steps,bloom}=PC.QuayKit.detail(g);
+    // Autumn on the footpath and the Reservoir.
+    poly([[770,720],[817,596],[952,448],[1280,441],[1280,720]],'#667346',ink);
+    for(let i=0;i<1500;i++){
+      const x=847+round(hash(3,i)*445),y=450+round(hash(i,2)*270);
+      if(x<970-(y-452)*.78) continue;
+      rect(x,y,4,2,i%5?'#748950':'#a9a044');
     }
+    for(let j=0;j<11;j++){
+      const x=943+j*35,y=491-(j%4)*3;
+      tree(x,y,18+round(hash(x,y)*12),[AUTUMN_RED,PARK_GREEN,AUTUMN_GOLD][j%3]);
+      cluster(x-10,y,13,PARK_GREEN,x);
+    }
+    PC.Craft.path(ctx,[[870,561],[963,517],[1164,517],[1257,559],[1299,564]],49,'sand');
+    poly([[1009,562],[1091,556],[1147,603],[1163,719],[887,719],[936,672]],'#2a576b',ink);
+    for(let i=0;i<550;i++){
+      const y=566+round(hash(i,7)*156),x=927+round(hash(9,i)*231);
+      if(x<1016-(y-560)*.65||x>1088+(y-560)*.41)continue;
+      rect(x,y,4+i%12,1,i%4?'#54768a':'#dbab6d');
+    }
+    PC.Craft.path(ctx,[[762,670],[883,605],[955,601]],61,'sand');
+    PC.Craft.path(ctx,[[1130,604],[1223,596],[1280,575]],70,'sand');
+    PC.Craft.path(ctx,[[871,607],[889,552],[956,521]],55,'sand');
+    // Lower walk curves over an open arch; the railing follows the deck.
+    for(let i=0;i<=216;i++){
+      const h=i*(216-i)/11664;
+      const y=607-round(29*h);
+      rect(922+i,y,1,84-round(51*h),ink);
+      rect(922+i,y,1,77-round(51*h),'#ada18b');
+      rect(922+i,y+70-round(51*h),1,5,p.light);
+      rect(922+i,y-27,1,51,p.stone);
+      rect(922+i,y+22,1,3,p.light);
+      if(i%6===0)rect(922+i,y+6,2,16,p.light);
+      rect(922+i,y+4,1,4,ink);rect(922+i,y+5,1,2,p.light);
+      if(i%27===0){g.frame(919+i,y+3,7,19,p.light);oval(922+i,y,4,5,ink);oval(922+i,y,3,4,p.lampGlow);}
+    }
+    for(const x of [927,1135]){
+      PC.Craft.lamp(ctx,x,585,48);
+      bloom(x-17,635,41);
+    }
+    sign(1004,524,'CENTRAL PARK','#194732',p.light);
+    for(let j=0;j<8;j++){
+      const x=805+j*12;
+      cluster(x,713-j*5,22,j%2?PARK_GREEN:AUTUMN_RED,j);
+      cluster(1169+j*17,701,22,j%2?PARK_GREEN:AUTUMN_GOLD,12+j);
+    }
+    tree(1269,693,47,AUTUMN_RED);
+  }
 
-    // Pier entrance signage & harbor life ring
-    sign(648, 488, 'FERRY', '#e86522', '#fff6de', 1);
-    for (const bx of [598, 692]) {
-      frame(bx, 486, 10, 20, '#364152');
-      rect(bx + 1, 487, 8, 3, '#9aa8ba');
-    }
-    // Red/white life preserver mounted on pier piling
-    oval(603, 496, 8, 8, ink);
-    oval(603, 496, 7, 7, '#e04238');
-    rect(601, 489, 4, 14, p.light);
-    rect(596, 494, 14, 4, p.light);
-    oval(603, 496, 3, 3, '#3f78a3');
-
-    // Central Park Autumn Terrace carved limestone balustrade (x: 916..1280)
-    frame(916, 484, 364, 7, '#dfd4c3');
-    rect(916, 485, 364, 2, p.light);
-    frame(916, 506, 364, 8, '#c7b8a3');
-    for (let bx = 924; bx < 1274; bx += 12) {
-      frame(bx, 491, 6, 15, '#dfd4c3');
-      rect(bx + 1, 492, 2, 13, p.light);
-    }
-    // Carved Bethesda-style stone balustrade piers with urn finials
-    for (const ux of [920, 1036, 1152, 1262]) {
-      frame(ux - 5, 480, 14, 34, '#cfc2ae');
-      rect(ux - 4, 481, 4, 32, p.light);
-      frame(ux - 3, 470, 10, 10, '#dfd4c3');
-      oval(ux + 2, 469, 6, 3, '#efe6d5');
-    }
-
-    // Foreground framing autumn maple & evergreen foliage at bottom edges
-    for (const fx of [18, 294, 886, 1256]) {
-      for (let j = -2; j <= 2; j++) {
-        cluster(fx + j * 12, 714 + (j % 2) * 3, 11, j % 2 ? AUTUMN_RED : AUTUMN_GOLD, fx + j);
+  function street(g) {
+    const {rect,frame,block,poly,line,oval,p,ink,sign,ctx}=g;
+    const {pavement,bricks,fence,bloom}=PC.QuayKit.detail(g);
+    pavement([[0,475],[395,475],[613,516],[741,516],[968,445],[1280,445]],
+      ['#957e72','#bfada0','#e3d4c5','#b29e92'],10);
+    fence(364,477,611,520,9);fence(612,520,749,520,5);fence(749,520,962,452,8);
+    rect(366,429,53,58,ink);
+    for(let i=0;i<11;i++)rect(367,430+i*5,51,4,i%3?'#a55f36':'#efa353');
+    for(const x of [364,415])for(const y of [430,452,476])frame(x,y-11,6,14,p.stone);
+    // Distinct narrow tenements, iron balconies and a wooden rooftop tank.
+    block(214,426,127,122,'#7a3d31','#542c27','#de9c76',15);
+    bricks(215,428,125,118,'#c47a50','#5e2f2d');
+    for(const x of [255,285,315]){
+      for(const y of [434,469]){
+        frame(x,y,17,28,ink);
+        rect(x+2,y+2,13,24,x===285?'#6d85a4':'#ffda84');
+        rect(x+8,y+3,1,22,ink);rect(x+1,y+12,14,2,ink);
+        frame(x-2,y+26,21,4,p.stone);
       }
+      frame(x,508,20,40,ink);rect(x+3,511,14,18,p.lampGlow);
     }
-    // Small NYC street flag banner near promenade
-    rect(468, 444, 3, 62, ink);
-    rect(469, 445, 1, 60, p.light);
-    sign(486, 446, 'NYC', '#264c82', '#f5c42e', 1);
-    line(471, 458, 492, 462, '#f5c42e', 3);
+    g.awning(241,501,102,10,'#b54237');
+    frame(281,372,40,42,'#854632');
+    for(let j=0;j<8;j++)rect(282+j*5,373,3,40,j>5?'#6a3f31':'#b17648');
+    for(const y of [377,389,405])rect(280,y,43,3,ink);
+    poly([[276,373],[299,356],[326,373]],p.shade,ink);
+    for(const x of [282,318])line(x,415,600-x,424,ink,3);
+    sign(293,495,'BAGELS','#203f57',p.light);
+    bodegaAndBrownstone(g);
+    for(const x of [39,84,135,190]){
+      frame(x,366,12,13,p.roof);frame(x-3,363,18,5,p.stone);
+    }
+    for(let j=0;j<10;j++)rect(49+j*6,443+j*3,8,2,p.shade);
+    for(let i=0;i<16;i++){
+      const x=26+(i%4)*18+Math.floor(i/4)*52;
+      rect(x,508,6,7,['#996036','#ed7741','#468057','#e5a251'][i%4]);rect(x,508,5,1,p.light);
+    }
+    bloom(3,560,57);bloom(275,560,42);
+    // Two-way avenue turns out of frame. A raised refuge protects the newsstand.
+    for(let x=0;x<765;x++){
+      const y=626+Math.max(0,round(Math.max(0,x-402)**2*.00063));
+      rect(x,y,1,106,'#3e414e');
+      for(const d of [0,101])rect(x,y+d,1,5,p.stone);
+      if(x%47<24)rect(x,y+53,1,2,p.taxi);
+      rect(x,y+11,1,1,p.light);rect(x,y+94,1,1,p.light);
+    }
+    for(let i=0;i<7;i++)rect(253,638+10*i,55,6,p.stone);
+    for(const x of [185,354,429]){rect(x,696,2,20,p.stone);rect(x,696,24,2,p.stone);}
+    for(let x=0;x<682;x+=7)rect(x,628+(x*31)%59+Math.max(0,round(Math.max(0,x-402)**2*.00063)),4,1,p.shade);
+    bloom(757,709,61);
+    for(const x of [119,365,559,813,1174]){
+      for(let i=0;i<20;i++)rect(x+round(hash(x,i)*89),569+round(hash(i,x)*63),4,2,i%2?'#c65e28':'#f7c169');
+    }
+    bowBridge(g);
   }
 
   PC.SceneComposer.defineBackdrop('new-york', (composer, cfg) => {
@@ -810,7 +754,7 @@
       const g = draw(ctx);
       sky(g);
       harbor(g);
-      promenadeBase(g);
+
     });
     composer.pass(2, 'Manhattan skyline, Statue of Liberty, Times Square, Central Park and Brooklyn Bridge', ctx => {
       const g = draw(ctx);
@@ -824,8 +768,7 @@
     });
     composer.pass(3, 'Corner Bodega brownstone, wrought-iron promenade rail and Central Park balustrade', ctx => {
       const g = draw(ctx);
-      bodegaAndBrownstone(g);
-      promenadeAndTerrace(g);
+      street(g);
     });
   });
 })(window);

@@ -1,0 +1,23 @@
+{
+  "city": "salzburg",
+  "source": "4776236d49dbb043b48505198b2a0f1e3698aaa935e43822ae57bda6ce296d5d",
+  "author": "/root/europe",
+  "reviewer": "/root",
+  "track": "B",
+  "notes": {
+    "layout": "The switchbacks lead from the left bank to the gate above the roofline. The river, bridges and formal garden remain visible.",
+    "structures": "The white stone keep has corner towers and recessed window shade. Green domes separate the church from the lower shop fronts.",
+    "details": "Opened the fortress at (145,185). The funicular, gold sphere, chessboard and Mozart shop are distinct stops in the panorama.",
+    "movement": "The walkers climb between separate landings while the cable car moves up its own incline. The station and lamp line stay in place.",
+    "seoul_comparison": "The market still has more front-facing stalls than Seoul. The hillside offers a longer vertical walk and an unobstructed overview.",
+    "rework": "The original low horizontal walks now have a steep western branch and a shorter palace branch. Checked the pale masonry in the 2x view."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

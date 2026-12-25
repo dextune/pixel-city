@@ -78,7 +78,7 @@
 
     // Stepped jade-teal Saigon River bands
     const bands = ['#256d75', '#29767d', '#2f8285', '#38948e', '#409e94', '#38948e', '#2d7d82'];
-    for (let y = 350; y < 464; y++) {
+    for (let y = 350; y < 550; y++) {
       const idx = Math.min(bands.length - 1, Math.floor((y - 350) / 16));
       rect(518, y, 762, 1, bands[idx]);
       if (idx > 0 && (y - 350) % 16 < 5) {
@@ -91,7 +91,7 @@
     // Water texture ripples
     for (let i = 0; i < 1100; i++) {
       const x = 522 + round(hash(i, 71) * 754);
-      const y = 352 + round(hash(i, 43) * 108);
+      const y = 352 + round(hash(i, 43) * 197);
       ctx.globalAlpha = i % 3 === 0 ? 0.28 : 0.16;
       rect(x, y, 3 + (i % 15), 1, i % 2 ? '#8be0cf' : '#164b54');
     }
@@ -135,138 +135,6 @@
     rect(1016, 351, 264, 3, '#194f59');
   }
 
-  // Authentic Saigon Lotus-Petal Granite Mosaic Medallion for Nguyen Hue Walking Street
-  function lotusMosaic(g, cx, cy) {
-    const { oval, poly, rect, ink } = g;
-    // Outer granite mosaic border rings (perspective ellipse rx:94, ry:38)
-    oval(cx, cy, 94, 39, '#256d75');
-    oval(cx, cy, 90, 37, '#fff6d6');
-    oval(cx, cy, 85, 35, '#be996e');
-    oval(cx, cy, 81, 33, '#edd3a8');
-    oval(cx, cy, 74, 30, '#d9ba8c');
-
-    // Subtle radial stone paving joint ticks around outer granite ring
-    for (let i = 0; i < 16; i++) {
-      const a = (Math.PI * 2 * i) / 16;
-      const x1 = cx + round(Math.cos(a) * 84);
-      const y1 = cy + round(Math.sin(a) * 34);
-      rect(x1 - 1, y1 - 1, 3, 2, '#256d75');
-    }
-
-    // Inner jade-teal granite lotus pool ring
-    oval(cx, cy, 62, 25, '#256d75');
-    oval(cx, cy, 58, 23, '#38948e');
-
-    // 8 outer crimson-terracotta lotus petals
-    const pt = (ang, rx, ry) => [cx + round(Math.cos(ang) * rx), cy + round(Math.sin(ang) * ry)];
-    for (let i = 0; i < 8; i++) {
-      const a = (Math.PI * 2 * i) / 8 + Math.PI / 8;
-      poly([
-        pt(a - 0.28, 18, 7),
-        pt(a - 0.16, 46, 19),
-        pt(a, 60, 24),
-        pt(a + 0.16, 46, 19),
-        pt(a + 0.28, 18, 7)
-      ], '#c4513d', ink);
-      poly([
-        pt(a - 0.14, 22, 9),
-        pt(a, 52, 21),
-        pt(a + 0.14, 22, 9)
-      ], '#e87a64');
-    }
-
-    // 8 inner warm rose-gold & cream lotus petals
-    for (let i = 0; i < 8; i++) {
-      const a = (Math.PI * 2 * i) / 8;
-      poly([
-        pt(a - 0.26, 12, 5),
-        pt(a - 0.14, 36, 15),
-        pt(a, 48, 19),
-        pt(a + 0.14, 36, 15),
-        pt(a + 0.26, 12, 5)
-      ], '#f5ad6e', ink);
-      poly([
-        pt(a - 0.12, 16, 6),
-        pt(a, 40, 16),
-        pt(a + 0.12, 16, 6)
-      ], '#fff6d6');
-    }
-
-    // Golden Saigon lotus-seed heart
-    oval(cx, cy, 18, 7, ink);
-    oval(cx, cy, 16, 6, '#f0c975');
-    oval(cx, cy, 12, 4, '#ffe066');
-    for (const [dx, dy] of [[-6, 0], [0, -2], [6, 0], [0, 2], [0, 0]]) {
-      rect(cx + dx - 1, cy + dy - 1, 2, 2, '#256d75');
-    }
-  }
-
-  function promenade(g) {
-    const { rect, frame, line, paving, shadow, sign, p, ink } = g;
-
-    // Ton Duc Thang Riverside Boulevard (asphalt road for animated motorbikes)
-    rect(516, 460, 764, 4, '#9c8672');
-    rect(516, 460, 764, 1, '#fff6d6');
-    rect(516, 464, 764, 34, '#3e3a4d');
-    rect(516, 464, 764, 2, '#2a2636');
-    for (let i = 0; i < 240; i++) {
-      const rx = 520 + round(hash(i, 12) * 756);
-      const ry = 467 + round(hash(i, 29) * 28);
-      rect(rx, ry, 2 + (i % 4), 1, i % 2 ? '#4d485e' : '#322e40');
-    }
-    // Dashed golden Saigon boulevard center lane markings
-    for (let x = 528; x < 1272; x += 28) {
-      rect(x, 480, 14, 2, '#f0c975');
-    }
-    rect(516, 496, 764, 4, '#c79b6b');
-    rect(516, 496, 764, 1, '#fff6d6');
-
-    // Warm Saigon granite promenade paving across y: 500..720
-    paving(500);
-
-    // Decorative Saigon granite border bands along Nguyen Hue & Bach Dang Wharf
-    for (const y of [550, 666]) {
-      rect(14, y, 1252, 2, '#b88c60');
-      rect(14, y + 2, 1252, 2, '#f7e5c0');
-      for (let bx = 524; bx < 854; bx += 20) {
-        rect(bx, y + 1, 8, 2, '#256d75');
-      }
-    }
-    // Subtle longitudinal granite framing lines for Nguyen Hue Walking Street
-    for (const x of [522, 856]) {
-      rect(x, 552, 3, 114, '#c4a078');
-      rect(x + 1, 552, 1, 114, '#fff6d6');
-    }
-
-    // Authentic Saigon Lotus-Petal Granite Mosaic Medallion
-    lotusMosaic(g, 640, 628);
-
-    // Bach Dang Waterbus Pier jutting out into the Saigon River (walkable!)
-    shadow(942, 462, 46, 18);
-    frame(896, 426, 82, 76, '#6e493b');
-    for (let i = 0; i < 11; i++) {
-      rect(898, 428 + i * 7, 78, 5, i % 2 ? '#d6a06b' : '#e6b780');
-      rect(898, 428 + i * 7, 78, 1, p.light);
-      rect(901, 430 + i * 7, 2, 2, '#5b433a');
-      rect(971, 430 + i * 7, 2, 2, '#5b433a');
-    }
-    for (const px of [896, 974]) {
-      for (const py of [424, 456, 490]) {
-        frame(px - 3, py - 5, 9, 16, '#7d4a35');
-        rect(px - 2, py - 4, 7, 3, '#ffe066');
-      }
-    }
-    rect(900, 412, 3, 18, ink);
-    rect(971, 412, 3, 18, ink);
-    frame(897, 404, 80, 10, '#256d75');
-    rect(899, 406, 76, 3, '#ffe066');
-    sign(937, 392, 'WATERBUS', '#256d75', '#ffe066', 1);
-    line(896, 500, 978, 500, '#fff6d6', 2);
-  }
-
-  // ── PASS 2: 12 Iconic Saigon Landmarks & Volumetric Skyline Architecture ─────────────────────────
-
-  // 1. Saigon Notre-Dame Basilica (Volumetric 3D Twin Red-Brick Bell Towers & Courtyard)
   function notreDame(g) {
     const { rect, block, poly, arch, oval, line, cluster, p, ink } = g;
     // Central nave body with 3D shaded eastern flank
@@ -670,36 +538,97 @@
     for (const gx of [264, 514]) cluster(gx, 404, 11, p.leaves, gx);
   }
 
-  // ── PASS 3: Waterfront Balustrade, Pier Details & Foreground Framing ─────────────────────────────
-  function waterfrontTrim(g) {
-    const { rect, frame, line, oval, sign, cluster, p, ink } = g;
+  // The avenue follows the river. Both traffic and paving use the same profile.
+  function boulevard(x) {
+    return 416+round((x-520)*.32+18*Math.sin((x-520)*.009));
+  }
+  PC.Worlds['ho-chi-minh'].boulevard=boulevard;
 
-    for (const [left, right] of [[522, 892], [982, 1272]]) {
-      rect(left, 492, right - left, 3, ink);
-      rect(left, 492, right - left, 1, '#fff6d6');
-      for (let x = left; x < right; x += 28) {
-        frame(x, 488, 6, 18, '#a67b5b');
-        rect(x + 1, 489, 4, 2, '#fff6d6');
-        line(x + 5, 496, x + 28, 496, '#5b566e', 1);
+  function stalls(g) {
+    const {rect,frame,block,poly,line,sign,oval,shadow,ink,p,ctx}=g;
+    const {bloom,bunting,bricks}=PC.QuayKit.detail(g);
+    const tones=['#fb424b','#ff8e35','#ffde59','#35b295'];
+    for(const [x,y,c] of [[72,654,0],[166,678,3],[253,702,1],[376,674,2]]){
+      shadow(x+12,y,46,10);
+      frame(x-3,y-63,6,58,'#995b47');
+      for(let j=0;j<8;j++){
+        const a=x-46+j*12;
+        const col=j%2?tones[c]:p.light;
+        poly([[x,y-81],[a,y-60],[a+12,y-60]],col,ink);
+        frame(a,y-60,13,9,col);
+      }
+      // Vendor behind the baskets, woven hat and shoulder pole.
+      rect(x-11,y-33,19,22,'#193c49');
+      rect(x-9,y-32,16,20,tones[c]);
+      oval(x-2,y-38,7,7,ink);oval(x-2,y-38,6,6,'#f6b06b');
+      rect(x-5,y-39,2,2,ink);rect(x+1,y-39,2,2,ink);
+      poly([[x-17,y-41],[x-2,y-50],[x+14,y-41]],'#f9cd66',ink);
+      line(x-10,y-43,x+8,y-43,p.light);
+      for(let j=0;j<3;j++){
+        const a=x-26+j*26;
+        oval(a,y-7,13,9,ink);oval(a,y-7,12,8,'#af6134');
+        oval(a,y-11,12,6,'#ffe094');oval(a,y-12,11,5,'#733a2c');
+        for(let k=0;k<10;k++){
+          const u=a-8+4*(k%5),v=y-10-5*Math.floor(k/5);
+          oval(u,v,3,3,[tones[0],tones[1],tones[2],'#6fc54c'][(j+c)%4]);
+          rect(u-1,v-1,2,1,'#fff7ac');rect(u,v-4,3,2,p.leaves[1]);
+        }
+        rect(a-9,y-3,18,1,p.stone);
       }
     }
-
-    sign(640, 495, 'NGUYEN HUE', '#256d75', '#ffe066', 1);
-    sign(1062, 495, 'BACH DANG', '#c4513d', '#fff6d6', 1);
-    for (const bx of [899, 975]) {
-      oval(bx, 488, 7, 7, ink);
-      oval(bx, 488, 6, 6, '#ff5a5f');
-      rect(bx - 1, 482, 2, 12, '#fff6d6');
-      rect(bx - 6, 487, 12, 2, '#fff6d6');
-      oval(bx, 488, 3, 3, '#256d75');
+    for(const x of [12,301,462])frame(x,534,5,119,'#815545');
+    bunting(14,536,303,536,16,24,tones,true);
+    bunting(302,536,464,536,9,24,tones,true);
+    for(let x=500;x<1280;x+=126){
+      bloom(x,717,87);
+      for(let i=0;i<18;i++)g.cluster(x+76+i*3,722+round(hash(x,i)*9),16,p.leaves,i);
     }
+    for(let i=0;i<4;i++)bloom(912+i*90,638+i*19,63);
+  }
 
-    for (const fx of [16, 256, 516, 856, 1264]) {
-      for (let j = -2; j <= 2; j++) {
-        cluster(fx + j * 11, 715 + Math.abs(j), 10, p.leaves, fx + j);
-      }
-      cluster(fx, 714, 7, p.flowers, fx + 3);
+  function saigonWalk(g){
+    const {ctx,frame,rect,block,oval,poly,ink,line,sign,p}=g;
+    const {pavement,fence,bloom,bunting,steps}=PC.QuayKit.detail(g);
+    pavement([[0,491],[519,491],[520,369],[705,387],[866,432],[987,499],[1178,532],[1280,545]],
+      ['#b48264','#e6bc8b','#ffdcac','#d4a177'],9);
+    fence(530,372,705,389,7,12);
+    fence(705,389,866,434,7,12);
+    fence(866,434,984,500,5,12);
+    fence(1074,516,1280,547,8,12);
+    for(let x=520;x<=1280;x++){
+      const y=boulevard(x);
+      rect(x,y-28,1,56,'#38374a');
+      for(const d of [-28,26])rect(x,y+d,1,4,p.light);
+      for(const d of [-23,22])rect(x,y+d,1,1,p.stone);
+      if(x%37<14)rect(x,y,1,2,p.lampGlow);
+      if(hash(x,y)<.3)rect(x,y+round(hash(y,x)*38)-18,3,1,p.shade);
     }
+    for(let x=757;x<821;x+=9)rect(x,boulevard(x)-22,5,45,p.stucco);
+    // Wharf pavilion, boarding gate, rails and a route sign.
+    frame(990,451,83,76,p.shade);
+    for(let j=0;j<12;j++)rect(991,452+j*6,81,5,j%2?p.stone:'#d88150');
+    for(const a of [989,1069]){
+      frame(a,413,5,102,p.roof);
+      for(let j=0;j<3;j++)frame(a-2,460+j*22,9,9,p.stone);
+    }
+    g.awning(982,421,100,13,p.copper);
+    sign(1032,407,'BACH DANG',p.roof,p.lampGlow);
+    // Nguyen Hue stone inlay follows the walking street into the market.
+    PC.Craft.path(ctx,[[525,732],[616,613],[615,524],[590,490]],114,'stone');
+    for(let i=0;i<8;i++){
+      const x=531+i*19;
+      frame(x,500,8,18,p.stone);
+      oval(x+4,497,4,6,p.lampGlow);
+      rect(x+2,505,2,7,p.roof);
+    }
+    for(const x of [830,906,1090,1234])PC.Craft.lamp(ctx,x,boulevard(x)-32,32);
+    for(let i=0;i<3;i++){
+      const x=756+i*70,y=boulevard(x)+83;
+      g.block(x,y-16,40,14,p.stone,p.shade,p.light,6);bloom(x,y,44);
+    }
+    for(let i=0;i<4;i++)bloom(927+i*81,boulevard(927+i*81)-35,44);
+    for(let i=0;i<5;i++)bloom(549+i*38,boulevard(549+i*38)+59,32);
+    for(let i=0;i<5;i++)bloom(562+i*27,702,25);
   }
 
   PC.SceneComposer.defineBackdrop('ho-chi-minh', (composer, cfg) => {
@@ -708,7 +637,7 @@
       const g = draw(ctx);
       sky(g);
       saigonRiver(g);
-      promenade(g);
+      saigonWalk(g);
     });
     composer.pass(2, 'volumetric colonial heritage, skyline, Ba Son Bridge and Ben Thanh Market', ctx => {
       const g = draw(ctx);
@@ -724,7 +653,7 @@
       buiVienAndStreetFood(g);
     });
     composer.pass(3, 'waterfront balustrade, pier trim and tropical framing', ctx => {
-      waterfrontTrim(draw(ctx));
+      stalls(draw(ctx));
     });
   });
 })(window);

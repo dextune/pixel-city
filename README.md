@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="assets/pixel-city-venice-jaipur-goreme-osaka-4x.mp4">
-    <img src="assets/pixel-city-venice-jaipur-goreme-osaka-4x.gif" alt="Pixel City — Venice, Jaipur, Göreme and Osaka in motion" width="100%">
+  <a href="assets/pixel-city-paris-london-cairo-singapore-4x.mp4">
+    <img src="assets/pixel-city-paris-london-cairo-singapore-4x.gif" alt="Pixel City — Paris, London, Cairo and Singapore in motion" width="100%">
   </a>
 </p>
 
@@ -32,7 +32,9 @@
 
 **Pixel City** renders 1280 × 720 living pixel-art panoramas procedurally on HTML5 Canvas—no image assets, frameworks, or build steps required. Explore each scene, follow animated vehicles and wildlife, and stop at landmarks to read their stories.
 
-The engine now includes deterministic integer raster primitives, an endian-safe RGBA raster buffer, optional compiled `RegionMask` lookups, and explicit prepared-effect disposal during world switches. These paths are covered by the Node test suite and remain compatible with the existing standard and split world packs.
+Climb from Salzburg’s market to the fortress, cross the gorge in Zermatt or take the lookout walk above Niagara Falls. Press **Z** to inspect the scene and **E** to read a nearby story. The 23 refreshed worlds support 1×, 1.5×, 2× and 3× views.
+
+**[Explore the 23 updated worlds](docs/plan/20261225-101143-world-refresh/00-index.md)** · [Venice, Jaipur, Göreme and Osaka video](assets/pixel-city-venice-jaipur-goreme-osaka-4x.mp4) · [GIF](assets/pixel-city-venice-jaipur-goreme-osaka-4x.gif)
 
 ## Featured Cities
 
@@ -178,7 +180,7 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/kyoto/pixel-city-kyoto.png" alt="Pixel City — Kyoto, Japan" width="100%">
       </a><br>
       <strong>Kyoto, Japan</strong><br>
-      <a href="assets/kyoto/pixel-city-kyoto.gif">Animated GIF</a> · <a href="assets/kyoto/pixel-city-kyoto-25s.mp4">25s 720p Video</a>
+      <a href="assets/kyoto/pixel-city-kyoto.gif">Animated GIF</a> · <a href="assets/kyoto/pixel-city-kyoto-25s.mp4">25s 720p Video</a> · <a href="assets/kyoto/pixel-city-kyoto-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
   <tr>
@@ -187,14 +189,14 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/sydney/pixel-city-sydney.png" alt="Pixel City — Sydney, Australia" width="100%">
       </a><br>
       <strong>Sydney, Australia</strong><br>
-      <a href="assets/sydney/pixel-city-sydney.gif">Animated GIF</a> · <a href="assets/sydney/pixel-city-sydney-25s.mp4">25s 720p Video</a>
+      <a href="assets/sydney/pixel-city-sydney.gif">Animated GIF</a> · <a href="assets/sydney/pixel-city-sydney-25s.mp4">25s 720p Video</a> · <a href="assets/sydney/pixel-city-sydney-short.mp4">9:16 Shorts MP4</a>
     </td>
     <td align="center" width="50%">
       <a href="assets/istanbul/pixel-city-istanbul.gif">
         <img src="assets/istanbul/pixel-city-istanbul.png" alt="Pixel City — Istanbul, Turkey" width="100%">
       </a><br>
       <strong>Istanbul, Turkey</strong><br>
-      <a href="assets/istanbul/pixel-city-istanbul.gif">Animated GIF</a> · <a href="assets/istanbul/pixel-city-istanbul-25s.mp4">25s 720p Video</a>
+      <a href="assets/istanbul/pixel-city-istanbul.gif">Animated GIF</a> · <a href="assets/istanbul/pixel-city-istanbul-25s.mp4">25s 720p Video</a> · <a href="assets/istanbul/pixel-city-istanbul-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
   <tr>
@@ -203,14 +205,14 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/rio/pixel-city-rio.png" alt="Pixel City — Rio de Janeiro, Brazil" width="100%">
       </a><br>
       <strong>Rio de Janeiro, Brazil</strong><br>
-      <a href="assets/rio/pixel-city-rio.gif">Animated GIF</a> · <a href="assets/rio/pixel-city-rio-25s.mp4">25s 720p Video</a>
+      <a href="assets/rio/pixel-city-rio.gif">Animated GIF</a> · <a href="assets/rio/pixel-city-rio-25s.mp4">25s 720p Video</a> · <a href="assets/rio/pixel-city-rio-short.mp4">9:16 Shorts MP4</a>
     </td>
     <td align="center" width="50%">
       <a href="assets/berlin/pixel-city-berlin.gif">
         <img src="assets/berlin/pixel-city-berlin.png" alt="Pixel City — Berlin, Germany" width="100%">
       </a><br>
       <strong>Berlin, Germany</strong><br>
-      <a href="assets/berlin/pixel-city-berlin.gif">Animated GIF</a> · <a href="assets/berlin/pixel-city-berlin-25s.mp4">25s 720p Video</a>
+      <a href="assets/berlin/pixel-city-berlin.gif">Animated GIF</a> · <a href="assets/berlin/pixel-city-berlin-25s.mp4">25s 720p Video</a> · <a href="assets/berlin/pixel-city-berlin-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
   <tr>
@@ -219,14 +221,14 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/ho-chi-minh/pixel-city-ho-chi-minh.png" alt="Pixel City — Ho Chi Minh City, Vietnam" width="100%">
       </a><br>
       <strong>Ho Chi Minh City, Vietnam</strong><br>
-      <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">Animated GIF</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-25s.mp4">25s 720p Video</a>
+      <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">Animated GIF</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-25s.mp4">25s 720p Video</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-short.mp4">9:16 Shorts MP4</a>
     </td>
     <td align="center" width="50%">
       <a href="assets/shanghai/pixel-city-shanghai.gif">
         <img src="assets/shanghai/pixel-city-shanghai.png" alt="Pixel City — Shanghai, China" width="100%">
       </a><br>
       <strong>Shanghai, China</strong><br>
-      <a href="assets/shanghai/pixel-city-shanghai.gif">Animated GIF</a> · <a href="assets/shanghai/pixel-city-shanghai-25s.mp4">25s 720p Video</a>
+      <a href="assets/shanghai/pixel-city-shanghai.gif">Animated GIF</a> · <a href="assets/shanghai/pixel-city-shanghai-25s.mp4">25s 720p Video</a> · <a href="assets/shanghai/pixel-city-shanghai-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
   <tr>
@@ -235,14 +237,14 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/new-york/pixel-city-new-york.png" alt="Pixel City — New York, USA" width="100%">
       </a><br>
       <strong>New York, USA</strong><br>
-      <a href="assets/new-york/pixel-city-new-york.gif">Animated GIF</a> · <a href="assets/new-york/pixel-city-new-york-25s.mp4">25s 720p Video</a>
+      <a href="assets/new-york/pixel-city-new-york.gif">Animated GIF</a> · <a href="assets/new-york/pixel-city-new-york-25s.mp4">25s 720p Video</a> · <a href="assets/new-york/pixel-city-new-york-short.mp4">9:16 Shorts MP4</a>
     </td>
     <td align="center" width="50%">
       <a href="assets/mexico-city/pixel-city-mexico-city.gif">
         <img src="assets/mexico-city/pixel-city-mexico-city.png" alt="Pixel City — Mexico City, Mexico" width="100%">
       </a><br>
       <strong>Mexico City, Mexico</strong><br>
-      <a href="assets/mexico-city/pixel-city-mexico-city.gif">Animated GIF</a> · <a href="assets/mexico-city/pixel-city-mexico-city-25s.mp4">25s 720p Video</a>
+      <a href="assets/mexico-city/pixel-city-mexico-city.gif">Animated GIF</a> · <a href="assets/mexico-city/pixel-city-mexico-city-25s.mp4">25s 720p Video</a> · <a href="assets/mexico-city/pixel-city-mexico-city-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
   <tr>
@@ -251,7 +253,7 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/ibiza/pixel-city-ibiza.png" alt="Pixel City — Ibiza, Spain" width="100%">
       </a><br>
       <strong>Ibiza, Spain</strong><br>
-      <a href="assets/ibiza/pixel-city-ibiza.gif">Animated GIF</a> · <a href="assets/ibiza/pixel-city-ibiza-25s.mp4">25s 720p Video</a>
+      <a href="assets/ibiza/pixel-city-ibiza.gif">Animated GIF</a> · <a href="assets/ibiza/pixel-city-ibiza-25s.mp4">25s 720p Video</a> · <a href="assets/ibiza/pixel-city-ibiza-short.mp4">9:16 Shorts MP4</a>
     </td>
     <td align="center" width="50%">
       <a href="assets/busan/pixel-city-busan.gif">
@@ -274,7 +276,7 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/napoli/pixel-city-napoli.png" alt="Pixel City — Napoli, Italy" width="100%">
       </a><br>
       <strong>Napoli, Italy</strong><br>
-      <a href="assets/napoli/pixel-city-napoli.gif">Animated GIF</a> · <a href="assets/napoli/pixel-city-napoli-25s.mp4">25s 720p Video</a>
+      <a href="assets/napoli/pixel-city-napoli.gif">Animated GIF</a> · <a href="assets/napoli/pixel-city-napoli-25s.mp4">25s 720p Video</a> · <a href="assets/napoli/pixel-city-napoli-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
   <tr>
@@ -299,7 +301,7 @@ The engine now includes deterministic integer raster primitives, an endian-safe 
         <img src="assets/niagara/pixel-city-niagara.png" alt="Pixel City — Niagara Falls, Canada / USA" width="50%">
       </a><br>
       <strong>Niagara Falls, Canada / USA</strong><br>
-      <a href="assets/niagara/pixel-city-niagara.gif">Animated GIF</a> · <a href="assets/niagara/pixel-city-niagara-25s.mp4">25s 720p Video</a>
+      <a href="assets/niagara/pixel-city-niagara.gif">Animated GIF</a> · <a href="assets/niagara/pixel-city-niagara-25s.mp4">25s 720p Video</a> · <a href="assets/niagara/pixel-city-niagara-short.mp4">9:16 Shorts MP4</a>
     </td>
   </tr>
 </table>
@@ -314,7 +316,7 @@ Serve the repository root with Python 3.
 python3 -m http.server 8080
 ```
 
-Open [Pixel City](http://localhost:8080/) for Venice, or jump directly to [Jaipur](http://localhost:8080/?city=jaipur), [Göreme](http://localhost:8080/?city=goreme), [Osaka](http://localhost:8080/?city=osaka), [Kilimanjaro](http://localhost:8080/?city=kilimanjaro), [Angkor Wat](http://localhost:8080/?city=angkor-wat), [Santorini](http://localhost:8080/?city=santorini), [Petra](http://localhost:8080/?city=petra), [Mont-Saint-Michel](http://localhost:8080/?city=mont-saint-michel), [Machu Picchu](http://localhost:8080/?city=machu-picchu), [Rovaniemi](http://localhost:8080/?city=rovaniemi), [Zermatt](http://localhost:8080/?city=zermatt), or [Salzburg](http://localhost:8080/?city=salzburg). To host the project, publish this directory as a static site.
+Open [Pixel City](http://localhost:8080/) for Venice. Pick any of the 33 worlds in the selector or follow a direct link to [Paris](http://localhost:8080/?city=paris), [London](http://localhost:8080/?city=london), [Cairo](http://localhost:8080/?city=cairo) or [Singapore](http://localhost:8080/?city=singapore). To host the project, publish the repository root as a static site.
 
 | Action | Controls |
 | --- | --- |
@@ -333,6 +335,8 @@ flowchart TD
   L --> K["Optional shared kits"]
   L --> W["Selected world scripts"]
   K --> W
+  W --> P["Walkable routes and prop footprints"]
+  P --> A
   W --> A["Activate complete pack"]
   A --> B["Cached backdrop"]
   A --> S["Sprites and entities"]
@@ -348,6 +352,7 @@ flowchart TD
 | [World loader](engine/world-loader.js) | Load scripts in order, share in-flight requests and activate only the latest selection. A failed download can be retried without re-executing scripts that already succeeded. |
 | [World layout](engine/world-layout.js) | Expand foot positions into sprites, collision boxes and depth order. Build walking circuits and story triggers once. |
 | [StreetKit](engine/kits/street-kit.js) | Draw reusable masonry, arches, awnings, foliage, paving and street furniture. Only packs that request these helpers load them. |
+| [Craft](engine/kits/craft-kit.js) and [QuayKit](engine/kits/quay-kit.js) | Build walkable paths from waypoints, paint cached surfaces and lay out waterfront stairs and railings. The world defines the route and the architecture. |
 | Optional dynamic & shader kits | [shader-kit](engine/kits/shader-kit.js), [actor-kit](engine/kits/actor-kit.js), [director-kit](engine/kits/director-kit.js) and [particle-kit](engine/kits/particle-kit.js) — opt-in via [manifest](worlds/manifest.js) dependencies for pixel-shader terrain, articulated actors, timelines/camera tracks and burst particles. |
 | [Scene composer](engine/composer.js) | Build the cached backdrop in three passes. Region masks identify areas to exclude from procedural placement. |
 | [Atlas](engine/world.js) and [entities](engine/entities.js) | Reuse character sheets, rebuild city sprites on entry and sort people and props by their feet. |
@@ -371,7 +376,7 @@ Append `?dev=1` to the URL to unlock calibration and visual QA tools (isolated f
 ## Adding a New City
 
 1. Choose a composition track and compare Seoul plus three other worlds using the [city playbook](docs/agent/city-generation-playbook.md). Create `worlds/<id>/` with `map-config.js`, `sprites.js`, `backdrop.js` and `effects.js`. Register the pack in its map config and attach the other hooks to the same object.
-2. Add one entry in [worlds/manifest.js](worlds/manifest.js) using `standard` (single backdrop) or `split` (three passes). Add `street` for shared layout/drawing helpers, and opt into `shader`, `actor`, `director`, or `particle` only for specialized scenes (see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
+2. Add one entry in [worlds/manifest.js](worlds/manifest.js) using `standard` (single backdrop) or `split` (three passes). Choose `street` for layout and drawing, `craft` for paths or `[...street, ...quay]` for waterfront details, and opt into `shader`, `actor`, `director`, or `particle` only for specialized scenes (see [Dynamic & Shader Kits Guide](docs/agent/dynamic-kits-guide.md)).
 3. Test the pack, inspect the generated frames, then capture its gallery media. The development tools require Node.js 18+, Python 3.10+, Pillow, Playwright with Chromium and FFmpeg with H.264 support.
 
 ```bash
@@ -388,11 +393,11 @@ python3 -m unittest discover -s tests
 python3 tools/qa-city.py --all-worlds-smoke
 ```
 
-Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits across all street-kit worlds. Each media run writes a PNG, a 20-second GIF and a 25-second 720p MP4 under `assets/<id>/` (and `--only all+short` or `--only short` also generates a 25-second `1080×1920` 9:16 vertical Shorts MP4).
+Set `PIXEL_CITY_CHROMIUM` to an existing Chromium executable to use it directly. Browser QA checks geometry, motion, repeated entry and rapid switching. The Node tests also trace connected routes from spawn and sample NPC circuits across every manifest world. The default media run writes a PNG, a 20-second GIF and a 25-second 720p MP4 under `assets/<id>/` (and `--only all+short` or `--only short` also generates a 25-second `1080×1920` 9:16 vertical Shorts MP4).
 
-### Recommended AI Workflow
+### Reference and review workflow
 
-- **Recommended Model**: **Gemini 4 Neon** works best for multi-pass HTML5 Canvas synthesis and iterative visual QA across 1280×720 scenes.
+- **Scene review** — Choose the landmark, a route to it and one interaction before drawing. Compare the three passes and the live scene at two zoom levels. Assign a separate reviewer before exporting media.
 - **Reference-Image Workflow**: Provide a reference image to guide composition and palette. Use `tools/qa-city.py --ref` to normalize it to `1280×720`, overlay an `80px` grid (`--prep-only`), and compare each round:
 
 ```bash
@@ -416,6 +421,7 @@ Follow the comprehensive guides in [`docs/agent/`](docs/agent/) to match the pro
 - [Architecture Guide](docs/agent/architecture.md)
 - [Coding Standards](docs/agent/coding-standards.md)
 - [UI / UX Guidelines](docs/agent/ui-ux-guidelines.md)
+- [Documentation and release conventions](docs/agent/documentation-and-git.md)
 
 ---
 

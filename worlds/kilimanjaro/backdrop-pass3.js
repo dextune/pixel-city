@@ -1879,3 +1879,96 @@
   // Expose helper hook cleanly in case external QA inspects passes
   passesRef.pass3 = drawKilimanjaroForeground;
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['kilimanjaro'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const base=world.renderBackdrop;
+  world.renderBackdrop=function(c,config,math,utils,opts){
+    base.call(world,c,config,math,utils,opts);
+    if(opts && opts.maxPass<3)return;
+    c.save();
+    const rand=rng(1839), ink='#392935',R=Math.round;
+    const sign=(x,y,s)=>PC.PixelFont.drawText(c,s,x,y,{align:'center',color:'#ffecb7',outlineColor:ink});
+
+    const way=cfg.trail;
+    path(c,way,35,'sand');
+    path(c,cfg.camp,28,'sand');
+    for(let j=0;j<1200;j++){
+      const x=58+rand()*458,y=498+rand()*120;
+      if(x<318&&y>560)continue;
+      r(c,x,y,1+rand()*2,1,rand()<.5?'#8f512344':'#ffcc7844');
+    }
+    for(let i=0;i<510;i++){
+      const x=rand()*1280,y=386+rand()*116;
+      if(x>285&&x<657&&y>423)continue;
+      const h=2+rand()*6;
+      for(let j=-1;j<=1;j++)l(c,x,y,x+j*3,y-h*rand(),'#8d702d');
+    }
+    // Canvas safari camp with open porch, storm ropes and a thatch lookout.
+    function tent(x,y,w){
+      const a=R(w/2);
+      o(c,x,y,w*.77,10,'#68422580');
+      r(c,x-a,y-28,w,29,ink);r(c,x-a+1,y-27,w-2,25,'#b57039');
+      for(let j=0;j<24;j++)r(c,x-a-8+j*.89,y-29-j,w+16-j*1.78,1,shade('#d99045',rand()*24-j/3));
+      for(let j=-a;j<=a;j++){
+        const h=R(25*(1-Math.abs(j)/a));
+        r(c,x+j,y-h-25,1,h+21,shade('#f5c474',Math.sin(j*.52)*9));
+      }
+      for(const side of [-1,1]){
+        l(c,x,y-54,x+side*(a+7),y-24,ink,2);
+        l(c,x+side*(a+5),y-24,x+side*(a+16),y+1,'#694023');
+        r(c,x+side*(a+16),y-3,2,6,ink);
+        r(c,x+side*(a-6),y-25,3,26,ink);
+      }
+      for(let j=0;j<26;j++){const q=4+j*.42;r(c,x-q,y-26+j,q*2,1,'#452f2c');}
+      r(c,x-2,y-46,4,43,'#6f462c');r(c,x-1,y-46,1,43,'#ebc775');
+      for(let j=0;j<3;j++)r(c,x-a-3,y-6+3*j,w+6,2,'#754330');
+      lamp(c,x+a-5,y+4,22);
+    }
+    tent(114,522,100);tent(236,515,85);
+    for(let i=0;i<4;i++){
+      const x=380+i*25;
+      r(c,x,395,5,42,ink);r(c,x+1,397,2,40,'#b26d32');
+      if(i>0)l(c,x,436,x-25,403,'#663520',3);
+    }
+    for(let j=0;j<26;j++)r(c,360+j*1.75,398-j,116-3.5*j,1,shade('#a5632e',rand()*49-j));
+    for(let i=0;i<92;i++)l(c,409+rand()*17,372,361+rand()*114,399,rand()<.5?'#ecc468':'#77401f');
+    for(let i=0;i<3;i++)r(c,374,414+i*10,88,4,ink);
+    r(c,389,414,60,13,'#55362c');sign(419,418,'HIDE 01');
+    // Low boardwalk and rope rail with an opening onto the observation deck.
+    for(let i=4;i<way.length;i++){
+      const a=way[i-1],b=way[i];
+      if(i>5)path(c,[a,b],27,'wood');
+      for(let j=0;j<4;j++){
+        const x=a[0]+(b[0]-a[0])*j/4,y=a[1]+(b[1]-a[1])*j/4+15;
+        r(c,x,y-12,3,16,ink);r(c,x,y-12,2,3,'#f7db95');
+        l(c,x,y-7,x+(b[0]-a[0])/4,y+(b[1]-a[1])/4-7,'#88602f');
+      }
+    }
+    // Screen, viewing scopes and timber caps at the blind.
+    for(let i=0;i<13;i++){
+      const x=608+i*3;
+      r(c,x,451-15,3,33,ink);r(c,x+1,437,2,30,shade('#a66a37',rand()*34));
+    }
+    for(const x of [534,583]){
+      r(c,x,425,3,18,ink);r(c,x-4,424,13,6,ink);r(c,x-4,424,11,2,'#baa778');
+      r(c,x+7,423,3,8,ink);r(c,x+9,424,2,3,'#79ced2');
+    }
+    // Distant gnus have slimmer legs and a darker neck than their backs.
+    for(let i=0;i<24;i++){
+      const x=523+i*13+rand()*9,y=383+rand()*39,sz=(y-350)/8;
+      o(c,x,y,sz+2,1,'#7a5c32');o(c,x,y-sz,sz,sz*.41,'#59402c');
+      for(const j of [-1,1])l(c,x+j*sz*.6,y-sz,x+j*sz*.73,y-1,ink);
+      o(c,x+sz,y-sz,2,3,ink);l(c,x+sz,y-sz-1,x+sz+3,y-sz-4,ink);
+    }
+    // Pods of red hot pokers and tufted sedge border the near side of the spring.
+    for(let i=0;i<92;i++){
+      const x=510+rand()*646,y=611-((x-795)/62)**2+rand()*6;
+      for(let k=-2;k<=2;k++)l(c,x,y,x+k*2,y-2-rand()*10,rand()<.5?'#646727':'#d3a442');
+      if(i%4===0){r(c,x,y-17,2,11,'#50601f');r(c,x-1,y-18,3,6,'#cd4322');r(c,x-1,y-15,2,3,'#ffbe42');}
+    }
+    c.restore();
+  };
+})(window.PixelCity);

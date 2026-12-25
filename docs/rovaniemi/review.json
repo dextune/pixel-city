@@ -1,0 +1,23 @@
+{
+  "city": "rovaniemi",
+  "source": "9fc71e51508dc31902d145dff39eb27f9442a8a77be8e45fd258ba0ed6094c0f",
+  "author": "/root",
+  "reviewer": "/root/coast",
+  "track": "A",
+  "notes": {
+    "layout": "The village hall clock and large tree anchor the night scene. From the post office the route crosses the Arctic Circle lights, passes the market and turns toward the rink. The gap between fells and roofs keeps the aurora legible.",
+    "structures": "The ski jump and igloo roofs mark opposite ends of the skyline. The snowy roof edges, exposed end logs and recessed entrance distinguish the hall from the smaller kiosks and the red barn. The rink has a receding rim and two sloped entrances.",
+    "details": "The western shops, parcel stacks and skating figures make the four corners distinct. Opening Santa Post Office sends a small envelope arcing toward the gifts. Compared the lit windows with and without the interaction.",
+    "movement": "Inspected the reindeer team westbound at 0 and 3 seconds, its pause near the 6 second stop, and the eastbound return at 12, 18 and 25 seconds. The rigid sleigh stays on snow. The tree crossing and post route also read cleanly at 2x.",
+    "seoul_comparison": "The street network feels as occupied as Seoul at night. The lit crossing has a clear local meaning. Some market counters are similar, and the hall entrance is much quieter than the plaza.",
+    "rework": "The revised village connects the delivery route to the rink and lit plaza. Rechecked corrected patrol segments, all three passes, full view, corner crops, six motion frames and live mail delivery."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

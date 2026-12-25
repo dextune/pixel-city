@@ -1,0 +1,23 @@
+{
+  "city": "mont-saint-michel",
+  "source": "b5607bc46334464338eb40857dd0abca6637dea0e455427471e10e71f88468a6",
+  "author": "/root",
+  "reviewer": "/root/coast",
+  "track": "B",
+  "notes": {
+    "layout": "The causeway narrows as it approaches the gate from the southwest. I followed Grande Rue uphill and across the fortified walk. At thumbnail size the warm sky and empty tidal flats make a clear silhouette around the spire.",
+    "structures": "On the three passes the rock shelf precedes the walls, then the steep shop roofs climb toward the abbey. Recessed bays, lit buttresses and shadowed round towers give convincing depth. The small gables repeat more than the major roofs.",
+    "details": "The southwest pier and northeast clouds balance the flock on the southeast headland and the northwest sunset. The La Merveille dialogue adds shifting warm lights high on the abbey.",
+    "movement": "At 0, 3 and 6 seconds I followed the bay horse on the ascent. Its body stays rigid and the carriage reverses without squeezing at the bend across 12, 18 and 25 seconds. Checked intermediate live steps and both viewing scales. The lower landing has the tightest pedestrian spacing.",
+    "seoul_comparison": "The climb through the gateway is as legible as the branching stairs in Seoul. The village has fewer distinctive small shops, but the island reflection and roof hierarchy give a stronger silhouette.",
+    "rework": "An earlier switch run exposed an undefined shoreline function. The fresh 72-switch run is clean. Rechecked the three stages, full frame, four crops, six motion samples and a live selection."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

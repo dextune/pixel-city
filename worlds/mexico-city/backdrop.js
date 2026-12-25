@@ -488,6 +488,111 @@
     }
   }
 
+  function localDetails(g) {
+    const { ctx, rect, line, frame, block, oval, poly, arch, shadow, sign, awning, cluster, ink, p } = g;
+    const { path, lamp, tree } = PC.Craft;
+
+    const light='#ffe0a1',marigold=['#8d2423','#bf381b','#ed7414','#ffa821','#ffcc42'];
+    // Metro alley cuts diagonally between jacarandas and flower merchants.
+    path(ctx,[[337,554],[246,600],[120,667],[49,689]],31,'brick');
+    for(let i=0;i<50;i++){
+      const x=61+5*i,y=685-i*2.54;
+      for(const s of [-1,1]){
+        if(i%12===0)lamp(ctx,x,y+s*21,29);
+        if(i%9<4){
+          rect(x,y+s*17,4,2,'#ae3419');
+          rect(x,y+s*17,2,1,'#ffd445');
+        }
+      }
+    }
+    for(let i=0;i<5;i++){
+      const x=27+i*16,y=602-i*6;
+      block(x,y,14,12,'#9a5730','#753a2c','#cc8a52',5);
+      cluster(x+7,y-3,12,p.leaves,54+i);
+      cluster(x+7,y-7,10,marigold,8+i);
+    }
+    tree(ctx,411,568,69,'pink');
+    tree(ctx,233,554,57,'green');
+    // Reinstate the exposed basalt courses, twin steps and cut-stone altar.
+    for(let j=0;j<5;j++){
+      const y=363+j*10,x=1167-j*9,w=67+j*13;
+      block(x,y,w,9,'#885452','#603644','#d58654',7);
+      for(let k=0;k<w-13;k+=14){
+        rect(x+k+3,y+3,9,4,(j+k)%3?'#653643':'#c17b53');
+        rect(x+k+3,y+3,7,1,'#dca16b');
+      }
+    }
+    for(let i=0;i<12;i++){
+      const x=1177-i*2,y=365+i*4;
+      rect(x,y,29,4,'#69313a');
+      rect(x,y,29,2,'#e49361');
+      rect(x,y,3,4,'#ffca88');
+      rect(x+26,y,3,4,'#ffca88');
+    }
+    sign(1227,389,'TEMPLO','#603743',light);
+    // Traditional charro ensemble on a carved timber platform.
+    shadow(1052,654,79,11);
+    block(982,643,142,13,'#a34826','#5b2f35','#e99756',16);
+    for(let i=0;i<14;i++){
+      rect(985+i*10,646,6,7,i%2?'#e6ae34':'#116654');
+      rect(986+i*10,647,3,3,'#ffe189');
+    }
+    for(const x of [985,1127]){
+      lamp(ctx,x,643,73);
+      cluster(x,643,12,p.leaves,x);
+      cluster(x,639,9,marigold,x);
+    }
+    for(let i=0;i<4;i++){
+      const x=1007+i*31,y=640-4*(i%2);
+      shadow(x,y,11,3);
+      for(const s of [-1,1]){
+        rect(x+s*3-2,y-14,5,14,ink);
+        rect(x+s*3-2,y-14,1,10,'#f9b63a');
+        rect(x+s*4-3,y-2,6,3,'#2f1a2b');
+      }
+      frame(x-7,y-26,15,15,'#322339');
+      rect(x-4,y-25,8,5,light);
+      rect(x-5,y-24,10,3,'#d43741');
+      frame(x-5,y-35,11,11,'#cb7846');
+      rect(x-3,y-31,2,2,ink);
+      rect(x+2,y-31,2,2,ink);
+      rect(x-2,y-28,5,2,'#622730');
+      oval(x,y-35,13,4,ink);
+      oval(x,y-36,12,3,'#efa44e');
+      frame(x-6,y-43,13,8,'#a04c29');
+      rect(x-5,y-39,11,2,'#fac561');
+      if(i===1){
+        line(x,y-24,x+16,y-27,'#a46425',3);
+        poly([[x+11,y-27],[x+18,y-33],[x+18,y-22],[x+11,y-24]],'#fec452',ink);
+        rect(x+17,y-31,2,8,light);
+      }else{
+        const r=i===2?7:5;
+        oval(x-5,y-15,r,r+1,'#6f311c');
+        oval(x-5,y-15,r-1,r,'#ffad4b');
+        oval(x+1,y-18,5,5,'#cf6a29');
+        line(x+1,y-18,x+12,y-26,'#522b27',3);
+        line(x+1,y-17,x+12,y-25,light);
+        oval(x-3,y-15,2,2,ink);
+      }
+    }
+    // Delicate floral carpet follows the incised sun stone instead of the grid.
+    for(let i=0;i<66;i++){
+      const a=i*Math.PI/33,x=646+147*Math.cos(a),y=596+61*Math.sin(a);
+      if(i%11>8)continue;
+      oval(x,y,3,2,'#b64c21');
+      oval(x,y-1,2,1,i%2?'#ff9f26':'#ffe174');
+    }
+    // High contrast zebra stripes sit between the paired pedestrian signals.
+    rect(624,435,45,52,'#55394f');
+    for(let i=0;i<8;i++)rect(626,438+6*i,41,3,'#fff5bd');
+    for(const x of [618,673]){
+      const y=x===618?484:433;
+      rect(x-1,y-33,3,33,ink);
+      frame(x-4,y-36,10,17,'#6f3c46');
+    }
+
+  }
+
   PC.SceneComposer.defineBackdrop('mexico-city', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'basin and boulevard', ctx => {
@@ -510,6 +615,13 @@
       const g = draw(ctx);
       gardens(g);
       square(g);
+      localDetails(PC.StreetKit.painter(ctx, cfg.palette));
+      PC.Craft.masonry(ctx, 595, 312, 261, 89);
+      PC.Craft.masonry(ctx, 595, 231, 67, 79);
+      PC.Craft.masonry(ctx, 794, 230, 61, 79);
+      PC.Craft.masonry(ctx, 699, 258, 98, 54);
+      PC.Craft.masonry(ctx, 952, 307, 328, 97);
+      PC.Craft.masonry(ctx, 308, 304, 219, 94);
     });
   });
 })(window);

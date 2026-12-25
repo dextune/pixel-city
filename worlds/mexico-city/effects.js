@@ -57,6 +57,8 @@
   }
 
   world.renderBehindEntities = function (ctx, t) {
+    const dialogue = global.PixelCity.DialogueSystem;
+    const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
     nationalFlag(ctx, t);
     garland(ctx, t, 35, 262, 468, 19);
     garland(ctx, t, 962, 1240, 467, 20);
@@ -67,6 +69,34 @@
       ctx.fillRect(1114 + round(64 * age + 7 * Math.sin(i + t)), 64 - round(31 * age), 9 + (i % 6) * 2, 4 + i % 5);
     }
     ctx.globalAlpha = 1;
+
+    garland(ctx,t,985,1127,570,11);
+    const phase=((t+4.8)%8+8)%8;
+    const walk=phase<4.8;
+    for(let i=0;i<2;i++){
+      const x=i===0?618:673,y=i===0?484:433;
+      ctx.fillStyle=walk?'#60f8a2':'#ff6a56';
+      ctx.fillRect(x-2,y-(walk?26:34),5,5);
+    }
+    if(walk)for(let i=0;i<4;i++){
+      const u=(phase-.16*i)/4.2;
+      if(u<0||u>1)continue;
+      const x=631+9*i,y=round(425+70*(i%2?u:1-u));
+      ctx.fillStyle='#402339';
+      ctx.fillRect(x-3,y-12,7,12);
+      ctx.fillStyle=paper[i];
+      ctx.fillRect(x-2,y-7,5,5);
+      ctx.fillStyle='#ffbf85';
+      ctx.fillRect(x-2,y-11,5,3);
+    }
+    if(visit==='music'||visit==='plaza'){
+      for(let i=0;i<31;i++){
+        const x=round(976+i*5+5*Math.sin(5*t+i)),y=round(550+(i*37+t*49)%100);
+        ctx.fillStyle=paper[i%5];
+        ctx.fillRect(x,y,3,2);
+      }
+    }
+
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

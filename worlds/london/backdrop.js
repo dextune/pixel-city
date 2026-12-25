@@ -860,6 +860,156 @@
     }
   }
 
+  function localDetails(g) {
+    const { ctx, rect, line, frame, block, oval, poly, arch, shadow, sign, awning, cluster, ink, p } = g;
+    const { path, lamp, tree } = PC.Craft;
+
+    const gold='#d39c54',stone='#e4c191',lilac='#725463',light='#ffe4aa',slate='#24334b';
+    // Victoria and Elizabeth towers. Match the sprung arches and ribs to each bay.
+    function moulding(x,y,w){
+      rect(x,y,w,6,lilac);
+      rect(x,y,w,3,stone);
+      rect(x,y,w,1,light);
+      for(let j=3;j<w-1;j+=5)rect(x+j,y+3,2,2,gold);
+    }
+    function turret(x,y,h){
+      block(x-3,y,6,h,stone,lilac,light,3);
+      rect(x,y,2,h,'#a87655');
+      poly([[x-5,y],[x,y-21],[x+5,y]],slate,ink);
+      line(x-4,y,x,y-21,gold);
+      rect(x-1,y-24,2,5,light);
+      for(let j=0;j<h-6;j+=39)moulding(x-4,y+j,10);
+    }
+    for(const x of [40,136,198,315]){
+      turret(x,242,168);
+      for(let i=0;i<5;i++)moulding(x+(x===40||x===198?0:-24),243+i*32,22);
+    }
+    for(const x of [40,200]){
+      for(const y of [244,293,340,372])moulding(x,y,112);
+      for(let i=0;i<6;i++){
+        const u=x+7+16*i;
+        arch(u,368,11,22,'#553847',gold);
+        rect(u-1,351,3,13,'#e99b47');
+        for(let j=0;j<2;j++){
+          const y=268+j*44;
+          rect(u,y,1,20,'#9a6644');
+          rect(u-4,y+7,9,1,'#754651');
+          rect(u-3,y+8,2,10,'#ffecab');
+        }
+        line(u-7,250,u-7,368,'#a97452');
+      }
+    }
+    for(const x of [145,186])turret(x,183,225);
+    moulding(139,124,54);
+    moulding(139,175,54);
+    for(const x of [141,190])turret(x,126,52);
+    for(let i=0;i<4;i++){
+      const x=153+i*8;
+      arch(x,373,7,184,'#704452','#c48545');
+      for(let j=0;j<9;j++)rect(x-1,202+j*19,3,13,j%3?'#f9ae5b':'#ffde8c');
+    }
+    for(let j=0;j<5;j++)moulding(149,216+j*38,34);
+    oval(166,152,20,20,'#784832');
+    oval(166,152,18,18,gold);
+    oval(166,152,16,16,'#fff4bb');
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;
+      rect(165+14*Math.cos(a),151+14*Math.sin(a),2,2,lilac);
+    }
+    line(165,152,156,145,ink,2);
+    line(166,152,176,140,ink,2);
+    oval(166,152,2,2,'#a85438');
+    for(let i=0;i<3;i++){
+      const y=194+i*63;
+      for(const x of [16,28])arch(x,y+42,9,42,slate,gold);
+      moulding(6,y+42,32);
+    }
+    for(const x of [7,36])turret(x,174,234);
+    for(let i=0;i<11;i++){
+      const x=338+i*18;
+      block(x-2,294,5,115,'#fae2b9','#97756d','#fff2cc',2);
+      for(const y of [292,341,368,402])moulding(x-3,y,9);
+    }
+    moulding(334,287,205);
+    sign(437,345,'WHITEHALL',slate,light);
+    for(const [x,y] of [[1046,205],[1078,205],[1166,205],[1198,205]]){
+      turret(x,y,106);
+      for(let j=0;j<3;j++)arch(x+6,y+20+29*j,6,13,'#95654b',gold);
+    }
+    for(let i=0;i<18;i++){
+      const x=951+i*18;
+      if((x<1034||x>1084)&&(x<1154||x>1205)){
+        line(x,309,x+9,315,'#ebf1fa');
+        line(x+9,315,x+18,309,'#ebf1fa');
+      }
+    }
+    // Embankment access via a gilded cast-iron bridge above the double-deckers.
+    path(ctx,[[700,391],[799,400],[865,404],[960,414],[1034,419]],28,'slate');
+    for(let i=0;i<12;i++){
+      const x=701+i*30,y=378+3*i;
+      line(x,y,x+30,y+3,'#152536',3);
+      lamp(ctx,x,y,19+i%2*4);
+    }
+    for(let x=829;x<=894;x+=59){
+      rect(x,405,13,87,ink);
+      rect(x+1,406,10,84,'#345655');
+      rect(x+1,406,2,84,'#67ae97');
+      for(let i=0;i<11;i++){
+        const y=405+i*8;
+        rect(x+2,y,8,2,gold);
+        if(i%3===0)lamp(ctx,x+6,y,26);
+      }
+    }
+    for(let i=0;i<20;i++){
+      const y=408+i*4;
+      rect(842,y,46,4,'#453344');
+      rect(842,y,46,3,i%2?'#ad8e85':'#c9a699');
+      rect(843,y,44,1,'#f9dca6');
+    }
+    // A recessed taxi bay with flared kerbs and broken yellow markings.
+    const bay=[[644,477],[798,479],[784,497],[778,547],[768,558],[667,558],[652,543],[652,493]];
+    poly(bay,'#2b2a3d');
+    for(let j=0;j<7;j++){
+      const [x,y]=bay[j+1],[u,v]=bay[(j+2)%8];
+      line(x,y,u,v,'#49445c',5);
+      line(x,y,u,v,'#bbe0dc',2);
+    }
+    for(let i=0;i<8;i++){
+      rect(659+i*16,490,10,2,'#e3b348');
+      rect(666+i*14,552,9,2,'#e3b348');
+    }
+    line(660,507,660,532,gold,2);
+    line(660,532,656,526,gold,2);
+    line(660,532,664,526,gold,2);
+    line(773,507,773,532,gold,2);
+    line(773,507,769,513,gold,2);
+    line(773,507,777,513,gold,2);
+    sign(719,495,'TAXIS',slate,'#ffe285');
+    shadow(718,544,48,6);
+    // Gilt pub crest and etched shop glazing.
+    for(const [x,y] of [[1004,635],[1270,637],[785,635],[195,636],[439,641],[169,694],[931,690]]){
+      cluster(x,y,12,p.leaves,x);
+      cluster(x-5,y-3,6,p.flowers,x);
+    }
+    for(let j=0;j<5;j++){
+      const x=1025+j*51;
+      for(let i=0;i<4;i++)rect(x+i*8,588,2,26,'#6f4437');
+      rect(x,599,30,3,'#7c4536');
+      block(x-10,503,5,116,'#73393c','#421d34','#f6bb7c',3);
+      lamp(ctx,x-7,590,24);
+      rect(x-13,534,42,4,'#934333');
+    }
+    sign(1061,537,'THE CROWN','#223328',light);
+    sign(1138,537,'PUB','#662232',light);
+    sign(1223,537,'SOHO','#16233a',light);
+    moulding(1012,492,268);
+    for(let i=0;i<5;i++){
+      const x=[100,267,442,641,790][i],y=707;
+      tree(ctx,x,y,46+i%2*12,i%2?'gold':'green');
+    }
+
+  }
+
   PC.SceneComposer.defineBackdrop('london', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'blue-hour twilight sky, upper-right diagonal Thames bend, sweeping Red-Bus Avenue and cobblestone square', ctx => {
@@ -879,6 +1029,14 @@
     });
     composer.pass(3, 'Westminster bollards, street plaques and foreground London park flower beds', ctx => {
       streetDetails(draw(ctx));
+      localDetails(PC.StreetKit.painter(ctx, cfg.palette));
+      PC.Craft.masonry(ctx, 4, 170, 33, 240);
+      PC.Craft.masonry(ctx, 40, 241, 282, 168);
+      PC.Craft.masonry(ctx, 144, 179, 46, 62);
+      PC.Craft.masonry(ctx, 334, 277, 198, 138);
+      PC.Craft.masonry(ctx, 464, 209, 88, 49);
+      PC.Craft.masonry(ctx, 1044, 201, 35, 104);
+      PC.Craft.masonry(ctx, 1164, 201, 35, 104);
     });
   });
 })(window);

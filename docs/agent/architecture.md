@@ -17,10 +17,13 @@ pixel-city/
 │   ├── world-loader.js        # Pending and ready packs, script cache, latest selection and URL bootstrap
 │   ├── world-layout.js        # Optional foot positions, colliders, walking circuits and story helpers
 │   ├── kits/                  # Reusable procedural pixel drawing kits
+│   │   ├── raster-kit.js      # RGBA packing and integer pixel operations
 │   │   ├── pixel-font.js      # PixelFont (5-row bitmap font renderer)
 │   │   ├── sky-water-kit.js   # SkyWaterKit (sky bands, celestial glow, stars, clouds, water/reflections/embankments)
 │   │   ├── terrain-kit.js     # TerrainKit (mountains, cliffs, retaining walls, plaza tiles, stairs, roads, railings, fortress walls, ground details)
 │   │   ├── arch-kit.js        # ArchKit (distant skyline, commercial/residential/apartments, 4 bridge styles, stalls, benches, streetlamps)
+│   │   ├── craft-kit.js       # Optional Craft routes, path surfaces, trees, masonry and fixtures
+│   │   ├── quay-kit.js        # Optional QuayKit waterfront pavement, stairs, planting and rails
 │   │   ├── street-kit.js      # Optional pixel masonry, awnings, plants, furniture and pavement
 │   │   ├── foliage-kit.js     # FoliageKit (conifers, broadleaf/cherry/autumn, pines, palms, roadside trees + RegionMask scatter)
 │   │   ├── shader-kit.js      # Optional (opt-in via manifest.js) ShaderKit (BAYER4, noise/fbm/ridge, evalProfile, quantize)
@@ -93,6 +96,20 @@ pixel-city/
    - Beyond built-in traits (`photographer`, `busker`, `umbrella`), world packs can inject city-specific NPC behaviors via `EntityFactory.registerTrait(name, { init, update, render })`.
 4. **Shared Promotion Rule**:
    - Any pixel drawing or effect logic reusable across two or more cities must be promoted into `engine/kits/` or `engine/effects-kit.js` rather than duplicated inside world packs.
+
+### Routes and cached paint
+
+The [manifest](../../worlds/manifest.js) separates the backdrop file layout (`standard` or `split`) from optional dependencies. Each script loads once per versioned URL. A world must declare its own dependencies even when another world uses the same kit.
+
+| Dependency | Available API | When to use it |
+| --- | --- | --- |
+| `street` | `PixelCity.WorldLayout`, `PixelCity.StreetKit` | Expand prop footprints and create painters. |
+| `craft` | `PixelCity.Craft` | Register routes with `route` during pack setup. Paint paths, stone courses and fixtures on the cached backdrop. |
+| `quay` | `craft` plus `PixelCity.QuayKit` | Call `detail(g)` with a painter. Use `[...street, ...quay]` when the painter comes from StreetKit. |
+
+A path has two representations. The [route helper](../../engine/kits/craft-kit.js) adds a polygon per segment to `walkableZones` and can add residents with return waypoints. The painter fills the visible footprint and rounds bends. Share a centerline where possible and leave space for rails and the 8×6 foot box. The collision system checks the walkable polygons and colliders. A painted step or a region mask alone grants no access.
+
+`Game.step` updates entities first. Worlds with a director can advance a timeline during manual zoom. When the live camera has a positive zoom index and a player, `DirectorKit` keeps the selected viewport and centers it on the player within world bounds. At index zero the camera track can apply its keyframes again. Custom directors must respect the same rule. See the [zoom checks](ui-ux-guidelines.md#manual-zoom).
 
 ### Compiled RegionMask and Raster Contracts
 

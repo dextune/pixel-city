@@ -261,16 +261,21 @@
   function istiklalTram(ctx, t) {
     const tramW = 112;
     const tramH = 34;
-    const phase = t * 0.19;
-    const sinP = Math.sin(phase);
-    const cosP = Math.cos(phase);
-    const x = 420 + round(540 * sinP);
+    // Decelerate, open both doors for three seconds, then rejoin the line.
+    const phase = t % 36;
+    const leg = phase<=18?phase:36-phase;
+    const p = leg<9?leg/9:(leg-12)/6;
+    const eased = (1-Math.cos(p*Math.PI))/2;
+    const d=PC.DialogueSystem;
+    const stopped=leg>=9&&leg<=12 || d.active&&d.landmark.id==='istiklal_tram';
+    const x = stopped?561:leg<9?-119+round(680*eased):561+round(439*eased);
     const y = 474; // Wheels sit right on steel rails y=507..509, roof at y=474
-    const movingRight = cosP >= 0;
+    const movingRight = phase<=18;
 
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 444, 992, 74);
+    ctx.rect(0,444,516,74);
+    ctx.rect(556,444,436,74);
     ctx.clip();
 
     // Ground shadow cast across cobblestones & tracks
@@ -295,7 +300,7 @@
     }
 
     // Occasional crisp blue-white / gold overhead pantograph contact spark when moving briskly
-    const speedMag = Math.abs(cosP);
+    const speedMag = stopped?0:Math.abs(Math.sin(Math.PI*p));
     const sparkWave = Math.sin(t * 23.0) * Math.sin(t * 7.3);
     if (speedMag > 0.35 && sparkWave > 0.72) {
       ctx.fillStyle = '#b8f2ff';
@@ -387,6 +392,18 @@
     }
     ctx.globalAlpha = 1;
     ctx.restore();
+    if(stopped) {
+      for(let j=0;j<2;j++){
+        const sx=x+6+j*92;
+        ctx.fillStyle='#372432';ctx.fillRect(sx,y+4,9,25);
+        ctx.fillStyle='#ffdb7f';ctx.fillRect(sx+2,y+5,5,19);
+        const k=(t+j*.7)%2;
+        const X=sx+round(8*k),Y=y+34+round(13*k);
+        ctx.fillStyle='#352538';ctx.fillRect(X,Y-13,7,14);
+        ctx.fillStyle='#deb387';ctx.fillRect(X+1,Y-11,5,4);
+        ctx.fillStyle=j?'#469e9b':'#d48739';ctx.fillRect(X,Y-7,7,5);
+      }
+    }
   }
 
   // 6. Soaring Istanbul seagulls gliding high over Galata Tower & the Golden Horn
@@ -421,6 +438,7 @@
     ctx.globalAlpha = 1;
   }
 
+
   world.renderBehindEntities = function (ctx, t) {
     goldenHornGlints(ctx, t);
     goldenHornVapur(ctx, t);
@@ -428,6 +446,11 @@
     bazaarMosaicLanterns(ctx, t);
     istiklalTram(ctx, t);
     istanbulSeagulls(ctx, t);
+    const d=PC.DialogueSystem;
+    if(d.active&&d.landmark.id==='fish')for(let i=0;i<7;i++){
+      const x=664+i*24,y=401-i*6-round(Math.abs(Math.sin(i+t*3))*14);
+      ctx.fillStyle='#c7f6e4';ctx.fillRect(x,y,6,2);ctx.fillRect(x+6,y-1,1,4);
+    }
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

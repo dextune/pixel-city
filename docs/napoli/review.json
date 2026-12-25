@@ -1,0 +1,23 @@
+{
+  "city": "napoli",
+  "source": "210ac9f9ae12cf16aed0337eb49dc57bc1c719567d6143e6f1ae9aad7a727249",
+  "author": "/root",
+  "reviewer": "/root/coast",
+  "track": "A",
+  "notes": {
+    "layout": "Starting at the service park I traced the central market lane into the narrow block of apartments. At small size the stepped terracotta roofs anchor the street maze beneath Vesuvius. The circuit keeps the waterfront and the hillside connected visually.",
+    "structures": "The western facades have shutter pairs, roof ridges and shaded side walls. The northern ridge has a railway and the crater silhouette. Small distant civic buildings look flatter at this scale. East and west turns have distinct paving and construction.",
+    "details": "The south edge alternates boat slips, pit stalls and packed grandstands. Opening Spaccanapoli sends light across the laundry line between balconies. The beach, viaduct and harbor activity remain distinct in the corner crops.",
+    "movement": "Inspected the red car at the lower right at 0 seconds and on the upper dirt bend at 3 seconds. At 6 seconds blue and white cars negotiate adjacent turns. At 12, 18 and 25 seconds the eastern bend clears as traffic moves westward. Checked the service straight and turn entries at both scales. No stretched cars.",
+    "seoul_comparison": "The street life and layered markets approach Seoul. The panoramic scale makes individual faces smaller and some tiny civic buildings harder to identify. Continuous racing is particularly readable.",
+    "rework": "The new inhabited street behind the pits fills a previously sparse area. Rechecked the three passes, all four quadrants, full image, six motion frames, patrol fixes and live dialogue. Manual zoom now holds at 2x."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 15,
+    "exploration": 14
+  },
+  "blockers": []
+}

@@ -637,6 +637,133 @@
     ctx.globalAlpha = 1;
   }
 
+  function localDetails(g) {
+    const { ctx, rect, line, frame, block, oval, poly, arch, shadow, sign, awning, cluster, ink, p } = g;
+    const { path, lamp, tree } = PC.Craft;
+
+    const cream='#ffedcc', sand='#c9a681', shade='#765457', copper='#3e766b';
+    function cornice(x,y,w){
+      rect(x,y,w,5,'#745452');
+      rect(x,y,w,2,cream);
+      for(let j=3;j<w-3;j+=6)rect(x+j,y+2,2,2,'#e9c698');
+    }
+    // Hohensalzburg's curtain wall and projecting corner turret.
+    for(let i=0;i<7;i++){
+      const x=48+i*32;
+      poly([[x,166],[x+23,166],[x+26,196],[x-4,196]],'#bdaa98','#675053');
+      for(let j=0;j<5;j++)rect(x-1,168+j*6,25,1,'#827266');
+      rect(x,170,5,23,'#f4debe');
+    }
+    for(const [x,y,w] of [[12,98,42],[112,60,90],[232,82,40],[47,123,220],[49,161,211]])cornice(x,y,w);
+    for(let i=0;i<15;i++){
+      const x=49+i*14;
+      block(x,116,8,8,'#efd9bc','#937e75',cream,3);
+    }
+    arch(144,181,35,38,'#3f2d36',sand);
+    for(let i=0;i<5;i++)rect(135+5*i,148,2,13,'#a67542');
+    rect(130,155,29,2,'#462f29');
+    for(const [x,y] of [[23,103],[240,90],[61,139],[204,139],[83,138]]){
+      arch(x+6,y+19,13,19,'#443a42',sand);
+      rect(x+5,y+8,2,9,'#fac468');
+    }
+    for(let j=0;j<2;j++) for(let i=0;i<26;i++){
+      const x=10+i*10,y=216+j*70-i*5%11;
+      tree(ctx,x,y,24+i*13%25,i%5===3?'gold':'green');
+    }
+    // Carve a continuous stair through the left street wall, then two switchbacks.
+    poly([[0,300],[75,298],[74,512],[0,515]],'#735449');
+    for(let i=0;i<33;i++)tree(ctx,10+i%3*23,318+i*5,39+i*7%28,'green');
+    const stairs=[[144,184],[198,201],[208,238],[102,278],[32,324],[51,395],[29,470],[51,538]];
+    path(ctx,stairs,34,'stone');
+    for(let i=1;i<stairs.length;i++){
+      const [x0,y0]=stairs[i-1],[x1,y1]=stairs[i],n=Math.ceil((y1-y0)/4);
+      for(let j=0;j<=n;j++){
+        const x=Math.round(x0+(x1-x0)*j/n),y=Math.round(y0+(y1-y0)*j/n);
+        rect(x-18,y,40,10,shade);
+        rect(x-17,y,35,3,j%2?sand:'#dfc09d');
+        rect(x-17,y,35,1,cream);
+        for(const s of [-1,1]){
+          rect(x+17*s-1,y-4,5,9,'#754a3a');
+          rect(x+17*s-1,y-4,5,1,cream);
+          if(j===0){
+            lamp(ctx,x+18*s,y,24);
+            cluster(x+26*s,y,8,p.leaves,34+i);
+            cluster(x+24*s,y,5,p.flowers,21+i);
+          }
+        }
+      }
+    }
+    // Dom and Mirabell. Fluted pilasters, capitals, small niches, and gilt finials.
+    for(const x of [439,463,472,491,520,536,545,564,596,618]){
+      const y=x<590?350:361;
+      for(let j=0;j<4;j++){
+        const v=y-34*j;
+        rect(x,v-29,6,31,'#966e57');
+        rect(x,v-29,4,31,cream);
+        rect(x+1,v-27,1,25,'#d7b08c');
+        cornice(x-2,v-32,10);
+      }
+    }
+    sign(609,240,'GLOCKEN','#832333',cream);
+    for(const x of [454,555]){
+      for(let j=0;j<3;j++){
+        arch(x,232+36*j,14,22,'#423646','#d79f69');
+        rect(x-2,217+36*j,4,13,'#f5c366');
+        rect(x-5,222+36*j,11,2,'#fad37b');
+      }
+      cornice(x-18,201,36);
+      cornice(x-18,309,36);
+    }
+    for(const [x,y,w] of [[470,245,70],[469,308,67],[529,375,92],[953,308,282],[975,384,239],[83,336,91],[177,357,98],[274,363,88],[365,371,64]])cornice(x,y,w);
+    for(let i=0;i<7;i++){
+      const x=471+i*12,y=210-Math.sin(i*Math.PI/6)*32;
+      line(x,y,x+4,210,copper,2);
+    }
+    for(const x of [963,1008,1044,1079,1126,1160,1196,1223]){
+      block(x,315,5,113,'#ffedcc','#ac887b',cream,2);
+      for(let j=0;j<4;j++)cornice(x-2,319+j*35,11);
+    }
+    for(let j=0;j<11;j++){
+      const x=964+j*25;
+      if(Math.abs(x-1103)>26)arch(x,429,16,34,'#4b4852','#c79866');
+    }
+    for(const side of [-1,1]){
+      const x=1104+side*83;
+      for(let i=0;i<7;i++){
+        const u=x-40+i*14;
+        cluster(u,475,12,p.leaves,12+i);
+        cluster(u,471,7,p.flowers,29+i);
+      }
+      for(const d of [-1,1])tree(ctx,x+d*40,477,53,'pink');
+    }
+    path(ctx,[[1104,432],[1104,480]],26,'sand');
+    for(let i=0;i<6;i++){
+      const x=916+i*6,y=326+23*i;
+      tree(ctx,x,y,34+i*3,'pine');
+    }
+    for(const [x,y,w] of [[86,472,28],[144,472,27],[190,444,71],[286,450,55],[366,444,50],[440,454,73]]){
+      awning(x,y,w,6,x%3?'#942d39':copper,cream);
+      for(let j=4;j<w-2;j+=8)rect(x+j,y+9,2,4,'#f6c76d');
+    }
+    for(let i=0;i<12;i++){
+      const x=685+i*18;
+      line(x,594,x,606,'#3c594f',2);
+      if(i%3===0)lamp(ctx,x,604,32);
+      else cluster(x,597,5,p.flowers,44+i);
+    }
+    for(let i=0;i<13;i++)tree(ctx,847+i*8,299+i%3*4,27+i*11%31,i%3?'green':'gold');
+    for(let i=0;i<70;i++){
+      const x=i*8-14;
+      rect(x,631,7,3,i%2?'#a06553':'#dfbc86');
+      rect(x+1,635,6,2,'#f6e8c1');
+    }
+    for(const [x,y] of [[414,694],[643,691],[1258,636],[63,703],[273,697],[508,701]]){
+      cluster(x,y,14,p.leaves,x);
+      cluster(x-4,y-8,9,p.flowers,y);
+    }
+
+  }
+
   PC.SceneComposer.defineBackdrop('salzburg', function (composer, cfg) {
     composer.pass(1, 'shader-alps-cliff-full-river-and-schwarzstrasse', function (ctx, mask, c, k) {
       if (PC.SalzburgPasses && PC.SalzburgPasses.pass1) {
@@ -655,6 +782,12 @@
       drawWestBankPlazasAndMozartsteg(g);
       drawStaggered34OldTownStreetscape(g);
       drawMirabellEastBankGardens(g);
+      localDetails(PC.StreetKit.painter(ctx, cfg.palette));
+      PC.Craft.masonry(ctx, 436, 204, 136, 151);
+      PC.Craft.masonry(ctx, 595, 200, 30, 162);
+      PC.Craft.masonry(ctx, 956, 306, 278, 126);
+      PC.Craft.masonry(ctx, 49, 126, 212, 40);
+      PC.Craft.masonry(ctx, 113, 60, 84, 59);
     });
   });
 })(window);

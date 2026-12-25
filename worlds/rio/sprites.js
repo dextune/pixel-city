@@ -156,9 +156,15 @@
     ];
     for (let i = 0; i < fronds.length; i++) {
       const [x0, y0, x1, y1, x2, y2] = fronds[i];
-      poly([[x0, y0 - 3], [x1, y1 - 5], [x2, y2], [x1, y1 + 4], [x0, y0 + 3]], '#14402e', ink);
-      poly([[x0, y0 - 2], [x1, y1 - 3], [x2, y2], [x1, y1 + 1]], i % 2 ? '#348f56' : '#1f6b44');
-      line(x0, y0 - 1, x1, y1 - 2, '#8cd164', 1);
+      for(let j=0;j<22;j++){
+        const u=j/21, v=1-u;
+        const x=v*v*x0+2*u*v*x1+u*u*x2;
+        const y=v*v*y0+2*u*v*y1+u*u*y2;
+        const len=3+Math.sin(Math.PI*u)*9;
+        line(x,y,x+(i<3?-3:3),y+len,'#174535',3);
+        line(x,y,x+(i<3?-2:2),y+len-2,j%3?'#308052':'#5c9b4e',2);
+        rect(x,y,2,2,'#a3c46a');
+      }
     }
     oval(cx - 3, cy + 4, 3, 3, '#4f3322');
     oval(cx + 3, cy + 5, 3, 3, '#63422b');

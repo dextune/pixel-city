@@ -86,7 +86,29 @@
   PC.WorldLayout.defineProps(PC.Worlds['mexico-city'], {
     ...furniture(), metro, flag, jacaranda,
     flowers: stall('FLORES', '#ac3462', ['#ee80a4', '#f6be50', '#f2decc'], true),
-    fruit: stall('FRUTA', '#19776c', ['#de5434', '#99b342', '#ffc444']),
+    // Second station entrance with a stair opening and ceramic route panel.
+    alamedaEntrance: prop(98, 66, [66, 18], g => {
+      const { rect, frame, line, block, sign, shadow, ink, p } = g;
+      shadow(49,62,45,4);
+      block(9,25,77,36,'#a9533a','#793344','#eb9a58',6);
+      frame(14,26,67,35,'#382337');
+      for(let i=0;i<8;i++){
+        const x=25-i,y=31+4*i;
+        rect(x,y,44+i*2,3,i<4?'#834353':'#c57e5f');
+        rect(x,y,44+i*2,1,i<4?'#c58963':'#ffda8c');
+      }
+      for(const x of [12,80]){
+        frame(x,8,5,49,'#ce5a26');
+        rect(x+1,10,1,47,p.light);
+        for(let i=0;i<4;i++)rect(x+1,15+i*8,3,3,'#208587');
+      }
+      block(7,6,81,9,'#ed6825','#933536','#ff9a47',7);
+      sign(48,6,'ALAMEDA','#ae3728',p.light);
+      line(21,30,14,60,'#e29551',2);
+      line(73,30,81,60,'#e29551',2);
+      rect(45,29,3,32,'#be6e41');
+      rect(45,29,1,32,p.light);
+    }),
     tacos: stall('TACOS', '#b83834', ['#eb9f3e', '#f3c44f', '#7ea544']),
     sweets: stall('CHURROS', '#3c6c81', ['#e9a359', '#ffca7c', '#de985a'])
   });

@@ -575,13 +575,31 @@
   }
 
   world.renderBehindEntities = function (ctx, t) {
+    const dialogue = global.PixelCity.DialogueSystem;
+    const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
     upperRightThamesGlints(ctx, t);
     londonEyeWheel(ctx, t);
     skylineAndTheatreGlow(ctx, t);
     towerBridgeTraffic(ctx, t);
     upperRightThamesClipper(ctx, t);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0,0,829,720);
+    ctx.rect(901,0,379,720);
+    ctx.clip();
     londonAvenueTraffic(ctx, t);
+    ctx.restore();
     trafalgarFountainWater(ctx, t);
+
+    if(visit==='london_eye'||visit==='tower_bridge_shard'){
+      for(let i=0;i<32;i++){
+        const a=i*Math.PI/16+t*.8,x=round(780+76*Math.cos(a)),y=round(210+76*Math.sin(a));
+        ctx.fillStyle=i%2?'#ffe9a1':'#ed6277';
+        ctx.fillRect(x-2,y-1,5,3);
+        ctx.fillRect(x,y-2,1,5);
+      }
+    }
+
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

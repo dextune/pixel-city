@@ -104,7 +104,7 @@
   });
 
   // Iconic vermilion Kyoto Torii arch with curved kasagi lintel and gold plaque.
-  const torii = prop(78, 84, [58, 12], g => {
+  const torii = prop(78, 84, null, g => {
     const { rect, frame, poly, shadow, ink } = g;
     shadow(39, 80, 34, 4);
     // Black stone nemaki pillar bases

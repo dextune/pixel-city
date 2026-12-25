@@ -892,6 +892,7 @@
       for (let dy = 0; dy < len; dy += 2) {
         const py = y0 + dy;
         if (py < SEA_Y_MIN + 2 || py > SEA_Y_MAX) continue;
+        if (py > 340 && py < 571) continue;
         const edgeX = round(queryCliffEdgeX(py));
         if (edgeX < 20 || edgeX > 1272) continue;
 
@@ -1312,6 +1313,8 @@
   // World Render Hooks
   // --------------------------------------------------------------------------
   world.renderBehindEntities = function (ctx) {
+    const dialogue = global.PixelCity.DialogueSystem;
+    const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
     if (!ctx) return;
     const t = state.time;
     const u = t / LOOP_DURATION;
@@ -1324,6 +1327,17 @@
     renderWarmWindows(ctx, theta);
     renderBollardGroundGlow(ctx, theta);
     ctx.globalAlpha = 1;
+
+    if(visit==='cycladic_windmill'||visit==='sunset_belvedere'){
+      for(let i=0;i<18;i++){
+        const a=i*Math.PI/9+t*.45;
+        const x=round(837+96*Math.cos(a)), y=round(583+51*Math.sin(a));
+        ctx.fillStyle=i%2?'#fff9e4':'#ffd26b';
+        ctx.fillRect(x-3,y,7,1);
+        ctx.fillRect(x,y-3,1,7);
+      }
+    }
+
   };
 
   world.renderAboveEntities = function (ctx, _elapsed, _cfg, _MathUtils, isCustom) {

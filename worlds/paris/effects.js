@@ -370,10 +370,34 @@
   }
 
   world.renderBehindEntities = function (ctx, t) {
+    const dialogue = global.PixelCity.DialogueSystem;
+    const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
     montgolfiereBalloon(ctx, t);
     eiffelSparkleAndSearchlight(ctx, t);
-    champsElyseesTraffic(ctx, t);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0,412); ctx.lineTo(540,412); ctx.lineTo(428,500);ctx.lineTo(0,500);
+    ctx.moveTo(1280,412); ctx.lineTo(736,412);ctx.lineTo(850,500);ctx.lineTo(1280,500);
+    ctx.clip(); champsElyseesTraffic(ctx, t); ctx.restore();
     champDeMarsFountain(ctx, t);
+
+    if (visit === 'eiffel_tower' || visit === 'champs_boulevard') {
+      for (let i = 0; i < 34; i++) {
+        const h = 85 + (i * 47 + Math.floor(t*54)) % 325;
+        const x = 640 + (i%2 ? 1 : -1) * round(outerHalfW(h) * 0.88);
+        ctx.fillStyle = i%3 ? '#ffeb8c' : '#fff9ee';
+        ctx.fillRect(x-3,h,7,1); ctx.fillRect(x,h-3,1,7);
+      }
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = t*0.8+i;
+      const x = round(164 + 106*Math.cos(a*0.43) + i*6);
+      const y = round(470 + 42*Math.sin(a*0.74) - (visit==='cafe_de_flore'?116:65));
+      const h=round(Math.sin(t*10+i)*3);
+      ctx.fillStyle='#483444';ctx.fillRect(x-3,y,7,2);
+      ctx.fillRect(x-5,y+h,3,1);ctx.fillRect(x+3,y+h,3,1);
+    }
+
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

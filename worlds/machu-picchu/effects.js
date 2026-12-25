@@ -643,3 +643,19 @@
     pollenPool.render(ctx, 0, 0);
   };
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['machu-picchu'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const behind=world.renderBehindEntities;
+  world.renderBehindEntities=function(c,t,config,math,atlas){
+    if(behind)behind.call(world,c,t,config,math,atlas);
+    const spot=PC.DialogueSystem.active?PC.DialogueSystem.landmark.id:'';
+
+    for(let i=0;i<16;i++){
+      const k=(i+Math.floor(t*(spot==='canal'?18:6)))%16;
+      if(k%3===0)r(c,220+5*i,426+4*i,6,2,'#d9f6ee');
+    }
+  };
+})(window.PixelCity);

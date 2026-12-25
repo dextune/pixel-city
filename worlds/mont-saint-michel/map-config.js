@@ -106,7 +106,7 @@
     regionMaskMode: 'compiled',
     width: 1280,
     height: 720,
-    zoomLevels: [1, 1.5],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Mont-Saint-Michel Causeway, France',
     palette,
@@ -324,3 +324,18 @@
     theme: { '--ui-accent': '#e8b664' }
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['mont-saint-michel'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  cfg.rue=[[519,520],[519,445],[588,437],[639,417],[730,417],[782,397],[780,373],[717,360],[676,363]];
+  cfg.rampart=[[730,417],[805,428],[883,429]];
+  cfg.npcSpawns=cfg.npcSpawns.filter((n,i)=>!(n.x>187&&n.x<475&&n.y<618&&i%2));
+  route(cfg,'Grande Rue',cfg.rue,19,7);
+  route(cfg,'Chemin de ronde',cfg.rampart,18,3);
+  for(const [id,x,y] of [['grande_rue_village',589,437],['la_merveille',775,376],['abbey_mont_saint_michel',676,363],['tour_du_roi',873,428]]){
+    Object.assign(cfg.landmarks.find(a=>a.id===id),{x,y});
+  }
+
+})(window.PixelCity);

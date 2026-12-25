@@ -123,3 +123,30 @@ for (const id of worldIds) {
     assert.deepEqual(blocked, [], `${id}: blocked NPC patrol segments`);
   });
 }
+
+test('a bent terrace route stays connected and its outer corner is painted', () => {
+  const ctx = vm.createContext({ window: {}, console });
+  for (const file of ['engine/core.js', 'engine/world.js', 'engine/kits/craft-kit.js']) {
+    vm.runInContext(readRepo(file), ctx, { filename: file });
+  }
+  const pc = ctx.window.PixelCity;
+  const cfg = {
+    width: 128, height: 128, spawn: { x: 24, y: 88 },
+    walkableZones: [], colliders: [], npcSpawns: []
+  };
+  pc.activeWorld = { config: cfg };
+  const points = [[24, 88], [80, 88], [80, 32]];
+  pc.Craft.route(cfg, 'Terrace', points, 14, 2);
+  assert.ok(flood(cfg, pc.CollisionSystem)(80, 32));
+  assert.equal(cfg.npcSpawns.length, 2);
+  const painted = new Set();
+  pc.Craft.path({ fillRect(x, y) { painted.add(x + ',' + y); } }, points, 20, 'stone');
+  assert.ok(painted.has('85,93'));
+  assert.ok(!painted.has('89,97'));
+  for (const npc of cfg.npcSpawns) {
+    for (const { x, y } of [npc, ...npc.waypoints]) {
+      assert.ok(pc.CollisionSystem.isPointWalkable(x, y));
+      assert.ok(painted.has(x + ',' + y));
+    }
+  }
+});

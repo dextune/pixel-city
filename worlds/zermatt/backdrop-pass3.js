@@ -443,6 +443,120 @@
     g.sign(766, 536, 'IBEX CRAG', '#2a3347', '#ffd87a', 1);
   }
 
+  function localDetails(g) {
+    const { ctx, rect, line, frame, block, oval, poly, arch, shadow, sign, awning, cluster, ink, p } = g;
+    const { path, lamp, tree } = PC.Craft;
+
+    // Masonry voussoirs and a snow cornice bind the tunnel to its cliff.
+    const snow='#ebf5ff', granite='#626982';
+    poly([[902,345],[902,300],[907,289],[922,276],[930,280],[943,320],[951,367],[921,392]],granite,ink);
+    for(let j=0;j<7;j++) for(let i=0;i<2;i++){
+      const x=908+i*12+j%2*4, y=303+j*8;
+      frame(x,y,13,9,(i+j)%3?'#797e93':'#939baa','#404460');
+      rect(x+1,y+1,11,1,'#bac7d9');
+    }
+    arch(916,343,23,43,'#161b2e','#b7bfcc');
+    poly([[899,305],[907,286],[922,276],[932,280],[939,305],[927,290],[915,289]],snow,granite);
+    for(let i=0;i<10;i++)tree(ctx,962+i*19,405-12*Math.cos(i),36+i%3*9,'pine');
+    for(let i=0;i<16;i++){
+      const x=940+i*13,y=405-Math.round(12*Math.cos((i-2)*.66));
+      poly([[x,y],[x+17,y-6],[x+10,y+21],[x+4,y+12]],'#424760','#343348');
+      line(x,y,x+17,y-6,'#a8b8d4',4);
+      line(x,y,x+16,y-6,snow,2);
+      if(i%3)rect(x+3,y+2,2,5+i%6,'#aacde8');
+    }
+    // Stone access between the station's warm windows and the market square.
+    path(ctx,[[365,610],[356,567],[334,534],[344,515]],32,'slate');
+    for(let i=0;i<18;i++){
+      const x=334+Math.round(28*Math.sin(i*.078)), y=534+i*4;
+      rect(x-14,y,28,4,'#4b475f');
+      rect(x-14,y,28,2,'#a4adc1');
+      rect(x-14,y,28,1,snow);
+      if(i%4===0){
+        for(const s of [-1,1]){
+          frame(x+15*s-2,y-10,5,14,'#975142');
+          rect(x+15*s-3,y-11,7,2,snow);
+        }
+      }
+    }
+    // Cold reflected light deep in the cleft.
+    for(let j=0;j<100;j++){
+      const y=479+j*3, w=8+j*.24, x=1041+Math.sin(j*.085)*11;
+      rect(x-w,y,2*w,3,j%3?'#335882':'#34648c');
+      rect(x-w+j*37%(w*2-8),y,8,1,j%2?'#93e3f5':'#6791bc');
+    }
+    tree(ctx,1108,673,80,'pine');
+    poly([[1080,594],[1128,553],[1227,527],[1280,511],[1280,658],[1193,629],[1103,655]],'#49516c',ink);
+    poly([[1080,595],[1128,553],[1227,526],[1280,511],[1280,620],[1206,607],[1102,634]],'#bed3ea','#7792b7');
+    for(let i=0;i<22;i++){
+      const x=1108+i*9,y=638-i*1.1;
+      for(let j=0;j<5;j++){
+        const h=18+((i*13+j*17)%18);
+        rect(x+j*2,y,2,h,(i+j)%3?'#42435c':'#676883');
+        rect(x+j*2,y,2,h%9+6,j%2?'#afc7e5':snow);
+      }
+    }
+    for(let i=0;i<11;i++)tree(ctx,1127+i*17,744-i%2*14,62+i*17%55,'pine');
+    path(ctx,[[1116,614],[1160,602],[1220,578],[1254,538],[1227,503]],34,'snow');
+    // Timber refuge including pierced balcony rails and red shutters.
+    const x=1082,y=534;
+    block(x,y,106,62,'#743d32','#492936','#ad6751',10);
+    for(let i=0;i<10;i++)line(x,y+i*6,x+106,y+i*6,'#4a2930');
+    frame(x+79,y-32,10,36,granite);
+    rect(x+77,y-33,14,4,snow);
+    poly([[x-9,y],[x+51,y-37],[x+118,y],[x+118,y+6],[x-9,y+6]],'#552c2a',ink);
+    for(const d of [-1,1]){
+      line(x+51,y-37,x+52+d*66,y,'#231c2d',8);
+      line(x+51,y-38,x+52+d*66,y,snow,5);
+    }
+    sign(x+53,y-11,'HUTTE','#af2630',snow);
+    for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+      const u=x+8+i*25,v=y+10+j*28;
+      frame(u-4,v,22,16,'#ae2425');
+      frame(u,v,14,16,'#ffc259');
+      rect(u+2,v+1,9,6,'#ffefae');
+      rect(u+6,v,2,16,'#603327');
+      rect(u,v+7,14,2,'#603327');
+    }
+    frame(x-4,y+20,115,13,'#4c2930');
+    for(let i=0;i<23;i++){
+      rect(x-3+i*5,y+20,3,12,'#a96642');
+      rect(x-3+i*5,y+24,3,2,'#e3a166');
+    }
+    rect(x-4,y+20,115,2,snow);
+    frame(x+42,y+35,20,27,'#472439');
+    rect(x+45,y+38,14,12,'#ffbc51');
+    tree(ctx,1083,595,85,'pine');
+    tree(ctx,1197,579,54,'pine');
+    tree(ctx,1265,635,102,'pine');
+    // Suspended planks and catenaries in front of the viaduct.
+    for(let i=0;i<51;i++){
+      const u=i/50,x=862+i*5,y=Math.round(626-9*u+17*Math.sin(u*Math.PI));
+      frame(x,y-12,6,29,i%3?'#9d6344':'#b37654');
+      rect(x+1,y-11,1,23,'#e0a87c');
+      if(i%5===0)for(const s of [-1,1]){
+        const v=y+s*13;
+        frame(x-2,v-20,6,24,'#744637');
+        rect(x-3,v-20,8,2,snow);
+      }
+    }
+    for(const s of [-1,1])for(let i=0;i<250;i++){
+      const y=626-9*i/250+17*Math.sin(i*Math.PI/250)+s*13;
+      rect(862+i,y-17,1,3,ink);
+      rect(862+i,y-17,1,1,'#e9ceb5');
+    }
+    for(const [x,y] of [[874,613],[1113,605],[1224,559],[976,630]])lamp(ctx,x,y,36);
+    for(const [x,y,w] of [[1,456,131],[220,467,209],[67,561,90],[503,552,91],[600,548,94]]){
+      rect(x,y,w,4,'#382336');
+      rect(x,y,w,1,'#e9edf7');
+      for(let i=6;i<w-4;i+=10){
+        rect(x+i,y+3,3,5,'#593138');
+        rect(x+i+1,y+4,1,3,'#f5ae64');
+      }
+    }
+
+  }
+
   PC.SceneComposer.defineBackdrop('zermatt', function (composer, cfg) {
     composer.pass(1, 'matterhorn-shader-and-cloud-sea', function (ctx, mask, c, k) {
       if (PC.ZermattPasses && PC.ZermattPasses.pass1) {
@@ -460,6 +574,7 @@
       const g = PC.StreetKit.painter(ctx, cfg.palette);
       drawVillageAndStation(g);
       drawWalkableVillage(g);
+      localDetails(PC.StreetKit.painter(ctx, cfg.palette));
     });
   });
 })(window);

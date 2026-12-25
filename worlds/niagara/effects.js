@@ -603,3 +603,22 @@
     ctx.globalAlpha = 1;
   };
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['niagara'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const behind=world.renderBehindEntities;
+  world.renderBehindEntities=function(c,t,config,math,atlas){
+    if(behind)behind.call(world,c,t,config,math,atlas);
+    const spot=PC.DialogueSystem.active?PC.DialogueSystem.landmark.id:'';
+
+    const close=spot==='goat_island_terrapin_view',east=spot==='rainbow_mist_viewpoint';
+    for(let k=0;k<90;k++){
+      const p=(t*.65+k*.277)%1;
+      const x=Math.round((east?912:624)+27*Math.sin(77*k)+p*46);
+      const y=Math.round((east?456:401)-p*(close?107:51)+Math.sin(k)*13);
+      r(c,x,y,k%3+1,2,'#ffffffa0');
+    }
+  };
+})(window.PixelCity);

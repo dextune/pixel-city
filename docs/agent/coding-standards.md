@@ -20,6 +20,10 @@
 
 The 60fps main loop (`Game.loop`, `EntityPool.updateAll`, `Renderer.render`, `EffectsKit.render*`, `world.renderBehindEntities` / `renderAboveEntities`) enforces **0 heap allocations per frame (Strict Zero-GC)**.
 
+### Cached work and live work
+
+Construct `Craft.route` polygons and waypoint arrays once, when the pack loads. Run `Craft.path`, `Craft.masonry` and `QuayKit.detail` painters during cached composition. The first two build row sets or read image data, and the last creates closures. Keep them outside per-frame hooks. Reuse the original point list for drawing and collision tests. Ensure a repeated backdrop build cannot append a second copy of a district or its walkers.
+
 ### 3.1 No Dynamic Color String Concatenation
 - **Prohibited**: Dynamic string concatenation or `.toFixed()` calls inside render loops, such as `'rgba(255, 224, 143, ' + alpha.toFixed(2) + ')'` or `'hsla(' + hue + ', 82%, 72%, 0.42)'`.
 - **Standard Patterns**:

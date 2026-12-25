@@ -649,3 +649,21 @@
     renderSpireAndWindowGlows(ctx, t);
   };
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['mont-saint-michel'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const behind=world.renderBehindEntities;
+  world.renderBehindEntities=function(c,t,config,math,atlas){
+    if(behind)behind.call(world,c,t,config,math,atlas);
+    const spot=PC.DialogueSystem.active?PC.DialogueSystem.landmark.id:'';
+
+    if(spot==='abbey_mont_saint_michel'||spot==='la_merveille'){
+      for(let k=0;k<8;k++){
+        const x=640+k*13,y=210+Math.round(5*Math.sin(t*3+k));
+        r(c,x,y,3,8,'#fff3a0');
+      }
+    }
+  };
+})(window.PixelCity);

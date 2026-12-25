@@ -956,3 +956,21 @@
     snowfallPool.render(ctx, 0, 0);
   };
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['rovaniemi'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const behind=world.renderBehindEntities;
+  world.renderBehindEntities=function(c,t,config,math,atlas){
+    if(behind)behind.call(world,c,t,config,math,atlas);
+    const spot=PC.DialogueSystem.active?PC.DialogueSystem.landmark.id:'';
+
+    const mail=spot==='santa_post_office'||spot==='christmas_tree';
+    if(mail){
+      const u=(t*.18)%1,x=Math.round(191+340*u),y=Math.round(485+132*u*u);
+      r(c,x-7,y-6,15,10,'#9f303c');r(c,x-6,y-5,13,8,'#fff6df');
+      l(c,x-5,y-5,x,y,'#c55b46');l(c,x,y,x+5,y-5,'#c55b46');
+    }
+  };
+})(window.PixelCity);

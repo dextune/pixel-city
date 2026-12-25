@@ -1,0 +1,23 @@
+{
+  "city": "singapore",
+  "source": "38dadc9a4bfb62388c03853a0b1d6316daf3af7e6d17f32116b4d31e170b63c6",
+  "author": "/root/terrain",
+  "reviewer": "/root/europe",
+  "track": "A",
+  "notes": {
+    "layout": "From Bayfront climb past the orchid beds, double back at the west lookout, cross the suspended canopy and descend to the cove. The open bay on the right gives the Merlion its own profile. Both ends of the route are visible at small scale.",
+    "structures": "Reviewed all three passes. The glass domes, open frames of the Supertrees and suspended cables read separately from the towers. Supports under the turning platforms follow the timber decking. Each quadrant carries a different landmark or activity.",
+    "details": "Opened the canopy story at (414,286). Lights ran along the span and lower walk. Checked the hawker stalls, lily beds, conservatory name, wheel and fountain in the full view and four crops.",
+    "movement": "Compared 0, 3, 6, 12, 18 and 25 seconds to extra live frames. At 1x and 2x, walkers follow the bowed span onto the central platform and return down the twisting wood ramp. The ferry and fountain spray stay in the cove.",
+    "seoul_comparison": "Seoul offers a wider spread of street activities. Here the treetop loop, ground path and water retain distinct layers at the same scale. The ascent offers a particularly clear alternative to the lower walkway.",
+    "rework": "Two labels were clipped by foliage in the first inspection. The final version shifts Cloud Forest left and removes the obscured background sign. Verified on the revised full render, passes and zoomed crops."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 15,
+    "exploration": 15
+  },
+  "blockers": []
+}

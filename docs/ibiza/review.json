@@ -1,0 +1,23 @@
+{
+  "city": "ibiza",
+  "source": "5b64c0ab5a75f7f50018392b898278427cbe32f8af01b78a09a837f910fda1d0",
+  "author": "/root/coast",
+  "reviewer": "/root/terrain",
+  "track": "A",
+  "notes": {
+    "layout": "Climb the flower-lined switchback from the fish stall to the gate. The boardwalk leads east from the ferry kiosk to the beach stage. Open water separates the lighthouse and the Dalt Vila silhouette.",
+    "structures": "Inspected all three stages. Return walls on the clock tower, the buttressed ramp, limestone arch and alternating arcades stay distinct at thumbnail scale. The most distant houses are simpler.",
+    "details": "The NW windmill and NE rocky outcrops balance the shutters and umbrellas in the two lower crops. The Portal de ses Taules interaction triggers flecks of gold at the entrance.",
+    "movement": "Opened the gate story in the running scene. Reviewed 0, 3, 6, 12, 18, 25 seconds and extra samples between them. At both scales the boat passes behind the right palm and turns with an intact mast. The ferry stays offshore. Walkers follow the angled ramp.",
+    "seoul_comparison": "The open bay is quieter than the Han. The ascent and left-facing cathedral give a similarly clear intermediate destination, with activity split between the harbour and sand.",
+    "rework": "First inspection found repeated awnings along the port and a brown slab beneath the stair. Rechecked the new shop arches, pier edge, shadowed buttress and masonry on the replacement render."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 23,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 15
+  },
+  "blockers": []
+}

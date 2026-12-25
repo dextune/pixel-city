@@ -21,10 +21,13 @@ python tools/qa-city.py <city_slug> --check-review    # Check docs/<city_slug>/r
 python tools/qa-city.py <city_slug> --static-only      # Syntax and static hygiene when Chromium is unavailable
 python tools/capture-media.py <city_slug> --only all+short  # Official PNG, 20s GIF, 25s 720p MP4 & 9:16 Shorts MP4
 node --test tests/*.test.js                           # After gallery registration
+python -m unittest discover -s tests                  # Review rules and fingerprints
 python tools/qa-city.py --all-worlds-smoke            # CI release checks
 ```
 
 ---
+
+When updating an existing world, inspect the [route and camera contracts](./docs/agent/architecture.md#routes-and-cached-paint). Regenerate every linked media format for each changed scene. Check for affected compilations and the [shared social preview](./docs/agent/documentation-and-git.md#refreshing-a-release).
 
 ## 1. Shared Guide Documents (`docs/agent/`)
 
@@ -32,7 +35,7 @@ Check the relevant category guide first depending on the nature of your task.
 
 | Category | Document | Key Topics |
 | --- | --- | --- |
-| Architecture | [architecture.md](./docs/agent/architecture.md) | `engine/` vs `worlds/<city>/` (`standard`/`split`), `tests/` unit suite, `assets/<city>/` & `docs/<city>/`, `tools/` QA/media scripts, manifest lazy loading |
+| Architecture | [architecture.md](./docs/agent/architecture.md) | `engine/` vs `worlds/<city>/` (`standard`/`split`), `tests/` unit suite, `assets/<city>/` & `docs/<city>/`, `tools/` QA/media scripts, manifest lazy loading, Craft and QuayKit dependencies |
 | Coding Standards | [coding-standards.md](./docs/agent/coding-standards.md) | Vanilla JS IIFE, Strict Zero-GC, `disposeWorld()`/`disposeDirector()` safety, static hygiene comment rules, active-world listener guard |
 | UI / UX | [ui-ux-guidelines.md](./docs/agent/ui-ux-guidelines.md) | Fixed 720p frame, 3-column top HUD (`CITY, COUNTRY` selector + 36px pixel logo + `GUIDE`/`HIDE`), 16-bit theme tokens |
 | Documentation & Git | [documentation-and-git.md](./docs/agent/documentation-and-git.md) | `docs/plan/` conventions, per-city `assets/<city>/` & `docs/<city>/` organization, concise `README.md` showcase policy, English commit & doc policy |
@@ -59,15 +62,18 @@ When planning complex tasks, architectural changes, rebranding, or new city expa
 
 ## 3. Active Plans
 
-- **2026-12-24** [Four cities and independent review](./docs/plan/20261224-110500-four-cities-and-independent-review/00-index.md)
-
-- **2026-12-20** *(Implementation complete, remote browser QA pending)*: [Pixel City Engine Evolution](./docs/plan/20261220-090000-pixel-city-engine-evolution/00-index.md)
-  - Integer raster primitives, endian-safe raster buffers, compiled RegionMask, effect disposal, manifest coverage, and full switch QA instrumentation
+- **2026-12-25** [23-world refresh and gallery verification](./docs/plan/20261225-101143-world-refresh/00-index.md)
 
 ## 4. Plans Archive (`docs/plan/`)
 
+- **2026-12-24** [Four cities and independent review](./docs/plan/20261224-110500-four-cities-and-independent-review/00-index.md)
+
 - **2026-12-21** *(Completed)*: [Pipeline Hardening & Four New Flagship Cities](./docs/plan/20261221-010500-pipeline-hardening-and-four-new-cities/00-index.md)
   - Existing world bug fixes, hardened automated verification pipeline (Node/QA/media/CI), and multi-agent creation of `petra`, `santorini`, `angkor-wat`, and `kilimanjaro`
+
+- **2026-12-20** *(Completed)*: [Pixel City Engine Evolution](./docs/plan/20261220-090000-pixel-city-engine-evolution/00-index.md)
+  - Integer raster primitives, endian-safe raster buffers, compiled RegionMask, effect disposal, manifest coverage, and full switch QA instrumentation
+
 - **2026-12-13** *(Completed)*: [World loading, Mexico City and Ibiza](./docs/plan/20261213-215858-world-loading-and-two-cities/00-index.md)
 - **2026-12-06** *(Completed)*: [Universal City Generation Framework Enhancement Plan (Reference-Image Driven)](./docs/plan/20261206-120400-universal-city-generation-framework/00-index.md)
   - Comprehensive audit of framework memory efficiency, Zero-GC compliance, modularity, and generality

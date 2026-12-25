@@ -986,3 +986,89 @@
     });
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['mont-saint-michel'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const base=world.renderBackdrop;
+  world.renderBackdrop=function(c,config,math,utils,opts){
+    base.call(world,c,config,math,utils,opts);
+    if(opts && opts.maxPass<3)return;
+    c.save();
+    const rand=rng(1839), ink='#392935',R=Math.round;
+    const sign=(x,y,s)=>PC.PixelFont.drawText(c,s,x,y,{align:'center',color:'#ffecb7',outlineColor:ink});
+
+    // The rampart sits above the tide line. Break the crenellations at the gate.
+    const way=cfg.rue;
+    for(const trail of [way,cfg.rampart]){
+      for(let j=1;j<trail.length;j++){
+        const a=trail[j-1],b=trail[j];
+        const n=R(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
+        for(let k=0;k<n;k++){
+          const x=R(a[0]+(b[0]-a[0])*k/n),y=R(a[1]+(b[1]-a[1])*k/n);
+          if(x<534)continue;
+          r(c,x-3,y+8,7,17,ink);
+          for(let h=0;h<4;h++)r(c,x-3+h%2,y+9+h*4,6,3,shade('#605369',rand()*27));
+          if(k%2===0)r(c,x-3,y+10,6,5,'#b59a83');
+        }
+      }
+      path(c,trail,23,'slate');
+    }
+    path(c,way.slice(0,2),24,'steps');
+    for(const x of [503,533]){
+      r(c,x,443,4,53,ink);r(c,x,443,1,52,'#e9a35b');
+      for(let k=0;k<7;k++)r(c,x-1,445+k*8,6,3,'#97765f');
+    }
+    // The portcullis crowns the steps, leaving a clear 24-pixel passage.
+    for(let dx=-22;dx<=22;dx++){
+      const h=R(Math.sqrt(484-dx*dx)), inner=R(Math.sqrt(Math.max(0,225-dx*dx)));
+      const y=473-h;
+      r(c,519+dx,y,1,h-inner+3,ink);
+      r(c,519+dx,y+1,1,h-inner,shade('#b59971',dx%4?rand()*19:-42));
+      r(c,519+dx,475-inner,1,2,'#ffcd65');
+    }
+    for(const x of [497,535]){
+      r(c,x,473,6,24,ink);r(c,x+1,474,4,22,'#b68655');
+      lamp(c,x+2,496,22);
+    }
+    // Steep slate dormers, timber braces, mullioned windows and hanging trade signs.
+    function gable(x,y,w,h,wood,flag){
+      const a=w/2;
+      r(c,x-a-1,y-h-1,w+3,h+2,ink);
+      for(let j=-a;j<=a;j++){
+        const top=R(h+(a-Math.abs(j))*1.04);
+        r(c,x+j,y-top,1,top,shade(wood,rand()*17-j*.9));
+        r(c,x+j,y-top-5,1,6,'#222138');r(c,x+j,y-top-6,1,2,j<0?'#adb0b6':'#786878');
+      }
+      for(const dx of [-a,0,a])r(c,x+dx-1,y-h,3,h,ink);
+      for(let j=0;j<3;j++)r(c,x-a,y-1-j*16,w,3,ink);
+      for(const k of [-1,1]){
+        l(c,x,y-h,x+k*a,y-16,ink,2);
+        const X=x+k*R(w*.24);
+        r(c,X-5,y-29,11,12,ink);r(c,X-3,y-28,7,9,'#ffb657');
+        r(c,X-3,y-27,7,4,'#ffe68f');r(c,X,y-28,1,9,ink);r(c,X-3,y-24,7,1,ink);
+        r(c,X-4,y-13,9,13,ink);r(c,X-3,y-12,7,9,k>0?'#ffc36a':'#793e2c');
+      }
+      r(c,x-a-3,y-16,w+7,3,ink);
+      r(c,x+2,y-15,8,9,flag);r(c,x+3,y-8,6,1,'#f6d079');
+      r(c,x+5,y-13,2,5,'#ffc347');
+      lamp(c,x-a,y+2,21);
+    }
+    gable(665,347,30,34,'#997059','#9c3b32');
+    gable(702,343,36,39,'#ad9170','#8e282f');
+    gable(556,426,34,41,'#976944','#882933');
+    gable(595,418,38,48,'#b48964','#335783');
+    gable(635,403,32,38,'#b58a63','#932f34');
+    gable(823,413,32,44,'#8c695f','#2e4472');
+    gable(859,413,34,36,'#a57956','#982833');
+    for(const [x,y] of [[504,456],[535,456],[661,406],[745,400],[794,382],[890,427]])lamp(c,x,y,27);
+    for(const [x,y] of [[1044,497],[175,466],[1110,472]]){
+      r(c,x,y-25,1,25,ink);
+      for(let j=0;j<20;j++)r(c,x-R(j*.55)-1,y-24+j,R(j*.55)+1,1,j>17?'#bd7143':'#ffe3a2');
+      for(let j=0;j<4;j++)r(c,x-14+j,y+j,27-j*2,1,ink);
+      for(let j=0;j<13;j++)r(c,x-rand()*15,y+6+j*2,rand()*15,1,'#ffb85168');
+    }
+    c.restore();
+  };
+})(window.PixelCity);

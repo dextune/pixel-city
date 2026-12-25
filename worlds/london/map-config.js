@@ -40,7 +40,7 @@
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Westminster & Trafalgar Square, London',
     palette,
@@ -137,13 +137,13 @@
       story('piccadilly_bus_avenue', 'Red Double-Deckers & Zebra Crossing', 606, 514,
         'Crimson Routemaster double-decker buses and glossy black Hackney cabs glide in both directions past crisp white zig-zag zebra stripes and Belisha beacons.',
         'Look down at the asphalt warning painted for visitors: LOOK RIGHT before stepping out onto bustling Whitehall Avenue.'),
-      story('london_eye', 'The London Eye & Upper Thames Bend', 780, 514,
+      story('london_eye', 'The London Eye & Upper Thames Bend', 780, 398,
         'Where Whitehall opens onto a diagonal bend of the River Thames, the 135-meter cantilevered London Eye turns gracefully with sixteen glowing glass capsules.',
         'Sleek Thames Clipper catamarans carve silver wakes below while riders take in twilight views across Westminster and the City.'),
       story('tea_kiosk', 'British Tea & Scones Pavilion', 864, 616,
         'Fragrant Earl Grey steeped in gleaming brass teapots pairs with warm buttermilk scones, clotted cream, and ruby strawberry jam.',
         'Set beside the square\'s plane trees, the burgundy-striped pavilion offers a warm refuge from the brisk evening breeze.'),
-      story('tower_bridge_shard', 'Tower Bridge, The Shard & The Gherkin', 918, 514,
+      story('tower_bridge_shard', 'Tower Bridge, The Shard & The Gherkin', 1024, 419,
         'Receding along the diagonal River Thames vista, The Shard\'s 310-meter glass pyramid and The Gherkin\'s diamond lattice gleam beside historic stone.',
         'Spanning the channel ahead, Tower Bridge\'s twin neo-Gothic granite towers and powder-blue suspension chains carry evening traffic across the tide.'),
       story('victorian_pub', 'The Crown Victorian Pub & Soho Arcade', 1102, 666,
@@ -171,8 +171,8 @@
         [446, 514, 'umbrella'],
         [512, 514, null, [[592, 514]]],
         [572, 516, 'photographer'],
-        [670, 514, null, [[754, 514]]],
-        [720, 516, 'umbrella'],
+        [670, 572, null, [[754, 572]]],
+        [720, 564, 'umbrella'],
         [828, 514, 'photographer'],
         [866, 516, null, [[916, 516]]],
         [972, 514, 'umbrella'],
@@ -256,6 +256,12 @@
       ]
     }
   };
+
+
+
+  PC.Craft.route(config,'Embankment Crossing',[[865,508],[865,465],[865,404]],30,3);
+  PC.Craft.route(config,'Queens Walk',[[708,391],[799,400],[865,404],[960,414],[1030,419]],19,7);
+
 
   PC.registerWorld('london', {
     config,

@@ -1,0 +1,23 @@
+{
+  "city": "niagara",
+  "source": "191ecefadbcdbd5af33ce89e6db038341cd47fb1762d1926e6c8c90d518a69c1",
+  "author": "/root",
+  "reviewer": "/root/coast",
+  "track": "C",
+  "notes": {
+    "layout": "The park path runs up from the lower edge, past the pavilion and out over the gorge on a timber lookout. The broad reach of water gives the two excursion boats space below the separate curtains of the falls.",
+    "structures": "The middle island divides the falls with a wooded spine and an exposed cliff. The bridge cuts into the northwest edge while the observation tower stands above the northeast. In the lower crops the timbers have cross braces and cast shadows, and the boats have distinct hulls and rails.",
+    "details": "The rainbow, excursion passengers and wooded red stairway establish local scale. Opening the Terrapin View story sends the spray higher at the middle falls.",
+    "movement": "At 0, 3, 6, 12, 18 and 25 seconds the boats hold against the current and their wakes run aft. The birds cross both cascades. The boats move over a small range. At 2x I followed walkers over the diagonal ramp and back to the lookout without a size jump.",
+    "seoul_comparison": "Seoul has a deeper network of streets. Niagara gives water comparable attention, from the surface current to the thin bands of white spray behind the rainbow.",
+    "rework": "An early version lacked the deck in the final image. Confirmed that pass 3, the full frame, all crops and the live close view now show a continuous walkway supported above the water."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

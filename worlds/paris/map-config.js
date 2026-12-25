@@ -47,7 +47,7 @@
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Champ de Mars, Paris',
     palette,
@@ -88,7 +88,7 @@
       // Outer boulevard framing plane trees & lamps
       ['chestnutTree', 34, 528],
       ['parisLamp', 154, 526],
-      ['bouquiniste', 278, 536],
+
       ['parisLamp', 462, 524],
       ['parisLamp', 818, 524],
       ['bouquiniste', 1002, 536],
@@ -111,7 +111,7 @@
       ['bench', 272, 636],
       ['bench', 1008, 636],
       ['bistro', 78, 698],
-      ['chestnutTree', 356, 700],
+      ['cafeTable', 356, 700],
       ['parisLamp', 462, 696],
       ['bench', 560, 700],
       ['bench', 720, 700],
@@ -139,10 +139,10 @@
       story('parterre_gardens', 'Champ de Mars Parterre Gardens', 310, 654,
         'Clipped emerald boxwood hedges, manicured lawns, and ribbons of crimson tulips and blush roses trace formal French garden geometry.',
         'Pale gravel walkways frame the parterres, drawing every gaze straight toward the monumental iron silhouette of the Eiffel Tower.'),
-      story('eiffel_tower', 'La Tour Eiffel & Reflecting Basin', 640, 588,
+      story('eiffel_tower', 'La Tour Eiffel & Reflecting Basin', 640, 400,
         'Soaring 330 meters directly along the grand axial vista, Gustave Eiffel\'s 1889 wrought-iron masterpiece anchors all of Paris.',
         'Below its four sweeping bronze legs, sparkling fountain jets ripple over the reflecting basin while its summit searchlight sweeps the dusk.'),
-      story('champs_boulevard', 'Avenue des Champs-Elysees', 504, 512,
+      story('champs_boulevard', 'Avenue des Champs-Elysees', 551, 466,
         'Granite paves cobblestones and crisp white crosswalks carry vintage red sightseeing buses, classic taxis, and Citroens across the grand axis.',
         'Clipped Parisian plane trees and ornate cast-iron reverbre streetlamps line the lively multi-lane avenue in golden twilight.'),
       story('wallace_fountain', 'Fontaine Wallace & East Allee', 774, 566,
@@ -173,8 +173,8 @@
         [944, 508, null, [[1046, 508]]],
         [1086, 508],
         [1160, 508, null, [[1222, 508]]],
-        [324, 526, null, [[432, 526]]],
-        [850, 526, null, [[952, 526]]]
+        [274, 514, null, [[389, 514]]],
+        [841, 525, null, [[922, 525]]]
       ],
       left_terrace: [
         [28, 558, null, [[28, 636]]],
@@ -266,6 +266,15 @@
       ]
     }
   };
+
+
+
+  // Two levels above the traffic cutting, and a path through the autumn orchard.
+  PC.Craft.route(config,'Passerelle',[[501,516],[569,443],[638,400]],34,5);
+  PC.Craft.route(config,'Cour Eiffel',[[638,400],[693,424],[749,466],[777,512]],26,3);
+  PC.Craft.route(config,'Jardin des Peintres',[[140,538],[239,561],[348,601],[442,653]],32,7);
+  PC.Craft.route(config,'Ascent',[[624,407],[644,379],[653,341]],18,3);
+
 
   PC.registerWorld('paris', {
     config,

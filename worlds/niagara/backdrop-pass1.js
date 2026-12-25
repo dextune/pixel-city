@@ -64,17 +64,12 @@
   // Soft horizontally-stretched radial wash for silky seafoam currents (static pass1 only)
   function drawSoftEllipticalWash(ctx, cx, cy, rx, ry, r, g, b, centerAlpha, rot) {
     ctx.save();
-    ctx.translate(cx, cy);
-    if (rot) ctx.rotate(rot);
-    ctx.scale(1, ry / Math.max(1, rx));
-    const grad = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
-    grad.addColorStop(0.00, 'rgba(' + r + ',' + g + ',' + b + ',' + centerAlpha + ')');
-    grad.addColorStop(0.55, 'rgba(' + r + ',' + g + ',' + b + ',' + (centerAlpha * 0.52).toFixed(3) + ')');
-    grad.addColorStop(1.00, 'rgba(' + r + ',' + g + ',' + b + ',0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(0, 0, rx, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle='rgb('+r+','+g+','+b+')';
+    const opacity=ctx.globalAlpha*centerAlpha;
+    for(let k=7;k>0;k--){
+      ctx.globalAlpha=opacity*(k>5?.09:.17);
+      fillPixelEllipse(ctx,Math.round(cx),Math.round(cy),Math.max(1,Math.round(rx*k/7)),Math.max(1,Math.round(ry*k/7)));
+    }
     ctx.restore();
   }
 
@@ -172,14 +167,12 @@
   // 1. Atmospheric Sky & Taller Asymmetrical Sunlit Cumulus Towers (y: 0..228)
   // --------------------------------------------------------------------------
   function drawSkyAndClouds(ctx) {
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, 228);
-    skyGrad.addColorStop(0.00, '#82bce4');
-    skyGrad.addColorStop(0.26, '#8cc2e6');
-    skyGrad.addColorStop(0.56, '#acd3e7');
-    skyGrad.addColorStop(0.84, '#c3e0eb');
-    skyGrad.addColorStop(1.00, '#d6ebf2');
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, 1280, 228);
+    const skyGrad=['#82bce4','#8cc2e6','#acd3e7','#c3e0eb','#d6ebf2'];
+    for(let j=0;j<skyGrad.length;j++){
+      const step=228/skyGrad.length;
+      ctx.fillStyle=skyGrad[j];
+      ctx.fillRect(0,0+Math.floor(step*j),1280,Math.ceil(step));
+    }
 
     drawCelCumulus(ctx, [
       [175, 25, 48, 36, 1], [142, 16, 42, 30, 1], [208, 34, 44, 30, 1],
@@ -258,12 +251,12 @@
       ctx.fillRect(x - 3, topY + 6, 7, 240 - (topY + 6));
     }
 
-    const underBridgeGrad = ctx.createLinearGradient(0, 246, 0, 365);
-    underBridgeGrad.addColorStop(0.0, '#6298a4');
-    underBridgeGrad.addColorStop(0.42, '#4f8592');
-    underBridgeGrad.addColorStop(1.0, '#447a89');
-    ctx.fillStyle = underBridgeGrad;
-    ctx.fillRect(0, 246, 188, 122);
+    const underBridgeGrad=['#6298a4','#4f8592','#447a89'];
+    for(let j=0;j<underBridgeGrad.length;j++){
+      const step=122/underBridgeGrad.length;
+      ctx.fillStyle=underBridgeGrad[j];
+      ctx.fillRect(0,246+Math.floor(step*j),188,Math.ceil(step));
+    }
 
     ctx.save();
     ctx.strokeStyle = '#36616e';
@@ -299,13 +292,12 @@
     ctx.fillStyle = '#a8c4c7';
     ctx.fillRect(0, 266, 98, 2);
 
-    const upperGrad = ctx.createLinearGradient(0, 222, 0, 345);
-    upperGrad.addColorStop(0.00, '#9ebec0');
-    upperGrad.addColorStop(0.32, '#8bb2b2');
-    upperGrad.addColorStop(0.68, '#7ea5a4');
-    upperGrad.addColorStop(1.00, '#69a29a');
-    ctx.fillStyle = upperGrad;
-    ctx.fillRect(590, 222, 690, 138);
+    const upperGrad=['#9ebec0','#8bb2b2','#7ea5a4','#69a29a'];
+    for(let j=0;j<upperGrad.length;j++){
+      const step=138/upperGrad.length;
+      ctx.fillStyle=upperGrad[j];
+      ctx.fillRect(590,222+Math.floor(step*j),690,Math.ceil(step));
+    }
     ctx.fillRect(210, 236, 285, 42);
 
     for (let i = 0; i < 240; i++) {
@@ -426,15 +418,12 @@
 
   function drawGorgeWater(ctx, rng) {
     // 1. Deep turquoise-teal base gradient (#3d717f -> #4a7d8a -> #5c929c -> #85b1ad)
-    const baseGrad = ctx.createLinearGradient(0, 710, 860, 445);
-    baseGrad.addColorStop(0.00, '#3d717f');
-    baseGrad.addColorStop(0.28, '#4a7d8a');
-    baseGrad.addColorStop(0.56, '#568d96');
-    baseGrad.addColorStop(0.80, '#6a9d9e');
-    baseGrad.addColorStop(0.94, '#85b1ad');
-    baseGrad.addColorStop(1.00, '#b4d3cf');
-    ctx.fillStyle = baseGrad;
-    ctx.fillRect(0, 355, 1280, 365);
+    const baseGrad=['#3d717f','#4a7d8a','#568d96','#6a9d9e','#85b1ad','#b4d3cf'];
+    for(let j=0;j<baseGrad.length;j++){
+      const step=365/baseGrad.length;
+      ctx.fillStyle=baseGrad[j];
+      ctx.fillRect(0,355+Math.floor(step*j),1280,Math.ceil(step));
+    }
 
     // 2. Soft radial plunge-pool glow & American Falls surf transition
     drawSoftEllipticalWash(ctx, 735, 515, 290, 145, 224, 240, 240, 0.62, -0.10);

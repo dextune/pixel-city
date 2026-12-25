@@ -367,6 +367,8 @@
   }
 
   world.renderBehindEntities = function (ctx, t) {
+    const dialogue = global.PixelCity.DialogueSystem;
+    const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
     renderFestungsbahn(ctx, t);
     renderUntersbergCableCar(ctx, t);
     renderStaatsbrueckeObus(ctx, t);
@@ -375,6 +377,16 @@
     renderMakartstegPedestrians(ctx, t);
     renderFiakerOnSchwarzstrasse(ctx, t);
     renderSkySwiftsAndFlags(ctx, t);
+
+    if(visit==='hohensalzburg'||visit==='festungsbahn'){
+      for(let i=0;i<14;i++){
+        const u=(t*.14+i*.071)%1,x=round(116+u*80),y=round(113-40*u-i%3*6);
+        ctx.fillStyle='#fff5d3';
+        ctx.fillRect(x,y,3,2);
+        ctx.fillRect(x+1,y+(Math.sin(t*10+i)>0?2:-2),2,2);
+      }
+    }
+
   };
 
   world.renderAboveEntities = function (ctx, t, _cfg, _math, custom) {

@@ -1,0 +1,23 @@
+{
+  "city": "ho-chi-minh",
+  "source": "87c8c9f3282ac325f10b46db0781c1ce5def40b9481476e3fca12d34987cfb16",
+  "author": "/root/coast",
+  "reviewer": "/root/terrain",
+  "track": "A",
+  "notes": {
+    "layout": "From the market take Lantern Alley to Nguyen Hue, follow the diagonal fountain paving and cross the striped road to the Bach Dang waterbus landing. The open river provides clearance for the boats and the cable bridge.",
+    "structures": "The cathedral towers and shuttered post office in the west have distinct recesses. The faceted Bitexco tower and eastern bridge supports read clearly in the second pass. The background offices are simpler.",
+    "details": "Checked basket vendors, the clock-front market, rooftop cafe balconies and quay. The Nguyen Hue story launches an extra burst of pale jets above the lotus fountain.",
+    "movement": "Inspected the 0, 3, 6, 12, 18 and 25 second frames and extra running samples. Riders remain upright around the east bend and over the crossing. Checked lane separation and wrap in the lower crops at 1x and 2x.",
+    "seoul_comparison": "The street crossing and low market canopies give comparable activity to Seoul. The far bank has less architectural variation, balanced by the overlapping cafe balconies and bridge cables.",
+    "rework": "In the first render a palm hid the sandwich sign, and varying speeds sent riders into one another. Requested a clearer sight line, realigned foot traffic, and consistent speed and spacing in each scooter lane."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

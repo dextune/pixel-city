@@ -37,10 +37,11 @@
     zone('khan_alley', 'Khan el-Khalili Arched Souk Alley', 955, 604, 308, 104)
   ];
 
+
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Khan el-Khalili Souk Courtyard, Cairo',
     palette,
@@ -252,6 +253,18 @@
     }
   };
 
+  config.plateau = [[332,522],[332,481],[268,448],[293,416]];
+  config.escarpment = [[890,497],[890,447],[944,432],[962,408],[1038,383],[1087,380],[1087,344]];
+  PC.Craft.route(config,'Limestone causeway',config.plateau,36,4);
+  PC.Craft.route(config,'Mokattam switchbacks',config.escarpment,30,7);
+  config.landmarks.push(
+    story('plateau','Royal causeway',293,416,
+      'The last rays pick out the broken columns of the valley temple.',
+      'The bends in the causeway keep the sand from spilling down onto the stalls.',24),
+    story('citadel','Mokattam stone gate',1087,345,
+      'The night watch lights a line of lamps above the entry.',
+      'From the ramparts, a boat on the Nile seems smaller than a date stone.',28)
+  );
   PC.registerWorld('cairo', {
     config,
     theme: { '--ui-accent': '#f0b254' }

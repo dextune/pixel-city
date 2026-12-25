@@ -1089,3 +1089,102 @@
     });
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['machu-picchu'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const base=world.renderBackdrop;
+  world.renderBackdrop=function(c,config,math,utils,opts){
+    base.call(world,c,config,math,utils,opts);
+    if(opts && opts.maxPass<3)return;
+    c.save();
+    const rand=rng(1839), ink='#392935',R=Math.round;
+    const sign=(x,y,s)=>PC.PixelFont.drawText(c,s,x,y,{align:'center',color:'#ffecb7',outlineColor:ink});
+
+    // Small warm and cool clumps break the flat bands beneath the grazing llamas.
+    for(let i=0;i<1750;i++){
+      const x=R(739+rand()*448),y=R(315+rand()*102);
+      if(x<865-(410-y)*1.21||y<330&&x>946||x>1100+(y-325)*.73||x>952&&x<1089&&y<354)continue;
+      r(c,x,y,1+rand()*4,1,rand()<.5?'#54732e54':'#fff4a974');
+      if(i%6===0){
+        l(c,x,y,x-2,y-3,'#87a43c');r(c,x+1,y-4,1,4,'#71992d');
+        if(i%18===0)r(c,x,y-5,2,2,'#fff7c4');
+      }
+    }
+    // Zig-zag through the contour walls, alternating long landings with short risers.
+    function ashlar(x,y,w,h){
+      r(c,x,y,w,h,'#323437');
+      for(let j=0;j<h-1;j+=6){
+        let dx=1;
+        while(dx<w-2){
+          const b=Math.min(w-dx-1,6+R(rand()*9));
+          r(c,x+dx,y+j,b,5,shade('#988d76',rand()*45-24-j*.48));
+          r(c,x+dx+1,y+j,b-1,1,'#d8c8a4');
+          r(c,x+dx+b-2,y+j+2,2,3,'#685f53');
+          dx+=b+1;
+        }
+      }
+    }
+    for(const way of [cfg.highTrail,cfg.lowTrail]){
+      path(c,way,20,'stone');
+      for(let j=1;j<way.length;j++){
+        const [x,y]=way[j-1],[X,Y]=way[j];
+        if(Math.abs(Y-y)>18){
+          path(c,[way[j-1],way[j]],21,'steps');
+          for(let k=0;k<5;k++)ashlar(R(x+(X-x)*k/5)-17,R(y+(Y-y)*k/5)-5,8,6);
+        }else{
+          for(let k=0;k<7;k++)ashlar(R(x+(X-x)*k/7)-4,R(y+(Y-y)*k/7)+10,11,6);
+        }
+      }
+    }
+    function hut(x,y,w,h){
+      ashlar(x-w/2,y-h,w,h);
+      for(let i=0;i<22;i++)r(c,x-6-i*.12,y-22+i,13+i*.24,1,'#302b2a');
+      for(const s of [-1,1]){
+        r(c,x+s*w*.32-4,y-h+8,10,11,ink);
+        r(c,x+s*w*.32-4,y-h+8,2,11,'#6e6550');
+      }
+      const top=y-h-w*.36;
+      for(let j=0;j<w;j++)l(c,x-w/2+j,top+Math.abs(w/2-j)*.58,x-w*.66+j*1.33,y-h+2+rand()*3,shade('#b57232',rand()*66-27));
+      l(c,x-w*.65,y-h+3,x,top,'#53361f',2);l(c,x+w*.65,y-h+3,x,top,'#53361f',2);
+      l(c,x-w*.65,y-h+1,x,top-2,'#edbb67',2);
+    }
+    hut(436,219,72,32);
+    // A channeled spill down the west edge. Low alpaca grass and irregular rock teeth.
+    for(let i=0;i<16;i++){
+      const x=215+i*5,y=425+i*4;
+      ashlar(x,y,17,8);r(c,x+2,y,10,4,'#538589');r(c,x+4,y,9,1,'#c6ecdd');
+    }
+    for(let x=0;x<1280;x++){
+      const y=R(635+Math.sin(x*.015)*12+Math.sin(x*.059)*5+rand()*4);
+      const h=R(15+9*Math.cos(.044*x)+rand()*5);
+      r(c,x,y,1,720-y,shade('#3a4141',Math.sin(x*.065)*10+rand()*13));
+      r(c,x,y,1,h,shade('#819332',rand()*38));
+      for(let j=1;j<7;j++){
+        const d=R((720-y-h)*rand());
+        r(c,x,y+h+d,1,rand()*12,shade('#626556',rand()*44-d*.6));
+      }
+    }
+    for(let i=0;i<220;i++){
+      const x=R(rand()*1280),y=R(661+rand()*80-19*Math.cos(x*.017)),a=R(8+rand()*32);
+      const stone=rand()<.46?'#717165':'#555b58';
+      for(let j=0;j<a;j++){
+        const b=R(Math.sqrt(a*a-(a-j)**2)*.92+Math.sin(j*.45)*2);
+        r(c,x-b,y+j,b*2,1,shade(stone,rand()*19-j*1.1));
+        r(c,x-b,y+j,b*.78,1,shade(stone,27+rand()*18-j*.88));
+        if(j<a*.23)r(c,x-b,y+j,b*1.7,1,shade('#91a83d',rand()*60-j*6));
+      }
+      for(let j=0;j<16;j++)l(c,x,y+3,x+(rand()-.5)*34,y-rand()*14,rand()<.5?'#516422':'#abbe49');
+    }
+    for(const [x,y,h] of [[93,591,80],[181,627,106],[335,666,91],[1111,651,88],[1080,633,54],[932,679,77],[613,651,49]])tree(c,x,y,h);
+    for(let j=0;j<46;j++){
+      const x=R(rand()*1279),y=R(600+rand()*103);
+      for(let k=0;k<7;k++){
+        const X=x+rand()*13;
+        l(c,X,y,X+2,y-9,'#576529');r(c,X+1,y-11,3,3,k%3?'#e99e3e':'#d74a38');
+      }
+    }
+    c.restore();
+  };
+})(window.PixelCity);

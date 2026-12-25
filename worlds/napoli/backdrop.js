@@ -6327,3 +6327,74 @@
   });
 })();
 
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['napoli'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const base=world.renderBackdrop;
+  world.renderBackdrop=function(c,config,math,utils,opts){
+    base.call(world,c,config,math,utils,opts);
+    if(opts && opts.maxPass<3)return;
+    c.save();
+    const rand=rng(1839), ink='#392935',R=Math.round;
+    const sign=(x,y,s)=>PC.PixelFont.drawText(c,s,x,y,{align:'center',color:'#ffecb7',outlineColor:ink});
+
+    // Street elevation is keyed to the pedestrian route; the race line stays clear.
+    path(c,cfg.spacca,35,'stone');path(c,cfg.basilica,29,'brick');
+    function palazzo(x,y,w,floors,wall,shop){
+      const h=21*floors+26;
+      r(c,x-2,y-h-2,w+4,h+4,ink);r(c,x,y-h,w,h,wall);
+      r(c,x+w-9,y-h,9,h,shade(wall,-42));
+      for(let i=0;i<97;i++)r(c,x+rand()*(w-5),y-rand()*h,3,2,shade(wall,rand()*30-20));
+      for(let i=0;i<floors;i++){
+        const Y=y-43-i*21;
+        for(let X=x+7;X<x+w-12;X+=17){
+          r(c,X-1,Y-2,11,16,'#f6dfba');r(c,X,Y,9,13,ink);
+          r(c,X+1,Y+1,3,8,rand()<.45?'#edb367':'#7b9b9c');
+          for(const j of [-3,9])r(c,X+j,Y,3,13,'#23554d');
+          r(c,X-3,Y+9,15,1,ink);
+          for(let j=0;j<6;j++)r(c,X-3+3*j,Y+9,1,5,ink);
+          r(c,X-3,Y+14,16,2,ink);
+          if(rand()<.55){
+            r(c,X+1,Y+10,7,4,'#98432e');r(c,X,Y+8,8,3,'#417332');
+            r(c,X+3,Y+7,4,2,'#ff6355');
+          }
+        }
+      }
+      for(let X=x+4;X<x+w-13;X+=15){
+        o(c,X+6,y-12,6,7,ink);r(c,X,y-12,13,12,ink);
+        r(c,X+1,y-10,4,9,'#995d39');r(c,X+7,y-10,4,9,'#e69a4c');
+      }
+      if(shop)awning(c,x+1,y-25,w-1,shop);
+      for(let j=0;j<10;j++){
+        r(c,x-4+j,y-h-j,w+8-j*2,1,shade('#a3462f',j*4));
+        for(let X=x+j;X<x+w-j;X+=5)r(c,X,y-h-j,2,1,'#f2894d');
+      }
+      r(c,x-4,y-h,w+9,3,ink);r(c,x-4,y-h+1,w+8,1,'#ffe0a9');
+      r(c,x+9,y-h-15,7,9,'#8d4637');r(c,x+8,y-h-16,9,3,ink);
+    }
+    palazzo(271,361,53,2,'#d5895f',null);
+    palazzo(327,380,64,3,'#e8ab55','#a12e28');
+    palazzo(397,382,55,4,'#d6815f',null);
+    palazzo(454,380,67,2,'#efd49e','#207457');
+    palazzo(524,369,47,2,'#dca85d',null);
+    palazzo(345,483,59,2,'#e9b371','#9a3232');
+    palazzo(407,485,66,2,'#c7794f',null);
+    for(const [x,y,h] of [[252,393,53],[310,445,49],[489,469,46],[345,491,48],[508,389,36]])tree(c,x,y,h);
+    for(const [x,y] of [[319,385],[448,385],[498,419],[539,465],[570,378]])lamp(c,x,y,29);
+    for(let j=0;j<13;j++){
+      const x=296+j*17,y=R(311+Math.sin(j*.26)*12);
+      l(c,x,y,x+17,311+Math.sin((j+1)*.26)*12,ink);
+      for(let k=0;k<9;k++)r(c,x+3+k*.5,y+1+k,10-k,1,j%2?'#2697c0':'#fff8e4');
+    }
+    // Fish market arcade and lanes behind the harbour bollards.
+    path(c,[[257,607],[509,607]],18,'stone');
+    for(let x=265;x<502;x+=47){
+      r(c,x,609,3,13,ink);r(c,x+40,609,3,13,ink);
+      awning(c,x,605,42,x%2?'#17597d':'#489b99');
+    }
+    path(c,[[762,563],[985,563]],20,'stone');
+    for(let x=780;x<986;x+=19)r(c,x,575,15,4,x%2?'#be3b2f':'#fff3d1');
+    c.restore();
+  };
+})(window.PixelCity);

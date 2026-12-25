@@ -189,6 +189,12 @@
     return {
       apply(t, camera) {
         if (!camera || keys.length === 0) return false;
+        // Manual exploration keeps its viewport, while the timeline continues.
+        if (camera.zoomIndex > 0 && camera === PixelCity.Camera && PixelCity.EntityPool.player) {
+          const player = PixelCity.EntityPool.player;
+          camera.snapTo(player.x, player.y);
+          return false;
+        }
         const first = keys[0];
         const last = keys[keys.length - 1];
 

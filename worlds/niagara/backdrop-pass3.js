@@ -67,67 +67,23 @@
   // 1. Seamless Concentric Spectral Rainbow Glow (x: 885..1195, y: 295..520)
   // --------------------------------------------------------------------------
   function drawArchedRainbow(ctx) {
-    const off = document.createElement('canvas');
-    off.width = 340;
-    off.height = 250;
-    const octx = off.getContext('2d');
-    if (!octx) return;
-
-    const ox = 875;
-    const oy = 285;
-    const rcx = 1170 - ox;
-    const rcy = 612 - oy;
-    const baseR = 304;
-    const startAng = Math.PI * 1.07;
-    const endAng = Math.PI * 1.54;
-
-    octx.imageSmoothingEnabled = true;
-    octx.lineCap = 'butt';
-
-    const haloGrad = octx.createRadialGradient(rcx, rcy, baseR - 46, rcx, rcy, baseR + 46);
-    haloGrad.addColorStop(0.00, 'rgba(245, 252, 255, 0)');
-    haloGrad.addColorStop(0.35, 'rgba(245, 252, 255, 0.14)');
-    haloGrad.addColorStop(0.50, 'rgba(255, 255, 255, 0.22)');
-    haloGrad.addColorStop(0.65, 'rgba(245, 252, 255, 0.14)');
-    haloGrad.addColorStop(1.00, 'rgba(245, 252, 255, 0)');
-    octx.strokeStyle = haloGrad;
-    octx.lineWidth = 92;
-    octx.beginPath();
-    octx.arc(rcx, rcy, baseR, startAng, endAng);
-    octx.stroke();
-
-    const specGrad = octx.createRadialGradient(rcx, rcy, baseR - 26, rcx, rcy, baseR + 26);
-    specGrad.addColorStop(0.00, 'rgba(176, 130, 245, 0)');
-    specGrad.addColorStop(0.14, 'rgba(162, 118, 240, 0.22)');
-    specGrad.addColorStop(0.28, 'rgba(105, 165, 245, 0.28)');
-    specGrad.addColorStop(0.42, 'rgba(92, 220, 238, 0.30)');
-    specGrad.addColorStop(0.56, 'rgba(128, 230, 136, 0.31)');
-    specGrad.addColorStop(0.70, 'rgba(255, 238, 108, 0.34)');
-    specGrad.addColorStop(0.83, 'rgba(255, 168, 84, 0.31)');
-    specGrad.addColorStop(0.92, 'rgba(255, 104, 104, 0.24)');
-    specGrad.addColorStop(1.00, 'rgba(255, 104, 104, 0)');
-    octx.strokeStyle = specGrad;
-    octx.lineWidth = 52;
-    octx.beginPath();
-    octx.arc(rcx, rcy, baseR, startAng, endAng);
-    octx.stroke();
-
-    octx.globalCompositeOperation = 'destination-in';
-    const fadeGrad = octx.createLinearGradient(15, 232, 315, 14);
-    fadeGrad.addColorStop(0.00, 'rgba(255,255,255,0)');
-    fadeGrad.addColorStop(0.18, 'rgba(255,255,255,0.68)');
-    fadeGrad.addColorStop(0.38, 'rgba(255,255,255,1.0)');
-    fadeGrad.addColorStop(0.70, 'rgba(255,255,255,0.96)');
-    fadeGrad.addColorStop(0.88, 'rgba(255,255,255,0.52)');
-    fadeGrad.addColorStop(1.00, 'rgba(255,255,255,0)');
-    octx.fillStyle = fadeGrad;
-    octx.fillRect(0, 0, off.width, off.height);
-
+    // Thin spectral bands broken into droplets as they enter the rising spray.
+    const bands=['#9b83da','#618ffa','#4fcddd','#83e89c','#ffe472','#ffaf62','#ff7073'];
     ctx.save();
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(off, ox, oy);
+    for(let x=862;x<1210;x++){
+      for(let j=0;j<bands.length;j++){
+        const radius=284+6*j;
+        const h=radius*radius-(x-1170)**2;
+        if(h<1)continue;
+        const y=Math.round(612-Math.sqrt(h));
+        if(y>485)continue;
+        ctx.fillStyle=bands[j];
+        ctx.globalAlpha=.37*Math.min(1,(485-y)/60,(1210-x)/140);
+        ctx.fillRect(x,y,1,Math.ceil(radius*6/Math.sqrt(h)));
+        if(x%3===j%3)ctx.fillRect(x,y-2,1,2);
+      }
+    }
     ctx.restore();
-    ctx.imageSmoothingEnabled = false;
   }
 
   // --------------------------------------------------------------------------
@@ -1270,3 +1226,66 @@
     });
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['niagara'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const base=world.renderBackdrop;
+  world.renderBackdrop=function(c,config,math,utils,opts){
+    base.call(world,c,config,math,utils,opts);
+    if(opts && opts.maxPass<3)return;
+    c.save();
+    const rand=rng(1839), ink='#392935',R=Math.round;
+    const sign=(x,y,s)=>PC.PixelFont.drawText(c,s,x,y,{align:'center',color:'#ffecb7',outlineColor:ink});
+
+    // The forested point hides the near seam between Goat Island and the crest.
+    for(let x=545;x<646;x++){
+      const d=(x-551)/95,y=R(236+42*d+Math.sin(x*.22)*3+rand()*4);
+      const h=R(124*(1-d*.62)+Math.sin(x*.33)*6);
+      const col=shade('#5f6255',rand()*12+Math.sin(x*.27)*12);
+      r(c,x,y,1,h,col);
+      for(let k=0;k<8;k++)r(c,x,y+rand()*h,1,3+rand()*9,shade(col,rand()*45-27));
+      if(x%7===0)tree(c,x,y+12,21+rand()*20);
+    }
+    for(let i=0;i<55;i++){
+      const x=R(580+rand()*68),y=R(330+(650-x)*.7+rand()*49);
+      o(c,x,y,12,6,'#d5e8e8');o(c,x,y-3,10,7,'#525552');o(c,x-2,y-5,7,4,'#868677');
+      r(c,x-9,y-6,6,2,'#a9ada0');
+    }
+    // Tapered streamers vary in length around the concave lip.
+    for(let j=0;j<176;j++){
+      const x=R(640+rand()*541),y=R(271+(x-875)**2*.00058+rand()*21);
+      const h=15+rand()*79;
+      l(c,x,y,x+(891-x)*.021,y+h,rand()<.8?'#f9ffff96':'#559eaa58',1+R(rand()*2));
+      r(c,x-2,y,7,2,'#eaffffcc');
+    }
+    const way=cfg.overlook;
+    for(let i=0;i<4;i++){
+      const x=765+i*56,y=562-i*3;
+      o(c,x,y+44,21,5,'#d3f6ef');
+      r(c,x-8,y-12,17,57,'#283b44');r(c,x-4,y,5,44,'#596664');
+      if(i<3)l(c,x,y+37,x+56,y-4,'#293640',4);
+    }
+    path(c,way.map(([x,y])=>[x,y+9]),42,'slate');
+    o(c,793,556,60,31,'#283b44');o(c,793,549,60,31,'#9a6045');
+    for(let j=-26;j<=26;j++){
+      const a=R(57*Math.sqrt(1-j*j/729));
+      r(c,793-a,548+j,a*2,1,shade('#aa7950',j%5===0?-49:rand()*13));
+    }
+    path(c,way.slice(0,-1),36,'wood');
+    for(let j=0;j<=21;j++){
+      const a=1.14+j*.198,x=R(793+59*Math.cos(a)),y=R(548+29*Math.sin(a));
+      r(c,x,y-15,3,18,'#263641');r(c,x,y-16,3,2,'#e5cc9e');
+      if(j<21)l(c,x,y-13,793+59*Math.cos(a+.198),535+29*Math.sin(a+.198),'#3c4342',2);
+    }
+    for(const x of [765,804,877]){
+      const y=x>845?523:533;
+      r(c,x-3,y-18,6,20,ink);r(c,x-1,y-17,2,17,'#c9c0a3');
+      r(c,x-9,y-24,19,9,'#263641');r(c,x-8,y-23,16,4,'#a0a39b');
+      r(c,x-10,y-25,4,11,ink);r(c,x-10,y-23,1,5,'#91d7d8');
+    }
+    lamp(c,849,558,37);lamp(c,923,565,35);
+    c.restore();
+  };
+})(window.PixelCity);

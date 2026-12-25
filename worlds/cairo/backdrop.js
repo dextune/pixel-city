@@ -295,6 +295,12 @@
         line(lx + 2, y, mx - 1, y, '#c48339');
         line(lx + 3, y + 1, mx - 1, y + 1, '#f7ca78');
         line(mx + 1, y, rx - 1, y, '#592e28');
+        for (let u=lx+3; u<rx-9; u+=10) {
+          const lit = u<mx;
+          const col = PC.Craft.shade(lit?'#e4a658':'#78433a',hash(y,u)*35-19);
+          rect(u,y+2,9,5,col);
+          rect(u+2,y+3,1+round(hash(u,y)*4),1,lit?'#f3c26d':'#8f5443');
+        }
         // Occasional weathered limestone block joints
         for (let bx = lx + 12; bx < mx - 6; bx += 22) {
           if (hash(bx, y) > 0.55) rect(bx, y, 2, 5, '#b87633');
@@ -753,6 +759,100 @@
     }
   }
 
+  function desertQuarter(g) {
+    const {rect,line,block,frame,arch,oval,poly,ctx,p,ink}=g;
+    // Interlock the foothill district with the Nile escarpment.
+    for(let row=0;row<2;row++) for(let j=0;j<8;j++){
+      const x=525+26*j+row*9,y=374+row*26+round(11*Math.sin(j*.65)),h=14+round(hash(j,row)*26);
+      block(x,y-h,26,h,row?'#c68751':'#a96a47','#69383a','#ffc276',5);
+      for(let u=0;u<4;u++){
+        rect(x+u*6,y-h-3,4,5,'#e9a765');
+        for(let v=0;v<h-10;v+=10) frame(x+u*6+2,y-h+5+v,4,6,hash(u,j+v)>.6?'#fcca6d':'#754038');
+      }
+      if(j%3===1){
+        oval(x+14,y-h-6,10,9,'#875044');
+        oval(x+11,y-h-7,7,8,'#ffcc7c');
+        rect(x+13,y-h-20,2,9,'#fce08b');
+      }
+    }
+    poly([[504,405],[617,390],[692,397],[758,414],[542,414]],'#d68845');
+    for(let j=0;j<180;j++){
+      const x=560+round(184*hash(j,21));
+      rect(x,406+round(5*Math.sin(x*.04)+13*hash(j,45)),2+j%7,1,j%3?'#f6b860':'#b46436');
+    }
+    // Bonded limestone courses and projecting, shadowed bastions.
+    for(let row=0;row<18;row++){
+      const y=294+row*7,start=994-round(row*3.1);
+      for(let x=start;x<1280;x+=17){
+        const col=PC.Craft.shade(x>1100&&x<1200?'#a06541':'#c2834e',hash(x,row)*33-21);
+        rect(x,y,17,7,col);
+        rect(x,y,17,1,'#6a3e32'); rect(x+row%2*8,y,1,7,'#8c4a31');
+        if(hash(row,x)>.75) rect(x+3,y+1,11,1,'#efaa68');
+      }
+    }
+    for(const [x,y,h] of [[1003,331,57],[1185,310,86],[1108,381,47],[1241,370,64]]){
+      block(x,y-h,41,h,'#d0945b','#83412d','#eab675',9);
+      for(let j=0;j<h;j+=7)rect(x+2,y-j-2,38,1,'#b67143');
+      for(let j=0;j<4;j++){
+        frame(x+j*11,y-h-7,8,10,'#ffca84');
+        rect(x+j*10+4,y-h+10,3,10,ink);
+      }
+      rect(x+1,y-h+4,39,3,'#995538');
+    }
+    block(1054,295,66,53,'#e4a567','#764534','#ffca86',6);
+    arch(1087,348,48,47,'#543038','#ffdb82',ink);
+    for(const x of [1059,1114]) PC.Craft.lamp(ctx,x,348,29);
+    for (const x of [1004,1138,1174,1219,1274]) PC.Craft.tree(ctx,x,426,47+x%27,'pine');
+    for(const x of [1141,1195,1237]){
+      block(x,374,36,48,'#c7773c','#713630','#ffc578',7);
+      arch(x+20,404,13,20,'#473339','#f8bc67',ink);
+      rect(x+15,393,2,9,'#faab49');
+    }
+    // Tile ribs fade from ivory to violet on the main dome.
+    for(let i=-4;i<5;i++)for(let y=157;y<192;y++){
+      const x=1116+round(i*8*Math.sqrt(1-((182-y)/27)**2));
+      rect(x,y,1,1,i<1?'#fffbdd':'#a89687');
+    }
+    frame(1081,193,70,15,'#ccae8e');
+    for(let i=0;i<9;i++)arch(1088+7*i,205,5,10,'#ffdb86','#ac7b48',ink);
+  }
+
+  function sandstonePaths(g){
+    const {ctx,rect,frame,arch,line,sign}=g,c=PC.Worlds.cairo.config;
+    PC.Craft.path(ctx,c.plateau,54,'sand');
+    PC.Craft.path(ctx,c.escarpment,41,'sand');
+    for(const [x,y,w] of [[332,482,51],[890,460,40],[1087,341,36]]){
+      for(let k=0;k<5;k++){
+        rect(x-w/2,y+k*6,w,2,'#955639');
+        rect(x-w/2,y+k*6+2,w,1,'#ffe19f');
+      }
+      for(const side of [-1,1])g.block(x+side*(w/2+4)-4,y-12,8,x===1087?32:41,'#a56748','#522d2d','#ffeab2',3);
+    }
+    for(const [x,y] of [[229,453],[311,438],[928,410],[1000,379],[1047,364]]) {
+      frame(x-4,y-13,8,13,'#d39058');
+      rect(x-5,y-13,10,3,'#ffe295');
+    }
+    for(const [x,y,s] of [[86,410,18],[135,424,16],[596,420,16],[626,419,12],[1016,417,12],[1168,421,14]]) {
+      g.shadow(x,y,s,4);
+      g.cluster(x,y-5,s,g.p.leaves,x);
+    }
+    for(const x of [1000,1045,1090,1155,1200,1245]){
+      for(let k=0;k<9;k++) rect(x+k*4,441,2,33,'#885232');
+      for(let k=0;k<7;k++) rect(x,441+k*5,34,1,'#885232');
+    }
+    for(const x of [552,718]){
+      for(const u of [x,x+90])frame(u-1,456,4,37,'#8b513a');
+      for(let j=0;j<11;j++) {
+        const X=x+j*9,y=462+round(14*Math.sin(j*.314));
+        if(j)line(X-9,462+round(14*Math.sin((j-1)*.314)),X,y,g.ink);
+        if(j%2===0){
+          frame(X-3,y,7,10,'#a43d2e');
+          rect(X-2,y+2,5,6,'#ffbd55');
+        }
+      }
+    }
+  }
+
   PC.SceneComposer.defineBackdrop('cairo', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'blazing desert sunset sky, upper-right Nile oasis bend, rolling Sahara dunes and stepped bazaar stage', ctx => {
@@ -767,10 +867,12 @@
       gizaPyramidsAndSphinx(g);
       cairoTowerAndValley(g);
       mokattamCitadelAndMosque(g);
+      desertQuarter(g);
       khanElKhaliliBazaarGate(g);
     });
     composer.pass(3, 'Sahara oasis palm groves, sandstone overlook parapet, courtyard wall, bazaar pennants and bougainvillea', ctx => {
       oasisAndCourtyardDetails(draw(ctx));
+      sandstonePaths(draw(ctx));
     });
   });
 })(window);

@@ -53,7 +53,7 @@
     const y = 415 + round(1.6 * Math.sin(2.4 * t));
     ctx.save();
     ctx.beginPath();
-    ctx.rect(263, 0, 1017, 433);
+    ctx.rect(555, 0, 725, 433);
     ctx.clip();
     ctx.fillStyle = '#e8fff0';
     for (let j = 0; j < 40; j++) ctx.fillRect(x - 27 - j, y + 5 + round(Math.sin(t * 5 + j) * 2), 3, 1);
@@ -130,10 +130,19 @@
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {
     if (custom) return;
+    const d = PC.DialogueSystem;
+    if (d.active && d.landmark) {
+      const gate = d.landmark.id === 'gate';
+      for (let i=0;i<7;i++) {
+        const h=round((t*16+i*7)%43);
+        ctx.fillStyle=i%2?'#ffd669':'#fffdea';
+        ctx.fillRect((gate?320:822)+round(19*Math.sin(h*.11+i)),(gate?319:456)-h,3,3);
+      }
+    }
     for (let i = 0; i < 14; i++) {
       const h = 1 + round((0.5 + 0.5 * Math.sin(t * 7 + i * 1.4)) * 6);
       ctx.fillStyle = i % 3 === 0 ? '#ffbf45' : '#53ffdc';
-      ctx.fillRect(949 + i * 4, 567 - h, 3, h);
+      ctx.fillRect(1044 + i * 4, 597 - h, 3, h);
     }
   };
 })(window);

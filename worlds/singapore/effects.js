@@ -31,23 +31,11 @@
     coveGlints[i * 3 + 2] = i % 3;
   }
 
-  // Tiny animated OCBC Skyway walkers (14 people strolling high between the 3 giant Supertrees!)
-  const SKYWAY_COUNT = 14;
-  const skywayWalkers = new Int16Array(SKYWAY_COUNT * 4);
-  for (let i = 0; i < SKYWAY_COUNT; i++) {
-    skywayWalkers[i * 4] = round(PC.MathUtils.hash2D(i, 13) * 470);   // start offset 0..470
-    skywayWalkers[i * 4 + 1] = (i & 1) ? 1 : -1;                      // direction
-    skywayWalkers[i * 4 + 2] = 8 + (i % 5) * 2;                       // speed px/s
-    skywayWalkers[i * 4 + 3] = i % 4;                                 // jacket color index
-  }
-
   // Swimming Koi in the two foreground tropical Lotus & Koi Ponds (6 koi per pond = 12)
-  const KOI_COUNT = 12;
+  const KOI_COUNT = 6;
   const koiData = new Int16Array(KOI_COUNT * 5);
   for (let i = 0; i < KOI_COUNT; i++) {
-    const leftPond = i < 6;
-    const cx = leftPond ? 285 : 740;
-    const cy = leftPond ? 571 : 568;
+    const cx = 740, cy = 568;
     const ox = round((PC.MathUtils.hash2D(i, 19) - 0.5) * 90);
     const oy = round((PC.MathUtils.hash2D(i, 37) - 0.5) * 22);
     koiData[i * 5] = cx + ox;
@@ -166,32 +154,6 @@
     ctx.globalAlpha = 1;
   }
 
-  // 2. Tiny Animated Crowd Figures Walking High in the Air Along the Curved OCBC Skyway
-  function skywayCrowd(ctx, t) {
-    const span = 472; // x=196..668
-    for (let i = 0; i < SKYWAY_COUNT; i++) {
-      const idx = i * 4;
-      const startOff = skywayWalkers[idx];
-      const dir = skywayWalkers[idx + 1];
-      const spd = skywayWalkers[idx + 2];
-      const colKind = skywayWalkers[idx + 3];
-      let rel = (startOff + dir * t * spd) % span;
-      if (rel < 0) rel += span;
-      const wx = 196 + round(rel);
-      const wy = round(skywayY(wx));
-      const bob = (round(t * 6 + i) & 1);
-
-      // Tiny crisp 16-bit silhouette figure (head + lit shirt + tiny legs) on the Skyway deck
-      ctx.fillStyle = '#101624';
-      ctx.fillRect(wx - 1, wy - 7 - bob, 3, 7);
-      ctx.fillStyle = '#f2caa2';
-      ctx.fillRect(wx, wy - 7 - bob, 2, 2);
-      ctx.fillStyle = colKind === 0 ? '#ff7abf' : (colKind === 1 ? '#52ebdc' : (colKind === 2 ? '#ffe38f' : '#eef2f5'));
-      ctx.fillRect(wx, wy - 5 - bob, 2, 3);
-    }
-  }
-
-  // 3. Giant Continuous 160-Step Rotating Singapore Flyer (cx=1140, cy=215, r=76) + 16 Capsules
   function singaporeFlyer(ctx, t) {
     const cx = 1140;
     const cy = 215;
@@ -383,10 +345,9 @@
     }
 
     // Gentle expanding cyan & orchid bioluminescent water ripples across both ponds
-    for (let r = 0; r < 6; r++) {
-      const isLeft = r < 3;
-      const rx = isLeft ? (234 + r * 50) : (692 + (r - 3) * 48);
-      const ry = isLeft ? (564 + (r & 1) * 14) : (562 + (r & 1) * 14);
+    for (let r = 0; r < 3; r++) {
+      const rx = 692 + r * 48;
+      const ry = 562 + (r & 1) * 14;
       const phase = (t * 0.65 + r * 0.31) % 1;
       const rad = round(3 + phase * 14);
       ctx.globalAlpha = (1 - phase) * 0.56;
@@ -414,13 +375,25 @@
     ctx.globalAlpha = 1;
   }
 
+
   world.renderBehindEntities = function (ctx, t) {
     rightCoveAndBumboat(ctx, t);
     spectraAndSupertrees(ctx, t);
-    skywayCrowd(ctx, t);
+
     singaporeFlyer(ctx, t);
     merlionFountain(ctx, t);
     lotusKoiPondsLive(ctx, t);
+    const d=PC.DialogueSystem,id=d.active&&d.landmark.id;
+    const show=id==='canopy'||id==='lookout'||id==='ocbc_skyway';
+    for(let i=0;i<42;i++){
+      const w=sin(t*(show?5:2)-i*.22);
+      if(w<.3&&!show)continue;
+      const x=190+i*12,y=round(skywayY(x));
+      ctx.fillStyle=w>.55?'#fff2bc':w>0?'#ff64c1':'#2deedc';
+      ctx.fillRect(x,y+10,5,2);
+      ctx.fillRect(24+i*30,624,8,2);
+      if(i>22)ctx.fillRect(850+(i-22)*21,516,9,2);
+    }
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

@@ -1409,3 +1409,23 @@
     ctx.globalAlpha = 1;
   };
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['kilimanjaro'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const behind=world.renderBehindEntities;
+  world.renderBehindEntities=function(c,t,config,math,atlas){
+    if(behind)behind.call(world,c,t,config,math,atlas);
+    const spot=PC.DialogueSystem.active?PC.DialogueSystem.landmark.id:'';
+
+    const flock=spot==='field_hide'||spot==='savanna_bull_elephant';
+    for(let i=0;i<10;i++){
+      const x=558+i*12+Math.round(Math.cos(i*6)*24);
+      const y=493+Math.round(7*Math.cos(i*3.1))-(flock?Math.round(84+45*Math.sin(i+t*.9)):0);
+      const f=flock?Math.round(4*Math.cos(t*8+i)):-1;
+      l(c,x-3,y+f,x,y,'#f7f4d3');l(c,x,y,x+4,y+f,'#fff4dd');
+      if(!flock){r(c,x+2,y-4,2,5,'#fff6ce');r(c,x+4,y-4,2,1,'#de7b37');}
+    }
+  };
+})(window.PixelCity);

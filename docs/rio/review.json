@@ -1,0 +1,23 @@
+{
+  "city": "rio",
+  "source": "19090769c5a26bf3054cb5df6bf224e7efb9280f2c393b587d973edd28c09b96",
+  "author": "/root/terrain",
+  "reviewer": "/root/europe",
+  "track": "C",
+  "notes": {
+    "layout": "Trace the wave pavement west into Lapa, climb the colored stair to the ceramic studio, then return east onto the sand at Posto Six. The forested hill and granite summit bookend the open bay and make the shore easy to read.",
+    "structures": "Compared all three passes, full frame and four corners. Pale aqueduct spans rise behind the block of tiled houses. The stair returns sit on a run of recessed arches. Buildings on the far shore have less relief than the foreground hillside.",
+    "details": "Opened Tile studio at (176,431). Bright squares drift across the ascent. The wave mosaic, surfboards, beach court, parasols, cable car and tiled steps give the two ends of the route distinct activities.",
+    "movement": "Compared 0, 3, 6, 12, 18 and 25 seconds, then stepped live frames at intermediate times. At 1x and 2x the uphill walkers clear the stalls and turn between the posts. Shore walkers keep to the beach path. Small boats remain offshore.",
+    "seoul_comparison": "Compared beside Seoul the angled shoreline and inhabited slope give an equally clear sense of distance. The upper ridge is a vista, so exploration concentrates on the connected town and beach.",
+    "rework": "Stall fronts overlapped the walking line and clipped the Selaron sign. Moving them exposed a black gap at the left edge near y500. Rechecked the revised terraced backing, planted masonry, readable sign and clear bends after the last rebuild."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

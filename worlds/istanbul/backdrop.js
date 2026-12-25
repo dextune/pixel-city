@@ -54,6 +54,11 @@
       rect(cx - span, baseY + dy, span * 2, 1, mainCol);
       if (span > 6) rect(cx - span + 2, baseY + dy, round(span * 0.52), 1, hiCol);
       if (span > 10) rect(cx + round(span * 0.25), baseY + dy, round(span * 0.68), 1, shadeCol);
+      if (span>8) for(let r=-4;r<5;r++) {
+        const X=cx+round(span*r*.208);
+        rect(X,baseY+dy,1,1,r<1?hiCol:mainCol);
+        rect(X+1,baseY+dy,1,1,PC.Craft.shade(mainCol,-18));
+      }
     }
     if (finialCol) {
       rect(cx, baseY - ry - 11, 2, 12, finialCol);
@@ -122,9 +127,9 @@
 
     // Distant Anatolian / Marmara violet-plum hills framing the upper-right horizon
     poly([
-      [380, 268], [460, 246], [568, 238], [712, 248],
+      [234, 294], [380, 268], [460, 246], [568, 238], [712, 248],
       [856, 236], [1030, 228], [1180, 238], [1280, 232],
-      [1280, 325], [380, 325]
+      [1280, 325], [234, 325]
     ], '#5c3c57');
   }
 
@@ -139,6 +144,12 @@
       [860, 316], [428, 336]
     ], '#2c3d35');
 
+    for(let i=0;i<34;i++) {
+      const x=281+i*8,y=287-round(i*.8)+round(hash(i,4)*9),h=15+round(hash(i,23)*30);
+      rect(x,y-h,12,h+49,'#644052');
+      rect(x,y-h-3,8,3,'#9f5354');
+      for(let j=0;j<h;j+=6) rect(x+3,y-j,3,4,hash(i,j)>.75?'#eea36c':'#945864');
+    }
     // === HAGIA SOPHIA (x=530..820, y=140..315) ===
     // Four Ottoman minarets (leftmost red-brick minaret + three warm limestone minarets)
     minaret(g, 548, 314, 162, '#5c6678', '#b85c49');
@@ -208,6 +219,16 @@
       arch(wx, 300, 10, 16, '#2a6f73', '#dfc8a4');
     }
 
+    for (const x of [591,617,642,667,692,717,743,768]) {
+      arch(x,273,11,13,'#833d31','#f7d5b0');
+      rect(x-2,266,4,5,'#ffd77a');
+    }
+    for(let i=0;i<12;i++){
+      const x=985+i*11;
+      arch(x,242,9,18,'#414458','#ac967e');
+      rect(x-2,230,4,9,'#ffd77a');
+    }
+    rect(984,244,130,4,'#657588');
     // Mediterranean cypresses & twilight waterfront silhouettes along Sultanahmet shore
     const ridgeCypress = [466, 484, 504, 522, 822, 840, 858, 1230, 1248, 1266];
     for (let i = 0; i < ridgeCypress.length; i++) {
@@ -378,6 +399,19 @@
     for (let ry = y - peakH + 4; ry < y; ry += 3) {
       const span = round(((ry - (y - peakH)) / peakH) * (w * 0.48));
       rect(x + (w >> 1) - span, ry, span * 2, 1, '#7a2c24');
+    }
+    if(seed%4===1){
+      frame(x+3,y-7,w-8,9,'#774740');
+      rect(x+5,y-5,w-12,3,'#cd8063');
+    }
+    if(seed%3===2){
+      frame(x+3,y+22,w-6,5,'#623935');
+      for(let i=0;i<w-16;i+=8)g.cluster(x+7+i,y+21,4,g.p.flowers,i+y);
+    } else if(seed%3===0) {
+      g.awning(x+3,y+5,w-6,8,seed%2?'#a63a39':'#2a6f73');
+    } else {
+      for(let i=8;i<w-5;i+=9)rect(x+i,y+13,1,7,sideCol);
+      for(let i=0;i<3;i++)rect(x+4,y+25+i*3,w-8,1,sideCol);
     }
     // Little brick chimney
     frame(x + w - 12, y - peakH + 1, 6, 10, '#a64d3f');
@@ -882,6 +916,77 @@
     rect(1072, 593, 128, 2, '#fff3d1');
   }
 
+  function marketPassage(g) {
+    const {ctx,frame,line,rect,shadow,ink,arch,sign}=g,c=PC.Worlds.istanbul.config;
+    // Consecutive projecting vaults support the climb to the tower.
+    for(let i=0;i<12;i++) {
+      const x=180+i*29, y=370+round(i*6.6);
+      if(i<11) {
+        g.block(x-6,y,33,448-y,'#8d5d4c','#683e39','#eea670',4);
+        arch(x+11,444,26,Math.min(38,440-y),'#3a2533','#cf8e54');
+        if(i<7) {
+          frame(x+1,429,18,13,'#f3b950');
+          for(let u=0;u<5;u++)rect(x+3+u*3,430,1,11,'#9b4b2c');
+          g.awning(x-1,420,25,10,i%2?'#c44437':'#237b77');
+        }
+      }
+    }
+    for(let i=0;i<11;i++){
+      const x=569+i*26,y=394-round(i*7.9);
+      rect(x-2,y+9,6,15,'#343246');
+      frame(x+3,y+8,18,9,'#56323a');
+      rect(x+6,y+10,11,3,'#ffc169');
+    }
+    PC.Craft.path(ctx,c.crossing,21,'slate');
+    PC.Craft.path(ctx,c.ascent.slice(1),30,'steps');
+    for(let i=0;i<10;i++){
+      const x=585+i*26,y=390-round(i*7.9);
+      line(x-14,y+10,x+14,y+1,'#ffdf95');
+      rect(x,y-16,2,11,'#412d33');
+      frame(x-2,y-19,6,6,'#f8bb58');
+      if(i%2===1)line(x,y+5,x+13,y-15,'#392d47');
+    }
+    // The crossover passes above the overhead wire. Mask the tram between the rails.
+    PC.Craft.path(ctx,[[535,533],[535,455]],34,'steps');
+    for(const x of [516,551]){
+      frame(x,451,5,84,'#8c6450');
+      rect(x+1,452,1,81,'#ffd88f');
+      for(let y=451;y<534;y+=16){
+        frame(x-1,y-2,7,6,'#543541');
+        rect(x,y-1,5,2,'#ffc578');
+      }
+    }
+    for(const [x,y] of [[175,358],[276,380],[365,401],[449,422],[566,448]])PC.Craft.lamp(ctx,x,y,30);
+    for(const x of [203,345,424,483,609,715,887])PC.Craft.tree(ctx,x,449,37+x%23,'green');
+    // Attendants at the two kilim dealers stand in the shade of long eaves.
+    for(const [x,col] of [[967,'#b94735'],[1185,'#20746f']]){
+      shadow(x+52,596,57,8);
+      for(const v of [x+4,x+89])frame(v-2,550,5,47,'#723d2c');
+      frame(x+10,556,75,37,'#583330');
+      for(let i=0;i<6;i++){
+        const X=x+12+i*12;
+        frame(X,560,11,30,i%2?'#204970':col);
+        for(let j=0;j<4;j++) {
+          g.oval(X+5,565+j*6,4,2,'#e29745');
+          rect(X+4,564+j*6,3,3,'#ffed99');
+        }
+      }
+      g.awning(x,538,97,21,col);
+    }
+    for(let k=0;k<16;k++){
+      const x=120+k*57, y=550+round(.096*(x-120));
+      for(let j=0;j<4;j++){
+        const X=x+j*14;
+        line(X-8,y-18+j,X+6,y-17+j,'#f4e3c9');
+        line(X,y+22+j,X+14,y+23+j,'#bfae95');
+        for(const off of [-17,20]){
+          g.oval(X,y+off+j,3,2,'#a66346');
+          rect(X-1,y+off+j-1,3,3,j%2?'#2f7273':'#e6ab59');
+        }
+      }
+    }
+  }
+
   PC.SceneComposer.defineBackdrop('istanbul', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'Golden-rose Ottoman sunset sky, Sultanahmet peninsula, Hagia Sophia, Blue Mosque, diagonal Golden Horn and Galata Bridge', ctx => {
@@ -902,6 +1007,7 @@
       const g = draw(ctx);
       galataCobblestonePlaza(g);
       grandBazaarArchway(g);
+      marketPassage(g);
     });
   });
 })(window);

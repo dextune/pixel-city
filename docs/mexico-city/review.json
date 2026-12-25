@@ -1,0 +1,23 @@
+{
+  "city": "mexico-city",
+  "source": "0fedd35c9ea7ffdff8c84d91de45668757c48d59c4b43830a32ec4da7da2e586",
+  "author": "/root/europe",
+  "reviewer": "/root",
+  "track": "A",
+  "notes": {
+    "layout": "The plaza now connects through the road to the cathedral and eastern ruins. A diagonal west walk leads to the Metro.",
+    "structures": "The orange shell dome, two green towers, arcade and temple stair remain readable against the mountain silhouettes. Shadowed stone courses break up the light walls.",
+    "details": "At (1050,667) the musician story activates the paper shower over the group. The Metro entrance interrupts the paired stall fronts.",
+    "movement": "The traffic pauses at the central crossing and restarts in a different phase. The flag pole, market stalls and stage stay clear of the crosswalk.",
+    "seoul_comparison": "Like Seoul the scene has separate public spaces linked by moving traffic. The open central paving is broader than Seoul’s.",
+    "rework": "Checked the new station cut in the west row and the long north pavement. The approach from the south now reaches the temple steps."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 25,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

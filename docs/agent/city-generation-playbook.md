@@ -165,6 +165,8 @@ Stop at each pass and inspect the cumulative render in developer mode. Fix the e
 
 CI and the media exporter validate the record, including distinct names, all six notes, category ranges, total and empty blockers. Both repeat motion checks. These checks cannot authenticate a reviewer or judge taste. The fixed `tools/legacy-worlds.json` list covers only the original unchanged packs. Never add new entries or refresh those hashes.
 
+The source digest covers the JavaScript files inside a world. A shared kit change can affect additional worlds without changing those digests. Inspect every affected view and run the full switch suite. The [gallery checklist](documentation-and-git.md#refreshing-a-release) covers captures, composite films and the social image.
+
 ### 4.2 Ultra-Strict 8-Point Adversarial Rejection Rubric (ANY 1 Violation = HARD FAIL)
 
 If an honest adversarial review finds **even one** of the following flaws in `full.png`, `quad_*.png`, or `motion_t*.png`, the render **FAILS immediately** and the responsible code must be redesigned and re-rendered:
@@ -291,6 +293,8 @@ Access via the `kits` argument in `SceneComposer.defineBackdrop` (`{ MathUtils, 
 ### Optional street scenes
 
 The `street` dependency group in the manifest exposes `PixelCity.StreetKit` and `PixelCity.WorldLayout`. Use `StreetKit.painter(ctx, cfg.palette)` during composition to draw pixel lines, scanline polygons, masonry, arches, awnings, paving, medallions and trees. The painter creates closures and temporary geometry, so use it only for cached backdrops and sprites. Use `StreetKit.furniture()` and `WorldLayout.defineProps` for benches, lamps, planters and custom sprites. See the [placement guide](world-pack-guide.md#31-foot-positions-collision-boxes-and-npc-paths).
+
+For a stepped or winding route, define a centerline in the pack, use `PixelCity.Craft.route` once and paint the path during backdrop composition. Check the inside and outside of every bend, the final landing, both sides of the return loop and the nearby prop footprints. For waterfronts, `PixelCity.QuayKit.detail(g)` supplies edge paving, rails, stairs, flowers, masonry and bunting. Keep the shoreline and district layout local to the pack. See the [route example](world-pack-guide.md#connect-an-elevated-district).
 
 ### 6.7 `EffectsKit` (`engine/effects-kit.js` — Strict Zero-GC)
 Declared under `cfg.effects`, compiled once via `EffectsKit.prepare(cfg.effects)`, and invoked automatically every frame (`renderBehind` / `renderAbove`):

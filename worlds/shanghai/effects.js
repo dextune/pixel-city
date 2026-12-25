@@ -38,7 +38,7 @@
   // Pre-allocated foreground lantern glow coordinates [x, y]
   const LANTERNS = new Int16Array([
     28, 461, 76, 461, 122, 461, 166, 461, 208, 461,
-    26, 558, 228, 516, 918, 516, 1172, 548, 1244, 546
+    24, 551, 236, 494, 839, 565, 1055, 580, 1196, 587
   ]);
 
   function riverShimmer(ctx, t) {
@@ -46,7 +46,7 @@
       const base = i * 4;
       const x = shimmers[base];
       const y = shimmers[base + 1];
-      if (x > 606 && x < 698 && y > 430) continue;
+      if (x < 517 || y > 397 + (x-500)*0.19 || (x>1060 && x<1170 && y>438)) continue;
       const wave = Math.sin(t * 2.9 + i * 0.73);
       if (wave < 0.15) continue;
       ctx.globalAlpha = wave * 0.58;
@@ -101,16 +101,16 @@
   function riverCruises(ctx, t) {
     ctx.save();
     ctx.beginPath();
-    ctx.rect(225, 312, 1055, 186);
+    ctx.rect(570, 312, 710, 186);
     ctx.clip();
 
-    const x1 = 220 + round((t * 18 + 180) % 1120);
-    const y1 = 378 + round(Math.sin(t * 2.2) * 1.5);
+    const x1 = 540 + round((t * 22 + 90) % 865);
+    const y1 = 352 + round(Math.sin(t * 2.2) * 1.5);
     const c1 = BOAT_LED_COLS[Math.floor(t * 0.8) & 3];
     drawCruiseBoat(ctx, t, x1, y1, 1, c1, '#42e8f5');
 
-    const x2 = 1320 - round((t * 14 + 420) % 1140);
-    const y2 = 414 + round(Math.sin(t * 2.5 + 1.4) * 1.5);
+    const x2 = 1310 - round((t * 18 + 126) % 770);
+    const y2 = 397 + round(Math.sin(t * 2.5 + 1.4) * 1.5);
     drawCruiseBoat(ctx, t, x2, y2, -1, '#ff4d94', '#f2c14e');
 
     ctx.restore();
@@ -252,22 +252,29 @@
     ctx.fillRect(x - 49, y - 12, 2, 3);
   }
 
-  world.renderBehindEntities = function (ctx, t) {
-    riverShimmer(ctx, t);
-    riverCruises(ctx, t);
-    pudongLights(ctx, t);
+  world.renderBehindEntities = function(ctx,t){
+    riverShimmer(ctx,t);riverCruises(ctx,t);pudongLights(ctx,t);
+    const d=PC.DialogueSystem,spot=d.active&&d.landmark?d.landmark.id:'';
+    // A boarding signal and koi feeding at the moon gate.
+    ctx.fillStyle=spot==='pier'?'#68ffc0':'#ffb55a';
+    for(let j=0;j<6;j++)ctx.fillRect(1086+12*j,447+round(2*Math.sin(t*4+j)),3,3);
+    for(let i=0;i<6;i++){
+      const x=round(63+Math.sin(t*.67+i*2)*(spot==='yugarden'?24:48));
+      const y=round(653+Math.cos(t*.9+i*4)*(spot==='yugarden'?5:12));
+      ctx.fillStyle=i%3?'#fb7d52':'#ffe594';ctx.fillRect(x-4,y,8,3);
+      ctx.fillRect(x+round(5*Math.cos(t*.67+i*2)),y-1,2,5);
+      ctx.fillStyle='#fff0c5';ctx.fillRect(x,y,2,2);
+    }
+    if(spot==='pearl'||spot==='tower'){
+      for(let i=0;i<28;i++){
+        ctx.globalAlpha=.4+.35*Math.sin(i+t*4);
+        ctx.fillStyle=i%2?'#41eded':'#ff698c';
+        ctx.fillRect(1029+round(3*Math.sin(i*.3)),71+i*7,32,2);
+      }
+      ctx.globalAlpha=1;
+    }
   };
-
-  world.renderAboveEntities = function (ctx, t, cfg, math, custom) {
-    if (custom) return;
-    lanternGlows(ctx, t);
-    // East Bund Tram Stop arrival LED chase indicator
-    const step = Math.floor(t * 4.0) % 4;
-    ctx.fillStyle = '#42e8f5';
-    ctx.globalAlpha = 0.85;
-    ctx.fillRect(1148 + step * 10, 484, 6, 2);
-    ctx.globalAlpha = 1;
-    // Vintage Shanghai Sightseeing Tram gliding along lower Bund avenue
-    sightseeingTram(ctx, t);
+  world.renderAboveEntities=function(ctx,t){
+    lanternGlows(ctx,t);sightseeingTram(ctx,t);
   };
 })(window);

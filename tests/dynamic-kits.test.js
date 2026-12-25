@@ -460,3 +460,30 @@ test('index.html excludes optional kits and manifest.js lazy-loads kits only for
   assert.ok(shaderOnlyCount >= 1, 'expected at least one world opting into shader-kit.js alone');
   assert.ok(fullKitCount >= 1, 'expected at least one world opting into all 4 optional kits');
 });
+
+test('manual zoom follows the player until the camera track resumes at 1x', () => {
+  const { pc } = createSandbox([
+    'engine/core.js', 'engine/world.js', 'engine/entities.js', 'engine/kits/director-kit.js'
+  ]);
+  pc.activeWorld = { config: { width: 1280, height: 720, zoomLevels: [1, 1.5, 2, 3] } };
+  const cam = pc.Camera;
+  const player = pc.EntityPool.player = { x: 800, y: 480 };
+  const track = pc.DirectorKit.createCameraTrack([{ t: 0, x: 0, y: 0, viewW: 1280, viewH: 720 }]);
+  cam.init(player);
+  for (const zoom of [1.5, 2, 3]) {
+    assert.equal(cam.cycleZoom(), zoom);
+    assert.equal(track.apply(1, cam), false);
+    assert.equal(cam.viewW, 1280 / zoom);
+    assert.equal(cam.viewH, 720 / zoom);
+    assert.equal(cam.x, player.x - cam.viewW / 2);
+    assert.equal(cam.y, player.y - cam.viewH / 2);
+  }
+  player.x = 1280;
+  player.y = 720;
+  track.apply(2, cam);
+  assert.equal(cam.x + cam.viewW, 1280);
+  assert.equal(cam.y + cam.viewH, 720);
+  assert.equal(cam.cycleZoom(), 1);
+  assert.equal(track.apply(3, cam), true);
+  assert.deepEqual([cam.x, cam.y, cam.viewW, cam.viewH], [0, 0, 1280, 720]);
+});

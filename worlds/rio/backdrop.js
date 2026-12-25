@@ -410,8 +410,7 @@
       rect(nx, ny + 6, 6, 1, '#ebe4d5');
     }
     // Soaring yellow-and-blue footvolley ball above the net
-    oval(1002, nL - 33, 3, 3, ink);
-    oval(1002, nL - 33, 2, 2, '#f4c842');
+
     // Tiny lively beach silhouettes playing footvolley
     rect(976, nL - 8, 4, 9, '#eb5367');
     rect(977, nL - 11, 2, 3, '#c98863');
@@ -425,15 +424,42 @@
     poly([[x - 2, y], [x + (w >> 1), y - 10], [x + w + 2, y]], roofCol, ink);
     // Warm sunlit terracotta roof ridge highlight
     rect(x + (w >> 1) - 2, y - 9, 4, 2, '#f2956b');
+    const kind = Math.floor(hash(x,y)*5);
+    if (kind===1 || kind===3) {
+      frame(x-1,y-6,w+2,7,'#ffe7c1');
+      rect(x+2,y-4,w-4,2,side);
+      frame(x+4,y-12,13,7,'#ae5e49');
+    } else {
+      for(let t=0;t<6;t++) {
+        const rise=t*2-5;
+        g.line(x+w/2+rise,y-9,x+w/2+rise*4,y,'#f79660');
+      }
+    }
+    if(kind===2) g.awning(x+4,y+h-15,w-5,7,'#136869');
     // Colonial shuttered windows
     for (let wx = x + 6; wx < x + w - 9; wx += 14) {
       frame(wx, y + 8, 8, 12, '#1e354f');
       rect(wx + 2, y + 10, 4, 8, hash(wx, y) > 0.35 ? '#ffe484' : '#3a5d7a');
       rect(wx - 1, y + 20, 10, 2, '#fff8e0');
+      if(kind===4||kind===0) {
+        rect(wx-2,y+7,2,15,side);
+        rect(wx+8,y+7,2,15,side);
+        rect(wx,y+13,9,1,ink);
+      }
       if (h > 40) {
         frame(wx, y + 26, 8, 12, '#1e354f');
         rect(wx + 2, y + 28, 4, 8, hash(y, wx) > 0.4 ? '#f7bd63' : '#2f4e69');
       }
+    }
+    if(kind===1||kind===3) {
+      g.block(x-1,y+21,w,5,'#64392c','#4a2933','#ffe8b0',3);
+      rect(x-1,y+14,w,1,ink);
+      for(let t=0;t<w;t+=4)rect(x+t,y+14,1,7,ink);
+      if(kind===3) g.cluster(x+7,y+18,5,g.p.flowers,x);
+    }
+    if(h>46) {
+      g.arch(x+(w>>1),y+h,14,19,'#5c423a','#fff1c2');
+      rect(x+5,y+h-17,6,9,'#34766c');
     }
   }
 
@@ -602,7 +628,7 @@
     cluster(34, 488, 9, p.leaves, 141);
     cluster(130, 492, 8, p.leaves, 149);
     cluster(22, 514, 7, p.flowers, 157);
-    sign(76, 466, 'SELARON', '#c72c3b', '#ffe27a', 1);
+    sign(39, 471, 'SELARON', '#c72c3b', '#ffe27a', 1);
   }
 
   function promenadeAndLapaTerrace(g) {
@@ -611,23 +637,23 @@
     // 1. BASE CURVING COPACABANA PORTUGUESE LIMESTONE PROMENADE (x=340..1280, y=promY(x)..720)
     for (let x = 340; x < 1280; x += 2) {
       const top = promY(x);
-      rect(x, top, 2, 720 - top, '#f7f2e6');
+      rect(x, top, 2, 720 - top, '#ded3bd');
     }
 
     // 2. ICONIC BLACK-AND-WHITE BURLE MARX WAVE-PATTERNED COPACABANA CALCADAO
     // Every black basalt & white limestone wave sweeps diagonally parallel to the curving seawall promY(x)!
     for (let x = 356; x < 1280; x += 2) {
       const top = promY(x) + 10;
-      const wave = Math.sin(x * 0.048) * 11;
+      const wave = Math.sin(x * 0.048) * 7;
       for (let band = 0; band < 7; band++) {
         const yTop = round(top + 8 + band * 28 + wave);
-        const yBot = Math.min(720, yTop + 13);
+        const yBot = Math.min(720, yTop + 6);
         const yStart = Math.max(top, yTop);
         if (yBot > yStart) {
-          rect(x, yStart, 2, yBot - yStart, '#212636');
+          rect(x, yStart, 2, yBot - yStart, '#928c83');
           // Subtle Portuguese basalt stone tesserae texture flecks
           if (((x >> 2) + band) % 3 === 0 && yStart + 3 < yBot) {
-            rect(x, yStart + 3, 2, 2, '#343c52');
+            rect(x, yStart + 3, 2, 2, '#766e6d');
           }
         }
       }
@@ -728,6 +754,109 @@
     }
   }
 
+  function alleyAndPosto(g) {
+    const { ctx, rect, line, shadow, frame, sign, cluster, p, arch } = g;
+    const c = PC.Worlds.rio.config;
+    for(let j=0;j<5;j++) {
+      const x=109+j*20, y=457-j*6;
+      g.block(x,y,23,55,'#dd9550','#a04735','#ffe272',5);
+      arch(x+10,y+48,15,21,'#493045','#f9cd78');
+      rect(x+7,y+17,9,6,'#944238');
+    }
+    PC.Craft.path(ctx,c.hillside.slice(1),45,'steps');
+    for(let j=0;j<11;j++){
+      const x=105+j*9, y=476-round(j*3.3+Math.max(0,j-7)*5);
+      frame(x-2,y-11,5,11,'#5b463f');
+      rect(x-2,y-10,5,4,j%2?'#ffcf36':'#4a9889');
+      if(j)line(x-9,y-5+(j>7?5:0),x,y-8,'#684739');
+    }
+    PC.Craft.path(ctx,c.beach.slice(0,3),38,'wood');
+    PC.Craft.path(ctx,c.beach.slice(-2),38,'wood');
+    for (const [x,y,w] of [[84,440,39],[156,413,35],[179,388,28]]){
+      shadow(x,y+3,w/2,4);
+      frame(x-w/2,y-17,w,15,'#655548');
+      for(let j=0;j<6;j++) rect(x-w/2+2+j*4,y-13,3,7,['#ed6656','#eea356','#f1d447','#3aca98','#43c4cc','#457398'][j]);
+      g.awning(x-w/2+3,y-25,w,7,'#a73538');
+    }
+    for(let i=0;i<32;i++) {
+      const x=496+i*17, y=promY(x)-8;
+      if(Math.abs(x-571)>35&&Math.abs(x-979)>36&&i%5!==2)
+        cluster(x,y,5+i%3,p.leaves,i*13);
+    }
+    for(const x of [110, 183, 408]) {
+      const y=round(427-x/6);
+      PC.Craft.tree(ctx,x,y,47,'green');
+    }
+    // Two beach vendors with push carts, folded chairs and parasols.
+    for(const [x,y,top] of [[696,499,'#206fa6'],[1150,554,'#bb332d']]) {
+      shadow(x,y,17,3);
+      frame(x-12,y-12,25,10,top);
+      for(const a of [-8,8]) g.oval(x+a,y,3,3,p.outline);
+      rect(x-3,y-28,2,17,p.outline);
+      g.poly([[x-17,y-22],[x-3,y-31],[x+17,y-22]],top,p.outline);
+      g.poly([[x-8,y-22],[x-3,y-30],[x+5,y-22]],p.light);
+      for(let j=0;j<6;j++) rect(x-9+j*3,y-15,2,4,j%2?'#ffb724':'#cae6e1');
+      sign(x,y-12,'ICE',top);
+    }
+    // Ponto vendors chalk geometric patterns into the sand.
+    for(let k=0;k<125;k++){
+      const x=506+round(hash(k,14)*735);
+      const y=shoreY(x)+11+round(hash(k,8)*27);
+      rect(x,y,2+k%4,1,k%3?'#fff7be':'#ce975c');
+    }
+    for(const x of [525,807,1102,1204]){
+      const y=shoreY(x)+26;
+      g.shadow(x,y,12,4);
+      line(x-6,y,x+2,y-16,'#744042',2);
+      line(x+4,y-1,x+10,y-16,'#744042',2);
+      for(let v=1;v<9;v++)line(x-6+v,y-2,x+2+v,y-15,v%2?'#eb6d41':'#fffeba');
+    }
+    // Sailing club on the far headland.
+    for(let i=0;i<14;i++){
+      const x=890+i*23, y=farShoreY(x)-6;
+      if(i%4===3) {
+        PC.Craft.tree(ctx,x+7,y,32,'pine');
+        continue;
+      }
+      g.block(x,y-12,18,12,i%2?'#fcdfad':'#fff1cd','#827784','#fff1cd',3);
+      rect(x+2,y-9,13,3,'#574452');
+      rect(x-1,y-14,20,3,'#d66545');
+    }
+  }
+
+  function granite(g) {
+    const {rect,cluster} = g;
+    // Vertical runnels follow the curvature of Sugarloaf's granite shell.
+    for(let j=-43;j<43;j++) {
+      const x=1155+j*2.76, u=Math.abs(j/43);
+      const top=110+round(190*Math.pow(u,2.0));
+      const y0=top+round(hash(j,77)*15);
+      const end=262+round(hash(j,20)*36);
+      for(let y=y0;y<end;y+=2){
+        const k=hash(j,Math.floor(y/10));
+        const sx=x+(y-top)*j*.006+Math.sin(y*.07+j)*2;
+        g.ctx.globalAlpha=.08+.19*k;
+        rect(sx,y,2+j%2,2,k>.58?'#ffe2a5':'#212f4a');
+      }
+    }
+    g.ctx.globalAlpha=1;
+    const green=['#143e37','#205d43','#388052','#70a055','#c2ce6a'];
+    for(let i=0;i<166;i++) {
+      const x=round(hash(i,163)*387);
+      const y=round((x<210?146+(210-x)*.5:144+(x-210)*.61)+hash(i,152)*95);
+      if(y<314) cluster(x,y,6+i%12,green,i*5);
+    }
+    for(let i=0;i<104;i++){
+      const x=i*5-3;
+      const y=round((x<210?136+(210-x)*.5:134+(x-210)*.61)+hash(i,99)*26);
+      cluster(x,y,7+i%9,green,100+i);
+    }
+    for(let i=0;i<92;i++){
+      const x=872+i*4.4;
+      cluster(x,farShoreY(x)-12-hash(i,41)*21,10+i%8,green,i+115);
+    }
+  }
+
   PC.SceneComposer.defineBackdrop('rio', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'golden-afternoon tropical sky, Corcovado & Christ, Sugarloaf, curving S-curve ocean and golden Copacabana beach', ctx => {
@@ -735,11 +864,19 @@
       sky(g);
       corcovadoAndChrist(g);
       sugarloafAndUrca(g);
+      granite(g);
       farBayShoreline(g);
       curvingBayAndBeach(g);
     });
     composer.pass(2, 'cascading Santa Teresa colonial hillside and curved Arcos da Lapa Aqueduct', ctx => {
       const g = draw(ctx);
+      // The terraced slope remains visible between the staggered house fronts.
+      g.poly([[0,302],[136,302],[304,346],[446,389],[457,523],[0,533]],'#204b40');
+      for(let i=0;i<140;i++){
+        const x=round(430*hash(i,31));
+        const y=round(312+x*.23+(185-x*.2)*hash(i,41));
+        g.cluster(x,y,9+i%8,g.p.leaves,i+124);
+      }
       santaTeresaUpperHillside(g);
       arcosDaLapaAqueduct(g);
       lowerLapaCascadingHouses(g);
@@ -747,8 +884,16 @@
     composer.pass(3, 'Lapa cobblestone terrace, Escadaria Selaron mosaic steps, sweeping Burle Marx wave promenade and tropical flowerbeds', ctx => {
       const g = draw(ctx);
       promenadeAndLapaTerrace(g);
+      g.block(-6,498,52,22,'#a65e43','#623d39','#f2af72',4);
+      for(let j=0;j<3;j++) for(let x=-6;x<44;x+=13)
+        g.rect(x+(j%2)*5,500+j*6,11,5,'#ca7952');
+      for(let i=0;i<6;i++) {
+        g.cluster(i*8,495,10,g.p.leaves,i+7);
+        g.cluster(i*8,493-i%2*5,5,g.p.flowers,i+78);
+      }
       escadariaSelaron(g);
       foregroundAccents(g);
+      alleyAndPosto(g);
     });
   });
 })(window);

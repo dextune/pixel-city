@@ -38,10 +38,11 @@
     zone('lower_botanical_promenade', 'Gardens Botanical Promenade', 16, 612, 1248, 96)
   ];
 
+
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Gardens by the Bay, Singapore',
     palette,
@@ -73,7 +74,6 @@
     regions: [
       { tag: 'building', rect: [0, 75, 1280, 315] },
       { tag: 'water', rect: [835, 380, 445, 130] },
-      { tag: 'water', rect: [180, 538, 210, 66] },
       { tag: 'water', rect: [640, 536, 200, 62] },
       ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
     ],
@@ -96,7 +96,7 @@
       ['planter', 562, 696],
       // Lower Botanical Promenade flanking the two Lotus & Koi Ponds
       ['mrtSign', 228, 694],
-      ['supertreeLamp', 268, 626],
+      ['supertreeLamp', 231, 625],
       ['bench', 332, 696],
       ['supertreeLamp', 738, 626],
       ['bench', 694, 696],
@@ -123,9 +123,9 @@
       story('satay_hawker', 'Satay by the Bay Hawker Lawn', 104, 668,
         'Fragrant charcoal smoke curls beneath tropical rain trees as hawkers fan sizzling skewers of spiced chicken, beef, and mutton satay.',
         'Paired with woven ketupat rice cakes, crisp cucumber, and rich roasted peanut sauce, it is Gardens by the Bay\'s beloved twilight supper.'),
-      story('lotus_koi_pond', 'Dragonfly & Lotus Koi Pond', 286, 654,
-        'Warm teak boardwalks wind around this living aquatic filter pond, where floating pink lotus blossoms and reed beds naturally purify the gardens\' rainwater.',
-        'Look closely beneath the glowing cyan surface to spot golden koi weaving between sculpted river boulders and emerald lily pads.'),
+      story('orchid_steps', 'Orchid Garden Walk', 333, 641,
+        'The orchid beds curve up towards the conservatories.',
+        'Follow the amber rails up to the illuminated Supertrees.'),
       story('ocbc_skyway', 'OCBC Skyway Suspended Walk', 456, 516,
         'Suspended twenty-two meters above the garden floor, the curved OCBC Skyway links the giant vertical canopies in an airy 128-meter aerial stroll.',
         'From up among the bioluminescent trellis ribs, visitors look straight across the emerald park canopy toward Marina Bay Sands.'),
@@ -259,6 +259,21 @@
     }
   };
 
+  config.orchids=[[333,647],[324,611],[267,577],[236,536],[235,478],[280,434],[330,397],[324,362],[269,335],[190,298]];
+  config.skyway=[[190,298],[246,309],[302,312],[358,303],[415,286],[481,302],[548,310],[614,306],[680,294]];
+  config.bayLink=[[680,294],[757,321],[794,357],[786,402],[745,446],[740,509]];
+  PC.Craft.route(config,'Orchid canopy approach',config.orchids,21,9);
+  PC.Craft.route(config,'Suspended walkway',config.skyway,13,8);
+  PC.Craft.route(config,'Waterfront steps',config.bayLink,22,6);
+  PC.Craft.route(config,'Cove connector',[[813,523],[871,523]],16);
+  config.landmarks.push(
+    story('canopy','Canopy light show',414,286,
+      'The illuminated rail sends a wave of colour down to the water.',
+      'Look between the trunks for its echo in the orchid garden.',25),
+    story('lookout','Cloud Forest balcony',330,397,
+      'A turn of the stairs opens a view into the cloud forest.',
+      'Orchid roots cling to the trees beneath the glass.',26)
+  );
   PC.registerWorld('singapore', {
     config,
     theme: { '--ui-accent': '#3de0c8' }

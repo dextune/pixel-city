@@ -21,6 +21,12 @@ The external top HUD bar above the viewport must stay city-agnostic and provide 
 - **State Feedback**: Show accent-colored (`--ui-accent`) borders on hover and high-contrast styling (`is-active`) for active toggles.
 - **Immersive Mode (`HIDE`)**: Clicking `HIDE` (or pressing `H`) conceals all `.hud-hideable` elements—including the city selector, pixel title, and key hints—leaving only a minimal semi-transparent restore button (`SHOW`) pinned to the top-right.
 
+### Manual zoom
+
+Press **Z** to cycle through the active pack's `zoomLevels`. On a pack with `[1, 1.5, 2, 3]`, test one full cycle while walking near both the center and an edge. At 2× the camera shows 640×360 world pixels in the same 1280×720 display. Its center follows the player until the viewport meets the map boundary. Leave the world running for several frames to detect camera resets, then switch away and back and check its default zoom.
+
+Check a moving vehicle at a turn and a walking character on stairs. Keep the aspect ratio uniform through each zoom level. The release camera uses a separate 405×720 crop for portrait video.
+
 ## 3. Multi-City Theme Tokens
 
 - Define default CSS custom properties on `:root`, while allowing each city world pack to optionally override tokens such as `--ui-bg`, `--ui-accent`, and `--ui-border-inner` via its `theme` object (auto-cleaned on world switch).

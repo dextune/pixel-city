@@ -55,17 +55,12 @@
   // Silky soft-feathered radial mist wash (renders once into static pass2 -> ZERO octagon edges, ZERO runtime GC!)
   function drawSoftRadialMist(ctx, cx, cy, rx, ry, r, g, b, alpha) {
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(1, ry / Math.max(1, rx));
-    const grad = ctx.createRadialGradient(0, 0, rx * 0.06, 0, 0, rx);
-    grad.addColorStop(0.00, 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')');
-    grad.addColorStop(0.48, 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha * 0.58).toFixed(3) + ')');
-    grad.addColorStop(0.80, 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha * 0.18).toFixed(3) + ')');
-    grad.addColorStop(1.00, 'rgba(' + r + ',' + g + ',' + b + ',0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(0, 0, rx, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle='rgb('+r+','+g+','+b+')';
+    const opacity=ctx.globalAlpha*alpha;
+    for(let k=7;k>0;k--){
+      ctx.globalAlpha=opacity*(k>5?.09:.17);
+      fillPixelEllipse(ctx,Math.round(cx),Math.round(cy),Math.max(1,Math.round(rx*k/7)),Math.max(1,Math.round(ry*k/7)));
+    }
     ctx.restore();
   }
 
@@ -339,13 +334,12 @@
     ctx.fillRect(506, 206, 14, 10);
 
     // Subtle atmospheric horizon haze wash across distant NY skyline (x=200..520, y=160..220)
-    const hazeGrad = ctx.createLinearGradient(0, 160, 0, 220);
-    hazeGrad.addColorStop(0.00, 'rgba(195,224,235,0.06)');
-    hazeGrad.addColorStop(0.35, 'rgba(195,224,235,0.22)');
-    hazeGrad.addColorStop(0.85, 'rgba(195,224,235,0.24)');
-    hazeGrad.addColorStop(1.00, 'rgba(195,224,235,0.12)');
-    ctx.fillStyle = hazeGrad;
-    ctx.fillRect(200, 160, 320, 60);
+    const hazeGrad=['rgba(195,224,235,0.06)','rgba(195,224,235,0.22)','rgba(195,224,235,0.24)','rgba(195,224,235,0.12)'];
+    for(let j=0;j<hazeGrad.length;j++){
+      const step=60/hazeGrad.length;
+      ctx.fillStyle=hazeGrad[j];
+      ctx.fillRect(200,160+Math.floor(step*j),320,Math.ceil(step));
+    }
 
     // Keep the iconic stepped Art Deco spire crisp through the haze
     ctx.fillStyle = '#b88c6a';
@@ -1012,7 +1006,7 @@
   // --------------------------------------------------------------------------
   function drawHorseshoeFallsAndMist(ctx, rng) {
     const crestPts = [
-      [595, 282], [600, 282], [750, 274], [910, 270], [985, 276],
+      [595, 321], [627, 307], [686, 288], [750, 274], [910, 270], [985, 276],
       [1055, 290], [1125, 310], [1180, 328], [1210, 338], [1222, 344]
     ];
     function horseshoeCrestY(x) {
@@ -1042,13 +1036,12 @@
     for (let x = 1215; x >= 595; x -= 6) {
       crestRiverPts.push([x, Math.round(horseshoeCrestY(x)) + 2]);
     }
-    const lipGrad = ctx.createLinearGradient(0, 246, 0, 346);
-    lipGrad.addColorStop(0.00, '#8bb2b2');
-    lipGrad.addColorStop(0.45, '#7ea5a4');
-    lipGrad.addColorStop(0.82, '#6dae9f');
-    lipGrad.addColorStop(1.00, '#4f9487');
-    fillPoly(ctx, crestRiverPts, lipGrad);
-
+    fillPoly(ctx, crestRiverPts, '#77a8a4');
+    for(let x=595;x<1215;x+=2){
+      const y=Math.round(horseshoeCrestY(x));
+      ctx.fillStyle='#61a393';
+      ctx.fillRect(x,y-10,2,12);
+    }
     for (let i = 0; i < 150; i++) {
       const rx = 600 + Math.floor(rng() * 674);
       const ry = 248 + Math.floor(rng() * 88);
@@ -1101,27 +1094,23 @@
       const lipH = 22 + Math.round(Math.sin((x - 595) * 0.022) * 3 + Math.cos(x * 0.055) * 2);
       const lipEnd = Math.min(0.38, lipH / Math.max(45, h));
 
-      const grad = ctx.createLinearGradient(x, topY, x, botY);
-      grad.addColorStop(0.00, '#4f9487');
-      grad.addColorStop(lipEnd * 0.38, '#78b4a8');
-      grad.addColorStop(lipEnd * 0.78, '#b8dcd4');
-      grad.addColorStop(lipEnd, '#d6eae6');
-      grad.addColorStop(0.56, '#c2d8da');
-      grad.addColorStop(0.84, '#e8f2f2');
-      grad.addColorStop(1.00, '#f0f7f7');
-      ctx.fillStyle = grad;
-      ctx.fillRect(x, topY, 2, h);
+      const colors=['#4f9487','#78b4a8','#b8dcd4','#d6eae6','#c2d8da','#e8f2f2','#f0f7f7'];
+      const edges=[0,.34*lipEnd,.72*lipEnd,lipEnd,.4,.7,.9,1];
+      for(let j=0;j<colors.length;j++){
+        ctx.fillStyle=colors[j];
+        ctx.fillRect(x, topY+Math.floor(h*edges[j]),2,Math.ceil(h*(edges[j+1]-edges[j])));
+      }
     }
 
     // 4. Smooth Inward-Curving Water Chutes (#e8f2f2, #9ebbc0) Wrapping Around the Amphitheater Bowl
     let cx = 596;
     while (cx < 1212) {
-      const plumeW = 4 + Math.floor(rng() * 10);
+      const plumeW = 3 + Math.floor(rng() * 17);
       const topY = Math.round(horseshoeCrestY(cx));
       const botY = Math.round(horseshoeBaseY(cx));
       const fullH = botY - topY;
       const r = rng();
-      const lipStart = 14 + Math.floor(rng() * 10);
+      const lipStart = 13 + Math.floor(rng() * 17);
       // Smooth inward amphitheater perspective curve on right side (x=960..1215)
       const rightT = cx > 960 ? (cx - 960) / 255 : 0;
       const curveLean = cx > 960 ? -(rightT * rightT * 20 + rightT * 6) : (cx < 720 ? Math.min(4, (720 - cx) / 42) : 0);
@@ -1287,7 +1276,7 @@
 
     const cliffPal = ['#263a24', '#3b543c', '#5d6f47', '#819446', '#9fb35e'];
     for (let mx = 1200; mx < 1280; mx += 11) {
-      drawStippledTreeCrown(ctx, mx, 364 + Math.floor(rng() * 10), 10, 8, rng, cliffPal);
+      drawStippledTreeCrown(ctx, mx, 363 + Math.floor(rng() * 17), 10, 8, rng, cliffPal);
     }
   }
 

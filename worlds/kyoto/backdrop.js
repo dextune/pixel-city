@@ -324,6 +324,14 @@
       rect(cx - (ww >> 1) + 2, baseY - bodyH + 9, ww - 4, 8, '#ffd87d');
       rect(cx - 1, baseY - bodyH + 9, 2, 8, '#45312e');
 
+      for(const side of [-1,1]){
+        const x=cx+side*((bodyW>>1)+1);
+        rect(x-2,baseY-22,5,24,'#391e26');
+        rect(x,baseY-20,1,18,'#ae5743');
+        frame(x-5,baseY-16,10,10,'#713738');
+        rect(x-3,baseY-15,6,7,'#ffb161');
+      }
+      for(let x=bx+6;x<bx+bodyW-4;x+=4)rect(x,baseY-5,2,5,'#722a1f');
       // Sweeping upturned slate-blue kawara tiled eaves
       const ry = baseY - bodyH;
       const halfR = roofW >> 1;
@@ -345,12 +353,21 @@
       for (let tx = cx - halfR + 10; tx < cx + halfR - 8; tx += 8) {
         rect(tx, ry - 10, 2, 10, '#313a4a');
       }
+      for(const s of [-1,1]){
+        const x=cx+s*halfR;
+        g.line(x,ry-4,x+11*s,ry-9,'#433342',3);
+        rect(x+11*s,ry-11,2,4,'#ffc365');
+        rect(x-s*6,ry+4,3,5,'#d39b67');
+      }
       // Pale twilight moonlight edge on roof ridges
       rect(cx - halfR + 14, ry - 13, roofW - 28, 1, '#98a8c4');
     }
 
     // Top pyramid tile roof & soaring golden-bronze sorin spire reaching tip y=52
     const topY = 135;
+    frame(cx - 13, 118, 26, 20, "#6d4f4b");
+    rect(cx - 9, 123, 18, 10, "#d4b08d");
+    rect(cx - 5, 125, 10, 9, "#452e32");
     poly([[cx - 22, topY - 12], [cx, topY - 30], [cx + 22, topY - 12]], '#485469', ink);
     poly([[cx - 16, topY - 13], [cx, topY - 26], [cx + 16, topY - 13]], '#6b7c99');
     rect(cx - 2, 52, 4, topY - 80, '#e8b948');
@@ -474,7 +491,12 @@
 
     // Crimson maple & pink cherry canopies hugging the base of the timber stilts
     for (let i = 0; i < 12; i++) {
-      cluster(130 + i * 21, 344 + (i % 3) * 8, 15, (i % 2) ? p.leaves : mapleCols, i + 41);
+      const x=130+i*21;
+      const y=344+round(hash(x,54)*22);
+      line(x,y+43,x,y,'#72453e',3);
+      line(x,y+33,x+9,y+8,'#432e35',3);
+      cluster(x,y,16,(i%3)?mapleCols:p.leaves,i+41);
+      cluster(x+4,y+26,18,['#1d2030','#282e3e','#333e42','#495353','#686859'],i+8);
     }
     sign(246, 286, 'KIYOMIZU', '#4a3026', '#ffd87d', 1);
   }
@@ -531,7 +553,12 @@
       const tx = 770 + (i % 18) * 29 + (i >= 18 ? 14 : 0);
       const ty = 178 + (i >= 18 ? 96 : 0) + round(hash(i, 41) * 86);
       const cols = (i % 5 === 0) ? p.leaves : ((i % 7 === 0) ? mapleCols : pineCols);
-      cluster(tx, ty, 15 + (i % 7), cols, i + 19);
+      if(i%3===0) {
+        g.line(tx,ty+26,tx,ty,'#362b34',4);
+        g.line(tx,ty+27,tx+7,ty+31,'#271929',3);
+        cluster(tx,ty+26,14,pineCols,i+1);
+      }
+      cluster(tx, ty, 15 + (i % 7), i%3===0?cols:pineCols, i + 19);
     }
 
     // Iconic Winding Vermilion Senbon Torii Tunnel zig-zagging UP Mount Inari (x=865..1270, y=185..460)
@@ -547,12 +574,14 @@
       [1180, 332, 44, 48], [1144, 350, 46, 50], [1098, 368, 48, 52],
       [1048, 386, 50, 54], [998, 404, 52, 56], [952, 422, 54, 58]
     ];
+    PC.Craft.path(g.ctx, toriiPath.map(([x,y,w,h]) => [x,y+h]), 36, 'steps');
     for (let i = 0; i < toriiPath.length; i++) {
       const [cx, topY, w, h] = toriiPath[i];
       const hw = w >> 1;
       const pw = Math.max(3, round(w * 0.13));
       // Shaded sacred passage inside tunnel
-      rect(cx - hw + pw, topY + 6, w - pw * 2, h - 6, '#26141d');
+      g.shadow(cx,topY+h,hw+3,4);
+      rect(cx-hw-2,topY+h,5+2*hw,2,'#d28966');
       // Vermilion hashira pillars & black nemaki bases
       rect(cx - hw, topY + 5, pw, h - 5, '#c94432');
       rect(cx + hw - pw, topY + 5, pw, h - 5, '#c94432');
@@ -599,7 +628,19 @@
     poly([[792, 276], [816, 256], [914, 256], [938, 276]], '#63738f');
     poly([[804, 254], [865, 228], [926, 254]], '#485469', ink);
     poly([[814, 252], [865, 233], [916, 252]], '#7384a3');
-    rect(836, 226, 58, 4, '#e8b948');
+    for(let j=-7;j<=7;j++) {
+      g.line(865+j*5,257,865+j*10,275,'#33384d');
+      g.line(865+j*3,241,865+j*7,251,'#4a516e');
+    }
+    for(const sx of [814,833,892,912]){
+      frame(sx-2,280,6,78,'#84332b');
+      rect(sx-1,282,2,73,'#f56944');
+      frame(sx-3,308,9,16,'#a12825');
+      rect(sx-1,310,5,11,'#fabc5f');
+      rect(sx+1,312,1,8,'#b8362f');
+    }
+    for(let x=815;x<922;x+=10)rect(x,280,6,4,'#533037');
+    rect(851,228,28,3,'#e8b948');
 
     // Pair of miniature carved stone Kitsune foxes flanking the upper shrine hall
     for (const fx of [828, 902]) {
@@ -754,6 +795,8 @@
 
     // Overhanging weeping sakura boughs framing the upper Ninenzaka stairs & flanking machiya eaves
     for (const [bx, by, r] of [[522, 396, 14], [742, 404, 14], [148, 472, 13], [964, 468, 13]]) {
+      g.line(bx,by+42,bx+2,by,'#371f27',3);
+      g.line(bx,by+23,bx+9,by+8,'#5f3e3a',2);
       cluster(bx, by, r, p.leaves, bx);
       for (let d = -1; d <= 1; d++) {
         rect(bx + d * 6, by + 10, 2, 11, '#f2b8c6');
@@ -770,12 +813,100 @@
     }
   }
 
+  function lanternWood(g) {
+    const { rect, frame, line, poly, oval, cluster, p, ctx } = g;
+    // Layers of hazy wooded ridgelines with a strip of lantern-lit homes.
+    const moss = ['#20233b','#263043','#334451','#465758','#59635c'];
+    for (let i = 0; i < 84; i++) {
+      const x = i * 16, y = 194 + round(17 * Math.sin(i / 4) + hash(i,12) * 19);
+      cluster(x, y, 14 + i % 9, moss, i);
+      const h = 12 + round(hash(i,55)*19);
+      frame(x, 234-h, 18, h, '#453142');
+      poly([[x-3,235-h],[x+6,228-h],[x+13,228-h],[x+21,235-h]], '#232239');
+      for (let u = 0; u < 3; u++) rect(x + 3+u*4,239-h,2,3,hash(i,u)>.6?'#ffb978':'#915268');
+    }
+    // No detached blossoms. Bank the roots in terraces under the approach.
+    for (let j=0;j<10;j++) {
+      const y=239+j*22;
+      for (let x=8;x<1304;x+=34) {
+        const v=y+round(hash(x,j)*15);
+        oval(x,v,31,15,'#262739');
+        line(x,v,x-7,v-15,'#523f3a',3);
+        line(x,v,x+5,v-18,'#634844',2);
+        cluster(x,v-16,21,hash(x,j+2)>.87?p.leaves:moss,j+x);
+      }
+    }
+    // Tiered lantern workshop above the bamboo.
+    drawMachiya(g,376,267,92,76,{wall:'#593339',noren:'#882633',lantern:.6});
+    drawMachiya(g,465,281,64,65,{wall:'#644237',noren:'#714076',lantern:.4});
+    drawMachiya(g,705,265,75,82,{wall:'#43323c',noren:'#412628',lantern:.7});
+    for(const x of [122,160,227,297,370,432,523,761,962,1137,1256]) {
+      PC.Craft.tree(ctx,x,404+round(hash(x,91)*37),63+round(hash(x,0)*49),x%3?'pink':'pine');
+    }
+    // Inlaid stones and hanging red lanterns under the switchbacks.
+    g.block(772,357,172,47,'#774e47','#463341','#d19777',10);
+    for(let j=0;j<6;j++) for(let x=776+j%2*6;x<932;x+=14)
+      rect(x,361+7*j,12,6,hash(x,j)>.48?'#966a5d':'#675057');
+  }
+
+  function festival(g) {
+    const {line,rect,frame,oval,sign,ctx} = g;
+    // Bell chamber on the right side of the mountain stairs.
+    g.block(675,348,32,20,'#462935','#322034','#aa6d59',3);
+    g.poly([[669,348],[678,339],[703,339],[712,348]],'#636f88',g.ink);
+    oval(691,355,6,5,'#cf854a');
+    rect(685,355,12,8,'#a4794e');
+    rect(684,362,14,2,'#e8ac57');
+    rect(687,355,2,5,'#f4cf73');
+    for (let i=0;i<19;i++) {
+      const x=494+i*15,y=285+round(32*Math.sin(Math.PI*i/18));
+      if(x>564&&x<704) continue;
+      if(i&&x!==704) line(x-15,285+round(32*Math.sin(Math.PI*(i-1)/18)),x,y,'#201923');
+      frame(x-4,y,9,12,'#b7443b'); rect(x-2,y+2,5,8,'#ffb35f');
+      rect(x,y+3,1,6,'#fff5c2');
+    }
+    for(const [x,y] of [[255,602],[446,568],[935,576],[1136,604]]) {
+      g.shadow(x,y,14,4);
+      frame(x-6,y-9,13,9,'#805348');
+      for(let j=-1;j<2;j++)g.cluster(x+j*5,y-10,6,g.p.flowers,x+j);
+    }
+    for (const x of [548,714]) {
+      line(x,423,x,310,'#372238',3);
+      PC.Craft.lamp(ctx,x,429,35);
+      PC.Craft.lamp(ctx,x,464,38);
+    }
+    for (const [x,y] of [[73,444],[368,410],[1066,438],[1193,442]]) {
+      const off=x===368?135:80;
+      for(let k=0;k<5;k++){
+        const cx=x+k*9;
+        frame(cx-4,y+off-23,9,17,'#a9362d');
+        rect(cx-2,y+off-20,5,11,'#fb9554');
+        rect(cx,y+off-17,1,6,'#661f34');
+      }
+    }
+    for(let j=0;j<2;j++){
+      const x=830+j*72;
+      frame(x-2,371,4,30,'#723232');
+      for(let k=0;k<4;k++) {
+        rect(x-10+k*6,375+(k%2)*5,5,8,'#e7b565');
+        rect(x-8+k*6,377+(k%2)*5,1,5,'#c04128');
+      }
+    }
+    PC.Craft.path(ctx, PC.Worlds.kyoto.config.inariSteps, 58, 'steps');
+    sign(853,394,'EMA','#6c3b35','#ffd287');
+    for(const x of [47,264,501,770,946,1190]) {
+      g.shadow(x+6,716,39,6);
+      for(let j=0;j<5;j++) g.cluster(x-24+j*13,716-j%2*4,11,g.p.leaves,j+x);
+    }
+  }
+
   PC.SceneComposer.defineBackdrop('kyoto', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'sakura twilight sky, Higashiyama ridges, Kinkaku-ji and Ninenzaka flagstone street', ctx => {
       const g = draw(ctx);
       skyAndMountains(g);
       hillsidesAndFlagstoneStreet(g);
+      lanternWood(g);
     });
     composer.pass(2, 'Yasaka Pagoda, Ninenzaka stairs, Kiyomizu-dera, Arashiyama bamboo, Fushimi Inari, machiya canyon and Zen koi bridge', ctx => {
       const g = draw(ctx);
@@ -788,6 +919,7 @@
     });
     composer.pass(3, 'overhanging sakura drapes and foreground street blossom accents', ctx => {
       streetFinishingDetails(draw(ctx));
+      festival(draw(ctx));
     });
   });
 })(window);

@@ -206,7 +206,7 @@
     for (let wx = 26; wx <= 316; wx += 18) {
       rect(wx, 397, 10, 5, wx % 36 === 26 ? '#ffe38f' : '#52ebdc');
     }
-    sign(82, 384, 'CLOUD FOREST', '#101624', '#8ef7eb', 1);
+    sign(55, 379, 'CLOUD FOREST', '#101624', '#8ef7eb', 1);
   }
 
   function marinaBaySands(g) {
@@ -279,7 +279,6 @@
     for (let wx = 504; wx <= 812; wx += 18) {
       rect(wx, 373, 10, 10, wx % 36 === 0 ? '#ffe38f' : '#45e6d0');
     }
-    sign(652, 356, 'MARINA BAY SANDS', '#101624', '#ffe594', 1);
   }
 
   function rightBayfrontCove(g) {
@@ -489,9 +488,9 @@
     }
 
     // Lush layered tropical rainforest canopy & fern beds grounding the conservatories & MBS behind the upper boardwalk (y=386..492)
-    for (let x = 14; x <= 840; x += 30) {
+    for (let x = 14; x <= 840; x += 43) {
       const jitter = round((hash(x, 19) - 0.5) * 14);
-      cluster(x, 424 + jitter, 24 + (x % 9), p.leaves, x + 3);
+      cluster(x, 424 + jitter, 18 + (x % 13), p.leaves, x + 3);
       if (hash(x, 43) > 0.55) {
         cluster(x + 8, 454 + (x % 7), 16, p.leaves, x + 17);
       }
@@ -627,7 +626,7 @@
 
   function lotusAndKoiPonds(g) {
     // Left Tropical Lotus & Koi Pond (x=180..390, y=538..604) inside Island 1
-    drawLotusPond(g, 285, 571, 98, 29, 17);
+
     // Center-Right Tropical Lotus & Koi Pond (x=640..840, y=536..598) inside Island 2
     drawLotusPond(g, 740, 568, 94, 28, 53);
   }
@@ -771,18 +770,20 @@
     for (let x = 190; x <= 680; x += 2) {
       const sy = round(skywayY(x));
       // Dark outline & under-deck structural steel arch
-      rect(x, sy - 6, 3, 14, ink);
+      rect(x, sy - 11, 3, 25, ink);
       // Transparent dark twilight safety railing glass
-      rect(x, sy - 5, 2, 5, '#2a4a6e');
+      rect(x, sy - 10, 2, 5, '#2a4a6e');
       // Glowing cyan top handrail LED tube
-      rect(x, sy - 6, 2, 2, '#3de0c8');
+      rect(x, sy - 11, 2, 2, '#3de0c8');
       // Warm amber illuminated Skyway pedestrian walkway deck
-      rect(x, sy, 2, 3, '#ffe38f');
+      rect(x, sy-5, 2, 12, '#b08167');
+      rect(x, sy-4, 2, 1, '#ffcd8d');
+      rect(x, sy+6, 2, 1, '#ffe38f');
       // Sleek brushed-steel underside hull with orchid-pink uplight accents
-      rect(x, sy + 3, 2, 4, '#364d6e');
+      rect(x, sy + 8, 2, 4, '#364d6e');
       if (x % 14 === 0) {
-        rect(x, sy - 5, 1, 9, '#eef2f5');
-        rect(x, sy + 5, 4, 2, '#ff85c9');
+        rect(x, sy - 10, 1, 6, '#eef2f5');
+        rect(x, sy + 10, 4, 2, '#ff85c9');
       }
     }
   }
@@ -821,6 +822,115 @@
     }
   }
 
+  function orchidBalconies(g){
+    const {ctx,rect,oval,cluster,p,shadow,frame,line,ink}=g;
+    const c=PC.Worlds.singapore.config;
+    const fern=['#0d2933','#17463f','#1b6d55','#47a06d','#8cd276'];
+    const blooms=['#29213d','#653469','#c14096','#ed85ca','#ffc4d4'];
+    function palm(x,y,h,seed){
+      shadow(x+5,y,h*.27,4);
+      const lean=(seed%3-1)*12;
+      line(x-2,y,x+lean-2,y-h,'#221934',6);
+      line(x,y,x+lean,y-h,'#916455',3);
+      for(let j=0;j<h;j+=6)rect(x-2+lean*j/h,y-j,5,2,'#55333f');
+      for(let b=0;b<11;b++){
+        const span=(b%2?1:-1)*(.12+.36*hash(seed,b))*h;
+        const rise=(.01+.26*hash(b,seed))*h;
+        for(let k=0;k<17;k++){
+          const u=k/16;
+          const X=round(x+lean+span*u),Y=round(y-h-4*u*(1-u)*rise+u*(b%3)*5);
+          line(X,Y,X+span/11,Y+3+8*Math.sin(u*Math.PI),fern[b%3+1],2);
+          rect(X,Y,3,1,fern[b%3+2]);
+        }
+      }
+    }
+    for(const [x,y,h] of [[115,458,72],[362,473,94],[468,484,61],[540,462,88],[622,462,65],[816,480,84],[902,497,75],[1246,678,80],[19,614,68]])palm(x,y,h,x+1);
+    for(const [x,y,w] of [[229,600,45],[342,568,47],[375,603,22],[640,575,13],[825,591,18],[904,602,32],[1147,695,35]]){
+      oval(x,y,w,13,'#142938');
+      oval(x,y-4,w,13,'#729596');
+      oval(x,y-6,w-2,12,'#283044');
+      for(let j=-w+10;j<w;j+=10){
+        cluster(x+j,y-9,12,fern,x+j);
+        cluster(x+j,y-13,8,blooms,j+x);
+      }
+    }
+    // Pier footings beneath both canopy approaches.
+    for(const [x,y] of [[325,384],[265,340],[235,466],[757,322],[793,358]]){
+      const low=462+round(Math.sin(x)*17);
+      if(low<=y)continue;
+      frame(x-4,y,9,low-y,'#504362');
+      rect(x-2,y,2,low-y,'#b8bcd4');
+      line(x,y+39,x-17,y,'#ac8c97',2);
+      line(x,y+39,x+17,y,'#654c63',2);
+      cluster(x,low,15,fern,x);
+    }
+    for(const approach of [c.orchids,c.bayLink]) {
+      PC.Craft.path(ctx,approach,35,'wood');
+      for(let j=0;j<approach.length-1;j++){
+        const [x,y]=approach[j],[X,Y]=approach[j+1];
+        const dx=X-x,dy=Y-y,len=Math.hypot(dx,dy);
+        if(x===236||Y===509)continue;
+        const n=Math.ceil(len/14);
+        for(const s of [-16,16]){
+          const ax=x+s*dy/len,ay=y-s*dx/len;
+          line(ax,ay-8,ax+dx,ay+dy-8,ink,3);
+          line(ax,ay-9,ax+dx,ay+dy-9,'#ffcb72',1);
+          for(let i=0;i<n;i++) {
+            const u=i/n;
+            frame(ax+dx*u-1,ay+dy*u-10,4,12,'#7d6570');
+            rect(ax+dx*u,ay+dy*u-10,2,3,'#66fecf');
+          }
+        }
+      }
+    }
+    for(const [x,y] of [[190,298],[415,286],[680,294],[330,397],[790,372]]){
+      oval(x,y+5,27,12,'#18243b');
+      oval(x,y+2,27,12,'#36bdba');
+      oval(x,y,27,12,'#554560');
+      oval(x,y,24,10,'#c99770');
+      rect(x-15,y,30,1,'#ffcf97');
+    }
+    for(const x of [190,415,680]){
+      const y=round(skywayY(x));
+      for(let j=-2;j<3;j++){
+        const X=x+j*8,Y=y-round(Math.sqrt(400-(j*8)**2)*.5);
+        rect(X,Y-8,2,8,'#423446');
+        rect(X-1,Y-9,4,3,j%2?'#ff6fcd':'#4afaea');
+        rect(X,Y+13,2,3,'#ffffbd');
+      }
+    }
+    for(let j=0;j<26;j++){
+      const x=1085+j*7;
+      rect(x,348,5,21,'#0c1934');
+      rect(x+1,349,3,10,j%3?'#517686':'#fba387');
+    }
+    for(const x of [483,714,877,991,1142,1260]){
+      if(x>850) palm(x,712,60+x%45,x+9);
+      else cluster(x,703,19,fern,x);
+    }
+    // Set a wide crossing flush with the teak deck.
+    drawTeakPlanks(g,831,515,34,16);
+  }
+
+  function waterfront(g){
+    const {rect,oval,line,frame,cluster,ink,p}=g;
+    for(let j=0;j<36;j++){
+      const x=798+j*14,y=261+round(hash(j,23)*44);
+      const h=1260<x?315-y:377-y;
+      frame(x,y,17,h,'#1a2442');
+      rect(x+2,y-6,12,6,'#31405c');
+      for(let u=0;u<2;u++)for(let v=6;v<h-3;v+=8){
+        const r=hash(x+u,v);
+        rect(x+3+u*7,y+v,3,4,r>.82?'#feac7c':r>.62?'#48859c':'#303756');
+      }
+    }
+    for(let j=0;j<21;j++){
+      const x=498+j*15,y=111-round(hash(j,21)*5);
+      rect(x,y-5,2,11,'#77516a');
+      cluster(x,y-7,7+j%4,p.leaves,x);
+    }
+  }
+
   PC.SceneComposer.defineBackdrop('singapore', (composer, cfg) => {
     const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
     composer.pass(1, 'electric tropical twilight sky, Raffles CBD, Cloud Forest & Flower Dome conservatories, Marina Bay Sands & SkyPark, and right crescent cove with ArtScience, Flyer struts & Merlion', ctx => {
@@ -828,9 +938,10 @@
       sky(g);
       rafflesAndConservatories(g);
       marinaBaySands(g);
+      waterfront(g);
       rightBayfrontCove(g);
     });
-    composer.pass(2, 'lush emerald botanical park lawns, organic teak boardwalks, two glowing Lotus & Koi ponds, and 3 colossal Supertrees linked by curving OCBC Skyway', ctx => {
+    composer.pass(2, 'lush emerald botanical park lawns, organic teak boardwalks, orchid beds, lotus pond, and 3 colossal Supertrees linked by curving OCBC Skyway', ctx => {
       const g = draw(ctx);
       botanicalParkGrounds(g);
       lotusAndKoiPonds(g);
@@ -838,6 +949,7 @@
     });
     composer.pass(3, 'curved right cove balustrade, overlook rail, signage and tropical bougainvillea beds', ctx => {
       promenadeDetails(draw(ctx));
+      orchidBalconies(draw(ctx));
     });
   });
 })(window);

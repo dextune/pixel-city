@@ -684,6 +684,8 @@
   }
 
   world.renderBehindEntities = function (ctx, t) {
+    const dialogue = global.PixelCity.DialogueSystem;
+    const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
     renderAlpenglow(ctx);
     renderPartingClouds(ctx);
     renderSkyTraffic(ctx, t);
@@ -693,6 +695,16 @@
     renderWaterfallAndSignals(ctx, t);
     plumePool.render(ctx, 0, 0);
     renderGorgeStreamGlints(ctx, t);
+
+    if(visit==='alpine_ibex_crag'||visit==='gorge_viaduct'){
+      for(let j=0;j<11;j++){
+        const x=862+j*25, y=round(626-9*j/10+17*Math.sin(j*Math.PI/10));
+        ctx.fillStyle=(j+Math.floor(t*6))%3?'#f9a050':'#fff9cd';
+        ctx.fillRect(x-2,y-36,5,5);
+        ctx.fillRect(x-4,y-34,9,1);
+      }
+    }
+
   };
 
   world.renderAboveEntities = function (ctx, t, _cfg, _math, custom) {

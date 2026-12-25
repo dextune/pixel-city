@@ -55,7 +55,7 @@
     regionMaskMode: 'compiled',
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Santa Claus Village, Rovaniemi',
     palette,
@@ -124,8 +124,7 @@
       ['festiveSpruce', 856, 492],
       ['iceReindeer', 514, 560],
       ['christmasTree', 632, 588],
-      ['giftPile', 604, 610],
-      ['giftPile', 664, 610],
+      ['giftPile', 694, 592],
       ['laplandCraftStall', 782, 578],
       ['glogiTable', 842, 624],
       ['giftPile', 742, 650],
@@ -245,7 +244,7 @@
         [472, 562, null, [[428, 562]]],
         [548, 552, null, [[548, 594]]],
         [578, 582, null, [[578, 548]]],
-        [690, 560, 'photographer', [[690, 600]]],
+        [720, 560, 'photographer', [[720, 600]]],
         [716, 588, null, [[716, 546]]],
         [768, 602, null, [[814, 602]]],
         [818, 602, null, [[764, 602]]],
@@ -323,3 +322,16 @@
     theme: { '--ui-accent': '#6ef2c4' }
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['rovaniemi'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  cfg.ski=[[458,465],[459,402],[459,367],[428,338],[370,324],[328,340],[296,356]];
+  route(cfg,'Aurora trail',cfg.ski,19,5);
+  Object.assign(cfg.landmarks.find(a=>a.id==='glass_igloo_village'),{x:304,y:353});
+  Object.assign(cfg.landmarks.find(a=>a.id==='ounasvaara_aurora'),{x:414,y:334});
+  const mail=[[194,492],[252,497],[376,495],[422,534],[434,589],[538,609],[547,633]];
+  route(cfg,'Posti delivery run',mail,14,2);
+
+})(window.PixelCity);

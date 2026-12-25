@@ -44,10 +44,15 @@ test('manifest, worlds/, assets/, and README.md stay strictly synchronized', () 
       assert.equal(existsSync(mediaPath), true, `${entry.id}: missing media assets/${entry.id}/${file}`);
     }
 
-    assert.ok(
-      readme.includes(`assets/${entry.id}/pixel-city-${entry.id}.png`),
-      `${entry.id}: missing still PNG gallery card in README.md`
-    );
+    const prefix = `assets/${entry.id}/pixel-city-${entry.id}`;
+    const short = `${prefix}-short.mp4`;
+    const hasReview = existsSync(join(ROOT, 'docs', entry.id, 'review.json'));
+    assert.ok(readme.includes(`src="${prefix}.png"`), `${entry.id}: missing gallery still`);
+    for (const href of [`${prefix}.gif`, `${prefix}-25s.mp4`, short]) {
+      if (href === short && !hasReview && !existsSync(join(ROOT, short))) continue;
+      assert.ok(existsSync(join(ROOT, href)), `missing media file ${href}`);
+      assert.ok(readme.includes(`href="${href}"`), `missing gallery link to ${href}`);
+    }
   }
 
   const worldDirs = readdirSync(join(ROOT, 'worlds'))

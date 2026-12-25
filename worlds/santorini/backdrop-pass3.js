@@ -1683,6 +1683,109 @@
   // --------------------------------------------------------------------------
   // Register Santorini 3-Pass Backdrop Composition
   // --------------------------------------------------------------------------
+  function localDetails(g) {
+    const { ctx, rect, line, frame, block, oval, poly, arch, shadow, sign, awning, cluster, ink, p } = g;
+    const { path, lamp, tree } = PC.Craft;
+
+    const blue='#28539c', white='#fff5e7', shadowBlue='#777597';
+    const bends=[[625,335],[573,356],[544,389],[574,410],[513,472],[531,492],[611,508]];
+    // Lava cliff rises from the sea to carry an out-and-back stone stair.
+    poly([[598,328],[620,332],[597,469],[562,532],[502,548],[465,520],[472,473],[504,442],[517,397],[542,363]],'#573949','#302536');
+    poly([[465,510],[583,461],[533,555],[493,579],[463,552],[454,544]],'#58323d','#282239');
+    for(let i=0;i<33;i++){
+      const x=472+i%11*6+Math.floor(i/11)*23,y=489+i%2*7-Math.floor(i/11)*44;
+      const h=42+i*7%16;
+      poly([[x,y],[x+14,y-23],[x+30,y+30],[x+8,y+h]],i%2?'#814246':'#583341');
+      line(x,y,x+8,y+h,i%3?'#89534e':'#ac5944',2);
+      if(i%4===1)line(x+5,y+14,x+11,y+26,'#e69762');
+    }
+    for(let j=0;j<8;j++){
+      const x=470+j*6,y=550+j*3-4*Math.sin(j);
+      cluster(x,y,10,p.leaves,23+j);
+      cluster(x+3,y-4,6,p.flowers,13+j);
+    }
+    for(let i=0;i<6;i++){
+      const [a,b]=bends[i],[u,v]=bends[i+1],n=Math.ceil((v-b)/4);
+      for(let j=0;j<=n;j++){
+        const x=Math.round(a+(u-a)*j/n),y=Math.round(b+(v-b)*j/n);
+        rect(x-17,y,37,i===5?9:21,shadowBlue);
+        rect(x-17,y,33,i===5?6:17,'#d59e81');
+        rect(x-18,y,36,6,'#8a7082');
+        rect(x-18,y,35,4,'#f5d2ac');
+        rect(x-18,y,35,1,white);
+        rect(x-17,y-6,5,10,'#936771');
+        rect(x-18,y-6,5,8,white);
+        if(j===n){
+          rect(x-20,y-15,8,20,white);
+          rect(x-21,y-16,10,3,blue);
+          lamp(ctx,x-17,y-13,22);
+          cluster(x-28,y+4,11,p.leaves,i);
+          cluster(x-25,y+3,8,p.flowers,i);
+        }
+      }
+    }
+    // A sun compass inlaid in the plaza. Two rings of individual blue tesserae.
+    const cx=837,cy=583;
+    oval(cx,cy,102,54,'#8c645e');
+    oval(cx,cy,100,53,'#f3bf8f');
+    oval(cx,cy,92,49,'#544467');
+    oval(cx,cy,88,46,'#f6d09e');
+    for(let i=0;i<104;i++){
+      const a=i*Math.PI/52;
+      rect(cx+96*Math.cos(a)-2,cy+51*Math.sin(a)-1,4,3,i%2?blue:white);
+    }
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8,r=i%2?52:82;
+      const tip=[cx+r*Math.cos(a),cy+r*.51*Math.sin(a)];
+      for(const s of [-1,1]){
+        const b=a+s*Math.PI/16;
+        poly([[cx,cy],[cx+30*Math.cos(b),cy+16*Math.sin(b)],tip],s===1?'#33548d':'#92b3ce','#484161');
+      }
+    }
+    oval(cx,cy,21,11,blue);
+    oval(cx,cy,17,9,'#ffc653');
+    oval(cx-2,cy-1,13,7,'#ffeba9');
+    // Vine-covered dining terrace. Stagger the projecting joists over the tables.
+    for(const x of [1001,1116,1227]){
+      shadow(x,542,12,3);
+      rect(x-4,488,9,54,'#55364b');
+      rect(x-3,490,4,50,'#d68d63');
+      rect(x-6,536,13,6,white);
+    }
+    for(let i=0;i<16;i++){
+      const x=992+i*16;
+      line(x,479,x+11,490,'#6c384a',4);
+      line(x,479,x+11,490,'#edb084',2);
+    }
+    frame(992,489,248,5,'#9d5940');
+    for(let i=0;i<30;i++){
+      const x=995+i*8,y=490+i*7%5;
+      cluster(x,y,8,p.leaves,11+i);
+      if(i%5<3)cluster(x,y+4,7,p.flowers,7+i);
+      if(i%4===0){
+        rect(x,y+5,1,12,ink);
+        frame(x-3,y+14,7,10,'#e16926');
+        rect(x-2,y+15,4,7,'#fff5a5');
+      }
+    }
+    // Glazed amphorae on the seaward parapet.
+    for(const [x,y,r] of [[979,687,10],[999,687,7],[961,687,6],[633,685,8],[654,685,10],[1016,687,5]]){
+      shadow(x,y,r+2,2);
+      for(const s of [-1,1]){
+        oval(x+r*s,y-r*2,4,5,'#7d494e');
+        oval(x+r*s,y-r*2,2,3,'#bc8871');
+      }
+      oval(x,y-r-3,r,r+3,'#843b33');
+      oval(x-1,y-r-4,r-2,r+1,'#ed9252');
+      frame(x-r/2,y-3*r,r,r,'#ca693d');
+      rect(x-r+1,y-r-7,2*r-2,5,blue);
+      rect(x-r+2,y-r-6,2*r-4,2,white);
+      oval(x,y-3*r,r-2,2,white);
+      oval(x,y-3*r,r-4,1,ink);
+    }
+
+  }
+
   PC.SceneComposer.defineBackdrop('santorini', function (composer, cfg, kits) {
     // Register RegionMask polygons upfront so compiled lookup mode captures them
     ensureSantoriniRegions(composer.mask, cfg);
@@ -1715,6 +1818,7 @@
     composer.pass(3, 'micro-details-and-fixtures', function (ctx) {
       drawSantoriniForeground(ctx);
       ctx.globalAlpha = 1;
+      localDetails(PC.StreetKit.painter(ctx, cfg.palette));
     });
   });
 })(window);

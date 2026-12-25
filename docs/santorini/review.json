@@ -1,0 +1,23 @@
+{
+  "city": "santorini",
+  "source": "7487e5e111f0cf83777bb78f5a6e921d8020b05e757703fc63d8bab73964f3c1",
+  "author": "/root/europe",
+  "reviewer": "/root",
+  "track": "B",
+  "notes": {
+    "layout": "The lit cliff and the mill form one upward route. The sunset reflection and the sail remain in open water at left.",
+    "structures": "The projecting treads widen at the turn and the blue domes keep separate profiles above the shop roofs.",
+    "details": "At 2x the windmill story opens at (624,335). Flower pots and warm lamps mark the switchback.",
+    "movement": "Walkers turn at the west landing. The boat moves below the steps while the mill sails change angle.",
+    "seoul_comparison": "Less street variety than Seoul. The vertical transition from the paved terrace to the mill now works as a second destination.",
+    "rework": "The old playable area stopped at the plaza. The windmill path and belfry stair cross that boundary. The lower square still has a large open mosaic."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

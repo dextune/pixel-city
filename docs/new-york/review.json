@@ -1,0 +1,23 @@
+{
+  "city": "new-york",
+  "source": "a54a5684f1ccc7730d15c2edf9c3f35e775cbb1f5356f837944b8ab633118351",
+  "author": "/root/coast",
+  "reviewer": "/root/terrain",
+  "track": "A",
+  "notes": {
+    "layout": "The left-hand brick district and subway connect across the quay to a rising park loop and Bow Bridge. The yellow traffic bend curls off the foreground, leaving the orange ferry in the open centre.",
+    "structures": "The three-stage inspection shows the paired stone towers supporting the suspension deck, fire escape over the deli, stepped Empire State crown and an arch cut through the park embankment.",
+    "details": "Checked the torch at upper left, Broadway lights at upper right and the hot-dog cart and park café below. Opened the bodega dialogue to verify the shifting row of bulbs above the awning.",
+    "movement": "Checked six samples across 25 seconds and in-between live frames. At both scales I followed the yellow cab past the crosswalk and through the right bend. Axles and body widths remain fixed across the turn and re-entry. The ferry reverses between piers.",
+    "seoul_comparison": "Comparable to Seoul in landmark separation, depth and transit layering. The open space between the subway and park is plainer, though the walking traffic maintains interest.",
+    "rework": "The first right-hand curve pushed a cab against a planter near x585. Requested a lane adjustment and checked the revised curve, relocated planter and rigid sprites against the curb. A final pass fixed the speed within each bridge lane to preserve cab spacing past 14 seconds."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

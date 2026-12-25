@@ -43,7 +43,7 @@
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Getreidegasse, Salzburg',
     palette,
@@ -110,10 +110,10 @@
     ],
     // 12 reachable two-page landmarks celebrating authentic Salzburg history & music
     landmarks: [
-      story('hohensalzburg', 'Hohensalzburg Fortress', 194, 530,
+      story('hohensalzburg', 'Hohensalzburg Fortress', 145, 185,
         'Built in 1077 atop Festungsberg limestone cliffs, Hohensalzburg is one of Europe\'s largest fully preserved medieval castles.',
         'Its whitewashed curtain walls, Hoher Stock keep, and red-white-red Austrian banner command every sightline across the city.'),
-      story('festungsbahn', 'Festungsbahn Cliff Funicular', 328, 530,
+      story('festungsbahn', 'Festungsbahn Cliff Funicular', 207, 235,
         'Operating since 1892, Austria\'s oldest funicular railway climbs steeply up the arched stone viaduct straight into the fortress portal.',
         'Watch the crimson-and-cream carriage emerge from the lower bastion tunnel above the terracotta gables of the Old Town.'),
       story('salzburg_cathedral', 'Salzburg Cathedral (Dom)', 492, 520,
@@ -140,7 +140,7 @@
       story('mozartsteg_makartsteg', 'Mozartsteg & Makartsteg Bridges', 796, 612,
         'Cross the emerald glacial Salzach River over the Art Nouveau Mozartsteg footbridge while colorful love-locks glitter on Makartsteg upstream.',
         'White Amadeus river launches glide cleanly beneath Makartsteg while distant Obus trolleybuses cross Staatsbruecke at the riverbend.'),
-      story('mirabell_palace', 'Mirabell Palace & Do-Re-Mi Steps', 1104, 544,
+      story('mirabell_palace', 'Mirabell Palace & Do-Re-Mi Steps', 1103, 451,
         'Prince-Archbishop Wolf Dietrich built Mirabell Palace in 1606 overlooking the river and Maria Plain hillside pilgrimage basilica.',
         'Its white marble garden stairs align directly along the palace grand axis, flanked by marble unicorns made famous in The Sound of Music.'),
       story('pegasus_gardens', 'Pegasus Fountain & Broderie Gardens', 1104, 650,
@@ -239,6 +239,12 @@
       ]
     }
   };
+
+
+
+  PC.Craft.route(config,'Festungsberg path',[[51,538],[29,470],[51,395],[32,324],[102,278],[208,238],[198,201],[144,184]],24,9);
+  PC.Craft.route(config,'Palace steps',[[1103,535],[1103,451],[1056,451]],28,3);
+
 
   PC.registerWorld('salzburg', {
     config,

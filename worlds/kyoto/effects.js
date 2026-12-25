@@ -301,11 +301,36 @@
     }
   }
 
+  function shrineRitual(ctx,t) {
+    const d=PC.DialogueSystem, id=d.active&&d.landmark.id;
+    if(id==='bell'||id==='yasaka_pagoda') {
+      const dx=round(Math.sin(t*5)*4);
+      ctx.fillStyle='#35252e';ctx.fillRect(697+dx,357,15,5);
+      ctx.fillStyle='#c27e5b';ctx.fillRect(698+dx,358,13,2);
+      for(let i=0;i<11;i++){
+        const x=round(626+i*12+Math.sin(t+i)*12), y=round(246-(i*13+t*26)%129);
+        ctx.fillStyle='#2c1832';
+        ctx.fillRect(x,y,5,2);
+        ctx.fillRect(x-2,y+round(Math.sin(t*10+i)*2),3,1);
+        ctx.fillRect(x+4,y+round(Math.sin(t*10+i)*2),3,1);
+      }
+    }
+    if(id==='votive'||id==='senbon_torii'){
+      for(let i=0;i<16;i++){
+        const y=round(474-(i*17+t*22)%240);
+        const x=round(902+(474-y)*1.19+8*Math.sin(i+t));
+        ctx.fillStyle='#f78543';
+        ctx.fillRect(x,y,6,8); ctx.fillStyle='#ffec96';
+        ctx.fillRect(x+1,y+2,4,4);
+      }
+    }
+  }
   world.renderBehindEntities = function (ctx, t) {
     lanternGlows(ctx, t);
     zenKoiPond(ctx, t);
     templeSparkles(ctx, t);
     mountainFireflies(ctx, t);
+    shrineRitual(ctx,t);
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

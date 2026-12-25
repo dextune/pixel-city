@@ -58,7 +58,7 @@
       '#1f3354', '#263e63', '#2e4a73', '#385782',
       '#44648f', '#527096', '#3d587d', '#2b4161'
     ];
-    for (let y = 358; y <= 488; y++) {
+    for (let y = 358; y <= 550; y++) {
       const idx = Math.min(bands.length - 1, Math.floor((y - 358) / 17));
       rect(0, y, 1280, 1, bands[idx]);
       if (idx > 0 && (y - 358) % 17 < 5) {
@@ -70,7 +70,7 @@
     // Horizontal current texture
     for (let i = 0; i < 1800; i++) {
       const x = round(hash(i, 71) * 1280);
-      const y = 362 + round(hash(i, 23) * 120);
+      const y = 362 + round(hash(i, 23) * 184);
       ctx.globalAlpha = i % 3 ? 0.24 : 0.14;
       rect(x, y, 4 + (i % 18), 1, i % 2 ? '#9cb6d4' : '#16243d');
     }
@@ -99,145 +99,6 @@
     ctx.globalAlpha = 1;
     line(0, 358, 1280, 358, '#e8bc8a');
 
-    // Crisp dark-granite Spree embankment quay wall (y=486..514)
-    rect(0, 486, 1280, 26, '#39414f');
-    rect(0, 486, 1280, 2, '#1c202c');
-    for (let row = 0; row < 3; row++) {
-      const ry = 489 + row * 6;
-      const off = (row & 1) ? 14 : 0;
-      for (let x = -off; x < 1280; x += 28) {
-        rect(x, ry, 26, 5, (x + row * 7) % 56 === 0 ? '#4a5363' : '#3f4857');
-        rect(x, ry, 26, 1, '#5e687a');
-        rect(x + 26, ry, 2, 5, '#252b36');
-      }
-    }
-    // Waterline foam glint at base of granite quay wall
-    for (let x = 4; x < 1280; x += 26) {
-      rect(x, 485, 10 + (x % 9), 1, '#b8d0e6');
-    }
-  }
-
-  function berlinPlazaMosaic(g, cx, cy) {
-    const { rect, oval, poly, line, ink } = g;
-    // Concentric radial granite & basalt cobblestone sunburst
-    oval(cx, cy, 98, 41, '#2b3344');
-    oval(cx, cy, 94, 39, '#d6c3a5');
-    oval(cx, cy, 86, 35, '#9c9080');
-    oval(cx, cy, 82, 33, '#c8bca8');
-    // 16 radial cobblestone spokes
-    for (let i = 0; i < 16; i++) {
-      const a = (Math.PI * 2 * i) / 16;
-      const x1 = cx + round(Math.cos(a) * 34);
-      const y1 = cy + round(Math.sin(a) * 14);
-      const x2 = cx + round(Math.cos(a) * 82);
-      const y2 = cy + round(Math.sin(a) * 33);
-      line(x1, y1, x2, y2, i % 2 ? '#596378' : '#b55d47', 2);
-      // Decorative outer granite keystones
-      rect(x2 - 2, y2 - 1, 4, 2, '#ece0cb');
-    }
-    // Inner Berlin coat-of-arms medallion (red-bordered shield ring + dark slate center)
-    oval(cx, cy, 40, 18, ink);
-    oval(cx, cy, 38, 17, '#b55d47');
-    oval(cx, cy, 33, 14, '#ece0cb');
-    oval(cx, cy, 29, 12, '#2b3344');
-    // Stylized 16-bit Berlin Bear silhouette + golden crown in center
-    // Crown
-    rect(cx - 5, cy - 10, 10, 2, '#e8b948');
-    rect(cx - 5, cy - 12, 2, 2, '#ffe38f');
-    rect(cx - 1, cy - 12, 2, 2, '#ffe38f');
-    rect(cx + 3, cy - 12, 2, 2, '#ffe38f');
-    // Bear head, ears, torso & paws in warm sandstone highlight on slate
-    rect(cx - 6, cy - 7, 12, 5, '#ece0cb');
-    rect(cx - 8, cy - 8, 3, 3, '#ece0cb');
-    rect(cx + 5, cy - 8, 3, 3, '#ece0cb');
-    rect(cx - 8, cy - 2, 16, 8, '#d6c3a5');
-    rect(cx - 13, cy - 3, 5, 3, '#ece0cb');
-    rect(cx + 8, cy - 3, 5, 3, '#ece0cb');
-    rect(cx - 9, cy + 6, 5, 3, '#ece0cb');
-    rect(cx + 4, cy + 6, 5, 3, '#ece0cb');
-    // Eyes & snout accent
-    rect(cx - 3, cy - 6, 2, 1, ink);
-    rect(cx + 1, cy - 6, 2, 1, ink);
-    rect(cx - 2, cy - 4, 4, 2, '#b55d47');
-  }
-
-  function promenadeAndPier(g) {
-    const { rect, frame, paving, shadow, p } = g;
-    paving(512);
-    // Upper granite coping curb along the Spree embankment
-    rect(0, 504, 1280, 10, '#6e737d');
-    rect(0, 504, 1280, 3, '#ece0cb');
-    for (let x = 0; x < 1280; x += 24) rect(x, 508, 22, 5, '#9ea3ad');
-
-    // Waterfront dark-basalt cobblestone strip (y=514..544)
-    for (let y = 515; y < 543; y += 7) {
-      const off = ((y / 7) | 0) % 2 ? 7 : 0;
-      for (let x = -off; x < 1280; x += 14) {
-        const k = hash(x, y);
-        rect(x, y, 13, 6, k > 0.6 ? '#8f8a82' : (k > 0.25 ? '#7c7873' : '#6b6968'));
-        rect(x, y, 12, 1, '#aba59c');
-      }
-    }
-    rect(0, 543, 1280, 3, '#525866');
-    rect(0, 546, 1280, 2, '#ece0cb');
-
-    // Authentic Berlin red-brick bicycle lane (Radweg) along y=578..598
-    rect(0, 576, 1280, 2, '#525866');
-    rect(0, 578, 1280, 20, '#9e4c3d');
-    for (let row = 0; row < 4; row++) {
-      const ry = 578 + row * 5;
-      const off = (row & 1) ? 7 : 0;
-      for (let x = -off; x < 1280; x += 14) {
-        const k = hash(x, ry);
-        rect(x, ry, 13, 4, k > 0.55 ? '#b55d47' : '#8f4134');
-        rect(x, ry, 12, 1, '#c9745d');
-      }
-    }
-    // Crisp white painted Radweg dashes along center of bike lane
-    for (let x = 18; x < 1265; x += 44) {
-      if (x > 330 && x < 382) continue;
-      if (x > 520 && x < 740) continue;
-      rect(x, 587, 16, 2, '#ece0cb');
-    }
-    rect(0, 598, 1280, 2, '#ece0cb');
-    rect(0, 600, 1280, 2, '#525866');
-
-    // Lower granite flagstone & basalt curb band (y=674..720)
-    rect(0, 672, 1280, 3, '#525866');
-    rect(0, 675, 1280, 2, '#ece0cb');
-    for (let y = 677; y < 720; y += 11) {
-      const off = ((y / 11) | 0) % 2 ? 12 : 0;
-      for (let x = -off; x < 1280; x += 24) {
-        const k = hash(x, y + 3);
-        rect(x, y, 23, 10, k > 0.5 ? '#b3a898' : '#a19788');
-        rect(x, y, 22, 1, '#d6cbb9');
-      }
-    }
-
-    // Ampelmann pedestrian zebra crosswalk at x=340..374
-    for (let y = 550; y <= 686; y += 14) {
-      rect(340, y, 34, 7, '#f0e6d5');
-      rect(340, y + 6, 34, 1, '#6e737d');
-    }
-
-    // Berlin Bear Heraldic Star & Radial Cobblestone Sunburst Plaza Mosaic
-    berlinPlazaMosaic(g, 632, 622);
-
-    // Museum Island Pier jutting into the Spree (x=582..678, y=452..524)
-    shadow(634, 484, 54, 24);
-    frame(582, 452, 96, 70, '#594238');
-    for (let i = 0; i < 10; i++) {
-      rect(584, 454 + i * 7, 92, 6, i % 2 ? '#b8855c' : '#cca072');
-      rect(584, 454 + i * 7, 92, 1, '#f0d2a8');
-      rect(588, 457 + i * 7, 2, 2, '#3d2e28');
-      rect(670, 457 + i * 7, 2, 2, '#3d2e28');
-    }
-    for (const x of [582, 676]) {
-      for (const y of [450, 482, 512]) {
-        frame(x - 4, y - 4, 10, 16, '#4f5d78');
-        rect(x - 3, y - 3, 8, 3, '#ffe38f');
-      }
-    }
   }
 
   function siegessaule(g) {
@@ -699,30 +560,95 @@
     sign(1072, 444, 'EAST SIDE GALLERY', '#1c202c', '#ffe38f', 1);
   }
 
-  function promenadeDetails(g) {
-    const { rect, frame, sign, cluster, p, ink } = g;
-    // Spree waterfront iron balustrade along y=496..514 (with opening for Pier x=582..678)
-    const spans = [[182, 578], [682, 868]];
-    for (let s = 0; s < spans.length; s++) {
-      const [left, right] = spans[s];
-      rect(left, 496, right - left, 3, ink);
-      rect(left, 496, right - left, 1, '#d6c3a5');
-      for (let x = left; x < right; x += 24) {
-        frame(x, 494, 6, 20, '#4f5d78');
-        rect(x + 1, 495, 4, 2, '#ffe38f');
-        for (let b = x + 8; b < Math.min(right, x + 24); b += 5) {
-          rect(b, 499, 1, 13, '#2b3344');
-        }
-      }
+  function spreeQuarter(g) {
+    const {rect,line,sign,frame,block,arch,oval,poly,ink,p,ctx}=g;
+    const {pavement,steps,bloom,fence,bricks,bunting}=PC.QuayKit.detail(g);
+    const edge=[[0,367],[525,367],[740,470],[935,545],[1280,545]];
+    pavement(edge,['#967e73','#bcaa98','#e5d8bf','#ad9789'],8);
+    fence(9,369,525,369,20,12);
+    fence(525,369,632,420,4,12);
+    fence(721,462,938,547,9,12);
+    fence(940,546,1278,546,12,12);
+    for(let k=0;k<12;k++){
+      const y=389+k*6;
+      frame(638,y,80,7,k%2?'#c58b57':'#d99f6a');
+      rect(640,y+1,75,1,'#fed092');
     }
-    sign(630, 444, 'SPREE', '#2b3344', '#ffe38f', 1);
-    eastSideGalleryWall(g);
-    // Foreground flowerbeds framing the bottom promenade edge
-    for (const fx of [16, 304, 542, 728, 1068, 1264]) {
-      for (let j = -2; j <= 2; j++) {
-        cluster(fx + j * 10, 714 + (j & 1) * 2, 9, p.leaves, fx + j);
-        cluster(fx + j * 8, 715, 5, p.flowers, fx + j + 3);
+    for(const x of [635,713]) for(const y of [391,418,445])frame(x,y-19,8,21,'#715440');
+    sign(676,379,'SPREE',p.glass,p.lampGlow);
+    // A sunken tram plaza, two stair flights and a brick station arcade.
+    poly([[0,411],[494,411],[814,552],[0,552]],'#96514a',ink);
+    bricks(0,414,480,137,'#bf765c','#80483e');
+    for(let x=492;x<803;x+=12){
+      const y=414+Math.floor((x-492)*.44);
+      bricks(x,y,15,552-y,'#bf765c','#80483e',x);
+    }
+    for(let i=0;i<3;i++){
+      const y=411+4*i;
+      line(0,y,494,y,i%2?p.stone:ink,3);
+      line(494,y,814,552+4*i,i%2?p.stone:ink,3);
+    }
+    for(let i=0;i<5;i++){
+      const x=328+56*i;
+      arch(x,548,50,84,p.glass,p.stone);
+      for(let j=0;j<5;j++){
+        const a=x-18+j*8;
+        for(let k=0;k<4;k++)rect(a,492+13*k,5,11,(i+j+k)%4?p.lampGlow:'#839092');
       }
+      frame(x-15,520,30,28,p.glass);rect(x,521,1,27,p.stone);
+      rect(x-11,525,9,14,'#819299');rect(x+3,525,9,14,'#819299');
+      if(i!==4) block(x+23,475,8,76,'#be7055','#884433',p.stone,4);
+    }
+    block(298,448,179,11,'#326366',p.shade,p.copper,6);
+    for(const x of [304,347,392,432,460]){
+      line(x,462,x+12,480,ink,2);
+      line(x+12,480,x+24,462,ink,2);
+    }
+    sign(382,439,'FRIEDRICHSTRASSE',p.glass,p.light);
+    oval(315,445,13,13,ink);oval(315,445,12,12,'#279557');
+    sign(315,438,'S','#279557',p.light);
+    // Art Deco station clock and glazed roof lantern.
+    for(const x of [408,455])frame(x,429,4,16,p.copper);
+    oval(431,428,18,18,ink);oval(431,428,17,17,p.lampGlow);
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;
+      rect(431+round(13*Math.cos(a)),428+round(13*Math.sin(a)),2,2,ink);
+    }
+    line(431,428,438,422,ink,2);line(431,428,421,425,ink,2);
+    steps(224,411,76,30,-.9);
+    steps(514,424,71,28,4.7);
+    lindenCafeCorner(g);
+    bloom(4,420,149);bloom(482,430,39);
+    bloom(318,554,40);bloom(507,554,49);
+    for(const x of [104,173,308])PC.Craft.lamp(ctx,x,386,29);
+    // Brick cycle lane and a zebra crossing in the brewery courtyard.
+    PC.Craft.path(ctx,[[-8,610],[293,610],[490,663],[778,728]],29,'brick');
+    for(let k=0;k<7;k++)rect(201+k*11,598,6,24,p.light);
+    for(let k=0;k<3;k++){
+      const x=27+k*50,y=671+k%2*3;
+      g.shadow(x+7,y+1,20,3);
+      for(const a of [x,x+21]){
+        oval(a,y-8,8,8,ink);oval(a,y-8,6,6,p.stone);oval(a,y-8,2,2,ink);
+      }
+      const body=k===1?'#b44c41':'#235068';
+      for(const a of [x,x+21]){
+        line(a,y-8,x+8,y-19,body,2);line(a,y-8,x+12,y-8,body,2);
+      }
+      line(x+8,y-19,x+12,y-8,body,2);line(x+21,y-8,x+17,y-25,ink,2);
+      rect(x+16,y-25,7,2,ink);rect(x+4,y-21,9,3,ink);
+    }
+    PC.Craft.tree(ctx,192,551,100,'gold');
+    PC.Craft.tree(ctx,583,546,85,'green');
+    PC.Craft.tree(ctx,806,585,113,'gold');
+    ctx.save();ctx.translate(0,96);eastSideGalleryWall(g);ctx.restore();
+    for(let x=888;x<1280;x+=70)frame(x,610,70,5,p.shade);
+    const colors=['#ffdfa0','#ff975a','#9cd6c9'];
+    for(const x of [469,615,769])frame(x,554,4,79,p.shade);
+    bunting(470,554,616,554,9,23,colors,true);
+    bunting(616,554,770,554,9,23,colors,true);
+    for(const x of [0,155,850,973,1199])bloom(x,719,84);
+    for(const x of [12,163,378,699,879,1257]){
+      for(let i=0;i<31;i++)rect(x+round(hash(x,i)*54),674+round(hash(i,x)*45),4,2,i%2?'#b57546':'#dbaf58');
     }
   }
 
@@ -732,7 +658,7 @@
       const g = draw(ctx);
       sky(g);
       spreeRiver(g);
-      promenadeAndPier(g);
+
     });
     composer.pass(2, 'volumetric Berlin monuments, Stadtbahn viaduct and Oberbaum Bridge', ctx => {
       const g = draw(ctx);
@@ -744,10 +670,10 @@
       fernsehturmAndAlex(g);
       stadtbahnViaduct(g);
       oberbaumBridge(g);
-      lindenCafeCorner(g);
+
     });
     composer.pass(3, 'Spree balustrade, East Side Gallery murals and foreground foliage', ctx => {
-      promenadeDetails(draw(ctx));
+      spreeQuarter(draw(ctx));
     });
   });
 })(window);

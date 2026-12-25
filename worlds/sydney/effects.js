@@ -21,9 +21,9 @@
     // Exclude Dawes Point headland
     if (x > 442 && x < 556 && y < 302) return false;
     // Exclude Bennelong Point Opera House peninsula
-    if (x > 522 && x < 906 && y > 266 && y < 380) return false;
+    if (x > 522 && x < 1020 && y < 428) return false;
     // Exclude right-side CBD & Circular Quay wharves
-    if (x > 912 && y < 486) return false;
+    if (x > 976) return false;
     return true;
   }
 
@@ -44,9 +44,9 @@
   const BOAT_COUNT = 5;
   const boats = new Float32Array([
     350, 316, 115, 18, 0.09, 0.4, 8,
-    720, 446, 155, 22, 0.08, 2.1, 10,
-    985, 504, 130, 14, 0.075, 4.3, 10,
-    540, 266, 90, 8, 0.065, 1.2, 6,
+    682, 464, 100, 22, 0.08, 2.1, 10,
+    1200, 508, 52, 14, 0.075, 4.3, 10,
+    206, 269, 53, 8, 0.065, 1.2, 6,
     240, 386, 120, 16, 0.085, 3.6, 9
   ]);
 
@@ -223,8 +223,8 @@
     const a2 = t * 0.072 + 2.4;
     const cos2 = Math.cos(a2);
     const sin2 = Math.sin(a2);
-    const x2 = 865 + round(235 * cos2);
-    const y2 = 454 + round(36 * cos2 + 1.1 * Math.sin(t * 2.3 + 1.4));
+    const x2 = 762 + round(142 * cos2);
+    const y2 = 449 + round(16 * cos2 + 1.1 * Math.sin(t * 2.3 + 1.4));
     const dir2 = sin2 < 0 ? 1 : -1;
     drawSydneyFerry(ctx, x2, y2, dir2, dir2 * 0.16, Math.abs(sin2), t);
   }
@@ -362,6 +362,7 @@
     }
   }
 
+
   world.renderBehindEntities = function (ctx, t) {
     harbourGlints(ctx, t);
     lunaParkWheel(ctx, t);
@@ -369,6 +370,14 @@
     bridgeCommuterTrain(ctx, t);
     tackingSailboats(ctx, t);
     sydneyManlyFerries(ctx, t);
+    const d=PC.DialogueSystem;
+    if(d.active && (d.landmark.id==='steps'||d.landmark.id==='opera_house')){
+      for(let i=0;i<29;i++){
+        const y=round(353-5*Math.sin(t*4-i*.35));
+        ctx.fillStyle='#ffb64e';ctx.fillRect(572+10*i,y,4,5);
+        ctx.fillStyle='#fff7d0';ctx.fillRect(573+10*i,y+1,2,3);
+      }
+    }
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

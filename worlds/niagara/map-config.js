@@ -362,3 +362,15 @@
     renderAboveEntities: null
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['niagara'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  cfg.overlook=[[1002,584],[961,562],[935,549],[902,537],[849,540],[794,551]];
+  route(cfg,'Gorge lookout',cfg.overlook,24,5);
+  for(const [id,x,y] of [['rainbow_mist_viewpoint',927,545],['goat_island_terrapin_view',794,551],['american_bridal_veil_vista',858,539]]){
+    Object.assign(cfg.landmarks.find(a=>a.id===id),{x,y});
+  }
+
+})(window.PixelCity);

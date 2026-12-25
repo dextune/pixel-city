@@ -77,7 +77,7 @@
     width: 1280,
     height: 720,
     regionMaskMode: 'compiled',
-    zoomLevels: [1, 1.5],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Kibo Timber Overlook Deck, Tanzania',
     palette,
@@ -215,3 +215,16 @@
     theme: { '--ui-accent': '#e6b05c' }
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['kilimanjaro'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  cfg.trail=[[435,620],[472,585],[459,539],[356,502],[321,475],[366,452],[479,444],[566,458],[620,452]];
+  route(cfg,'Acacia Field Station',cfg.trail,20,7);
+  cfg.camp=[[355,502],[296,539],[234,535],[125,543],[153,583]];
+  route(cfg,'Canvas camp',cfg.camp,22,3);
+  cfg.landmarks.push({id:'field_hide',name:'Wildlife survey hide',x:488,y:445,radius:32,pages:['The hide looks across the grass rather than down onto a trail. Keep inside the low rail.','Watch the birds lift from the reeds as the herd approaches the water.']});
+  Object.assign(cfg.landmarks.find(a=>a.id==='umbrella_acacia_grove'),{x:340,y:490});
+
+})(window.PixelCity);

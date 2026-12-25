@@ -1,0 +1,23 @@
+{
+  "city": "london",
+  "source": "96c151131309ef833834f21d21ea3d4ea6a9b5cbd7466cff33398dc9a60c52c1",
+  "author": "/root/europe",
+  "reviewer": "/root",
+  "track": "A",
+  "notes": {
+    "layout": "The taxi lane cuts into the square beside the Tube. The bridge crosses the bus lanes onto the sloping Embankment and follows the water east.",
+    "structures": "The clock, palace pinnacles, dome and bridge towers read separately against the dusk sky. The palace still repeats windows along its west wing.",
+    "details": "Opened the Eye at (780,398). Red phone boxes, the Hackney taxi bay, chip stand and theatre frontage are legible in the crops.",
+    "movement": "Buses pass behind both stair rails and walkers continue along the north bank. The Eye lights change during its dialogue.",
+    "seoul_comparison": "The long boulevard is straighter than Seoul’s streets. The lower pub deck, river and crossing now offer distinct distances.",
+    "rework": "The original taxi sat on the pavement. Required and checked the kerb cut, recessed road surface, lane markings and approach beside the shelter."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

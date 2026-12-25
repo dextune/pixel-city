@@ -42,7 +42,7 @@
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Bahnhofstrasse, Zermatt',
     palette,
@@ -121,10 +121,10 @@
       story('gornergrat_railway', 'Gornergrat Railway & Observatory', 330, 524,
         'Climbing since 1898, Europe\'s highest open-air cogwheel train winds up to the twin-dome Kulmhotel Observatory at 3,100 m.',
         'Its crimson Swiss carriages bite into a central steel rack rail beneath the iconic red-and-white SBB Mondaine station clock.'),
-      story('gorge_viaduct', 'Viaduct & Vispa Glacial Waterfall', 754, 586,
+      story('gorge_viaduct', 'Viaduct & Vispa Glacial Waterfall', 1000, 637,
         'Five soaring stone arches span the glacier-carved ravine where the turquoise Vispa waterfall drops beneath a stone footbridge.',
         'Peer through the brass panoramic telescope on the weathered larch boardwalk to inspect the rushing cascade and signal-lit tunnels.'),
-      story('alpine_ibex_crag', 'Alpine Ibex Leap Crag', 824, 636,
+      story('alpine_ibex_crag', 'Alpine Ibex Leap Crag', 1225, 505,
         'Look east across the deep chasm: a wild Alpine ibex coils on the snow ledge and leaps cleanly toward the sentinel high pinnacle.',
         'Curved meter-long ridged horns and split rubbery hooves let the steinbock grip near-vertical granite faces effortlessly.'),
       story('glacier_cable_car', 'Klein Matterhorn & Rothorn Lifts', 292, 540,
@@ -250,6 +250,13 @@
       ]
     }
   };
+
+
+
+  PC.Craft.route(config,'Bahnhof stairs',[[365,609],[356,567],[334,534],[344,515]],20,4);
+  PC.Craft.route(config,'Gorge suspension bridge',[[856,626],[980,640],[1120,616],[1160,602]],22,6);
+  PC.Craft.route(config,'Steinbock trail',[[1160,602],[1220,578],[1254,538],[1227,503]],20,3);
+
 
   PC.registerWorld('zermatt', {
     config,

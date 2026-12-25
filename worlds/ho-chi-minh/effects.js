@@ -33,9 +33,9 @@
     '#ffe066', '#fff6d6', '#ff5a5f', '#5ad6c4', '#ffd482'
   ];
   for (let i = 0; i < BIKE_COUNT; i++) {
-    bikeOffset[i] = round(PC.MathUtils.hash2D(i, 17) * 760);
+    bikeOffset[i] = round((i >> 1)*800/7 + 14 + PC.MathUtils.hash2D(i, 17)*60);
     bikeLane[i] = i % 2; // 0 = westbound (top lane), 1 = eastbound (bottom lane)
-    bikeSpeed[i] = 44 + (i % 5) * 9;
+    bikeSpeed[i] = bikeLane[i] ? 59 : 71;
   }
 
   function renderRiverGlints(ctx, t) {
@@ -43,6 +43,7 @@
     for (let i = 0; i < GLINT_COUNT; i++) {
       const x = glints[i * 2];
       const y = glints[i * 2 + 1];
+      if(x<812 || y>407 || y<359)continue;
       const phase = Math.sin(t * 2.6 + i * 0.9);
       if (phase < 0.42) continue;
       ctx.globalAlpha = phase * 0.72;
@@ -61,7 +62,7 @@
 
     ctx.save();
     ctx.beginPath();
-    ctx.rect(520, 348, 760, 114);
+    ctx.rect(792, 343, 488, 116);
     ctx.clip();
 
     ctx.fillStyle = '#d9fff5';
@@ -94,13 +95,13 @@
   // Illuminated Saigon River Dinner Cruise Boat with warm golden lanterns
   function renderDinnerCruise(ctx, t) {
     const a = t * 0.085 + 0.6;
-    const x = 860 + round(230 * Math.cos(a));
-    const y = 385 + round(Math.sin(t * 2.1) * 1.2);
+    const x = 1042 + round(151 * Math.cos(a));
+    const y = 394 + round(Math.sin(t * 2.1) * 1.2);
     const dir = Math.sin(a) > 0 ? -1 : 1;
 
     ctx.save();
     ctx.beginPath();
-    ctx.rect(520, 348, 760, 114);
+    ctx.rect(792, 343, 488, 116);
     ctx.clip();
 
     ctx.fillStyle = '#c8f7ec';
@@ -143,7 +144,7 @@
   function renderMotorbikes(ctx, t) {
     ctx.save();
     ctx.beginPath();
-    ctx.rect(518, 456, 762, 42);
+    ctx.rect(520, 380, 760, 324);
     ctx.clip();
 
     const span = 800;
@@ -152,7 +153,7 @@
       const dir = lane === 1 ? 1 : -1;
       const dist = (t * bikeSpeed[i] + bikeOffset[i]) % span;
       const x = dir === 1 ? (500 + round(dist)) : (1300 - round(dist));
-      const y = lane === 1 ? 488 : 474;
+      const y = world.boulevard(x) + (lane === 1 ? 15 : -5);
       const bodyCol = bikeBodyColors[i % bikeBodyColors.length];
       const jacketCol = bikeJacketColors[i % bikeJacketColors.length];
       const helmetCol = bikeHelmetColors[i % bikeHelmetColors.length];
@@ -243,8 +244,8 @@
       const p = (t * 1.8 + i * 0.1) % 1;
       const side = (i % 2 === 0) ? 1 : -1;
       const spread = (1 + (i % 3)) * 8;
-      const fx = 640 + round(side * spread * p);
-      const fy = 548 - round(Math.sin(p * Math.PI) * 14) + round(p * 18);
+      const fx = 652 + round(side * spread * p);
+      const fy = 599 - round(Math.sin(p * Math.PI) * 14) + round(p * 18);
       ctx.globalAlpha = 0.85 - p * 0.6;
       ctx.fillRect(fx, fy, 2, 2);
     }
@@ -252,8 +253,8 @@
     ctx.fillStyle = '#fff6d6';
     for (let i = 0; i < 6; i++) {
       const p = (t * 0.75 + i * 0.166) % 1;
-      const sx = 407 + round(Math.sin(t * 2.5 + i * 1.4) * 4);
-      const sy = 508 - round(p * 20);
+      const sx = 429 + round(Math.sin(t * 2.5 + i * 1.4) * 4);
+      const sy = 490 - round(p * 20);
       ctx.globalAlpha = 0.55 * (1 - p);
       ctx.fillRect(sx, sy, 3 + round(p * 2), 2);
     }
@@ -280,5 +281,15 @@
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {
     if (custom) return;
     renderForegroundMotion(ctx, t);
+    const d=PC.DialogueSystem;
+    if(d.active && d.landmark){
+      const jet=d.landmark.id==='nguyen-hue';
+      for(let i=0;i<12;i++){
+        const wave=(t*36+i*3)%38;
+        ctx.fillStyle=jet?'#e0ffee':i%2?'#ffde68':'#ff8d61';
+        const x=jet?652+round(26*Math.cos(wave*.1+i)):26+i*37;
+        ctx.fillRect(x,(jet?603:575)-round(wave),3,3);
+      }
+    }
   };
 })(window);

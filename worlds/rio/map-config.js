@@ -31,10 +31,11 @@
     zone('beachwalk', 'Copacabana Palm & Volleyball Walk', 820, 578, 444, 128)
   ];
 
+
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Copacabana Wave Promenade, Rio de Janeiro',
     palette,
@@ -221,6 +222,20 @@
     }
   };
 
+  const hillside = [[66,564],[86,480],[109,453],[170,437],[211,400],[224,373]];
+  const beach = [[580,573],[571,534],[611,491],[708,513],[808,523],[910,537],[986,548],[982,591]];
+  config.hillside = hillside;
+  config.beach = beach;
+  PC.Craft.route(config,'Selaron ascent',hillside,32,5);
+  PC.Craft.route(config,'Posto Six sand track',beach,24,8);
+  config.landmarks.push(
+    story('ceramic','Tile studio',176,431,
+      'Polished shards reflect the sun along the curved flight of stairs.',
+      'Visitors brought painted tiles from their homes to the streets of Lapa.',25),
+    story('beach_match','Beach match',975,544,
+      'At the signal, a yellow ball cuts back and forth above the net.',
+      'The teams rely on their feet, chest and head to keep the rally alive.',25)
+  );
   PC.registerWorld('rio', {
     config,
     theme: { '--ui-accent': '#f4b938' }

@@ -214,7 +214,7 @@
   function huangpuRiver(g) {
     const { rect, ctx } = g;
     const bands = ['#152b4f', '#173159', '#1a3864', '#1d4070', '#1b3a66', '#163056'];
-    for (let y = 312; y <= 502; y++) {
+    for (let y = 312; y <= 523; y++) {
       const idx = Math.min(bands.length - 1, Math.floor((y - 312) / 32));
       rect(0, y, 1280, 1, bands[idx]);
       if (idx > 0 && (y - 312) % 32 < 6) {
@@ -458,72 +458,6 @@
     for (let qx = 6; qx < 390; qx += 24) rect(qx, 365, 16, 4, '#6e5849');
   }
 
-  function cruisePier(g) {
-    const { rect, frame, shadow, sign, p, ink } = g;
-    shadow(652, 466, 48, 16);
-    frame(610, 434, 84, 72, '#3a2c38', ink);
-    for (let i = 0; i < 10; i++) {
-      const py = 436 + i * 7;
-      rect(612, py, 80, 6, i % 2 === 0 ? '#7d5f4e' : '#96745e');
-      rect(612, py, 80, 1, '#c9ad85');
-    }
-    rect(612, 436, 2, 66, '#42e8f5');
-    rect(690, 436, 2, 66, '#42e8f5');
-    for (const bx of [612, 690]) {
-      for (const by of [434, 464, 492]) {
-        frame(bx - 4, by - 4, 9, 14, '#2b3957');
-        rect(bx - 3, by - 3, 7, 3, p.gold);
-      }
-    }
-    sign(652, 424, 'CRUISE', '#13182b', '#42e8f5', 1);
-  }
-
-  // Authentic Shanghai Art Deco Bund Sunburst & White Magnolia (Yulan) Medallion
-  function shanghaiMedallion(g, cx, cy) {
-    const { oval, poly, rect } = g;
-    const rx = 98, ry = 40;
-    // Outer granite & inlaid bronze Art Deco rings
-    oval(cx, cy, rx, ry, '#5c4738');
-    oval(cx, cy, rx - 3, ry - 1, '#f2c14e');
-    oval(cx, cy, rx - 6, ry - 3, '#c9ad85');
-    oval(cx, cy, rx - 14, ry - 6, '#3c4a63');
-    oval(cx, cy, rx - 18, ry - 8, '#e3c89d');
-
-    // 16 alternating bronze & gold Art Deco sunburst chevron rays
-    const pt = (a, r) => [cx + round(Math.cos(a) * r), cy + round(Math.sin(a) * r * 0.41)];
-    for (let i = 0; i < 16; i++) {
-      const a = (Math.PI * 2 * i) / 16;
-      const outerR = (i % 2 === 0) ? rx - 19 : rx - 28;
-      const tip = pt(a, outerR);
-      const col = (i % 2 === 0) ? '#8a6845' : '#b88c4a';
-      poly([[cx, cy], pt(a - Math.PI / 20, 26), tip, pt(a + Math.PI / 20, 26)], col);
-      // Small bronze diamond accents along outer granite border
-      if (i % 2 === 0) {
-        const dp = pt(a, rx - 10);
-        rect(dp[0] - 2, dp[1] - 1, 4, 2, '#5c4738');
-      }
-    }
-
-    // Inner jade-bronze Art Deco frame around the Shanghai White Magnolia
-    oval(cx, cy, 34, 14, '#5c4738');
-    oval(cx, cy, 31, 13, '#f2c14e');
-    oval(cx, cy, 28, 11, '#205e54');
-
-    // 8-petal stylized Shanghai White Magnolia (Yulan) blossom
-    for (let i = 0; i < 8; i++) {
-      const a = (Math.PI * 2 * i) / 8 + Math.PI / 8;
-      const pTip = pt(a, 24);
-      const pL = pt(a - 0.28, 12);
-      const pR = pt(a + 0.28, 12);
-      poly([[cx, cy], pL, pTip, pR], (i % 2 === 0) ? '#fff4d2' : '#e3c89d', '#8a6845');
-    }
-    // Golden magnolia center stamen
-    oval(cx, cy, 8, 3, '#b8302c');
-    oval(cx, cy, 5, 2, '#f2c14e');
-  }
-
-  // Drawn in Pass 3 over the promenade paving so the moon-gate arch, wooden threshold,
-  // and stone steps are 100% crisp and never buried behind the seawall.
   function yuGardenPavilion(g) {
     const { rect, frame, poly, oval, arch, line, sign, shadow, cluster, p, ink } = g;
     shadow(108, 550, 118, 12);
@@ -587,78 +521,104 @@
     }
   }
 
-  function bundPromenade(g) {
-    const { rect, frame, line, paving, sign, p, ink } = g;
-    // Classic Waitan granite & limestone boardwalk paving
-    paving(498);
-    // Granite coping along the riverfront embankment
-    rect(220, 494, 1060, 12, '#8f775d');
-    rect(220, 494, 1060, 3, '#fff0c4');
-    for (let x = 224; x < 1276; x += 20) rect(x, 498, 18, 6, '#c9ad85');
-
-    // Decorative promenade border stripes
-    for (let j = 0; j < 2; j++) {
-      rect(220, 548 + j * 3, 1060, 2, j === 0 ? '#a48966' : '#fff0c4');
-    }
-
-    // Authentic Shanghai Art Deco Sunburst & White Magnolia plaza medallion
-    shanghaiMedallion(g, 652, 604);
-
-    // Ornate Art Deco Bund stone & wrought-iron balustrade along the river edge
-    for (const [left, right] of [[228, 608], [696, 1272]]) {
-      rect(left, 480, right - left, 4, ink);
-      rect(left, 481, right - left, 2, '#e3c89d');
-      for (let x = left; x < right; x += 28) {
-        frame(x, 478, 7, 22, '#c9ad85');
-        rect(x + 1, 479, 5, 2, '#fff4d2');
-        line(x + 7, 486, x + 28, 486, '#364463', 1);
-        line(x + 7, 492, x + 28, 492, '#364463', 1);
-        rect(x + 15, 484, 4, 10, '#f2c14e');
+  function waitan(g) {
+    const {ctx,rect,frame,block,line,arch,oval,poly,sign,p,ink}=g;
+    const {pavement,fence,bloom,bricks,steps,bunting}=PC.QuayKit.detail(g);
+    const edge=[[0,361],[377,361],[481,386],[572,417],[741,460],[917,484],[1050,485],[1280,478]];
+    const lower=[[0,427],[365,427],[538,494],[712,536],[911,558],[1280,565]];
+    pavement(edge,['#605464','#af8c84','#d0ae98','#9b7979']);
+    for(let i=2;i<edge.length;i++){
+      const [x,y]=edge[i-1],[a,b]=edge[i];
+      if(i<7)fence(x,y+8,a,b+8,round((a-x)/33),12,'#fed18b','#6c5762');
+      else {
+        fence(x,y+8,1075,492,1);fence(1165,490,1280,486,4);
       }
     }
-    sign(486, 474, 'WAITAN', '#13182b', p.gold, 1);
-    sign(804, 474, 'THE BUND', '#13182b', '#42e8f5', 1);
-    sign(1168, 474, 'TRAM STOP', '#8c2624', '#ffe08a', 1);
-
-    // Yu Garden pavilion sits cleanly on top of the western promenade paving
-    yuGardenPavilion(g);
-
-    // Dedicated Bund Sightseeing Tramway Avenue (y = 692..719, 100% unobstructed)
-    rect(0, 691, 1280, 3, '#5c4738');
-    rect(0, 692, 1280, 1, '#fff0c4');
-    rect(0, 694, 1280, 26, '#5c5350');
-    for (let x = 0; x < 1280; x += 24) {
-      rect(x + 2, 696, 10, 22, '#4a4342');
-      rect(x + 4, 704, 6, 10, '#6e6058');
+    for(let x=424;x<1025;x+=42) {
+      const y=x<560?379+(x-424)*.31:x<738?421+(x-560)*.25:x<910?464+(x-738)*.14:489;
+      oval(x+1,y,4,2,'#ffbf68');rect(x,y,3,1,p.light);
     }
-    // Dual gleaming steel sightseeing tram rails at y = 704 and y = 714
-    rect(0, 703, 1280, 3, '#262f42');
-    rect(0, 704, 1280, 1, '#dce6fa');
-    rect(0, 713, 1280, 3, '#262f42');
-    rect(0, 714, 1280, 1, '#dce6fa');
+    // Arcades on the lower level catch the amber light of the radial boulevard.
+    for(let x=0;x<1280;x++){
+      const i=lower.findIndex(a=>a[0]>x),[a,y]=lower[i-1],[b,u]=lower[i];
+      const h=round(y+(u-y)*(x-a)/(b-a));
+      rect(x,h,1,38,'#423546');
+      for(let k=0;k<5;k++)rect(x,h+k*7,1,6,(x+k*7)%17?'#73535a':ink);
+      rect(x,h,1,4,'#fed88b');rect(x,h+4,1,2,ink);
+      rect(x,h+36,1,7,'#714551');
+    }
+    for(let x=615;x<=820;x+=31){
+      const y=round(546+(x-600)*.19);
+      arch(x,y,24,27,'#301e38','#ba866b');
+      rect(x-7,y-17,14,7,p.gold);rect(x-3,y-17,1,7,ink);rect(x+4,y-17,1,7,ink);
+      rect(x-6,y-9,4,8,'#ba4554');rect(x-2,y-10,1,8,'#ffea98');
+    }
+    steps(452,465,56,20,-3.3,p.stone,p.light,'#765664');
+    steps(542,501,57,12,-.45,p.stone,p.light,'#765664');
+    steps(903,555,58,10,2.4,p.stone,p.light,'#765664');
+    steps(1154,563,91,8,0,p.stone,p.light,'#765664');
+    // The mooring is deliberately downstream of the bend.
+    frame(1070,448,96,12,p.stone);
+    for(let i=0;i<9;i++) frame(1074,449+5*i,88,6,i%2?'#ac704e':'#9c6853');
+    for(const x of [1075,1158]){frame(x,432,5,38,ink);oval(x+2,432,5,3,p.gold)}
+    sign(1119,427,'CRUISE','#384c67',p.cyan);
+    line(1075,437,1158,437,ink,2);
+    // Old shikumen corner leading down to a moon gate.
+    yuGardenPavilion(g);
+    block(228,423,143,120,'#923b46','#562937','#f1bf82',19);
+    bricks(232,426,133,107,'#b05253','#803240');
+    for(let x=238;x<361;x+=33) {
+      arch(x+10,480,21,39,p.glass,p.stone);frame(x+2,450,16,25,'#f5b960');
+      rect(x+9,452,2,23,ink);rect(x+2,460,17,2,ink);rect(x+1,466,19,2,ink);
+      frame(x,478,22,5,p.stone);
+    }
+    for(let x=238;x<361;x+=43){
+      frame(x,498,35,45,'#321d32');rect(x+3,507,29,26,p.lampGlow);
+      for(let j=4;j<32;j+=6)rect(x+j,507,2,26,'#6d3839');
+    }
+    for(const i of [419,482,493,540])frame(224,i,151,5,p.stucco);
+    for(let i=0;i<4;i++)frame(251+i*5,416-i*5,92-i*10,6,p.stone);
+    sign(298,485,'SILK HOUSE','#60406a',p.lampGlow);
+    frame(351,402,22,79,'#382349',p.gold);
+    for(let i=0;i<4;i++)sign(362,404+19*i,'SILK'[i],'#992141','#fffce2',2);
+    bunting(215,451,370,451,7,30,['#e43842','#f9854c'],true);
+    // Jagged bridge over a quiet carp pond.
+    const rim=[[0,604],[118,611],[253,638],[289,653],[285,720],[0,720]];
+    poly(rim,'#133652',ink);
+    for(let i=0;i<240;i++){
+      const x=round(hash(i,425)*284),y=626+round(hash(i,857)*92);
+      if(y>615+x*.2)rect(x,y,3+i%8,1,i%4?'#265077':'#cb7b52');
+    }
+    for(let i=0;i<17;i++){
+      const x=round(hash(i,44)*192),y=640+round(hash(i,85)*28);
+      oval(x,y,7,3,'#40847a');oval(x+4,y-2,4,2,'#9fdd92');
+      if(i%3===0)oval(x+3,y-5,2,3,'#ffa8b0');
+    }
+    const bridge=[[63,596],[124,630],[208,630],[246,656],[313,654]];
+    PC.Craft.path(ctx,bridge,19,'wood');
+    for(let i=1;i<bridge.length;i++) fence(...bridge[i-1],...bridge[i],3,10,p.gold,p.roof);
+    // Lower promenade rail and tram beds.
+    rect(0,672,1280,48,'#2c2a40');
+    for(let i=0;i<1280;i+=18) frame(i,686,9,34,'#645364');
+    for(const h of [676,690,712]) {rect(0,h,1280,4,ink);rect(0,h+1,1280,1,p.stone)}
+    bloom(630,595,116);bloom(756,603,55);bloom(445,670,28);
+    PC.Craft.tree(ctx,1271,600,101,'green');
+    // Traces of neon on wet paving follow the architecture rather than the camera.
+    for(let i=0;i<76;i++){
+      ctx.globalAlpha=.09+(i%3)*.035;
+      rect(267+round(hash(i,32)*85),555+(i*5)%58,4+i%16,2,i%2?p.pink:p.gold);
+    }
+    ctx.globalAlpha=1;
   }
 
-  PC.SceneComposer.defineBackdrop('shanghai', (composer, cfg) => {
-    const draw = ctx => PC.StreetKit.painter(ctx, cfg.palette);
-
-    composer.pass(1, 'twilight sky, Lujiazui skyline and Huangpu River', ctx => {
-      const g = draw(ctx);
-      sky(g);
-      pudongSkyline(g);
-      huangpuRiver(g);
+  PC.SceneComposer.defineBackdrop('shanghai',(composer,cfg)=>{
+    const draw=ctx=>PC.StreetKit.painter(ctx,cfg.palette);
+    composer.pass(1,'Twilight towers and river',ctx=>{
+      const g=draw(ctx);sky(g);pudongSkyline(g);huangpuRiver(g);
     });
-
-    composer.pass(2, 'Historic Bund, anchored Waibaidu Bridge and Cruise Pier', ctx => {
-      const g = draw(ctx);
-      waibaiduBridge(g);
-      peaceHotel(g);
-      customsHouse(g);
-      nanjingRoadEdge(g);
-      cruisePier(g);
+    composer.pass(2,'North Bund and customs precinct',ctx=>{
+      const g=draw(ctx);waibaiduBridge(g);peaceHotel(g);customsHouse(g);nanjingRoadEdge(g);
     });
-
-    composer.pass(3, 'Waitan promenade, Magnolia medallion, Yu Garden and Tramway', ctx => {
-      bundPromenade(draw(ctx));
-    });
+    composer.pass(3,'Stepped Bund, shikumen and lantern garden',ctx=>waitan(draw(ctx)));
   });
 })(window);

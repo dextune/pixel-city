@@ -34,10 +34,11 @@
     zone('bazaar_forecourt', 'Grand Bazaar Archway Forecourt', 970, 600, 294, 106)
   ];
 
+
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Galata Tower Cobblestone Plaza, Istanbul',
     palette,
@@ -241,6 +242,18 @@
     }
   };
 
+  config.ascent=[[535,539],[535,457],[514,441],[436,435],[397,415],[339,415],[296,392],[258,392],[235,371],[180,371]];
+  config.crossing=[[535,456],[566,399],[643,371],[734,344],[835,313]];
+  PC.Craft.route(config,'Cumba steps',config.ascent,21,7);
+  PC.Craft.route(config,'Galata crossing',config.crossing,16,6);
+  config.landmarks.push(
+    story('fish','Galata anglers',734,344,
+      'Lines cast from the rail trace silver arcs over the estuary.',
+      'The fish merchants have set out their grills under the bridge.',27),
+    story('balcony','Galata balconies',181,371,
+      'The enclosed balconies project over the stairs like a wooden canopy.',
+      'From here the evening tram sounds like a bell in a music box.',26)
+  );
   PC.registerWorld('istanbul', {
     config,
     theme: { '--ui-accent': '#f0a854' }

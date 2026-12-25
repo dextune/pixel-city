@@ -1,0 +1,23 @@
+{
+  "city": "shanghai",
+  "source": "80e1b722c16b420ddd979051225c789a5bb9c7d03cd02c0354ee1f0b8fa70707",
+  "author": "/root/coast",
+  "reviewer": "/root/terrain",
+  "track": "A",
+  "notes": {
+    "layout": "The Bund bends around the two boat lanes. Walk from the clock tower past the upper railings, down one of three stairways into the arcade and around the koi inlet to the tram kiosk.",
+    "structures": "The tiered Jin Mao, open crown, Pearl spheres and Bund cornices distinguish the two banks. The curved retaining wall reveals its depth in the southeast crop, with flower beds beneath its arches.",
+    "details": "The clock and bridge anchor the NW, the towers the NE, the moon gate and koi the SW and tea shop the SE. The live pier story turns the amber boarding lamps mint green.",
+    "movement": "Inspected stages 1 to 3 and frames 0, 3, 6, 12, 18, 25 plus stepped live intervals at both scales. Verified 59 routed visitors in a population of 72. After the eastbound tram wraps, the left wheels pass under the koi garden at 12 seconds.",
+    "seoul_comparison": "The river reads as a broader open space than in Seoul. The split lower lane and upper curve provide similarly distinct connected routes. The central arcade has fewer small signs.",
+    "rework": "The initial t12 frame showed a carriage over water near x100. Requested a continuous rail bed. The new twofold crop confirms the pond ends above the rail, with both wheels in contact."
+  },
+  "scores": {
+    "composition": 25,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

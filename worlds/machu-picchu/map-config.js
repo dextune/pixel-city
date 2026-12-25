@@ -57,7 +57,7 @@
     regionMaskMode: 'compiled',
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Machu Picchu Citadel, Peru',
     palette,
@@ -278,3 +278,18 @@
     theme: { '--ui-accent': '#5cb85c' }
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['machu-picchu'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  cfg.highTrail=[[384,420],[289,415],[255,368],[306,356],[396,344],[419,316],[504,309],[487,279],[421,272],[386,241],[430,232]];
+  cfg.lowTrail=[[564,569],[450,564],[407,543],[291,536],[251,496],[311,484],[344,448],[362,435]];
+  cfg.npcSpawns=cfg.npcSpawns.filter((n,i)=>n.y<440||i%3!==0);
+  route(cfg,'Upper Andenes',cfg.highTrail,18,9);
+  route(cfg,'Lower Andenes',cfg.lowTrail,21,6);
+  Object.assign(cfg.landmarks.find(a=>a.id==='guardians_watch_ledge'),{x:430,y:232});
+  Object.assign(cfg.landmarks.find(a=>a.id==='west_agricultural_terraces'),{x:309,y:357});
+  cfg.landmarks.push({id:'canal',name:'Terrace irrigation channel',x:311,y:484,radius:24,pages:['A narrow stone runnel leads water down the face of the terrace.','Look along the steps. Each fall feeds the planting bed below it.']});
+
+})(window.PixelCity);

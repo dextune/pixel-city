@@ -13,7 +13,7 @@
   const glints = new Int16Array(GLINT_COUNT * 2);
   for (let i = 0; i < GLINT_COUNT; i++) {
     glints[i * 2] = 20 + round(PC.MathUtils.hash2D(i, 43) * 1240);
-    glints[i * 2 + 1] = 366 + round(PC.MathUtils.hash2D(i, 79) * 130);
+    glints[i * 2 + 1] = 434 + round(PC.MathUtils.hash2D(i, 79) * 67);
   }
 
   const LEAF_COUNT = 18;
@@ -30,7 +30,7 @@
     for (let i = 0; i < GLINT_COUNT; i++) {
       const x = glints[i * 2];
       const y = glints[i * 2 + 1];
-      if (x > 578 && x < 682 && y > 448) continue;
+      if (x < 836 || y < 431 || y > 503) continue;
       const phase = Math.sin(t * 2.4 + i * 0.9);
       if (phase < 0.42) continue;
       ctx.globalAlpha = phase * 0.72;
@@ -133,8 +133,8 @@
   // Spree River glass-roofed excursion boat with animated wake and reflection
   function spreeBoat(ctx, t) {
     const a = t * 0.085 + 0.6;
-    const x = 350 + round(235 * Math.cos(a));
-    const y = 444 + round(1.2 * Math.sin(t * 2.2));
+    const x = 1088 + round(145 * Math.cos(a));
+    const y = 476 + round(1.2 * Math.sin(t * 2.2));
     const dir = Math.sin(a) > 0 ? 1 : -1;
     // Trailing foam wake
     ctx.fillStyle = '#f5e2ba';
@@ -212,5 +212,23 @@
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {
     if (custom) return;
     driftingLeaves(ctx, t);
+    const d=PC.DialogueSystem;
+    if (d.active && d.landmark) {
+      if(d.landmark.id==='imbiss' || d.landmark.id==='linden'){
+        const x=d.landmark.id==='imbiss'?525:95;
+        for(let i=0;i<8;i++){
+          const a=(t*24+i*5)%35;
+          ctx.fillStyle='#ffedce';
+          ctx.fillRect(x+round(4*Math.sin(a*.24)+i*2),(x===525?577:552)-round(a),3,2);
+        }
+      }else{
+        const x=d.landmark.id==='east_side'?1070:431;
+        const y=x===431?428:548;
+        for(let i=0;i<9;i++){
+          ctx.fillStyle=i%2?'#fff7bf':'#ffa854';
+          ctx.fillRect(x+round(25*Math.cos(t+i*2.1)),y+round(22*Math.sin(t+i*2.1)),3,3);
+        }
+      }
+    }
   };
 })(window);

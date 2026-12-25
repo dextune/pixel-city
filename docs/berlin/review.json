@@ -1,0 +1,23 @@
+{
+  "city": "berlin",
+  "source": "91bd9266dce7bd1539121027098c08954ab6dd45c5c30447037d733a8638014e",
+  "author": "/root/coast",
+  "reviewer": "/root/terrain",
+  "track": "A",
+  "notes": {
+    "layout": "From the cycle crossing, climb the west staircase to the Spree terrace and descend the diagonal stair beside the clock to the gallery. The open right reach of the river frames the double turrets.",
+    "structures": "The station sits in brick vaults below a rail embankment. Side faces on the Reichstag towers and the cathedral drum read clearly in the top crops. The distant skyline is less varied.",
+    "details": "The corners alternate Tiergarten foliage, Alexanderplatz windows, bicycle racks and mural panels. I opened the Imbiss story and checked the rising steam over the curry stand.",
+    "movement": "Compared 0, 3, 6, 12, 18 and 25 seconds plus stepped intervals. At 1x and 2x the red carriages stay on the brick viaduct. Yellow cars remain behind the turrets. The ferry reverses in the open right channel. 55 of 66 people have paths.",
+    "seoul_comparison": "Seoul has deeper back streets. The two opposing flights framing Friedrichstrasse give this riverfront equivalent navigational clarity, with strong local details in both lower crops.",
+    "rework": "The old matching pier and medallion have been replaced with a split-level station and cycle crossing. Checked the three passes, corner crops, full view, motion sequence and live dialogue after the rebuild."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 23,
+    "local_content": 20,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}

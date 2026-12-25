@@ -401,87 +401,17 @@
   function drawSantaSquareCompass(ctx, g) {
     const cx = SQUARE_CX;
     const cy = SQUARE_CY;
-    const rx = SQUARE_RX + 8;
-    const ry = SQUARE_RY + 2;
-    const cutX = 38;
-    const cutY = 14;
-
-    // Soft outer snowbank cushion hugging all 8 sides
-    g.poly(makeOctagonPts(cx, cy + 5, rx + 11, ry + 7, cutX + 4, cutY + 3), PAL.snowHollow);
-    g.poly(makeOctagonPts(cx, cy + 1, rx + 9, ry + 5, cutX + 3, cutY + 2), PAL.snowCrest);
-
-    // Raised terrace front/south stone & timber curb skirt (3D height)
-    g.poly(makeOctagonPts(cx, cy + 5, rx + 2, ry + 2, cutX + 1, cutY + 1), PAL.stoneInk);
-    g.poly(makeOctagonPts(cx, cy + 3, rx + 2, ry + 2, cutX + 1, cutY + 1), PAL.woodDark);
-
-    // Outer beveled slate terrace perimeter
-    const outerPts = makeOctagonPts(cx, cy, rx, ry, cutX, cutY);
-    g.poly(outerPts, PAL.stoneInk);
-    g.poly(makeOctagonPts(cx, cy, rx - 2, ry - 1, cutX - 1, cutY - 1), PAL.woodMid);
-    g.poly(makeOctagonPts(cx, cy, rx - 7, ry - 4, cutX - 3, cutY - 2), PAL.stoneInk);
-
-    // Interior warm-slate tiled courtyard clipped strictly inside octagon
-    const innerPts = makeOctagonPts(cx, cy, rx - 8, ry - 5, cutX - 4, cutY - 2);
-    g.poly(innerPts, PAL.stoneDark);
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(innerPts[0][0], innerPts[0][1]);
-    for (let i = 1; i < innerPts.length; i++) ctx.lineTo(innerPts[i][0], innerPts[i][1]);
-    ctx.closePath();
-    ctx.clip();
-
-    // Alternating ashlar slate paver grid (distinctly architectural, non-circular)
-    for (let y = cy - ry; y <= cy + ry; y += 6) {
-      const rowOff = ((y / 6) & 1) ? 8 : 0;
-      for (let x = cx - rx + rowOff; x <= cx + rx; x += 16) {
-        const h = hash(x * 0.7, y * 1.1);
-        const col = h > 0.76
-          ? PAL.stoneFrost
-          : (h > 0.45 ? PAL.stoneWarm : (h > 0.2 ? PAL.stoneMid : PAL.stoneLight));
-        g.rect(x, y, 15, 5, col);
-        g.rect(x, y + 5, 16, 1, PAL.stoneInk);
-        g.rect(x + 15, y, 1, 6, PAL.stoneInk);
-        if (h > 0.62) g.rect(x + 1, y, 13, 1, PAL.stoneFrost);
-      }
+    // Flush oval hearth so the entrance and the sleigh stop stay open.
+    fillEllipse(ctx,cx,cy+4,79,31,PAL.snowHollow);
+    fillEllipse(ctx,cx,cy,77,29,PAL.snowHi);
+    fillEllipse(ctx,cx,cy,73,26,PAL.woodDark);
+    fillEllipse(ctx,cx,cy,71,25,PAL.woodMid);
+    fillEllipse(ctx,cx,cy,65,22,PAL.stoneInk);
+    fillEllipse(ctx,cx,cy,63,21,PAL.stoneFrost);
+    for (let j=0;j<30;j++) {
+      const t=j*Math.PI/15;
+      fillEllipse(ctx,cx+68*Math.cos(t),cy+23*Math.sin(t),2,1,PAL.warmGold);
     }
-
-    // Inlaid dark-cedar & frost-stone 8-point compass star rays to the 8 vertices
-    for (let k = 0; k < 8; k++) {
-      const vx = innerPts[k][0];
-      const vy = innerPts[k][1];
-      g.line(cx, cy, vx, vy, PAL.woodDark, 3);
-      g.line(cx, cy, vx, vy, (k & 1) ? PAL.stoneFrost : PAL.woodHi, 1);
-    }
-
-    // Inner framed octagonal stone apron around the tree base
-    g.poly(makeOctagonPts(cx, cy, 48, 19, 14, 6), PAL.stoneInk);
-    g.poly(makeOctagonPts(cx, cy, 46, 17, 13, 5), PAL.woodMid);
-    g.poly(makeOctagonPts(cx, cy, 41, 14, 12, 4), PAL.stoneWarm);
-
-    ctx.restore();
-    ctx.globalAlpha = 1;
-
-    // Festive snow drifts, corner bollards, mini amber lanterns & evergreen swags
-    for (let i = 0; i < outerPts.length; i++) {
-      const px = outerPts[i][0];
-      const py = outerPts[i][1];
-      // Snow caps on upper/corner vertices
-      fillEllipse(ctx, px, py + 1, 6, 3, PAL.snowHollow);
-      fillEllipse(ctx, px, py - 1, 6, 3, PAL.snowCrest);
-      // Low carved wooden corner bollard with frost cap
-      g.frame(px - 2, py - 7, 5, 8, PAL.woodLight, PAL.woodDark);
-      g.rect(px - 2, py - 9, 5, 2, PAL.snowHi);
-      // Tiny glowing amber brass lantern perched beside bollard cap
-      fillEllipse(ctx, px, py - 10, 6, 4, PAL.warmAmber, 0.14);
-      g.rect(px - 1, py - 12, 3, 3, PAL.warmGold);
-      g.rect(px, py - 11, 1, 1, PAL.warmSoft);
-      // Evergreen pine swag tucked along bollard collar with tiny crimson bow
-      g.rect(px - 4, py - 5, 9, 2, PAL.pineLight);
-      g.rect(px - 3, py - 4, 7, 1, PAL.pineDark);
-      g.rect(px - 1, py - 5, 2, 2, '#c42b2b');
-    }
-
     // Central raised octagonal timber plinth collar under Giant Christmas Tree
     g.poly(makeOctagonPts(cx, cy + 1, 26, 10, 8, 3), PAL.stoneInk);
     g.poly(makeOctagonPts(cx, cy, 24, 9, 7, 3), PAL.woodMid);
@@ -1258,3 +1188,63 @@
     });
   });
 })(window);
+
+(function(PC){
+  'use strict';
+  const world=PC.Worlds['rovaniemi'], cfg=world.config;
+  const {path,route,rect:r,oval:o,line:l,shade,lamp,tree,awning,rng}=PC.Craft;
+  const base=world.renderBackdrop;
+  world.renderBackdrop=function(c,config,math,utils,opts){
+    base.call(world,c,config,math,utils,opts);
+    if(opts && opts.maxPass<3)return;
+    c.save();
+    const rand=rng(1839), ink='#392935',R=Math.round;
+    const sign=(x,y,s)=>PC.PixelFont.drawText(c,s,x,y,{align:'center',color:'#ffecb7',outlineColor:ink});
+
+    path(c,cfg.ski,27,'snow');
+    for(let j=1;j<cfg.ski.length;j++){
+      const [x,y]=cfg.ski[j-1],[X,Y]=cfg.ski[j];
+      for(let k=0;k<10;k++){
+        const u=x+(X-x)*k/10,v=y+(Y-y)*k/10;
+        r(c,u+(k%2?3:-3),v,3,2,'#859eba');
+        r(c,u+(k%2?3:-3),v+2,3,1,'#f7ffff');
+        if(j<4&&k%3===0){
+          r(c,u+14,v-9,4,12,ink);r(c,u+13,v-10,6,3,'#ebfcff');
+          l(c,u+15,v-4,u+15+(X-x)*.28,v-4+(Y-y)*.28,'#715447',2);
+        }
+      }
+    }
+    // Northern lights reflected by the bent panes of the glass cabins.
+    function dome(x,y,a){
+      o(c,x,y+3,a+8,6,'#7c98b7');
+      o(c,x,y,a+6,5,'#e3f2ff');
+      for(let j=0;j<=a;j++){
+        const b=R(Math.sqrt(a*a-j*j));
+        r(c,x-b,y-j,b*2+1,1,'#152d48');
+        if(b<3)continue;
+        r(c,x-b+2,y-j,b*2-3,1,shade(j<a*.42?'#e49a53':j<a*.73?'#48718b':'#42aca1',rand()*19));
+        if(j===R(a*.42)||j===R(a*.73))r(c,x-b,y-j,b*2,2,'#142938');
+        for(let k=-2;k<=2;k++)r(c,x+k*b*.36,y-j,2,1,'#1f3554');
+        r(c,x-b,y-j,2,1,'#e2f9ff');
+      }
+      r(c,x-a,y-3,2*a,6,'#453443');r(c,x-a,y-3,2*a,2,'#976759');
+      r(c,x-8,y-17,17,22,'#342d41');r(c,x-5,y-15,11,17,'#965333');
+      r(c,x-4,y-13,9,7,'#ffdc7c');r(c,x-10,y-18,21,3,'#f3fbff');
+    }
+    for(const [x,y,h] of [[276,343,66],[304,311,83],[399,307,90],[454,319,104],[488,340,76],[433,417,52]])tree(c,x,y,h,'pine');
+    dome(333,319,29);dome(372,301,21);dome(426,317,23);
+    lamp(c,439,371,30);lamp(c,395,340,28);
+    for(const x of [397,441]){
+      r(c,x,283,4,59,ink);r(c,x+1,284,2,54,'#924335');
+    }
+    r(c,392,278,59,16,ink);r(c,393,279,57,13,'#285462');
+    r(c,391,277,61,3,'#fffafa');sign(421,282,'AURORA');
+    // Parcel dispatch rack by the start of the sleigh lane.
+    for(let i=0;i<5;i++){
+      const x=474+12*i,y=641-(i%2)*3;
+      r(c,x-1,y-1,13,12,ink);r(c,x,y,11,9,i%2?'#ba3141':'#337559');
+      r(c,x+4,y,2,10,'#ffbf4f');r(c,x,y+2,11,2,'#fff2bb');
+    }
+    c.restore();
+  };
+})(window.PixelCity);

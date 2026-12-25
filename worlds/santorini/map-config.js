@@ -82,7 +82,7 @@
     width: 1280,
     height: 720,
     regionMaskMode: 'compiled',
-    zoomLevels: [1, 1.5],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'Oia Marble Promenade, Santorini',
     palette,
@@ -153,7 +153,7 @@
         'Built atop the ruins of the medieval Venetian fortress of Agios Nikolaos, Oia\'s western marble ledge draws travelers each evening as dusk paints the Aegean amber and violet.',
         'When the sun slips behind the caldera horizon, cheers ripple softly across the cliffside terraces while brass lanterns flicker awake along every curved stone parapet.',
         38),
-      story('cycladic_windmill', 'Cycladic Stone Windmill', 628, 492,
+      story('cycladic_windmill', 'Cycladic Stone Windmill', 624, 335,
         'Whitewashed cylindrical windmills once crowned Santorini\'s breezy cliff ridges, turning twelve wooden spars rigged with triangular canvas sails in the brisk Meltemi summer winds.',
         'Thick volcanic rubble walls kept grain cool inside the round tower, turning local barley into crisp twice-baked rusks carried aboard trading ships across the Cyclades.',
         38),
@@ -278,6 +278,12 @@
       weather: { type: 'none' }
     }
   };
+
+
+
+  PC.Craft.route(config,'Windmill steps',[[611,508],[531,492],[513,472],[574,410],[544,389],[573,356],[625,335]],18,6);
+  PC.Craft.route(config,'Belfry steps',[[935,488],[936,439]],12,1);
+
 
   PC.registerWorld('santorini', {
     config,

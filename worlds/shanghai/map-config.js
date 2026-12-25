@@ -1,9 +1,4 @@
-/* Shanghai twilight panorama: The Bund (Waitan) promenade looking across the
-   Huangpu River toward Oriental Pearl Tower and the Lujiazui skyline.
-   0–195    Stepped twilight sunset sky | Lujiazui megatalls & Oriental Pearl
-   195–315  Pudong financial district | Peace Hotel, Customs House & Waibaidu Bridge
-   315–498  Huangpu River neon reflections | Cruise pier | Yu Garden pavilion
-   498–719  Bund granite boardwalk | Art Deco Magnolia plaza | Sightseeing Tramway */
+/* West bank by night. Follow the raised embankment to the cruise landing or take the steps down to Yu Garden. */
 (function (global) {
   'use strict';
 
@@ -30,25 +25,26 @@
     flowers: ['#6e1828', '#b8302c', '#e64949', '#ff857a', '#f2c14e']
   };
 
-  // Connected walkable boardwalk, Yu Garden courtyard, and Huangpu Cruise Pier.
-  // Ends cleanly at y = 688 above the dedicated lower Bund Sightseeing Tramway (y = 694..719).
   const walkableZones = [
-    zone('yugarden', 'Yu Garden Courtyard', 16, 558, 228, 130),
-    zone('nanjing', 'Nanjing Road Edge', 238, 514, 216, 174),
-    zone('bund', 'The Bund Waitan', 448, 514, 466, 174),
-    zone('eastbund', 'East Bund & Tramway', 908, 518, 356, 170),
-    zone('pier', 'Huangpu Cruise Pier', 618, 444, 68, 80)
+    zone('district0', 'Bund lamps', 106, 379, 273, 47),
+    {id: 'district1', name: 'Waibaidu approach', polygon: [[363, 372], [451, 393], [558, 435], [725, 481], [932, 505], [1055, 504], [1055, 558], [936, 559], [719, 540], [544, 501], [409, 453], [363, 425]]},
+    {id: 'district2', name: 'Riverside pier', polygon: [[1034, 504], [1083, 501], [1083, 457], [1153, 457], [1153, 500], [1263, 500], [1263, 572], [1040, 571]]},
+    {id: 'district3', name: 'South descent', polygon: [[436, 442], [508, 469], [463, 569], [381, 569]]},
+    {id: 'district4', name: 'Tea stairs', polygon: [[890, 532], [966, 539], [998, 623], [921, 619]]},
+    {id: 'district5', name: 'Shikumen lane', polygon: [[34, 562], [248, 557], [420, 550], [538, 609], [889, 607], [912, 584], [1133, 588], [1263, 610], [1263, 663], [322, 661], [170, 647], [39, 599]]},
+    {id: 'district6', name: 'Pearl arcade', polygon: [[533, 493], [617, 514], [596, 633], [534, 633]]},
+    zone('district7', 'Ferry lane', 1137, 539, 122, 102)
   ];
 
   const config = {
     width: 1280,
     height: 720,
-    zoomLevels: [1],
+    zoomLevels: [1, 1.5, 2, 3],
     defaultZoomIndex: 0,
     defaultZoneName: 'The Bund, Shanghai',
     palette,
-    spawn: { x: 652, y: 604, dir: 'up' },
-    perspective: { minY: 444, maxY: 688, minScale: 0.76, maxScale: 1.12 },
+    spawn: { x: 595, y: 469, dir: 'up' },
+    perspective: { minY: 308, maxY: 704, minScale: 0.76, maxScale: 1.12 },
     extraSkins: [
       {
         hair: '#1a1b2e', hairHi: '#3c4066', skin: '#f0c4a0',
@@ -64,141 +60,151 @@
     walkableZones,
     colliders: [],
     foregroundProps: [],
-    regions: [
-      { tag: 'building', rect: [0, 145, 520, 215] },
-      { tag: 'building', rect: [530, 14, 750, 298] },
-      { tag: 'building', rect: [0, 368, 225, 185] },
-      { tag: 'water', rect: [225, 312, 1055, 188] },
-      ...walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon }))
-    ],
+    regions: walkableZones.map(z => ({ tag: 'plaza', polygon: z.polygon })),
     placements: [
-      ['redLanternTree', 26, 608],
-      ['stoneLion', 132, 578],
-      ['redLanternTree', 228, 566],
-      ['bundLamp', 318, 540],
-      ['bundLamp', 436, 540],
-      ['telescope', 526, 536],
-      ['bundLamp', 566, 540],
-      ['bundLamp', 738, 540],
-      ['telescope', 782, 536],
-      ['bundLamp', 854, 540],
-      ['redLanternTree', 918, 566],
-      ['telescope', 966, 538],
-      ['bundLamp', 1014, 542],
-      ['bundLamp', 1094, 542],
-      ['teaStall', 1172, 588],
-      ['redLanternTree', 1244, 596],
-      ['neonKiosk', 318, 616],
-      ['planter', 56, 680],
-      ['stoneLion', 186, 678],
-      ['planter', 284, 680],
-      ['bench', 372, 676],
-      ['bench', 520, 676],
-      ['planter', 602, 680],
-      ['planter', 704, 680],
-      ['bench', 786, 676],
-      ['bench', 954, 676],
-      ['planter', 1044, 680],
-      ['bundLamp', 1126, 680]
+      ['redLanternTree', 24, 601],
+      ['stoneLion', 106, 559],
+      ['redLanternTree', 236, 544],
+      ['bundLamp', 148, 412],
+      ['bundLamp', 366, 413],
+      ['bundLamp', 530, 444],
+      ['bundLamp', 818, 501],
+      ['telescope', 912, 515],
+      ['bundLamp', 1039, 517],
+      ['telescope', 1221, 514],
+      ['bundLamp', 1257, 563],
+      ['teaStall', 1055, 624],
+      ['neonKiosk', 350, 651],
+      ['bench', 490, 667],
+      ['bundLamp', 637, 665],
+      ['stoneLion', 267, 560],
+      ['redLanternTree', 839, 615],
+      ['planter', 724, 662],
+      ['redLanternTree', 1196, 637],
+      ['telescope', 713, 493],
+      ['bench', 1001, 664]
     ],
     landmarks: [
-      story('yugarden', 'Yu Garden & Nine-Turn Bridge', 86, 628,
+      story('yugarden', 'Yu Garden & Nine-Turn Bridge', 71, 585,
         'Upturned eaves and vermilion lanterns glow above the quiet western courtyard of Yu Garden.',
         'Cross the zigzag Nine-Turn Bridge stone rail and catch the scent of roasted oolong tea drifting from the pavilion.'),
-      story('nanjing', 'Nanjing Road Neon Archway', 206, 606,
+      story('nanjing', 'Nanjing Road Neon Archway', 263, 612,
         'Vertical neon banners blaze in magenta, gold, and cyan where East Nanjing Road meets the riverfront.',
         'Generations of Shanghai shoppers have strolled beneath these glowing signs from twilight well past midnight.'),
-      story('customs', 'Customs House Clock Tower', 282, 564,
+      story('customs', 'Customs House Clock Tower', 184, 393,
         'The four-faced clock tower of the 1927 Customs House shines in warm amber above its Doric granite colonnade.',
         'At the top of every hour, its deep brass chimes still roll across the Huangpu River toward Pudong.'),
-      story('peace', 'Peace Hotel (Fairmont)', 378, 564,
+      story('peace', 'Peace Hotel (Fairmont)', 331, 393,
         'Crowned by its unmistakable emerald-green pyramidal copper roof, the Peace Hotel anchors the historic Bund skyline.',
         'Inside its Art Deco halls, the Old Jazz Band has played swing standards since the golden age of 1930s Shanghai.'),
-      story('waibaidu', 'Waibaidu Bridge', 486, 558,
+      story('waibaidu', 'Waibaidu Bridge', 417, 414,
         'Two riveted steel camelback trusses span Suzhou Creek where the old concessions met the northern Bund.',
         'Lit in cool cyan at blue hour, Waibaidu Bridge has stood as a beloved film backdrop for over a century.'),
-      story('pier', 'Huangpu River Cruise Pier', 652, 464,
+      story('pier', 'Huangpu River Cruise Pier', 1119, 470,
         'Illuminated dragon-prow excursion boats glide past the timber bollards, trailing ribbons of pink and gold across the tide.',
         'Step to the edge of the pier to feel the cool river breeze and watch both banks light up at once.'),
-      story('bund', 'The Bund Promenade (Waitan)', 652, 632,
+      story('bund', 'The Bund Promenade (Waitan)', 765, 519,
         'Granite flagstones and bronze Art Deco globes stretch along the Waitan embankment, framing a century of architecture.',
         'Behind you stands neo-classical Puxi; directly ahead rises the futuristic glass forest of Lujiazui.'),
-      story('pearl', 'Oriental Pearl Tower', 746, 562,
+      story('pearl', 'Oriental Pearl Tower', 612, 471,
         'Twin magenta spheres suspended on tripod legs make the Oriental Pearl Tower Shanghai’s most recognizable silhouette.',
         'From the upper space capsule, the Huangpu bends like a glowing ribbon beneath the city’s twilight haze.'),
-      story('jinmao', 'Jin Mao Tower', 842, 564,
+      story('jinmao', 'Jin Mao Tower', 872, 532,
         'Stepped setbacks echo a traditional Chinese pagoda reimagined in gleaming Art Deco steel and champagne glass.',
         'Its proportions follow the auspicious number eight, rising eighty-eight stories above the Lujiazui financial core.'),
-      story('swfc', 'Shanghai World Financial Center', 944, 566,
+      story('swfc', 'Shanghai World Financial Center', 999, 528,
         'A sleek tapered prism slices into the indigo sky, crowned by its illuminated trapezoidal sky-bridge aperture.',
         'Locals affectionately call it the Bottle Opener; its glass skywalk looks straight down onto the river below.'),
-      story('tower', 'Shanghai Tower', 1048, 568,
+      story('tower', 'Shanghai Tower', 1188, 536,
         'Twisting gently as it climbs 632 meters, Shanghai Tower spirals above every neighboring peak in Lujiazui.',
         'Its double-skin glass curtain wall shimmers with cyan and violet LED bands that dance across the river reflections.'),
-      story('teahouse', 'Xiaolongbao Teahouse & Tram Stop', 1172, 624,
+      story('teahouse', 'Xiaolongbao Teahouse & Tram Stop', 1053, 648,
         'Bamboo steamers hiss beneath red paper lanterns while the retro Bund sightseeing tram bell rings along the curb.',
         'Grab a basket of piping-hot soup dumplings and jasmine tea before hopping aboard the evening riverfront line.')
     ],
     npcSpawns: guests({
-      yugarden: [
-        [52, 622], [86, 656], [116, 616, 'photographer'], [152, 642],
-        [98, 586, null, [[168, 586]]], [132, 658, null, [[232, 656]]],
-        [182, 624], [218, 642], [244, 594]
-      ],
-      westbund: [
-        [264, 554, 'photographer'], [296, 578], [344, 558], [398, 574],
-        [432, 562, null, [[504, 562]]], [268, 644, null, [[348, 648]]],
-        [378, 618], [412, 640], [448, 608], [472, 650, null, [[568, 650]]],
-        [334, 586], [462, 582], [492, 622]
-      ],
-      centralbund: [
-        [636, 468, 'photographer'], [668, 480, null, [[668, 536]]],
-        [638, 498, null, [[638, 542]]], [544, 566], [588, 576, 'photographer'],
-        [616, 558], [688, 556], [718, 582], [764, 568], [812, 578],
-        [564, 624, null, [[636, 624]]], [676, 624, null, [[752, 624]]],
-        [604, 654], [654, 658, 'busker'], [724, 652], [838, 622, null, [[896, 622]]],
-        [868, 586], [798, 648]
-      ],
-      eastbund: [
-        [924, 582], [964, 572, 'photographer'], [1006, 586], [1044, 592],
-        [1086, 582], [1124, 618], [1166, 642], [1208, 636],
-        [934, 644, null, [[1018, 644]]], [1058, 650, null, [[1142, 650]]],
-        [1188, 658], [1234, 648, 'photographer'], [1016, 618], [1114, 640]
+      visitors: [
+        [666,651,null,null,'left'],
+        [494,611,null,[[418,571],[430,643]]],
+        [1242,651,null,[[1126,479],[1210,607]]],
+        [854,651,null,[[902,603],[966,615]]],
+        [402,539,null,[[438,563],[438,471]]],
+        [594,571,null,[[578,639],[530,651]]],
+        [474,475,'photographer',null,'up'],
+        [1146,599,null,[[1218,543],[1170,559]]],
+        [930,595,null,[[958,547],[890,619]]],
+        [582,627,null,[[598,531],[554,579]]],
+        [398,631,null,[[454,507],[458,467]]],
+        [766,623,null,[[854,651],[930,643]]],
+        [678,515,null,null,'up'],
+        [262,419,null,[[210,383],[314,415]]],
+        [1250,587,null,[[1186,543],[1106,495]]],
+        [322,567,null,[[482,627],[354,591]]],
+        [1094,539,null,[[1146,503],[1026,543]]],
+        [142,611,null,[[242,639],[170,567]]],
+        [946,647,'photographer',null,'left'],
+        [182,563,null,[[98,599],[306,583]]],
+        [1070,591,'photographer',null,'up'],
+        [198,643,null,[[186,583],[270,619]]],
+        [578,531,null,[[558,615],[570,451]]],
+        [698,615,null,[[774,635],[578,631]]],
+        [418,583,null,null,'up'],
+        [1258,515,null,[[1126,611],[1198,559]]],
+        [1130,643,null,[[1242,551],[1250,655]]],
+        [930,543,null,[[994,511],[1010,551]]],
+        [1002,591,null,[[850,639],[894,619]]],
+        [442,507,null,[[542,459],[478,479]]],
+        [534,647,'photographer',null,'up'],
+        [514,427,null,[[398,583],[426,523]]],
+        [114,383,null,[[342,403],[266,383]]],
+        [330,619,null,[[130,595],[330,567]]],
+        [874,615,null,[[1010,647],[914,639]]],
+        [554,595,null,[[546,523],[578,623]]],
+        [462,439,null,null,'left'],
+        [286,647,null,[[222,619],[90,603]]],
+        [558,499,null,[[586,467],[434,455]]],
+        [254,567,null,[[458,595],[230,595]]],
+        [454,651,null,[[434,439],[446,555]]],
+        [114,567,null,[[286,627],[78,583]]],
+        [138,419,'photographer',null,'up'],
+        [194,607,null,[[410,555],[282,603]]],
+        [678,479,null,[[646,515],[570,483]]],
+        [1186,571,null,[[1158,523],[1114,559]]],
+        [626,507,null,[[562,455],[558,491]]],
+        [798,655,null,[[974,583],[950,643]]],
+        [814,543,null,null,'up'],
+        [822,511,null,[[994,547]]],
+        [1142,551,null,[[1014,531],[1242,559]]],
+        [1006,639,null,[[930,551],[954,643]]],
+        [1174,631,null,[[1166,587],[1118,499]]],
+        [1146,507,null,[[1006,543],[930,547]]],
+        [1202,603,'photographer',null,'left'],
+        [1090,495,null,[[1222,551],[1154,555]]],
+        [730,487,null,[[946,563]]],
+        [278,391,null,[[214,411],[346,407]]],
+        [1046,559,null,[[1174,511],[1138,527]]],
+        [450,555,null,[[442,459],[410,523]]],
+        [370,563,null,null,'up'],
+        [518,459,null,[[458,519],[426,499]]],
+        [634,615,null,[[450,651],[598,631]]],
+        [1238,555,null,[[1122,511],[1054,531]]],
+        [334,591,null,[[446,643],[450,543]]],
+        [946,515,null,[[882,543]]],
+        [378,391,'photographer',null,'up'],
+        [614,655,null,[[510,627],[582,631]]],
+        [446,619,null,[[450,515],[430,575]]],
+        [230,383,null,[[266,403],[350,383]]],
+        [206,419,null,[[326,387],[162,395]]],
+        [458,403,null,[[430,599],[486,479]]]
       ]
-    }, [10, 4, 9, 2, 5, 6, 8, 1, 10, 3, 7, 9]),
+    }, [10,4,9,2,5,6,8,1,10,3,7,9]),
     birds: [0, 1, 2, 3].map(i => ({
       x: 340 + 26 * i, y: 74 - 6 * (i % 3), speed: 14, amp: 3, phase: i * 1.1
     })),
     effects: {
       outline: palette.outline,
-      plane: { x: 980, y: 34, speed: 30, dir: -1, tailCol: '#ff4d94', stripeCol: '#42e8f5' },
-      crowdStreams: [
-        { minX: 540, maxX: 1250, baseY: 308, spreadY: 3, count: 28, scale: 'small', layer: 'behind' }
-      ],
-      watercraft: [
-        { type: 'yacht', x: 760, minX: 520, maxX: 1270, y: 336, speed: 11, dir: 1 },
-        { type: 'yacht', x: 1090, minX: 520, maxX: 1270, y: 352, speed: 9, dir: -1 }
-      ],
-      beacons: [
-        { x: 672, y: 24, speed: 2.2, phase: 0.0, coreSize: 4, glowSize: 12 },
-        { x: 1044, y: 14, speed: 1.8, phase: 1.1, coreSize: 4, glowSize: 10 },
-        { x: 933, y: 40, speed: 2.5, phase: 2.0, coreSize: 3, glowSize: 9 },
-        { x: 835, y: 64, speed: 2.0, phase: 0.6, coreSize: 3, glowSize: 9 },
-        { x: 168, y: 146, speed: 1.6, phase: 1.7, coreSize: 3, glowSize: 8 }
-      ],
-      mediaFacades: [
-        { cx: 760, topY: 168, baseY: 294, topHalfW: 16, bottomHalfW: 18, bandStep: 7, bandH: 3, speed: 5.5, waveSpeed: 38, mainAlpha: 0.38, hiAlpha: 0.72 },
-        { cx: 1046, topY: 54, baseY: 292, topHalfW: 12, bottomHalfW: 26, bandStep: 9, bandH: 3, speed: 4.2, waveSpeed: 46, mainAlpha: 0.30, hiAlpha: 0.64 }
-      ],
-      flickerLights: [
-        { x: 26, y: 556, w: 18, h: 16, col: '#ff5252', baseAlpha: 0.24, amp: 0.10, speed: 3.1, phase: 0.2 },
-        { x: 228, y: 514, w: 18, h: 16, col: '#ff5252', baseAlpha: 0.24, amp: 0.10, speed: 3.3, phase: 1.4 },
-        { x: 318, y: 486, w: 22, h: 18, col: '#ffe08a', baseAlpha: 0.22, amp: 0.08, speed: 2.6, phase: 0.5 },
-        { x: 566, y: 486, w: 22, h: 18, col: '#ffe08a', baseAlpha: 0.22, amp: 0.08, speed: 2.8, phase: 1.2 },
-        { x: 738, y: 486, w: 22, h: 18, col: '#ffe08a', baseAlpha: 0.22, amp: 0.08, speed: 2.5, phase: 2.1 },
-        { x: 1014, y: 488, w: 22, h: 18, col: '#ffe08a', baseAlpha: 0.22, amp: 0.08, speed: 2.9, phase: 0.9 },
-        { x: 1172, y: 548, w: 26, h: 18, col: '#ff664d', baseAlpha: 0.26, amp: 0.10, speed: 3.5, phase: 1.8 }
-      ]
+      beacons:[{x:672,y:24,speed:2,phase:0,coreSize:3,glowSize:12},{x:1044,y:14,speed:2,phase:1,coreSize:3,glowSize:9}],
+      crowdStreams:[{minX:591,maxX:1260,baseY:308,spreadY:2,count:22,scale:'small',layer:'behind'}]
     }
   };
 

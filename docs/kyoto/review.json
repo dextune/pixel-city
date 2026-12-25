@@ -1,0 +1,23 @@
+{
+  "city": "kyoto",
+  "source": "a82b0532fbb3c52e24c2a9cb4ff31728c075aa0430190af4c88cf8475850e1d7",
+  "author": "/root/terrain",
+  "reviewer": "/root/europe",
+  "track": "A",
+  "notes": {
+    "layout": "The pagoda stays visible above the axial stone steps. Follow the shop plaza north to the bell landing and return via the eastern edge to the separate shrine ramp. The open axis keeps the lanterns readable.",
+    "structures": "All three passes and four corner crops show layered cedars, sloping tiled roofs, an interlocked timber stage and a supported shrine approach. Large yellow shop doors are less detailed than the roof work.",
+    "details": "Opened the bronze bell story at (632,376). Its wooden striker moves across the bell. Tea umbrellas, the arched garden footbridge and patterned eaves give the lower corners individual uses.",
+    "movement": "Compared 0, 3, 6, 12, 18 and 25 seconds to additional live steps. At 1x and 2x the bell walkers reverse on their landing and the walkers on the right follow the kink through the gate. They stay upright. Center walkers sometimes bunch together.",
+    "seoul_comparison": "Seoul has more variety in its foreground traffic. The change in elevation and the two temple approaches give Kyoto a similarly legible hierarchy at thumbnail size.",
+    "rework": "The former plaza-only movement now reaches both the pagoda and the red shrine. Checked the side stair and the landing in the live build."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 15
+  },
+  "blockers": []
+}

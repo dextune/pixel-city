@@ -345,11 +345,22 @@
     ctx.globalAlpha = 1;
   }
 
+
   world.renderBehindEntities = function (ctx, t) {
     sunsetAndMonuments(ctx, t);
     nileOasisBendAnim(ctx, t);
     camelCaravan(ctx, t);
     hangingLanterns(ctx, t);
+    const d=PC.DialogueSystem,id=d.active&&d.landmark.id;
+    if(id==='citadel'||id==='plateau') {
+      for(let i=0;i<12;i++){
+        const x=id==='citadel'?1047+i*7:152+i*12;
+        const y=id==='citadel'?297:364;
+        if(Math.sin(t*4-i*.7)<0) continue;
+        ctx.fillStyle='#ffbb53'; ctx.fillRect(x-2,y-4,5,7);
+        ctx.fillStyle='#fff8b9'; ctx.fillRect(x-1,y-3,3,5);
+      }
+    }
   };
 
   world.renderAboveEntities = function (ctx, t, cfg, math, custom) {

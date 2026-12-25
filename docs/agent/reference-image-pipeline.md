@@ -110,13 +110,15 @@ Shift review focus from **Phase A (quantitative convergence)** to **Phase B (3D 
 
 ## 5. Reference-Driven Pre-Ship Checklist
 
+For a revision, keep the old and new native frames at the same simulation time. Compare them with the reference at the same scale. Check the full route in the running scene, including the approach, destination and return. A cropped image cannot prove that a user can walk up a painted staircase.
+
 - [ ] **Overhead Occlusion**: Moving vehicles, trains, trams, and vessels pass cleanly underneath overhead roofs, tunnels, or arches rather than drawing over them.
 - [ ] **Front vs. Rear Support Split**: Far-side supports render behind moving lanes (`backdrop.js`); near-side supports render in front (`effects.js`) and connect flush to overhead structures.
 - [ ] **Clipped Structural Geometry**: Overhead ribs, trusses, and trim lines are clipped inside their parent shell with zero overhang artifacts.
 - [ ] **Zero Roof/Obstacle/Water Clipping**: Player `spawn`, every `landmark`, and every `npcSpawn` + patrol waypoint stay strictly inside open `walkableZones` and outside all `colliders`.
 - [ ] **Clean Pixel Readability**: Small windows, signs, and NPCs avoid noisy internal cross-lines or harsh `#000000` outlines.
 - [ ] **Strict Zero-GC & Lifecycle Hygiene**: Zero dynamic `rgba(...)`/`hsla(...)` strings, zero per-frame object/array allocations in `effects.js`, idempotent `disposeWorld()`, and `PixelCity.activeWorld` guard on any event listeners.
-- [ ] **Full QA, Tests & Media Shipped**: `node --test tests/*.test.js` and `python tools/qa-city.py <city>` pass (0 errors/warnings, multi-city switch regression green), `assets/<city>/` media is generated via `tools/capture-media.py <city> --only all+short`, and no temporary QA PNGs or raw source reference images are staged in Git.
+- [ ] **Release evidence** — Run `python tools/qa-city.py <city> --review`, obtain [independent approval](city-generation-playbook.md#41-independent-release-review), check the saved record and [refresh every affected gallery entry](documentation-and-git.md#refreshing-a-release). Run Node tests, Python tests and the all-world smoke suite.
 
 ---
 

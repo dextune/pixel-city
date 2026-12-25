@@ -1,0 +1,23 @@
+{
+  "city": "zermatt",
+  "source": "fc0455db0b2112339d6e0d213c61ba039d538201387ee8cc7b7f46905f7d9730",
+  "author": "/root/europe",
+  "reviewer": "/root",
+  "track": "C",
+  "notes": {
+    "layout": "The station landing leads to a timber deck and a hanging bridge below the viaduct. The mountain remains above the wires.",
+    "structures": "The bridge has cable posts, a bowed deck and a firm landing at the hut. A tunnel mouth now seats the rail at the cliff.",
+    "details": "The ibex stop at (1225,505) opens in the 640 by 360 viewport. Glowing chalet windows contrast with the ice fall.",
+    "movement": "The rail and lift follow different slopes. Pedestrians move up the right-hand snow path and the crossing lights react to the story.",
+    "seoul_comparison": "The gorge and overpass give comparable separation to Seoul’s lookout and streets. Front shop silhouettes are less varied.",
+    "rework": "Rechecked the right cliff after the exposed station edge was filled. The snowfall and bridge rail remain readable at 2x."
+  },
+  "scores": {
+    "composition": 24,
+    "architecture": 24,
+    "local_content": 19,
+    "motion": 14,
+    "exploration": 14
+  },
+  "blockers": []
+}
