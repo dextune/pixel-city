@@ -38,45 +38,73 @@ Climb from Salzburg’s market to the fortress, cross the gorge in Zermatt or ta
 
 ## Featured Cities
 
-![Seoul](assets/seoul/pixel-city-seoul.png)
+<p align="center">
+  <img src="assets/seoul/pixel-city-seoul.png" alt="Seoul, South Korea" width="100%"><br>
+  <strong>Seoul, South Korea</strong>
+</p>
 
-Seoul
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Busan](assets/busan/pixel-city-busan.png)
+<p align="center">
+  <img src="assets/busan/pixel-city-busan.png" alt="Busan, South Korea" width="100%"><br>
+  <strong>Busan, South Korea</strong>
+</p>
 
-Busan
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Venice](assets/venice/pixel-city-venice.png)
+<p align="center">
+  <img src="assets/venice/pixel-city-venice.png" alt="Venice, Italy" width="100%"><br>
+  <strong>Venice, Italy</strong>
+</p>
 
-Venice
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Jaipur](assets/jaipur/pixel-city-jaipur.png)
+<p align="center">
+  <img src="assets/jaipur/pixel-city-jaipur.png" alt="Jaipur, India" width="100%"><br>
+  <strong>Jaipur, India</strong>
+</p>
 
-Jaipur
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Göreme](assets/goreme/pixel-city-goreme.png)
+<p align="center">
+  <img src="assets/goreme/pixel-city-goreme.png" alt="Göreme, Türkiye" width="100%"><br>
+  <strong>Göreme, Türkiye</strong>
+</p>
 
-Göreme
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Osaka](assets/osaka/pixel-city-osaka.png)
+<p align="center">
+  <img src="assets/osaka/pixel-city-osaka.png" alt="Osaka, Japan" width="100%"><br>
+  <strong>Osaka, Japan</strong>
+</p>
 
-Osaka
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Paris](assets/paris/pixel-city-paris.png)
+<p align="center">
+  <img src="assets/paris/pixel-city-paris.png" alt="Paris, France" width="100%"><br>
+  <strong>Paris, France</strong>
+</p>
 
-Paris
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![London](assets/london/pixel-city-london.png)
+<p align="center">
+  <img src="assets/london/pixel-city-london.png" alt="London, United Kingdom" width="100%"><br>
+  <strong>London, United Kingdom</strong>
+</p>
 
-London
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Cairo](assets/cairo/pixel-city-cairo.png)
+<p align="center">
+  <img src="assets/cairo/pixel-city-cairo.png" alt="Cairo, Egypt" width="100%"><br>
+  <strong>Cairo, Egypt</strong>
+</p>
 
-Cairo
+<p align="center">· &nbsp; · &nbsp; ·</p>
 
-![Singapore](assets/singapore/pixel-city-singapore.png)
-
-Singapore
+<p align="center">
+  <img src="assets/singapore/pixel-city-singapore.png" alt="Singapore, Singapore" width="100%"><br>
+  <strong>Singapore, Singapore</strong>
+</p>
 
 ## Quick Start
 

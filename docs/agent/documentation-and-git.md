@@ -25,7 +25,7 @@ As new cities are added to `Pixel City`, all city-specific files MUST be isolate
 
 - **Assets (`assets/<city_slug>/`)**: Store city-specific overview media (`pixel-city-<city_slug>.png`, `pixel-city-<city_slug>.gif`, `pixel-city-<city_slug>-25s.mp4`, and `pixel-city-<city_slug>-short.mp4` for reviewed packs generated via `capture-media.py <city_slug> --only all+short`) inside `assets/<city_slug>/` (e.g., `assets/rovaniemi/`, `assets/zermatt/`, `assets/seoul/`). Reserve the `assets/` root exclusively for shared repository assets (`favicon.svg`, `social-preview.png`, multi-city compilation videos).
 - **City-Specific Docs (`docs/<city_slug>/`)**: Place any city-specific documentation inside `docs/<city_slug>/` so shared guides in `docs/agent/` remain city-agnostic.
-- **README Showcase Policy**: Keep `README.md` crisp and scannable—feature **one** animated hero GIF at the top and a **single-column gallery of ten still PNGs** under `Featured Cities`, including Seoul and Busan, with only the city name under each image. Keep the gallery free of tables, separators, and animated images.
+- **README Showcase Policy**: Keep `README.md` crisp and scannable—feature **one** animated hero GIF at the top and a **single-column gallery of ten still PNGs** under `Featured Cities`, including Seoul and Busan, with the city and country centered under each image. Use a small centered dot separator between cities. Keep the gallery free of tables and animated images.
 
 ### Refreshing a release
 
