@@ -335,5 +335,5 @@ Requirements:
    - Apply **Living Scene Calibration**: match crowd density & motion to the place (naturalistic stationary hikers/sketchers/photographers/diners allowed alongside strolling crowds; no lifeless standing clones in empty plazas) and build Zero-GC path-accurate animations.
 5. Follow Section 4.1. Run layout tests and `python tools/qa-city.py <city_slug> --review`. Obtain an independent, source-matched review with all eight criteria passing and at least 95/100 relative to Seoul. Rework any failure and repeat. Validate with `--check-review`.
 6. Generate official showcase media into `assets/<city_slug>/` via `python tools/capture-media.py <city_slug> --only all+short` (PNG, 20s GIF, 25s 720p MP4, 9:16 Shorts MP4).
-7. Add a still PNG card linking to its GIF, 25s video, and 9:16 Shorts MP4 in the 2-column gallery in `README.md`. Run all Node tests and all-worlds smoke QA.
+7. If selected for the README showcase, add the still and city name to the single-column gallery, keeping ten cities including Seoul and Busan. Run all Node tests and all-worlds smoke QA.
 ```

@@ -38,275 +38,45 @@ Climb from Salzburg’s market to the fortress, cross the gorge in Zermatt or ta
 
 ## Featured Cities
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/venice/pixel-city-venice.gif">
-        <img src="assets/venice/pixel-city-venice.png" alt="Pixel City — Venice, Italy" width="100%">
-      </a><br>
-      <strong>Venice, Italy</strong><br>
-      <a href="assets/venice/pixel-city-venice.gif">Animated GIF</a> · <a href="assets/venice/pixel-city-venice-25s.mp4">25s 720p Video</a> · <a href="assets/venice/pixel-city-venice-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/jaipur/pixel-city-jaipur.gif">
-        <img src="assets/jaipur/pixel-city-jaipur.png" alt="Pixel City — Jaipur, India" width="100%">
-      </a><br>
-      <strong>Jaipur, India</strong><br>
-      <a href="assets/jaipur/pixel-city-jaipur.gif">Animated GIF</a> · <a href="assets/jaipur/pixel-city-jaipur-25s.mp4">25s 720p Video</a> · <a href="assets/jaipur/pixel-city-jaipur-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/goreme/pixel-city-goreme.gif">
-        <img src="assets/goreme/pixel-city-goreme.png" alt="Pixel City — Göreme, Türkiye" width="100%">
-      </a><br>
-      <strong>Göreme, Türkiye</strong><br>
-      <a href="assets/goreme/pixel-city-goreme.gif">Animated GIF</a> · <a href="assets/goreme/pixel-city-goreme-25s.mp4">25s 720p Video</a> · <a href="assets/goreme/pixel-city-goreme-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/osaka/pixel-city-osaka.gif">
-        <img src="assets/osaka/pixel-city-osaka.png" alt="Pixel City — Osaka, Japan" width="100%">
-      </a><br>
-      <strong>Osaka, Japan</strong><br>
-      <a href="assets/osaka/pixel-city-osaka.gif">Animated GIF</a> · <a href="assets/osaka/pixel-city-osaka-25s.mp4">25s 720p Video</a> · <a href="assets/osaka/pixel-city-osaka-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/kilimanjaro/pixel-city-kilimanjaro.gif">
-        <img src="assets/kilimanjaro/pixel-city-kilimanjaro.png" alt="Pixel City — Kilimanjaro, Tanzania" width="100%">
-      </a><br>
-      <strong>Kilimanjaro, Tanzania</strong><br>
-      <a href="assets/kilimanjaro/pixel-city-kilimanjaro.gif">Animated GIF</a> · <a href="assets/kilimanjaro/pixel-city-kilimanjaro-25s.mp4">25s 720p Video</a> · <a href="assets/kilimanjaro/pixel-city-kilimanjaro-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/angkor-wat/pixel-city-angkor-wat.gif">
-        <img src="assets/angkor-wat/pixel-city-angkor-wat.png" alt="Pixel City — Angkor Wat, Cambodia" width="100%">
-      </a><br>
-      <strong>Angkor Wat, Cambodia</strong><br>
-      <a href="assets/angkor-wat/pixel-city-angkor-wat.gif">Animated GIF</a> · <a href="assets/angkor-wat/pixel-city-angkor-wat-25s.mp4">25s 720p Video</a> · <a href="assets/angkor-wat/pixel-city-angkor-wat-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/santorini/pixel-city-santorini.gif">
-        <img src="assets/santorini/pixel-city-santorini.png" alt="Pixel City — Santorini, Greece" width="100%">
-      </a><br>
-      <strong>Santorini, Greece</strong><br>
-      <a href="assets/santorini/pixel-city-santorini.gif">Animated GIF</a> · <a href="assets/santorini/pixel-city-santorini-25s.mp4">25s 720p Video</a> · <a href="assets/santorini/pixel-city-santorini-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/petra/pixel-city-petra.gif">
-        <img src="assets/petra/pixel-city-petra.png" alt="Pixel City — Petra, Jordan" width="100%">
-      </a><br>
-      <strong>Petra, Jordan</strong><br>
-      <a href="assets/petra/pixel-city-petra.gif">Animated GIF</a> · <a href="assets/petra/pixel-city-petra-25s.mp4">25s 720p Video</a> · <a href="assets/petra/pixel-city-petra-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel.gif">
-        <img src="assets/mont-saint-michel/pixel-city-mont-saint-michel.png" alt="Pixel City — Mont-Saint-Michel, France" width="100%">
-      </a><br>
-      <strong>Mont-Saint-Michel, France</strong><br>
-      <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel.gif">Animated GIF</a> · <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel-25s.mp4">25s 720p Video</a> · <a href="assets/mont-saint-michel/pixel-city-mont-saint-michel-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/machu-picchu/pixel-city-machu-picchu.gif">
-        <img src="assets/machu-picchu/pixel-city-machu-picchu.png" alt="Pixel City — Machu Picchu, Peru" width="100%">
-      </a><br>
-      <strong>Machu Picchu, Peru</strong><br>
-      <a href="assets/machu-picchu/pixel-city-machu-picchu.gif">Animated GIF</a> · <a href="assets/machu-picchu/pixel-city-machu-picchu-25s.mp4">25s 720p Video</a> · <a href="assets/machu-picchu/pixel-city-machu-picchu-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/rovaniemi/pixel-city-rovaniemi.gif">
-        <img src="assets/rovaniemi/pixel-city-rovaniemi.png" alt="Pixel City — Rovaniemi, Finland (Santa Claus Village)" width="100%">
-      </a><br>
-      <strong>Rovaniemi, Finland</strong><br>
-      <a href="assets/rovaniemi/pixel-city-rovaniemi.gif">Animated GIF</a> · <a href="assets/rovaniemi/pixel-city-rovaniemi-25s.mp4">25s 720p Video</a> · <a href="assets/rovaniemi/pixel-city-rovaniemi-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/zermatt/pixel-city-zermatt.gif">
-        <img src="assets/zermatt/pixel-city-zermatt.png" alt="Pixel City — Zermatt, Switzerland (Matterhorn)" width="100%">
-      </a><br>
-      <strong>Zermatt, Switzerland</strong><br>
-      <a href="assets/zermatt/pixel-city-zermatt.gif">Animated GIF</a> · <a href="assets/zermatt/pixel-city-zermatt-25s.mp4">25s 720p Video</a> · <a href="assets/zermatt/pixel-city-zermatt-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/salzburg/pixel-city-salzburg.gif">
-        <img src="assets/salzburg/pixel-city-salzburg.png" alt="Pixel City — Salzburg, Austria" width="100%">
-      </a><br>
-      <strong>Salzburg, Austria</strong><br>
-      <a href="assets/salzburg/pixel-city-salzburg.gif">Animated GIF</a> · <a href="assets/salzburg/pixel-city-salzburg-25s.mp4">25s 720p Video</a> · <a href="assets/salzburg/pixel-city-salzburg-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/paris/pixel-city-paris.gif">
-        <img src="assets/paris/pixel-city-paris.png" alt="Pixel City — Paris, France" width="100%">
-      </a><br>
-      <strong>Paris, France</strong><br>
-      <a href="assets/paris/pixel-city-paris.gif">Animated GIF</a> · <a href="assets/paris/pixel-city-paris-25s.mp4">25s 720p Video</a> · <a href="assets/paris/pixel-city-paris-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/london/pixel-city-london.gif">
-        <img src="assets/london/pixel-city-london.png" alt="Pixel City — London, United Kingdom" width="100%">
-      </a><br>
-      <strong>London, United Kingdom</strong><br>
-      <a href="assets/london/pixel-city-london.gif">Animated GIF</a> · <a href="assets/london/pixel-city-london-25s.mp4">25s 720p Video</a> · <a href="assets/london/pixel-city-london-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/cairo/pixel-city-cairo.gif">
-        <img src="assets/cairo/pixel-city-cairo.png" alt="Pixel City — Cairo, Egypt" width="100%">
-      </a><br>
-      <strong>Cairo, Egypt</strong><br>
-      <a href="assets/cairo/pixel-city-cairo.gif">Animated GIF</a> · <a href="assets/cairo/pixel-city-cairo-25s.mp4">25s 720p Video</a> · <a href="assets/cairo/pixel-city-cairo-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/singapore/pixel-city-singapore.gif">
-        <img src="assets/singapore/pixel-city-singapore.png" alt="Pixel City — Singapore" width="100%">
-      </a><br>
-      <strong>Singapore</strong><br>
-      <a href="assets/singapore/pixel-city-singapore.gif">Animated GIF</a> · <a href="assets/singapore/pixel-city-singapore-25s.mp4">25s 720p Video</a> · <a href="assets/singapore/pixel-city-singapore-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/kyoto/pixel-city-kyoto.gif">
-        <img src="assets/kyoto/pixel-city-kyoto.png" alt="Pixel City — Kyoto, Japan" width="100%">
-      </a><br>
-      <strong>Kyoto, Japan</strong><br>
-      <a href="assets/kyoto/pixel-city-kyoto.gif">Animated GIF</a> · <a href="assets/kyoto/pixel-city-kyoto-25s.mp4">25s 720p Video</a> · <a href="assets/kyoto/pixel-city-kyoto-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/sydney/pixel-city-sydney.gif">
-        <img src="assets/sydney/pixel-city-sydney.png" alt="Pixel City — Sydney, Australia" width="100%">
-      </a><br>
-      <strong>Sydney, Australia</strong><br>
-      <a href="assets/sydney/pixel-city-sydney.gif">Animated GIF</a> · <a href="assets/sydney/pixel-city-sydney-25s.mp4">25s 720p Video</a> · <a href="assets/sydney/pixel-city-sydney-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/istanbul/pixel-city-istanbul.gif">
-        <img src="assets/istanbul/pixel-city-istanbul.png" alt="Pixel City — Istanbul, Turkey" width="100%">
-      </a><br>
-      <strong>Istanbul, Turkey</strong><br>
-      <a href="assets/istanbul/pixel-city-istanbul.gif">Animated GIF</a> · <a href="assets/istanbul/pixel-city-istanbul-25s.mp4">25s 720p Video</a> · <a href="assets/istanbul/pixel-city-istanbul-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/rio/pixel-city-rio.gif">
-        <img src="assets/rio/pixel-city-rio.png" alt="Pixel City — Rio de Janeiro, Brazil" width="100%">
-      </a><br>
-      <strong>Rio de Janeiro, Brazil</strong><br>
-      <a href="assets/rio/pixel-city-rio.gif">Animated GIF</a> · <a href="assets/rio/pixel-city-rio-25s.mp4">25s 720p Video</a> · <a href="assets/rio/pixel-city-rio-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/berlin/pixel-city-berlin.gif">
-        <img src="assets/berlin/pixel-city-berlin.png" alt="Pixel City — Berlin, Germany" width="100%">
-      </a><br>
-      <strong>Berlin, Germany</strong><br>
-      <a href="assets/berlin/pixel-city-berlin.gif">Animated GIF</a> · <a href="assets/berlin/pixel-city-berlin-25s.mp4">25s 720p Video</a> · <a href="assets/berlin/pixel-city-berlin-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">
-        <img src="assets/ho-chi-minh/pixel-city-ho-chi-minh.png" alt="Pixel City — Ho Chi Minh City, Vietnam" width="100%">
-      </a><br>
-      <strong>Ho Chi Minh City, Vietnam</strong><br>
-      <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh.gif">Animated GIF</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-25s.mp4">25s 720p Video</a> · <a href="assets/ho-chi-minh/pixel-city-ho-chi-minh-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/shanghai/pixel-city-shanghai.gif">
-        <img src="assets/shanghai/pixel-city-shanghai.png" alt="Pixel City — Shanghai, China" width="100%">
-      </a><br>
-      <strong>Shanghai, China</strong><br>
-      <a href="assets/shanghai/pixel-city-shanghai.gif">Animated GIF</a> · <a href="assets/shanghai/pixel-city-shanghai-25s.mp4">25s 720p Video</a> · <a href="assets/shanghai/pixel-city-shanghai-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/new-york/pixel-city-new-york.gif">
-        <img src="assets/new-york/pixel-city-new-york.png" alt="Pixel City — New York, USA" width="100%">
-      </a><br>
-      <strong>New York, USA</strong><br>
-      <a href="assets/new-york/pixel-city-new-york.gif">Animated GIF</a> · <a href="assets/new-york/pixel-city-new-york-25s.mp4">25s 720p Video</a> · <a href="assets/new-york/pixel-city-new-york-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/mexico-city/pixel-city-mexico-city.gif">
-        <img src="assets/mexico-city/pixel-city-mexico-city.png" alt="Pixel City — Mexico City, Mexico" width="100%">
-      </a><br>
-      <strong>Mexico City, Mexico</strong><br>
-      <a href="assets/mexico-city/pixel-city-mexico-city.gif">Animated GIF</a> · <a href="assets/mexico-city/pixel-city-mexico-city-25s.mp4">25s 720p Video</a> · <a href="assets/mexico-city/pixel-city-mexico-city-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/ibiza/pixel-city-ibiza.gif">
-        <img src="assets/ibiza/pixel-city-ibiza.png" alt="Pixel City — Ibiza, Spain" width="100%">
-      </a><br>
-      <strong>Ibiza, Spain</strong><br>
-      <a href="assets/ibiza/pixel-city-ibiza.gif">Animated GIF</a> · <a href="assets/ibiza/pixel-city-ibiza-25s.mp4">25s 720p Video</a> · <a href="assets/ibiza/pixel-city-ibiza-short.mp4">9:16 Shorts MP4</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/busan/pixel-city-busan.gif">
-        <img src="assets/busan/pixel-city-busan.png" alt="Pixel City — Busan, South Korea" width="100%">
-      </a><br>
-      <strong>Busan, South Korea</strong><br>
-      <a href="assets/busan/pixel-city-busan.gif">Animated GIF</a> · <a href="assets/busan/pixel-city-busan-25s.mp4">25s 720p Video</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/seoul/pixel-city-seoul.gif">
-        <img src="assets/seoul/pixel-city-seoul.png" alt="Pixel City — Seoul, South Korea" width="100%">
-      </a><br>
-      <strong>Seoul, South Korea</strong><br>
-      <a href="assets/seoul/pixel-city-seoul.gif">Animated GIF</a> · <a href="assets/seoul/pixel-city-seoul-25s.mp4">25s 720p Video</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/napoli/pixel-city-napoli.gif">
-        <img src="assets/napoli/pixel-city-napoli.png" alt="Pixel City — Napoli, Italy" width="100%">
-      </a><br>
-      <strong>Napoli, Italy</strong><br>
-      <a href="assets/napoli/pixel-city-napoli.gif">Animated GIF</a> · <a href="assets/napoli/pixel-city-napoli-25s.mp4">25s 720p Video</a> · <a href="assets/napoli/pixel-city-napoli-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/bang-bao/pixel-city-bang-bao.gif">
-        <img src="assets/bang-bao/pixel-city-bang-bao.png" alt="Pixel City — Bang Bao, Koh Chang, Thailand" width="100%">
-      </a><br>
-      <strong>Bang Bao, Koh Chang, Thailand</strong><br>
-      <a href="assets/bang-bao/pixel-city-bang-bao.gif">Animated GIF</a> · <a href="assets/bang-bao/pixel-city-bang-bao-25s.mp4">25s 720p Video</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/preikestolen/pixel-city-preikestolen.gif">
-        <img src="assets/preikestolen/pixel-city-preikestolen.png" alt="Pixel City — Preikestolen, Norway" width="100%">
-      </a><br>
-      <strong>Preikestolen, Norway</strong><br>
-      <a href="assets/preikestolen/pixel-city-preikestolen.gif">Animated GIF</a> · <a href="assets/preikestolen/pixel-city-preikestolen-25s.mp4">25s 720p Video</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <a href="assets/niagara/pixel-city-niagara.gif">
-        <img src="assets/niagara/pixel-city-niagara.png" alt="Pixel City — Niagara Falls, Canada / USA" width="50%">
-      </a><br>
-      <strong>Niagara Falls, Canada / USA</strong><br>
-      <a href="assets/niagara/pixel-city-niagara.gif">Animated GIF</a> · <a href="assets/niagara/pixel-city-niagara-25s.mp4">25s 720p Video</a> · <a href="assets/niagara/pixel-city-niagara-short.mp4">9:16 Shorts MP4</a>
-    </td>
-  </tr>
-</table>
+![Seoul](assets/seoul/pixel-city-seoul.png)
 
----
+Seoul
+
+![Busan](assets/busan/pixel-city-busan.png)
+
+Busan
+
+![Venice](assets/venice/pixel-city-venice.png)
+
+Venice
+
+![Jaipur](assets/jaipur/pixel-city-jaipur.png)
+
+Jaipur
+
+![Göreme](assets/goreme/pixel-city-goreme.png)
+
+Göreme
+
+![Osaka](assets/osaka/pixel-city-osaka.png)
+
+Osaka
+
+![Paris](assets/paris/pixel-city-paris.png)
+
+Paris
+
+![London](assets/london/pixel-city-london.png)
+
+London
+
+![Cairo](assets/cairo/pixel-city-cairo.png)
+
+Cairo
+
+![Singapore](assets/singapore/pixel-city-singapore.png)
+
+Singapore
 
 ## Quick Start
 

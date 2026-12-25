@@ -44,15 +44,7 @@ test('manifest, worlds/, assets/, and README.md stay strictly synchronized', () 
       assert.equal(existsSync(mediaPath), true, `${entry.id}: missing media assets/${entry.id}/${file}`);
     }
 
-    const prefix = `assets/${entry.id}/pixel-city-${entry.id}`;
-    const short = `${prefix}-short.mp4`;
-    const hasReview = existsSync(join(ROOT, 'docs', entry.id, 'review.json'));
-    assert.ok(readme.includes(`src="${prefix}.png"`), `${entry.id}: missing gallery still`);
-    for (const href of [`${prefix}.gif`, `${prefix}-25s.mp4`, short]) {
-      if (href === short && !hasReview && !existsSync(join(ROOT, short))) continue;
-      assert.ok(existsSync(join(ROOT, href)), `missing media file ${href}`);
-      assert.ok(readme.includes(`href="${href}"`), `missing gallery link to ${href}`);
-    }
+
   }
 
   const worldDirs = readdirSync(join(ROOT, 'worlds'))
@@ -64,6 +56,15 @@ test('manifest, worlds/, assets/, and README.md stay strictly synchronized', () 
     .filter(name => statSync(join(ROOT, 'assets', name)).isDirectory())
     .sort();
   assert.deepEqual(assetDirs, [...ids].sort(), 'assets/ city directories must match manifest IDs 1:1');
+
+  const gallery = readme.split('## Featured Cities')[1].split('## Quick Start')[0];
+  const featured = [...gallery.matchAll(/!\[([^\]]+)\]\((assets\/[^)]+\.png)\)/g)];
+  assert.equal(featured.length, 10, 'showcase must contain ten stills');
+  assert.ok(!gallery.includes('<table'), 'showcase must not use a table');
+  for (const city of ['seoul', 'busan']) {
+    assert.ok(featured.some(([, , path]) => path === `assets/${city}/pixel-city-${city}.png`), `${city}: missing featured still`);
+  }
+  for (const [, , path] of featured) assert.ok(existsSync(join(ROOT, path)), `missing featured still ${path}`);
 
   const assetLinks = [...readme.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)].map(match => match[1]);
   assert.ok(assetLinks.length > 0, 'expected asset links in README.md');
