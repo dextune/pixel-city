@@ -141,7 +141,7 @@
         'Pale gravel walkways frame the parterres, drawing every gaze straight toward the monumental iron silhouette of the Eiffel Tower.'),
       story('eiffel_tower', 'La Tour Eiffel & Reflecting Basin', 640, 400,
         'Soaring 330 meters directly along the grand axial vista, Gustave Eiffel\'s 1889 wrought-iron masterpiece anchors all of Paris.',
-        'Below its four sweeping bronze legs, sparkling fountain jets ripple over the reflecting basin while its summit searchlight sweeps the dusk.'),
+        'The first two viewing decks stand 57 and 115 meters above the ground. Look through the iron arch toward the boats on the Seine.'),
       story('champs_boulevard', 'Avenue des Champs-Elysees', 551, 466,
         'Granite paves cobblestones and crisp white crosswalks carry vintage red sightseeing buses, classic taxis, and Citroens across the grand axis.',
         'Clipped Parisian plane trees and ornate cast-iron reverbre streetlamps line the lively multi-lane avenue in golden twilight.'),
@@ -273,11 +273,18 @@
   PC.Craft.route(config,'Passerelle',[[501,516],[569,443],[638,400]],34,5);
   PC.Craft.route(config,'Cour Eiffel',[[638,400],[693,424],[749,466],[777,512]],26,3);
   PC.Craft.route(config,'Jardin des Peintres',[[140,538],[239,561],[348,601],[442,653]],32,7);
-  PC.Craft.route(config,'Ascent',[[624,407],[644,379],[653,341]],18,3);
+  PC.Craft.route(config,'Ascent',[[616,408],[641,386],[667,391]],16,3);
 
 
   PC.registerWorld('paris', {
     config,
+    // Half-width of the outside chord, shared by the trusses and twinkle lights.
+    // The crown and the three landings sit 390, 327, 136 and 67 px above the feet.
+    eiffelRadius(y) {
+      if (y < 272) return 5 + 3 * (y-80)/192 + 18 * Math.pow((y-80)/192, 2.65);
+      if (y < 341) return 26 + (y-272) * (0.24 + 0.00072 * (y-272));
+      return 46 + (y-341) * (0.38 + 0.00173 * (y-341));
+    },
     theme: { '--ui-accent': '#ffd670' }
   });
 })(window);

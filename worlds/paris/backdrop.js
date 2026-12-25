@@ -10,32 +10,6 @@
   const hash = PC.MathUtils.hash2D;
   const round = Math.round;
 
-  // Helper: Eiffel Tower outer & inner half-width at height y (base 428 -> summit 66)
-  function eiffelOuterHalfW(y) {
-    if (y >= 316) {
-      const t = (y - 316) / 112; // 0 at 1st deck -> 1 at base
-      return 90 + 56 * Math.pow(t, 1.38);
-    }
-    if (y >= 224) {
-      const t = (y - 224) / 92; // 0 at 2nd deck -> 1 at 1st deck
-      return 48 + 40 * Math.pow(t, 1.25);
-    }
-    const t = Math.max(0, (y - 66) / 158); // 0 at summit -> 1 at 2nd deck
-    return 12 + 34 * Math.pow(t, 1.55);
-  }
-
-  function eiffelInnerHalfW(y) {
-    if (y >= 316) {
-      const t = (y - 316) / 112;
-      return 48 + 38 * Math.pow(t, 1.28);
-    }
-    if (y >= 224) {
-      const t = (y - 224) / 92;
-      return 14 + 28 * Math.pow(t, 1.2);
-    }
-    return 0;
-  }
-
   function skyAndHorizon(g) {
     const { ctx, rect, cloud, oval, poly, line, ink } = g;
     // 11 golden-hour rose-amber-gold Parisian sunset bands (y=0..220) with Bayer dithering
@@ -49,15 +23,25 @@
     }
     // Lower horizon warm haze behind buildings
     rect(0, 220, 1280, 208, '#f0b682');
+    for (let i=0;i<4;i++) {
+      const color=['#ffe09f','#ffd292','#ffc58a','#f0b682'][i];
+      rect(0,220+i*12,1280,12,color);
+      PC.DrawUtils.drawDitherSeam(ctx,0,217+i*12,1280,3,color,.5);
+    }
 
-    // Low golden sun glow directly behind the colossal Eiffel Tower (cx=640, cy=204)
-    PC.SkyWaterKit.drawCelestialGlow(ctx, 640, 204, [
+    // Low sun over the river, clear of the observation decks.
+    PC.SkyWaterKit.drawCelestialGlow(ctx, 555, 201, [
       { rx: 220, ry: 120, col: '#ffcf80', alpha: 0.16 },
       { rx: 148, ry: 84, col: '#ffe29c', alpha: 0.24 },
       { rx: 88, ry: 52, col: '#fff1bd', alpha: 0.36 },
       { rx: 42, ry: 28, col: '#fff9de', alpha: 0.52 }
     ]);
 
+    oval(555,201,34,34,'#fffbd6');
+    for (const [x,y,w] of [[494,206,46],[530,211,71],[492,221,83],[545,225,132],[495,230,60]]) {
+      rect(x,y,w,2,'#ffda8e');
+      rect(x+9,y-1,w-16,1,'#fff1be');
+    }
     // First twilight stars in upper indigo zenith
     for (let i = 0; i < 28; i++) {
       const sx = round(hash(i, 13) * 1260) + 10;
@@ -68,8 +52,8 @@
     // Rose-lit clouds illuminated from below, framing the Eiffel Tower spire cleanly
     const sunsetCloud = ['#74527a', '#d68284', '#ffdaa8'];
     const clouds = [
-      [86, 56, 74], [254, 84, 66], [428, 52, 76],
-      [852, 54, 78], [1032, 82, 68], [1208, 56, 72]
+      [48, 44, 92], [266, 102, 45], [390, 76, 92],
+      [783, 128, 62], [938, 85, 102], [1186, 37, 51]
     ];
     for (let i = 0; i < clouds.length; i++) {
       cloud(clouds[i][0], clouds[i][1], clouds[i][2], sunsetCloud, clouds[i][0] + i * 17);
@@ -78,20 +62,33 @@
     // Distant hazy Parisian skyline silhouette & Montmartre Butte (far-upper-left)
     poly([
       [0, 194], [62, 174], [136, 158], [198, 160], [268, 180], [344, 206],
-      [480, 212], [640, 216], [800, 212], [952, 202], [1120, 206],
+      [435, 220], [514, 261], [640, 278], [754, 256], [861, 216], [952, 202], [1120, 206],
       [1280, 200], [1280, 320], [0, 320]
     ], '#6e5878');
 
     // Distant slate Mansard skyline across the horizon behind the avenues
     for (let x = 280; x < 1100; x += 26) {
-      if (x > 550 && x < 720) continue; // Keep central horizon bright behind Eiffel Tower
+      if (x > 399 && x < 853) continue; // Keep central horizon bright behind Eiffel Tower
       const h = 14 + round(hash(x, 29) * 18);
       const ry = 224 - h;
       rect(x, ry, 23, h + 24, '#56496b');
       poly([[x - 2, ry], [x + 3, ry - 5], [x + 20, ry - 5], [x + 25, ry]], '#433b5c');
       rect(x + 6, ry - 8, 3, 4, '#433b5c');
+      rect(x+3,ry-5,18,1,'#bb8384');
+      for(let y=ry+4;y<244;y+=7)for(let u=x+3;u<x+22;u+=5)
+        rect(u,y,2,4,hash(u,y)>.82?'#d89a73':'#423955');
     }
 
+    // Rooftop stacks and attic lights break the long ridge above the Louvre.
+    for(let x=866;x<1086;x+=17) {
+      const y=222+round(hash(x,13)*13);
+      rect(x,y,18,48,'#88627b');
+      poly([[x-1,y],[x+2,y-6],[x+14,y-6],[x+18,y]],'#52445f');
+      rect(x+3,y-9,3,6,'#60465c');
+      rect(x+1,y,16,1,'#ed9977');
+      for(let u=3;u<17;u+=5)for(let v=y+4;v<264;v+=7)
+        rect(x+u,v,2,4,hash(u+x,v)>.72?'#ffbe74':'#523956');
+    }
     // Distant golden dome of Les Invalides rising cleanly on far-upper-right (cx=984)
     const ix = 984, iy = 186;
     rect(ix - 22, iy, 44, 28, '#6b5a78');
@@ -108,8 +105,8 @@
       [0, 214], [54, 188], [134, 170], [202, 174], [278, 198], [326, 224], [326, 300], [0, 300]
     ], '#484061');
 
-    // Pearly-white Sacre-Coeur Basilica crowning Montmartre (cx=168, base y=178)
-    const sx = 168, sy = 178;
+    // Pearly-white Sacre-Coeur Basilica crowning Montmartre (cx=184, base y=164)
+    const sx = 184, sy = 164;
     rect(sx - 28, sy - 16, 56, 22, '#e8dcc6');
     rect(sx - 26, sy - 14, 52, 6, '#fff5e0');
     oval(sx - 18, sy - 18, 8, 10, '#f5ebd6');
@@ -122,6 +119,15 @@
     rect(sx - 1, sy - 50, 2, 8, '#fff5e0');
     for (let x = sx - 22; x <= sx + 18; x += 8) rect(x, sy - 8, 4, 8, '#6e6273');
 
+    for (let i=0;i<85;i++) {
+      const x=147+round(hash(i,35)*162), y=169+round(hash(i,41)*47+Math.abs(x-192)*.16);
+      const w=5+i%6;
+      rect(x,y,w,6,i%3?'#8b6779':'#886576');
+      rect(x-1,y-2,w+2,3,'#493c60');
+      rect(x+2,y+1,2,3,i%4?'#efb379':'#493c60');
+    }
+    rect(179,119,11,2,'#fff2c6');
+    for(let x=161;x<210;x+=8) rect(x,164,3,5,'#937682');
     // Distant crimson Moulin Rouge windmill on Montmartre's lower slope (cx=242, y=194)
     const mx = 242, my = 194;
     poly([[mx - 8, my], [mx - 4, my - 20], [mx + 4, my - 20], [mx + 8, my]], '#a82834', ink);
@@ -322,6 +328,14 @@
     poly([
       [626, wy + 4], [654, wy + 4], [644, wy + wh - 4], [636, wy + wh - 4]
     ], '#ffe39c');
+    // Broken reflections of the two lit observation decks.
+    for(let i=0;i<28;i++) {
+      const w=round(21*Math.pow(1-i/29,2))+2;
+      const x=639+round(hash(i,70)*4);
+      rect(x-w,wy+3+i,3,1,'#fff7bb');
+      rect(x+w,wy+3+i,3,1,'#fff7bb');
+      if (i===8 || i===15) rect(x-w-3,wy+3+i,w*2+7,1,'#ffdf85');
+    }
     // Horizontal water ripple shimmer strokes
     ctx.globalAlpha = 0.25;
     for (let i = 0; i < 42; i++) {
@@ -391,7 +405,7 @@
     // Rectangular Parisian Reflecting Fountain Basin in upper-center garden (x=548..732, y=518..568)
     reflectingFountainBasin(g);
 
-    // Two Lush Emerald Trimmed French Parterre Garden Lawns (Left & Right)
+    // Formal parterre beside the conservatory.
 
     drawParterreGarden(g, 835, 542, 270, 72);
 
@@ -438,7 +452,7 @@
       const wy = y + 10 + f * rowStep;
       for (let wx = x + 10; wx < x + w - 12; wx += 18) {
         frame(wx, wy, 11, Math.min(20, rowStep - 6), '#252638');
-        const lit = ((wx + f * 3) % 4 !== 0);
+        const lit = hash(wx, wy) > 0.39;
         rect(wx + 2, wy + 2, 7, Math.min(16, rowStep - 10), lit ? '#ffd670' : '#3a4663');
         rect(wx + 5, wy + 2, 1, Math.min(16, rowStep - 10), '#594c47');
       }
@@ -466,10 +480,10 @@
   }
 
   function leftWingParis(g) {
-    const { rect, frame, block, arch, cluster, sign, p } = g;
+    const { rect, frame, block, arch, cluster, p } = g;
 
-    // 1. Monumental Arc de Triomphe rising prominently at the head of the left avenue (x=42..172, y=184..342)
-    const ax = 44, ay = 184, aw = 124, ah = 156;
+    // The attic and vault clear the zinc rooftops across the avenue.
+    const ax = 32, ay = 152, aw = 124, ah = 156;
     block(ax, ay, aw, ah, '#e8dcc6', '#9e907d', '#fff3d6', 10);
     // Upper attic parapet & sculpted relief frieze
     rect(ax - 3, ay - 6, aw + 6, 8, '#f5ebd6');
@@ -494,7 +508,32 @@
     rect(ax + 57, ay + ah - 18, 10, 5, '#4a413b');
     rect(ax + 59, ay + ah - 23, 6, 6, '#ff9838');
     rect(ax + 61, ay + ah - 25, 2, 5, '#fff5bd');
-    sign(ax + 62, ay + 32, 'ARC DE TRIOMPHE', '#252638', '#ffd670', 1);
+    for(let i=0;i<25;i++) {
+      const x=ax+1+i*5;
+      rect(x,ay-9,2,4,'#967361');
+      rect(x,ay+30,3,4,'#ae8671');
+      rect(x,ay+30,2,2,'#ffeab6');
+    }
+    for(const x of [ax+17,ax+98]) {
+      for(let j=0;j<7;j++) {
+        const px=x+round(hash(x,j)*10)-5,py=ay+45+j*3;
+        g.oval(px,py,3,4,'#ab826b');
+        g.oval(px-1,py-1,2,3,'#ffeabb');
+      }
+      for(let j=0;j<4;j++) rect(x-9,ay+75+j*5,19,2,'#b99a82');
+    }
+    for(let i=0;i<21;i++) {
+      const a=i*Math.PI/20;
+      g.line(ax+62+28*Math.cos(a),ay+81-28*Math.sin(a),ax+62+36*Math.cos(a),ay+81-36*Math.sin(a),'#ba9981');
+    }
+    arch(ax+62,ay+132,42,68,'#886b7b','#735362','#4b4054');
+    for(let j=0;j<7;j++) {
+      const x=ax+43+j*6,y=ay+98+round(hash(j,4)*10);
+      rect(x,y,6,16,'#644e63');
+      rect(x+1,y+1,2,2,'#efa371');
+    }
+    rect(ax+59,ay+43,7,10,'#ab8973');
+    rect(ax+60,ay+43,5,8,'#ffecbf');
 
     // 2. Stepped Haussmann Limestone Boulevard Facades receding in depth toward Champ de Mars (x=0..438)
     // Inner-left facade (deepest / smallest in perspective)
@@ -587,7 +626,7 @@
     rect(848, 404, 102, 20, '#252638');
     rect(850, 406, 98, 16, '#ffd670');
     awning(848, 398, 102, 8, '#3f8578', '#fff3d6');
-    sign(899, 390, 'PATISSERIE', '#234a43', '#ffd670', 1);
+    sign(906, 390, 'PATISSERIE', '#234a43', '#ffd670', 1);
     // Right arcade bay: GALERIE
     rect(966, 404, 102, 20, '#252638');
     rect(968, 406, 98, 16, '#ffd670');
@@ -645,6 +684,16 @@
     line(ncx, 256, ncx, 292, '#252638', 1);
     line(ncx - 13, 261, ncx + 13, 287, '#252638', 1);
     line(ncx + 13, 261, ncx - 13, 287, '#252638', 1);
+    for(let i=0;i<12;i++) {
+      const a=i*Math.PI/6;
+      const x=ncx+Math.cos(a)*14,y=274+Math.sin(a)*14;
+      oval(x,y,4,4,'#39283b');
+      oval(x,y,3,3,i%2?'#5485ae':'#bd4e61');
+      oval(x,y,1,2,'#ffdb83');
+      line(ncx,274,ncx+Math.cos(a)*10,274+Math.sin(a)*10,'#6f3752');
+    }
+    oval(ncx,274,4,4,'#f4af53');
+    oval(ncx,274,2,2,'#ffe6b1');
     // Flanking Gothic lancet windows
     for (const lx of [1108, 1216]) {
       arch(lx, 300, 19, 44, '#4a6494', '#cfc1a9', '#252638');
@@ -663,7 +712,6 @@
     arch(ncx, 404, 36, 60, '#ffd670', '#f5ebd6', '#4a3d38');
     arch(1212, 404, 28, 54, '#2b2433', '#cfc1a9', '#6b6054');
     rect(ncx - 1, 364, 2, 40, '#362d2a');
-    sign(ncx, 384, 'NOTRE-DAME', '#252638', '#ffd670', 1);
 
     // Clipped Parisian plane trees flanking the right boulevard curb
     for (const tx of [852, 958, 1074, 1112, 1212, 1256]) {
@@ -672,202 +720,199 @@
     }
   }
 
-  function colossalEiffelTower(g) {
-    const { rect, poly, line, oval, cluster, p, ink } = g;
-    const cx = 640;
-    const baseY = 428;
-
-    // 1. Distant hazy Parisian horizon buildings & lush Champ de Mars park behind the Eiffel Tower
-    for (let hx = 442; hx < 834; hx += 24) {
-      const hh = 22 + ((hx * 7) % 18);
-      rect(hx, 386 - hh, 22, hh, '#615070');
-      rect(hx + 2, 386 - hh, 18, 3, '#7d698c');
-    }
-    // Rooftop silhouettes continue through the distant arches.
-    for (let x=438;x<836;x+=18) {
-      const y = 221+round(hash(x,5)*54);
-      rect(x,y,17,354-y,'#695575');
-      rect(x,y,17,4,'#a87c84');
-      for(let v=y+7;v<350;v+=8)
-        for(let u=x+3;u<x+16;u+=5)
-          rect(u,v,2,4,hash(u,v)>.82?'#f9c881':'#473c62');
-    }
-    rect(438, 386, 404, 38, '#365e3b');
-    rect(438, 386, 404, 4, '#5a8f4e');
-    // Converging perspective gravel avenue leading directly beneath the Eiffel Tower arch
-    poly([[520, 424], [586, 388], [694, 388], [760, 424]], '#d6cab4');
-    // Distant axial water mirror strip directly under the tower's central arch
-    poly([[596, 424], [616, 402], [664, 402], [684, 424]], '#3d5e85');
-    poly([[612, 424], [626, 406], [654, 406], [668, 424]], '#d9a45b');
-    // Lush Champ de Mars avenue tree groves flanking the Eiffel Tower base
-    for (let tx = 442; tx <= 520; tx += 18) {
-      cluster(tx, 394 + (tx % 5), 14, p.leaves, tx + 7);
-    }
-    for (let tx = 760; tx <= 838; tx += 18) {
-      cluster(tx, 394 + (tx % 5), 14, p.leaves, tx + 13);
-    }
-
-    // Palette for the monumental golden-hour wrought-iron Eiffel Tower
-    const ironDeep = '#241c29';
-    const ironDark = '#3d2e38';
-    const ironMid = '#6b4e4c';
-    const ironLit = '#ab7d63';
-    const ironGold = '#ffd670';
-
-    // 2. Back recessed rear piers (gives unmistakable 3D 4-legged Eiffel depth!)
-    for (let y = 316; y <= baseY; y += 2) {
-      const iW = round(eiffelInnerHalfW(y));
-      const bW = Math.max(8, round(iW * 0.22));
-      rect(cx - iW + 2, y, bW, 2, ironDeep);
-      rect(cx + iW - bW - 2, y, bW, 2, ironDeep);
-    }
-
-    // 3. Four sweeping curved wrought-iron legs (base y=428 -> 1st deck y=316)
-    for (let y = 316; y <= baseY; y++) {
-      const oW = round(eiffelOuterHalfW(y));
-      const iW = round(eiffelInnerHalfW(y));
-      const legW = Math.max(8, oW - iW);
-      // Left leg (sunlit bronze-gold left rim)
-      rect(cx - oW - 1, y, legW + 2, 1, ink);
-      rect(cx - oW, y, legW, 1, ironMid);
-      rect(cx - oW, y, Math.max(3, round(legW * 0.28)), 1, ironLit);
-      rect(cx - oW, y, 2, 1, ironGold);
-      // Right leg (warm shaded bronze)
-      rect(cx + iW - 1, y, legW + 2, 1, ink);
-      rect(cx + iW, y, legW, 1, ironDark);
-      rect(cx + iW, y, Math.max(2, round(legW * 0.22)), 1, ironMid);
-    }
-    // Crisp dark sky-piercing lattice diamond cutouts & X-truss girders inside the lower legs
-    for (let y = 324; y < 418; y += 15) {
-      const oW0 = round(eiffelOuterHalfW(y));
-      const iW0 = round(eiffelInnerHalfW(y));
-      const oW1 = round(eiffelOuterHalfW(y + 14));
-      const iW1 = round(eiffelInnerHalfW(y + 14));
-      // Left leg truss bay
-      line(cx - oW0 + 3, y, cx - iW1 - 2, y + 14, ironDeep, 2);
-      line(cx - iW0 - 2, y, cx - oW1 + 3, y + 14, ironLit, 1);
-      rect(cx - oW0 + 2, y, oW0 - iW0 - 4, 2, ironDark);
-      // Right leg truss bay
-      line(cx + iW0 + 2, y, cx + oW1 - 3, y + 14, ironDeep, 2);
-      line(cx + oW0 - 3, y, cx + iW1 + 2, y + 14, ironMid, 1);
-      rect(cx + iW0 + 2, y, oW0 - iW0 - 4, 2, ironDeep);
-    }
-    // Masonry stone pier shoes anchoring the four legs onto Champ de Mars
-    for (const sx of [cx - 148, cx + 82]) {
-      rect(sx, baseY - 6, 66, 7, ink);
-      rect(sx + 1, baseY - 5, 64, 5, '#cfc3ae');
-      rect(sx + 2, baseY - 5, 62, 2, '#fff5e0');
-    }
-
-    // 4. Iconic ornate semicircular Grand Decorative Arch spanning beneath the 1st deck (y=344..404)
-    for (let dx = -74; dx <= 74; dx++) {
-      const t = dx / 74;
-      const archY = round(344 + t * t * 56);
-      rect(cx + dx, archY - 2, 1, 9, ink);
-      rect(cx + dx, archY - 1, 1, 7, ironMid);
-      rect(cx + dx, archY, 1, 2, ironLit);
-      rect(cx + dx, archY + 5, 1, 2, ironGold);
-      // Delicate scalloped vertical spandrel ironwork rising from arch to 1st deck
-      if (Math.abs(dx) % 5 === 0 && archY > 324) {
-        rect(cx + dx, 322, 1, archY - 322, (Math.abs(dx) % 10 === 0) ? ironLit : ironDark);
+  // Keep the evening light behind the ironwork. The zinc roofs step down to the Seine.
+  function seineValley(g) {
+    const { rect, poly, oval, cluster, p } = g;
+    for (let i=0; i<3; i++) {
+      const tone = ['#e29682','#be7f83','#98657b'][i];
+      for (let x=392; x<890;) {
+        const w = 8 + round(hash(x,i)*19);
+        const y = 277 + i*12 - round(hash(x,7)*13 + Math.abs(x-640)*0.18);
+        rect(x,y,w,340-y,tone);
+        rect(x+3,y-4,3,5,tone);
+        if (w>20) poly([[x-1,y],[x+6,y-6],[x+w-4,y-6],[x+w,y]],tone);
+        x+=w;
       }
     }
+    for (let x=405; x<853;) {
+      const w = 22 + round(hash(x,84)*24);
+      const y = 314 - round(hash(x,55)*17 + Math.abs(x-640)*0.14);
+      const warm = hash(x,32)>.5;
+      rect(x,y,w,340-y,warm?'#cb8f81':'#b98483');
+      rect(x+w-5,y,5,340-y,'#885c72');
+      poly([[x-1,y],[x+4,y-9],[x+w-4,y-9],[x+w,y]],'#655370');
+      rect(x+3,y-10,w-6,1,'#ffcb85');
+      rect(x+5,y-16,3,7,'#80546a');
+      rect(x+4,y-16,5,1,'#5b4962');
+      for (let u=x+3;u<x+w-6;u+=7) {
+        rect(u,y-5,4,5,'#b57776');
+        rect(u+1,y-4,2,3,'#ffda92');
+        for(let v=y+3;v<332;v+=8) {
+          rect(u,v,3,5,'#604a69');
+          rect(u+1,v,2,4,hash(u,v)>.67?'#ffdb95':'#916376');
+        }
+      }
+      rect(x,y,w,1,'#ffd299');
+      x+=w;
+    }
+    rect(419,315,435,11,'#674d64');
+    rect(419,316,435,2,'#e4a078');
+    for(let x=425;x<853;x+=8) {
+      const y=309+round(hash(x,6)*5);
+      rect(x,y,2,9,'#57445e');
+      oval(x,y-3,6,6,'#705064');
+      oval(x-2,y-5,5,4,hash(x,38)>.55?'#c47053':'#a96255');
+    }
+    rect(419,325,435,86,'#55738a');
+    for(let n=0;n<420;n++) {
+      const x=423+round(hash(n,91)*413),y=326+round(hash(n,79)*49);
+      const gold=Math.abs(x-557)<hash(n,19)*54;
+      rect(x,y,round(2+hash(n,72)*12),1,gold?'#ffca80':n%3?'#90a1ac':'#3e526f');
+    }
+    // Stone bridge with shallow elliptical spans, keystones and a fine parapet.
+    for(let j=0;j<7;j++) {
+      const x=449+j*65;
+      for(let dx=-32;dx<=32;dx++) {
+        const h=round(14-12*Math.sqrt(Math.max(0,1-dx*dx/900)));
+        rect(x+dx,329,1,h+3,'#4c415b');
+        rect(x+dx,328,1,h+1,dx%6?'#d49175':'#ba7162');
+      }
+      rect(x-2,328,5,4,'#ffda9b');
+      rect(x-34,340,5,6,'#56475e');
+      rect(x-35,341,7,1,'#efa175');
+      rect(x-32,317,1,9,'#513d56');
+      rect(x-33,316,3,3,'#ffe793');
+    }
+    rect(417,326,451,2,'#ffe2aa');
+    rect(417,322,451,1,'#483954');
+    for(let x=417;x<865;x+=4)rect(x,323,1,3,'#624861');
+    for(const x of [495,738]) {
+      rect(x,359,54,4,'#3e3449');
+      rect(x+4,355,43,5,'#f7d394');
+      rect(x+8,352,36,3,'#a64342');
+      for(let i=0;i<8;i++)rect(x+6+i*5,356,3,3,'#493d56');
+      rect(x+1,363,49,1,'#f8be74');
+    }
+    rect(418,376,443,49,'#62704a');
+    rect(418,374,443,3,'#edb885');
+    for (const dir of [-1,1]) {
+      for (let j=0;j<8;j++) {
+        const x=640+dir*(80+19*j),y=379+round(hash(j,6)*8);
+        const h=5+round(hash(j,9)*10);
+        oval(x+5,y+9,14,3,'#4d503d');
+        rect(x-1,y-h,3,h+9,'#453341');
+        cluster(x,y-h,9+j%3,p.leaves,x);
+      }
+      poly([[640+dir*54,378],[640+dir*139,396],[640+dir*163,424],[640+dir*55,424]],'#c19473');
+      for(let j=0;j<4;j++) {
+        const x=640+dir*(95+26*j);
+        rect(x-10,392+j*3,22,5,'#4f6740');
+        rect(x-10,392+j*3,22,2,'#b8ac51');
+      }
+    }
+    poly([[610,376],[670,376],[743,424],[537,424]],'#e5bd91');
+    for(let i=0;i<8;i++) rect(608-i*6,379+i*5,64+i*12,1,'#ca977e');
+  }
 
-    // 5. 1st Deck -> 2nd Deck sweeping curved lattice section (y=224..306)
-    for (let y = 224; y <= 306; y++) {
-      const oW = round(eiffelOuterHalfW(y));
-      const iW = round(eiffelInnerHalfW(y));
-      const legW = Math.max(6, oW - iW);
-      // Left leg
-      rect(cx - oW - 1, y, legW + 2, 1, ink);
-      rect(cx - oW, y, legW, 1, ironMid);
-      rect(cx - oW, y, Math.max(3, round(legW * 0.30)), 1, ironLit);
-      rect(cx - oW, y, 2, 1, ironGold);
-      // Right leg
-      rect(cx + iW - 1, y, legW + 2, 1, ink);
-      rect(cx + iW, y, legW, 1, ironDark);
-      rect(cx + iW, y, Math.max(2, round(legW * 0.25)), 1, ironMid);
+  function eiffelTower(g) {
+    const { rect, line, frame } = g;
+    const radius = PC.Worlds.paris.eiffelRadius;
+    const iron='#271e35', shade='#4b3141', bronze='#955445', copper='#e79b5c', light='#ffdf86';
+    // Two planes of diagonal ties shine through the open shaft.
+    rect(638,81,5,188,shade);
+    rect(639,82,1,186,copper);
+    for (let y=80;y<270;y+=10) {
+      const w=radius(y)-2, next=radius(y+10)-2;
+      line(640-w,y,640+next,y+10,bronze);
+      line(640+w,y,640-next,y+10,shade);
+      if(y>=150){
+        line(640-w+2,y,640+next-2,y+10,iron);
+        line(640+w-2,y,640-next+2,y+10,iron);
+      }
+      line(640-w,y,640+w,y,iron);
+      if (y%20===0) line(640-w,y+1,640+w,y+1,copper);
     }
-    // Open center arch & crisp X-truss bracing between 1st and 2nd deck
-    for (let y = 230; y < 302; y += 13) {
-      const oW0 = round(eiffelOuterHalfW(y));
-      const iW0 = round(eiffelInnerHalfW(y));
-      const oW1 = round(eiffelOuterHalfW(y + 12));
-      const iW1 = round(eiffelInnerHalfW(y + 12));
-      line(cx - oW0 + 2, y, cx - iW1 - 2, y + 12, ironDeep, 2);
-      line(cx - iW0 - 2, y, cx - oW1 + 2, y + 12, ironLit, 1);
-      line(cx + iW0 + 2, y, cx + oW1 - 2, y + 12, ironDeep, 2);
-      line(cx + oW0 - 2, y, cx + iW1 + 2, y + 12, ironMid, 1);
-      rect(cx - oW0 + 2, y, oW0 - iW0 - 3, 2, ironDark);
-      rect(cx + iW0 + 1, y, oW0 - iW0 - 3, 2, ironDeep);
+    for (const side of [-1,1]) {
+      const at = r => 640+side*r;
+      // Recessed feet and the two lighter rear trusses.
+      for (let y=342;y<390;y+=6) {
+        const w=31+(y-342)*.38;
+        line(at(w),y,at(w+2),y+6,shade,2);
+        line(at(w+12),y,at(w+14),y+6,shade,2);
+        line(at(w),y,at(w+14),y+6,bronze);
+        line(at(w+12),y,at(w+2),y+6,shade);
+      }
+      frame(at(55)-10,389,21,7,'#b68169',shade);
+      // The large arch is suspended beneath the first floor.
+      for (let r=0;r<56;r++) {
+        const h=round(353+51*(1-Math.sqrt(1-r*r/3136)));
+        const x=at(r);
+        if (r%4===0) rect(x,345,1,h-345,shade);
+        rect(x,h-3,1,6,iron);
+        rect(x,h-2,1,1,copper);
+        rect(x,h+1,1,1,bronze);
+        if (r%4===0) rect(x,h-1,1,1,light);
+      }
+      // Both outside and inside chords follow the same continuous taper.
+      const inner=y=>Math.max(1,radius(y)-(y<273?3+9*Math.pow((y-80)/193,2):12+9*(y-273)/131));
+      for (let y=80;y<404;) {
+        const end=Math.min(404,y+(y<200?8:y<274?10:12));
+        const a=at(radius(y)),b=at(radius(end)),c=at(inner(y)),d=at(inner(end));
+        line(a,y,d,end,shade,2);
+        line(c,y,b,end,iron,2);
+        line(c,y,b,end,side<0?copper:bronze);
+        line(c,y,a,y,iron,2);
+        line(c,y,a,y,bronze);
+        if(y>265) {
+          line(a,y,(b+d)/2,end,bronze);
+          line(c,y,(b+d)/2,end,shade);
+        }
+        y=end;
+      }
+      for(let y=80;y<405;y++) {
+        const x=at(radius(y)),z=at(inner(y));
+        rect(x-1,y,3,1,iron);
+        rect(x,y,1,1,side<0?copper:bronze);
+        rect(z-1,y,3,1,iron);
+        rect(z,y,1,1,side<0?bronze:copper);
+        if(y%6===0)rect(x,y,1,1,light);
+      }
+      const foot=at(67);
+      frame(foot-13,400,27,9,'#a87364',iron);
+      rect(foot-11,401,19,6,'#ebc28b');
+      rect(foot-14,402,29,2,shade);
+      rect(foot-14,402,27,1,'#ffe2a6');
+      rect(foot-15,408,31,2,iron);
     }
-    // Small secondary arch directly beneath the 2nd observation deck
-    for (let dx = -24; dx <= 24; dx++) {
-      const t = dx / 24;
-      const ay = round(232 + t * t * 18);
-      rect(cx + dx, ay, 1, 4, ironMid);
-      rect(cx + dx, ay, 1, 1, ironGold);
+    function floor(y,w,h) {
+      frame(640-w,y,w*2+1,h,shade,iron);
+      rect(639-w,y,w*2+3,2,iron);
+      rect(640-w,y+1,w*2,1,copper);
+      for(let x=643-w;x<638+w;x+=4) {
+        rect(x,y+3,2,h-5,hash(x,y)>.18?light:bronze);
+        rect(x,y-3,1,3,shade);
+      }
+      rect(641-w,y-3,w*2-2,1,iron);
+      rect(642-w,y+h,w*2-3,2,iron);
+      rect(642-w,y+h-1,w*2-3,1,bronze);
     }
-
-    // 6. 2nd Deck -> Summit tall graceful concave spire (y=66..216)
-    for (let y = 66; y <= 216; y++) {
-      const oW = round(eiffelOuterHalfW(y));
-      rect(cx - oW - 1, y, oW * 2 + 2, 1, ink);
-      rect(cx - oW, y, oW * 2, 1, ironDark);
-      rect(cx - oW, y, Math.max(3, round(oW * 0.92)), 1, ironMid);
-      rect(cx - oW, y, Math.max(2, round(oW * 0.32)), 1, ironLit);
-      rect(cx - oW, y, 2, 1, ironGold);
+    floor(336,51,9);
+    floor(267,31,8);
+    // Open top gallery, beacon room and segmented radio mast.
+    floor(76,12,7);
+    frame(632,68,17,8,bronze,iron);
+    for(let x=634;x<648;x+=3) rect(x,69,2,5,light);
+    for(let y=54;y<68;y++) {
+      const r=round(2+(y-54)*.36);
+      rect(640-r,y,2*r+1,1,iron);
+      if(y%3)rect(640-r+1,y,2,1,copper);
     }
-    // Open sky-lit lattice slots down the spine so the golden sunset shines cleanly through!
-    for (let y = 78; y < 208; y += 16) {
-      const oW = round(eiffelOuterHalfW(y));
-      const gapW = Math.max(4, round(oW * 0.56));
-      const skyCol = y < 120 ? '#c2697a' : (y < 160 ? '#df8472' : (y < 188 ? '#f9c27a' : '#ffe39c'));
-      rect(cx - (gapW >> 1), y + 2, gapW, 11, skyCol);
-      // X-truss diagonal iron crossbars across every open bay
-      line(cx - oW + 2, y, cx + oW - 2, y + 14, ironDeep, 2);
-      line(cx + oW - 2, y, cx - oW + 2, y + 14, ironMid, 1);
-      rect(cx - oW + 1, y, oW * 2 - 2, 2, ironDark);
-      rect(cx - oW + 1, y, oW - 1, 1, ironLit);
-    }
-
-    // 7. 1st Observation Deck (y=306..324) — bold illuminated Belle Epoque gallery
-    rect(cx - 102, 306, 204, 18, ink);
-    rect(cx - 100, 308, 200, 14, ironMid);
-    rect(cx - 100, 308, 200, 3, ironGold);
-    rect(cx - 98, 319, 196, 2, ironDark);
-    for (let x = cx - 94; x <= cx + 90; x += 8) {
-      rect(x, 312, 5, 5, '#ffe599');
-      rect(x + 1, 313, 3, 2, '#fff9de');
-    }
-    // Top railing teeth along 1st deck
-    for (let x = cx - 98; x <= cx + 98; x += 6) rect(x, 304, 2, 2, ironLit);
-
-    // 8. 2nd Observation Deck (y=214..228)
-    rect(cx - 56, 214, 112, 14, ink);
-    rect(cx - 54, 216, 108, 10, ironMid);
-    rect(cx - 54, 216, 108, 2, ironGold);
-    for (let x = cx - 48; x <= cx + 44; x += 7) {
-      rect(x, 220, 4, 4, '#ffe599');
-    }
-    for (let x = cx - 52; x <= cx + 52; x += 5) rect(x, 212, 2, 2, ironLit);
-
-    // 9. 3rd Summit Observation Platform, Lantern Pavilion, Cupola & Broadcast Spire (y=18..68)
-    rect(cx - 19, 60, 38, 9, ink);
-    rect(cx - 17, 62, 34, 5, ironLit);
-    rect(cx - 15, 63, 30, 2, '#ffe599');
-    // Glowing glass lantern observation chamber
-    rect(cx - 12, 46, 24, 14, ink);
-    rect(cx - 10, 48, 20, 10, ironMid);
-    rect(cx - 8, 50, 16, 6, '#ffd670');
-    rect(cx - 6, 51, 12, 3, '#fff8de');
-    // Rounded iron cupola & slender antenna broadcast mast ascending cleanly to y=18!
-    oval(cx, 44, 10, 6, ink);
-    oval(cx, 44, 8, 4, ironLit);
-    rect(cx - 4, 34, 8, 9, ironDark);
-    rect(cx - 3, 26, 6, 10, ironMid);
-    rect(cx - 1, 18, 2, 16, ironLit);
-    rect(cx - 2, 18, 4, 3, '#fff5cc');
+    rect(638,37,5,16,iron);
+    rect(639,19,3,21,iron);
+    rect(639,21,1,26,'#f1b886');
+    for(const y of [32,38,43,47]) rect(637,y,7,1,shade);
+    frame(636,49,9,7,light,iron);
+    rect(634,55,13,2,iron);
   }
 
   function boulevardAndGardenDetails(g) {
@@ -914,17 +959,24 @@
     }
     for(const dir of [-1,1]){
       for(let i=0;i<17;i++){
-        const x=640+dir*(80+i*6), y=402+i*5;
+        const x=640+dir*(80+i*6), y=408+i*5;
         rect(x-4,y,9,12,'#442f3b');
         rect(x-3,y+1,6,10,'#906768');
         rect(x-4,y+2,8,2,'#efd4a1');
-        if(i%4===0) lamp(ctx,x,y+2,36);
+        if(i%4===1) lamp(ctx,x,y+2,33);
       }
-      for(let i=0;i<4;i++)tree(ctx,640+dir*(209+i*42),432,51+i%3*10,i%2?'green':'gold');
+      // Leave the Louvre's glass facets and the shop lettering unobstructed.
+      const offsets = dir < 0 ? [209,251,293,335] : [196];
+      offsets.forEach((offset,i) => tree(ctx,640+dir*offset,432,51+i%3*10,i%2?'green':'gold'));
     }
-    path(ctx,[[637,413],[644,378],[653,341]],24,'stone');
-    for(let j=0;j<5;j++)for(const d of [-1,1])
-      tree(ctx,649+d*(22+j*7),348+j*12,17+j*5,'green');
+
+
+    // Flower boxes cast shadows across the lower storeys at sunset.
+    for (const x of [14,65,115,170,220,276,323,372,412]) {
+      const y=x<160?288:x<310?256:286;
+      poly([[x-4,y-2],[x+2,y-7],[x+8,y-2]],'#edc399',ink);
+      rect(x-2,y-2,9,2,'#ffedc8');
+    }
     // Splendid Second Empire cornices, red pelargoniums and open shutters.
     for(const [x,y,w] of [[0,309,157],[164,271,140],[311,302,123]]){
       for(let yy=y;yy<380;yy+=31){
@@ -975,6 +1027,13 @@
       cluster(x,y,15,p.leaves,65+j);cluster(x-5,y-6,10,p.leaves,63+j);
       for(let t=0;t<16;t++)oval(x-10+t*1.3,y-9+(t*59)%22,2,1,t%3?'#ed5363':'#fbc978');
     }
+    // Along the curve, the glass pyramid catches the western light.
+    for (const x of [853,898,942,1012,1056]) {
+      const y=(x===853||x===1056)?266:282;
+      rect(x-3,y-18,6,2,'#c2905d');
+      rect(x-1,y-25,2,7,'#664553');
+      rect(x-1,y-25,1,7,'#ffc474');
+    }
     // Autumn arboretum and the painters' walk descend towards the left-bank cafe.
     poly([[142,539],[376,532],[451,544],[448,622],[275,622],[170,599]],'#635242',ink);
     poly([[142,536],[376,529],[450,541],[446,618],[275,618],[170,595]],'#838248','#fbe8bd');
@@ -983,7 +1042,7 @@
       oval(x,y,4+i%5,2,i%2?'#979453':'#626645');
     }
     path(ctx,[[140,538],[239,561],[348,601],[442,653]],42,'sand');
-    for(const [x,y,h] of [[216,548,37],[310,563,42],[355,570,55],[398,583,64],[428,602,59],[184,596,55],[20,430,67],[1270,541,65],[891,612,72],[1083,595,85],[1265,718,68]])tree(ctx,x,y,h,x%3?'gold':'green');
+    for(const [x,y,h] of [[216,548,37],[310,563,42],[355,570,55],[398,583,64],[428,602,59],[184,596,55],[9,430,58],[1270,541,65],[891,612,72],[1083,595,85],[1265,718,68]])tree(ctx,x,y,h,x%3?'gold':'green');
     for(const [x,y] of [[228,599],[258,609],[293,620]]){
       shadow(x,y,14,3);
       line(x,y-40,x-9,y,'#493039',2);line(x,y-40,x+9,y,'#62413c',2);
@@ -1043,6 +1102,7 @@
     composer.pass(1, 'golden-hour sky, Montmartre & Invalides, Champs-Elysees boulevard, and Champ de Mars gardens & reflecting basin', ctx => {
       const g = draw(ctx);
       skyAndHorizon(g);
+      seineValley(g);
       champsElyseesBoulevard(g);
       champDeMarsStage(g);
     });
@@ -1050,7 +1110,7 @@
       const g = draw(ctx);
       leftWingParis(g);
       rightWingParis(g);
-      colossalEiffelTower(g);
+      eiffelTower(g);
     });
     composer.pass(3, 'Champs-Elysees boulevard streetlamps, Champ de Mars plaque, and corner floral accents', ctx => {
       boulevardAndGardenDetails(draw(ctx));

@@ -2,7 +2,6 @@
    - Colossal Eiffel Tower sparkling twinkle lights & twin rotating summit searchlights
    - Champs-Elysees vintage red Parisian sightseeing buses, classic French taxis & Citroens
    - Animated Champ de Mars reflecting fountain water jets & golden basin glints
-   - Drifting Montgolfiere hot-air balloon across the golden-hour sky
    - Foreground drifting autumn plane-tree leaves (renderAboveEntities, skipped if custom) */
 (function (global) {
   'use strict';
@@ -12,33 +11,12 @@
   const hash = PC.MathUtils.hash2D;
   const round = Math.round;
 
-  // Match Eiffel Tower geometry from backdrop.js so sparkles sit strictly on the ironwork
-  function outerHalfW(y) {
-    if (y >= 316) return 90 + 56 * Math.pow((y - 316) / 112, 1.38);
-    if (y >= 224) return 48 + 40 * Math.pow((y - 224) / 92, 1.25);
-    return 12 + 34 * Math.pow(Math.max(0, (y - 66) / 158), 1.55);
-  }
-
-  function innerHalfW(y) {
-    if (y >= 316) return 48 + 38 * Math.pow((y - 316) / 112, 1.28);
-    if (y >= 224) return 14 + 28 * Math.pow((y - 224) / 92, 1.2);
-    return 0;
-  }
-
   // 1. Pre-allocated 64 Eiffel Tower sparkling twinkle lights (Zero-GC)
   const SPARKLE_COUNT = 64;
   const eiffelSparkles = new Int16Array(SPARKLE_COUNT * 3);
   for (let i = 0; i < SPARKLE_COUNT; i++) {
-    const sy = 68 + round(hash(i, 17) * 350);
-    const oW = outerHalfW(sy);
-    const iW = innerHalfW(sy);
-    const side = (i & 1) ? 1 : -1;
-    let dx;
-    if (iW > 4) {
-      dx = side * round(iW + hash(i, 53) * Math.max(4, oW - iW - 2));
-    } else {
-      dx = round((hash(i, 53) * 2 - 1) * Math.max(4, oW - 2));
-    }
+    const sy = 84 + round(hash(i, 17) * 315);
+    const dx = (i & 1 ? 1 : -1) * round(world.eiffelRadius(sy));
     eiffelSparkles[i * 3] = 640 + dx;
     eiffelSparkles[i * 3 + 1] = sy;
     eiffelSparkles[i * 3 + 2] = round(hash(i, 89) * 60);
@@ -56,19 +34,20 @@
   // Stride 5: [type, laneY, speed, phaseOffset, colorIdx]  (speed < 0 => westbound, > 0 => eastbound)
   const CAR_COLORS = ['#2b4778', '#528f7e', '#8f2938', '#e6d7b8', '#4a586e'];
   const CAR_HI = ['#4f70a8', '#7cc2ae', '#c24858', '#fff5de', '#7284a3'];
+  // One speed per lane keeps the gaps intact through every wrap.
   const VEHICLE_DATA = new Int16Array([
     // Westbound upper lane (y=439..445, driving right -> left)
-    0, 439, -36, 180, 0,   // Red Parisian sightseeing bus
-    1, 444, -54, 520, 3,   // Classic French taxi
-    2, 441, -46, 860, 1,   // Pastel mint Citroen
-    2, 445, -50, 1180, 0,  // French navy Citroen
-    1, 440, -58, 1340, 3,  // Classic French taxi
+    0, 439, -42, 180, 0,   // Red Parisian sightseeing bus
+    1, 444, -42, 520, 3,   // Classic French taxi
+    2, 441, -42, 860, 1,   // Pastel mint Citroen
+    2, 445, -42, 1180, 0,  // French navy Citroen
+    1, 440, -42, 1340, 3,  // Classic French taxi
     // Eastbound lower lane (y=466..474, driving left -> right)
     0, 466, 38, 120, 0,    // Red Parisian sightseeing bus
-    2, 472, 48, 430, 2,    // Burgundy Citroen
-    1, 468, 56, 740, 3,    // Classic French taxi
-    2, 473, 44, 1020, 4,   // Slate-blue Citroen
-    0, 467, 34, 1300, 0    // Second red sightseeing bus staggered
+    2, 472, 38, 430, 2,    // Burgundy Citroen
+    1, 468, 38, 740, 3,    // Classic French taxi
+    2, 473, 38, 1020, 4,   // Slate-blue Citroen
+    0, 467, 38, 1300, 0    // Second red sightseeing bus staggered
   ]);
   const VEHICLE_COUNT = VEHICLE_DATA.length / 5;
   const ROAD_SPAN = 1440; // Wraps smoothly off-screen (-80 .. +1360)
@@ -80,46 +59,6 @@
     leaves[i * 3] = round(hash(i, 23) * 1280);
     leaves[i * 3 + 1] = 504 + round(hash(i, 67) * 204);
     leaves[i * 3 + 2] = 9 + round(hash(i, 97) * 12);
-  }
-
-  // A. Drifting Montgolfiere hot-air balloon in golden-hour sky (right of Eiffel Tower)
-  function montgolfiereBalloon(ctx, t) {
-    const bx = 856 + round(96 * Math.sin(t * 0.045 + 0.5));
-    const by = 56 + round(6 * Math.sin(t * 0.36));
-
-    // Suspension cables & wicker gondola basket
-    ctx.fillStyle = '#2d2433';
-    ctx.fillRect(bx - 3, by + 13, 1, 6);
-    ctx.fillRect(bx + 2, by + 13, 1, 6);
-    ctx.fillStyle = '#8c5d37';
-    ctx.fillRect(bx - 4, by + 19, 8, 5);
-    ctx.fillStyle = '#c9935b';
-    ctx.fillRect(bx - 3, by + 20, 6, 2);
-
-    // Subtle burner glow in balloon throat
-    if (Math.sin(t * 2.9) > 0.25) {
-      ctx.fillStyle = '#ffd670';
-      ctx.fillRect(bx - 1, by + 14, 2, 3);
-    }
-
-    // Striped crimson, gold & cream envelope
-    ctx.fillStyle = '#1c1724';
-    ctx.fillRect(bx - 11, by - 5, 22, 12);
-    ctx.fillRect(bx - 8, by - 11, 16, 21);
-    ctx.fillRect(bx - 5, by - 13, 10, 26);
-
-    ctx.fillStyle = '#a82834';
-    ctx.fillRect(bx - 10, by - 4, 20, 10);
-    ctx.fillRect(bx - 7, by - 10, 14, 19);
-    ctx.fillRect(bx - 4, by - 12, 8, 24);
-
-    ctx.fillStyle = '#ffd670';
-    ctx.fillRect(bx - 6, by - 9, 3, 18);
-    ctx.fillRect(bx + 3, by - 9, 3, 18);
-    ctx.fillStyle = '#fff3d6';
-    ctx.fillRect(bx - 2, by - 11, 4, 22);
-    ctx.fillStyle = '#ffd670';
-    ctx.fillRect(bx - 10, by, 20, 2);
   }
 
   // B. Colossal Eiffel Tower rotating summit searchlight & sparkling golden twinkle lights
@@ -372,7 +311,15 @@
   world.renderBehindEntities = function (ctx, t) {
     const dialogue = global.PixelCity.DialogueSystem;
     const visit = dialogue.active && dialogue.landmark ? dialogue.landmark.id : '';
-    montgolfiereBalloon(ctx, t);
+    // Flickering evening reflections between the boats and the tower.
+    for (let j=0;j<24;j++) {
+      const bank = j%2 ? 452 : 716;
+      const y = 348 + (j*7)%12;
+      const x = bank + (j*37)%104 + round(3*Math.sin(t*1.7+j));
+      if (y>=352 && ((x>482 && x<550) || (x>728 && x<792))) continue;
+      ctx.fillStyle = Math.sin(t*3+j)>.4 ? '#ffe1a2' : '#809aa7';
+      ctx.fillRect(x,y,2+j%5,1);
+    }
     eiffelSparkleAndSearchlight(ctx, t);
     ctx.save();
     ctx.beginPath();
@@ -383,8 +330,8 @@
 
     if (visit === 'eiffel_tower' || visit === 'champs_boulevard') {
       for (let i = 0; i < 34; i++) {
-        const h = 85 + (i * 47 + Math.floor(t*54)) % 325;
-        const x = 640 + (i%2 ? 1 : -1) * round(outerHalfW(h) * 0.88);
+        const h = 85 + (i * 47 + Math.floor(t*54)) % 315;
+        const x = 640 + (i%2 ? 1 : -1) * round(world.eiffelRadius(h));
         ctx.fillStyle = i%3 ? '#ffeb8c' : '#fff9ee';
         ctx.fillRect(x-3,h,7,1); ctx.fillRect(x,h-3,1,7);
       }

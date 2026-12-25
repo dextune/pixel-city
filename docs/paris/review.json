@@ -1,16 +1,16 @@
 {
   "city": "paris",
-  "source": "3f75a9ddfa64e3343c5414db2c9c364bb344a9be1ebd7b97c36b983a5a526444",
-  "author": "/root/europe",
-  "reviewer": "/root",
+  "source": "e3edd2c19af754a893910d79cb20d0042717ff4a17f7443eef8fdc7b1a29e5cc",
+  "author": "/root",
+  "reviewer": "/root/paris_review",
   "track": "A",
   "notes": {
-    "layout": "An elevated approach covers the road at the tower. The painters’ walk angles away from the fountain while the glass garden anchors the opposite corner.",
-    "structures": "The iron lattice remains open at the base. Roof dormers, recessed stonework, the cathedral tracery and the glass roof distinguish the facades.",
-    "details": "Opened the tower at (640,400). The Metro stairwell, easels and flower boxes break up the repeated kiosks and benches.",
-    "movement": "The first walkers climb the short flights while traffic continues under the wide crossing. The activation lights remain within the tower outline.",
-    "seoul_comparison": "The plaza has stronger symmetry and fewer alleys than Seoul. The upper flight now gives a second depth plane and a clear walking destination.",
-    "rework": "Requested a new Metro access, flower groups and tree clearance. Checked the revised walk and its connection to the lower garden."
+    "layout": "From the reflecting pool, the west stair climbs across traffic and the court bends under the arch. The diagonal easel walk breaks the symmetry. At thumbnail size the sun sits clear of the mast and the lower riverbank separates the lattice from the roofs.",
+    "structures": "The previous broad opaque legs hid the square. The new open arch spans a visible landing, with a pair of recessed trusses and stone feet. The three galleries step inward. Checked the first three drawing passes and all quadrants for joins around the mansards, rose window and glazed pavilion.",
+    "details": "At 2x I opened and closed the tower story at (640,400) and saw the lattice lights. The Metro steps, painters and conservatory anchor distinct corners. The cafe and patisserie names now clear the foliage.",
+    "movement": "Reviewed 0, 3, 6, 12, 18 and 25 seconds at 1x. At 2x an upper walker turned from (662,388) to (647,385) between 2 and 4 seconds. Checked the bus underpass, opposing cars and spacing through 15 to 25 seconds. A few pedestrians overlap briefly at the bend, but their feet stay on the landing.",
+    "seoul_comparison": "The tower and sunset read cleanly at a smaller scale than before. Seoul offers more branching paths and more varied building angles. Paris concentrates its detail along the axial stair, ironwork and recessed river vista.",
+    "rework": "The first review found clipped signs at the cafe, cathedral and Louvre, plus differing speeds that let cars catch the bus. Rechecked after the tree moves, cathedral label removal and lane speed changes. The first patisserie letter needed a second clearance adjustment. Verified it on the final 2x display."
   },
   "scores": {
     "composition": 24,

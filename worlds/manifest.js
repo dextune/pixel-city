@@ -48,7 +48,7 @@
     city('sydney', 'Sydney', 'Australia', 'Mrs Macquarie Point, Sydney Opera House & Harbour Bridge', standard, [...street, ...craft], '2.0.0'),
     city('istanbul', 'Istanbul', 'Turkey', 'Galata Tower, Istiklal Tram, Grand Bazaar & the Golden Horn', standard, [...street, ...craft], '2.0.0'),
     city('rio', 'Rio de Janeiro', 'Brazil', 'Christ the Redeemer, Santa Teresa, Copacabana & Sugarloaf', standard, [...street, ...craft], '2.0.0'),
-    city('paris', 'Paris', 'France', 'Eiffel Tower, Champs-Elysees, Champ de Mars & Notre-Dame', standard, [...street, ...craft], '2.0.0'),
+    city('paris', 'Paris', 'France', 'Eiffel Tower, Champs-Elysees, Champ de Mars & Notre-Dame', standard, [...street, ...craft], '2.1.0'),
     city('london', 'London', 'United Kingdom', 'Big Ben, Trafalgar Square, Red Buses & Tower Bridge', standard, [...street, ...craft], '2.0.0'),
     city('cairo', 'Cairo', 'Egypt', 'Great Pyramids of Giza, Sphinx & Khan el-Khalili Souk', standard, [...street, ...craft], '2.0.0'),
     city('singapore', 'Singapore', 'Singapore', 'Gardens by the Bay Supertrees, Marina Bay Sands & Merlion', standard, [...street, ...craft], '2.0.0')

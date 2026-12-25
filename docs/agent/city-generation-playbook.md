@@ -78,14 +78,16 @@ Use these blueprints only when building **Track A (Dense Urban)** cities:
 
 | Band / Column | London (Thames Twilight Panorama) | Paris (Seine Golden-Hour Panorama) |
 | :--- | :--- | :--- |
-| **Horizon West** | Canary Wharf pastel towers + Heathrow approaching airliner | La Défense pastel towers + Arc de Triomphe + Montgolfière balloon |
-| **Horizon Center** | St. Paul's Cathedral dome + The Shard (live media/beacon) + Gherkin & Walkie-Talkie | Sacré-Cœur Basilica & Montmartre windmill + distant Haussmann skyline |
-| **Horizon East** | London Eye (slowly rotating cabins in `effects.js`) + Westminster & Big Ben clockface | Eiffel Tower (live hourly sparkling lights in `effects.js`) + Champ de Mars |
-| **Waterfront / Mid** | River Thames + Tower Bridge (animated bascule lift / traffic) + Thames Clippers, ferries & sailboats | River Seine + Pont Alexandre III & Pont Neuf + Bateaux Mouches cruise boats + green Bouquiniste bookstalls |
-| **Midground West** | Soho & Piccadilly Circus (curved billboards, `THEATRE`, `PUB`, `TEA`, red double-decker buses & black cabs) | Louvre Glass Pyramid & Cour Napoléon courtyard + museum queue |
-| **Midground East** | Borough Market (arched iron roof, food stalls, `MARKET`, `BAKERY`, `COFFEE` crowds) | Notre-Dame Cathedral (twin towers, rose window) + Île de la Cité promenade |
-| **Foreground Stage** | Walkable South Bank / Covent Garden Plaza (street buskers, red telephone boxes, Underground Roundel entrance, waiting bus queue, riverside benches & lamps) | Walkable Left Bank / Trocadéro & Rue Cler Plaza (Art Nouveau `METRO` entrance, outdoor bistro tables, `CAFE`/`PATISSERIE`/`BISTRO`, flower stalls, buskers, painters) |
-| **Foreground Side Parks** | Hyde Park / St. James's Park (pond, ducks, wooden footbridge, tennis/lawn, diverse oaks/cypress/autumn foliage) | Luxembourg Gardens (octagonal Medici pond with toy sailboats, stone balustrade, clipped cypress & chestnut rows) |
+| **Horizon West** | Canary Wharf pastel towers + Heathrow approaching airliner | Montmartre, Sacré-Cœur and the red windmill |
+| **Horizon Center** | St. Paul's Cathedral dome + The Shard (live media/beacon) + Gherkin & Walkie-Talkie | Eiffel Tower with an open iron arch, beacon and illuminated decks |
+| **Horizon East** | London Eye (slowly rotating cabins in `effects.js`) + Westminster & Big Ben clockface | The gilded dome of Les Invalides above the zinc roofs |
+| **Waterfront / Mid** | River Thames + Tower Bridge (animated bascule lift / traffic) + Thames Clippers, ferries & sailboats | Stone bridge, riverboats and sunset reflections on the Seine |
+| **Midground West** | Soho & Piccadilly Circus (curved billboards, `THEATRE`, `PUB`, `TEA`, red double-decker buses & black cabs) | Arc de Triomphe, Haussmann balconies, café and brasserie |
+| **Midground East** | Borough Market (arched iron roof, food stalls, `MARKET`, `BAKERY`, `COFFEE` crowds) | Louvre Pyramid and Notre-Dame with its rose window and twin towers |
+| **Foreground Stage** | Walkable South Bank / Covent Garden Plaza (street buskers, red telephone boxes, Underground Roundel entrance, waiting bus queue, riverside benches & lamps) | A stepped pedestrian crossing above the boulevard, Métro entrance, café terraces and reflecting basin |
+| **Foreground Side Parks** | Hyde Park / St. James's Park (pond, ducks, wooden footbridge, tennis/lawn, diverse oaks/cypress/autumn foliage) | Painters’ walk and autumn orchard to the west, glass conservatory and formal parterre to the east |
+
+For Paris, check the [tower dimensions](https://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_10_la_tour_en_chiffres.pdf) before changing the silhouette. The footprint spans 125 m and the decks rise 57, 115 and 276 m above the base. Keep the trusses and moving lights on the same profile. Inspect the gap under the arch with pedestrians present.
 
 ---
 
